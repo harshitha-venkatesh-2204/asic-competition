@@ -75,7 +75,7 @@ Together these cover every start time and phase, so there is no deeper behaviour
 |---|---|---|---|---|
 | `bmc1` (abc bmc3) | 1 | 242 | **PASS → complete for 0–1 byte payloads** | 44 s |
 | `bmc2` (abc bmc3) | 2 | 302 | **PASS → complete for 0–2 byte payloads** | 6 min |
-| `bmc8` (abc bmc3) | 8 | 562 needed | **stopped at the 1-hour cap after step BMC8_STEP**; no counterexample to that depth (bounded only) | 60 min |
+| `bmc8` (abc bmc3) | 8 | 562 needed | **stopped at the 1-hour cap after step 244 of 562**; no counterexample through step 244 (bounded only) | 60 min |
 | `cover1` | 1 | — | PASS (a 1-byte packet completes) | — |
 
 The earlier PDR attempt did not converge in 22 min. It is superseded by the argument above.

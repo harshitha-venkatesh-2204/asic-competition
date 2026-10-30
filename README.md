@@ -71,7 +71,7 @@ Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-revi
 | formal: core, FIFO | proven (k-induction) |
 | formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded PASS**, covers PASS |
 | formal: USB device FSM invariants D1–D11 (`usb_dev`) | **unbounded PASS** (ABC PDR) |
-| formal: USB tx→rx loopback, full speed | **complete for 0–1 byte payloads**; 2-byte payloads to depth 302 (whole packet + idle); 8-byte bounded only; low speed not formal |
+| formal: USB tx→rx loopback, full speed | **complete for 0–1 byte payloads**; 2-byte payloads to depth 302 (whole packet + idle); 8-byte bounded to step 244 of 562; low speed not formal |
 | coverage (Verilator, line / toggle) | **100 % / 100 %** (264/264, 1948/1948; constant-by-construction bits excluded); was 97.2 / 96.3 |
 | USB seeded errors | **22/23 killed**; the survivor (M09) is argued equivalent |
 | area (yosys, typical corner) | 10,159 cells, 1,594 FFs, 152 k µm², about 27 % of 6x4 after a post-route factor |
