@@ -1,0 +1,31 @@
+# I2C master write with clock stretching. Open drain: lines idle released (pull-up).
+# Host pushes N-1, then N bytes (first = addr<<1|0). For each byte one status byte is
+# pushed to the RX FIFO: 0x00 = ACK, 0x80 = NACK. Tick = 1/4 SCL period.
+.pin SCL 6
+.pin SDA 7
+        set pin SCL 0
+        set pin SDA 0
+top:    pull
+        movy
+        set oe SDA 1 [1]      # START: SDA falls while SCL high
+        set oe SCL 1
+byte:   pull
+        set x 7
+bit:    out SDA msb od
+        set oe SCL 0
+        wait 1 SCL [1]        # clock stretching: wait until SCL really high
+        set oe SCL 1
+        jmp x-- bit
+        set oe SDA 0          # release SDA for ACK
+        set oe SCL 0
+        wait 1 SCL
+        clrisr
+        in SDA                # ACK bit -> ISR[7]
+        set oe SCL 1
+        push
+        jmp y-- byte
+        set oe SDA 1          # STOP: SDA low, SCL high, SDA high
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SDA 0 [1]
+        jmp top

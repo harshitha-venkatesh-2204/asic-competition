@@ -1,0 +1,11 @@
+# UART TX 8N1, LSB first. Tick = 1/8 bit.  clkdiv = CLK/(8*BAUD) - 1
+.pin TX 0
+        set pin TX 1
+        set oe TX 1
+top:    pull
+        set pin TX 0 [6]      # start bit: 7 ticks + 'set x' 1 tick
+        set x 7
+bit:    out TX [6]            # 7 ticks + jmp 1 tick = 8 ticks/bit
+        jmp x-- bit
+        set pin TX 1 [6]      # stop bit: 7 + jmp 1 (+ pull 1)
+        jmp top

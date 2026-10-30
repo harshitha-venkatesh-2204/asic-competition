@@ -8,9 +8,9 @@ Status: **fixed-function UART only**. The competition asks for a *programmable* 
 (PIO/PRU-like); this UART is the reference model and the first protocol the programmable core must reproduce.
 
 ## Design
-- `src/uart_tx.v` — 8N1 transmitter. Params `CLK_HZ`, `BAUD`; divider `DIV = CLK_HZ/BAUD`.
+- `ref/uart_tx.v` — 8N1 transmitter. Params `CLK_HZ`, `BAUD`; divider `DIV = CLK_HZ/BAUD`.
   valid/ready handshake; 10-bit shift frame; line idles high; async active-low reset.
-- `src/uart_rx.v` — 8N1 receiver. 2-flop synchronizer, start bit re-checked at mid-bit (glitch
+- `ref/uart_rx.v` — 8N1 receiver. 2-flop synchronizer, start bit re-checked at mid-bit (glitch
   rejection), data sampled at mid-bit, `valid` pulse on good stop bit, `frame_err` pulse on low stop bit.
 - Generic Yosys synthesis (not IHP-mapped): uart_tx 107 cells, uart_rx 157 cells at DIV=434.
   These are generic gate counts, not IHP area numbers.

@@ -1,0 +1,13 @@
+# UART RX 8N1 with framing-error flag. Tick = 1/8 bit.
+.pin RX 1
+top:    wait 0 RX             # start-bit edge
+        set x 7 [9]           # ~1.5 bit (incl. detect latency) to middle of bit 0
+bit:    in RX [6]
+        jmp x-- bit
+        push                  # byte -> RX FIFO
+        in RX                 # sample stop bit
+        jmp lb top            # stop==1: done
+        flag 1                # framing error
+        wait 1 RX             # wait for line idle
+        flag 0                # host sees the sticky copy in status
+        jmp top

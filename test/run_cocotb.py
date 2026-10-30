@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Run the cocotb suite without make (equivalent to `make` in this directory).
+GATES=yes PDK_ROOT=... runs gate-level sim on test/gate_level_netlist.v."""
+import os
+from pathlib import Path
+from cocotb_tools.runner import get_runner
+
+here = Path(__file__).resolve().parent
+src = here.parent / 'src'
+gl = os.environ.get('GATES') == 'yes'
+if gl:
+    pdkname = os.environ.get('PDK', 'ihp-sg13cmos5l')
+    pdk = Path(os.environ['PDK_ROOT']) / pdkname / 'libs.ref'
+    pre = pdkname.replace('ihp-', '')
+    sources = [p for p in (pdk / f'{pre}_stdcell/verilog/{pre}_udp.v',) if p.exists()]
+    sources += [pdk / f'{pre}_stdcell/verilog/{pre}_stdcell.v', here / 'gate_level_netlist.v']
+    defines = {'GL_TEST': 1, 'FUNCTIONAL': 1, 'SIM': 1}
+else:
+    sources = [src / f for f in ('project.v', 'pe_core.v', 'pe_fifo.v')]
+    defines = {}
+bd = here / ('sim_build/gl' if gl else 'sim_build/rtl')
+r = get_runner('icarus')
+r.build(sources=sources + [here / 'tb.v'], hdl_toplevel='tb', includes=[src], defines=defines,
+        build_dir=bd, always=True, timescale=('1ns', '1ps'))
+r.test(hdl_toplevel='tb', test_module=os.environ.get('TESTMOD', 'test'), test_dir=here, build_dir=bd,
+       results_xml=str(here / 'results.xml'))
