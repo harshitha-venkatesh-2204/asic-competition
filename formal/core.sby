@@ -1,0 +1,22 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 8
+cover: mode cover
+cover: depth 16
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal pe_fifo.v
+read_verilog -formal pe_core.v
+chparam -set AW 6 pe_core
+prep -top pe_core
+
+[files]
+../src/pe_fifo.v
+../src/pe_core.v

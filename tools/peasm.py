@@ -18,7 +18,7 @@ MISC = dict(pull=0, push=1, flag=2, mnop=3, movx=4, movy=5, clrisr=6, movosr=7)
 class AsmError(Exception):
     pass
 
-def assemble(src, depth=64):
+def assemble(src, depth=64, labels_out=None):
     pins, labels, lines = {}, {}, []
     for n, raw in enumerate(src.splitlines(), 1):
         line = raw.split('#')[0].strip()
@@ -96,6 +96,8 @@ def assemble(src, depth=64):
         else:
             raise AsmError(f'line {n}: unknown op {o}')
         words.append((op << 13) | (d << 9) | arg)
+    if labels_out is not None:
+        labels_out.update(labels)
     return words
 
 if __name__ == '__main__':

@@ -35,10 +35,12 @@ module pe_core #(parameter AW = 6) (
   assign imem_rdata = imem[imem_raddr];   // host read-back (load verification)
 
   reg [15:0] pcnt;
-  wire tick = run && !halted && (pcnt == clkdiv);
+  // '>=' (not '==') so lowering clkdiv while running cannot strand pcnt above it
+  // (found by formal property L1: with '==' the next tick could be 65536 clocks away)
+  wire tick = run && !halted && (pcnt >= clkdiv);
   always @(posedge clk or negedge rst_n)
     if (!rst_n) pcnt <= 0;
-    else if (soft_rst || !run || pcnt == clkdiv) pcnt <= 0;
+    else if (soft_rst || !run || pcnt >= clkdiv) pcnt <= 0;
     else pcnt <= pcnt + 1'b1;
 
   reg [3:0] dly; reg [7:0] x, y, osr, isr; reg lb;
@@ -124,4 +126,64 @@ module pe_core #(parameter AW = 6) (
         endcase
       end
     end
+
+`ifdef FORMAL
+  // ---- formal properties (SymbiYosys, see formal/core.sby and formal/fw_*.sby)
+  reg f_past_valid = 1'b0;
+  always @(posedge clk) f_past_valid <= 1'b1;
+  initial assume (!rst_n);
+`ifdef FW_HEX
+  // firmware-level proofs: imem holds a fixed program, the host never rewrites it
+  initial $readmemh(`FW_HEX, imem);
+  always @(*) assume (!imem_we);
+`endif
+  reg f_prst = 1'b0;
+  always @(posedge clk) f_prst <= rst_n;
+  wire f_live = f_past_valid && rst_n && f_prst;
+  always @(posedge clk) if (f_live) begin
+    // R1 reset safety: one clock after a soft reset every pin is released (high-Z),
+    // all state is cleared and the core is not halted
+    if ($past(soft_rst)) begin
+      assert (pins_oe == 0 && pins_out == 0 && pc == 0 && dly == 0 && !halted && !flag);
+      assert (x == 0 && y == 0 && osr == 0 && isr == 0 && !lb);
+    end
+    // R2 architectural state only changes on a prescaler tick (or soft reset)
+    if (!$past(tick) && !$past(soft_rst))
+      assert ($stable(pc) && $stable(dly) && $stable(x) && $stable(y) && $stable(osr) &&
+              $stable(isr) && $stable(pins_out) && $stable(pins_oe) && $stable(halted) && $stable(flag));
+    // R3 HALT is final until soft reset: halted core holds pc and pins
+    if ($past(halted) && !$past(soft_rst))
+      assert (halted && $stable(pc) && $stable(pins_out) && $stable(pins_oe));
+    // R4 at most one pin changes per instruction (no glitches on other pins)
+    if (!$past(soft_rst)) begin
+      assert ((((pins_out ^ $past(pins_out)) | (pins_oe ^ $past(pins_oe))) &
+              (((pins_out ^ $past(pins_out)) | (pins_oe ^ $past(pins_oe))) - 8'd1)) == 0);
+    end
+    // R5 a stall is only ever caused by the outside world (WAIT pin, empty TX, full RX)
+    if ($past(tick) && $past(dly) == 0 && $stable(pc) && !$past(soft_rst) && !halted && $past(op) != 3'd0)
+      assert (($past(op) == 3'd1 && $past(pinv) != $past(arg[8])) ||
+              ($past(op) == 3'd5 && $past(arg[8:6]) == 3'd0 && $past(tx_empty)) ||
+              ($past(op) == 3'd5 && $past(arg[8:6]) == 3'd1 && $past(rx_full)));
+  end
+  // L1 bounded liveness (no deadlock in the engine itself): while running and not
+  // halted, a tick happens at least every clkdiv+1 clocks, even if the host changes
+  // clkdiv on the fly.
+  reg [16:0] f_since = 0;
+  reg [15:0] f_div_max = 0;   // largest divider value seen since the last tick
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin f_since <= 0; f_div_max <= 0; end
+    else if (tick || !run || halted || soft_rst) begin f_since <= 0; f_div_max <= clkdiv; end
+    else begin
+      f_since <= f_since + 1'b1;
+      if (clkdiv > f_div_max) f_div_max <= clkdiv;
+    end
+  always @(*) if (rst_n && run && !halted) begin
+    assert (f_since <= {1'b0, f_div_max});
+    assert ({1'b0, pcnt} == f_since);          // helper invariant for k-induction
+  end
+  always @(posedge clk) begin
+    cover (halted);
+    cover (f_live && $past(op) == 3'd1 && $past(tick) && $stable(pc));
+  end
+`endif
 endmodule

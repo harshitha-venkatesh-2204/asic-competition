@@ -23,4 +23,39 @@ module pe_fifo #(parameter AW = 2) (
       if (we && !full) wp <= wp + 1'b1;
       if (re && !empty) rp <= rp + 1'b1;
     end
+
+`ifdef FORMAL
+  // ---- formal properties (SymbiYosys, see formal/fifo.sby)
+  reg f_past_valid = 1'b0;
+  always @(posedge clk) f_past_valid <= 1'b1;
+  initial assume (!rst_n);
+  wire [AW:0] f_cnt = wp - rp;
+  always @(*) begin
+    assert (f_cnt <= (1 << AW));                 // occupancy never exceeds depth
+    assert (empty == (f_cnt == 0));
+    assert (full  == (f_cnt == (1 << AW)));
+  end
+  // track one arbitrary element through the FIFO: it must come out unchanged and in order
+  (* anyseq *) wire f_pick;
+  reg f_trk = 1'b0; reg [7:0] f_val; reg [AW:0] f_ptr;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) f_trk <= 1'b0;
+    else if (clr) f_trk <= 1'b0;
+    else if (!f_trk && f_pick && we && !full) begin f_trk <= 1'b1; f_val <= wdata; f_ptr <= wp; end
+    else if (f_trk && re && !empty && rp == f_ptr) f_trk <= 1'b0;
+  wire [AW:0] f_dist = f_ptr - rp;
+  always @(*) if (f_trk) begin
+    assert (f_dist < f_cnt);                     // still inside the occupied window
+    assert (mem[f_ptr[AW-1:0]] == f_val);        // not overwritten while queued
+    if (rp == f_ptr) assert (rdata == f_val);    // comes out unchanged, in FIFO order
+  end
+  always @(posedge clk) if (f_past_valid && rst_n && $past(rst_n) && !$past(clr)) begin
+    if ($past(full) && $past(we) && !$past(re)) assert ($stable(wp));   // overflow is dropped
+    if ($past(empty) && $past(re)) assert ($stable(rp));                // underflow is ignored
+  end
+  always @(posedge clk) begin
+    cover (full);
+    cover (f_trk && re && !empty && rp == f_ptr);
+  end
+`endif
 endmodule

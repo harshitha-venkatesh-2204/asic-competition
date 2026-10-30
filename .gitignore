@@ -6,3 +6,6 @@ results.xml
 __pycache__/
 build_sim/
 *.vcd
+formal/*_prove/
+formal/*_cover/
+formal/*_bmc/

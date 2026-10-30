@@ -1,0 +1,13 @@
+`define FW_TOP 2
+`define FW_START 5
+`define FW_N1 11
+`define FW_STOP 12
+`define FW_N2 17
+`define FW_WRITE 18
+`define FW_WBIT 20
+`define FW_N3 33
+`define FW_N4 36
+`define FW_READ 37
+`define FW_RBIT 39
+`define FW_ACK 47
+`define FW_ACLK 48
