@@ -19,9 +19,11 @@ if gl:
 else:
     sources = [src / f for f in ('project.v', 'pe_core.v', 'pe_fifo.v', 'usb_phy.v', 'usb_dev.v')]
     defines = {}
+if os.environ.get('VCD'):                     # VCD=path -> plain VCD dump (for tools/wave_png.py)
+    defines['VCD'] = '"%s"' % os.environ['VCD']
 simname = os.environ.get('SIM', 'icarus')     # SIM=verilator RTL_COV=yes -> line/toggle coverage
 cov = os.environ.get('RTL_COV') == 'yes'
-bd = here / ('sim_build/gl' if gl else 'sim_build/rtl') if simname == 'icarus' else here / 'sim_build/vl'
+bd = here / ('sim_build/gl' if gl else ('sim_build/vcd' if os.environ.get('VCD') else 'sim_build/rtl')) if simname == 'icarus' else here / 'sim_build/vl'
 r = get_runner(simname)
 extra = {}
 if simname == 'verilator':

@@ -53,8 +53,8 @@ class UsbHost:
         self.lvl = 'J'
         await ClockCycles(self.dut.clk, 20 * self.P)
 
-    async def send(self, pkt, corrupt_bit=None):
-        syms = U.encode(pkt)
+    async def send(self, pkt, corrupt_bit=None, drop_sync=0):
+        syms = U.encode(pkt)[drop_sync:]          # hubs may eat leading SYNC bits
         if corrupt_bit is not None:
             i = 8 + corrupt_bit
             syms[i] = 'K' if syms[i] == 'J' else 'J'
@@ -81,6 +81,12 @@ class UsbHost:
             if s == '0':
                 break
             await ClockCycles(dut.clk, self.P)
+        eop = []                                       # EOP must be SE0, SE0, J
+        for _ in range(2):
+            await ClockCycles(dut.clk, self.P)
+            await ReadOnly()
+            eop.append(self.line())
+        assert eop == ['0', 'J'], ('bad EOP after first SE0', eop)
         await ClockCycles(dut.clk, 4 * self.P)
         pkt, err = U.decode(syms)
         assert not err, 'device sent a bit-stuffing violation'
@@ -172,6 +178,10 @@ async def test_usb_error_handling(dut):
     await u.bus_reset()
     await u.send(U.token('IN', 0))
     assert await u.recv() == [U.pid_byte('NAK')]
+    # truncated SYNC (as forwarded by hubs): still understood
+    for d in (1, 2, 3, 4):
+        await u.send(U.token('IN', 0), drop_sync=d)
+        assert await u.recv() == [U.pid_byte('NAK')], ('lost packet with short SYNC', d)
     await u.setup_req(0, get_desc(1, 18))
     await u.send(U.token('IN', 0)); a = await u.recv()          # host "loses" this packet
     await u.send(U.token('IN', 0)); b = await u.recv()
@@ -180,10 +190,11 @@ async def test_usb_error_handling(dut):
     await u.send(U.token('IN', 0)); c = await u.recv()
     assert c[0] == U.pid_byte('DATA0') and c[1:-2] == DEV_DESC[8:16]
     await u.handshake('ACK')
-    # corrupted token (CRC5) and corrupted SETUP data (CRC16): no reply at all
-    for bit in (12, 20):
-        await u.send(U.token('SETUP', 0), corrupt_bit=bit)
-        assert await u.recv() is None
+    # corrupted token: an IN whose CRC5 field is hit (address/endpoint intact) must get no NAK
+    for bit in range(19, 24):
+        await u.send(U.token('IN', 0), corrupt_bit=bit)
+        assert await u.recv() is None, ('accepted IN with bad CRC5', bit)
+    # corrupted SETUP data (CRC16): no reply at all
     await u.send(U.token('SETUP', 0))
     for bit in (9, 30, 70):
         await u.send(U.data('DATA0', get_desc(1, 18)), corrupt_bit=bit)

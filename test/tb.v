@@ -4,7 +4,11 @@
 // a pin reads low if the chip drives it low (oe=1,out=0) or the external model pulls it low.
 module tb ();
   initial begin
+`ifdef VCD
+    $dumpfile(`VCD);
+`else
     $dumpfile("tb.fst");
+`endif
     $dumpvars(0, tb);
     #1;
   end

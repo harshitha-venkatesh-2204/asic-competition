@@ -15,3 +15,8 @@ formal/fw_spi_m?/
 test/coverage.dat
 test/sim_build/
 formal/fw_uart/
+formal/usb_*/
+formal/usbc_*/
+formal/usbp_*/
+formal/usbc.sby
+formal/usbp.sby

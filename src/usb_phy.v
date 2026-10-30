@@ -59,7 +59,7 @@ module usb_rx (
           2'd0: if (!se0) begin
                   if (!bit_) zeros <= (zeros == 3'd7) ? zeros : zeros + 3'd1;
                   else begin
-                    if (zeros >= 3'd5) begin
+                    if (zeros >= 3'd3) begin   // tolerate up to 4 SYNC bits dropped by hubs
                       st <= 1; pkt_start <= 1; ones <= 1; bitc <= 0; err <= 0; nbits <= 0;
                       c5 <= 5'h1f; c16 <= 16'hffff;
                     end
