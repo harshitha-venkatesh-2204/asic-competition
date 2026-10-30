@@ -17,7 +17,7 @@ if gl:
     sources += [pdk / f'{pre}_stdcell/verilog/{pre}_stdcell.v', here / 'gate_level_netlist.v']
     defines = {'GL_TEST': 1, 'FUNCTIONAL': 1, 'SIM': 1}
 else:
-    sources = [src / f for f in ('project.v', 'pe_core.v', 'pe_fifo.v')]
+    sources = [src / f for f in ('project.v', 'pe_core.v', 'pe_fifo.v', 'usb_phy.v', 'usb_dev.v')]
     defines = {}
 simname = os.environ.get('SIM', 'icarus')     # SIM=verilator RTL_COV=yes -> line/toggle coverage
 cov = os.environ.get('RTL_COV') == 'yes'

@@ -831,7 +831,7 @@ async def test_corners_full_width(dut):
         src += [f'set pin {i} {v}' for i in range(8)] + [f'set oe {i} {v}' for i in range(8)]
     src += ['movx', 'movy', 'set x 0', 'set y 0', 'push', 'push', 'push', 'push', 'push', 'halt']
     h = await setup(dut, None, 0)
-    h.ui |= 0xF8; h._set()
+    h.ui |= 0xE0; h._set()                            # unused ui_in[7:5] (ui_in[3]=USB mode)
     await h.load(assemble('\n'.join(src)))
     await h.xfer([0x01, 0, 0, 0x55])                  # oversize clkdiv command: extra byte ignored
     await h.xfer([0x02, 1, 0x00])                     # run, extra byte ignored

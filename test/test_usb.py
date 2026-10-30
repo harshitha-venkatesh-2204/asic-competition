@@ -1,0 +1,224 @@
+# SPDX-License-Identifier: Apache-2.0
+"""USB 1.1 device tests. The host side (packet encoding, CRCs, NRZI, stuffing, decoding of the
+device's answers) is the independent Python model tools/usbref.py; expected descriptor bytes are
+written out here from the USB spec layout, not read from the RTL."""
+import os, random, sys
+import cocotb
+from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge
+sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'tools'))
+from test import setup                      # noqa: E402
+import usbref as U                           # noqa: E402
+
+DEV_DESC = [18, 1, 0x10, 0x01, 0, 0, 0, 8, 0x09, 0x12, 0x01, 0x00, 0x00, 0x01, 0, 0, 0, 1]
+CFG_DESC = [9, 2, 18, 0, 1, 1, 0, 0x80, 50, 9, 4, 0, 0, 0, 0xFF, 0, 0, 0]
+
+
+class UsbHost:
+    def __init__(self, dut, h, ls=False):
+        self.dut, self.h, self.ls = dut, h, ls
+        self.P = 32 if ls else 4
+        self.lvl = 'J'
+        h.ui |= (1 << 3) | ((1 << 4) if ls else 0)
+        dut.ui_in.value = h.ui
+        cocotb.start_soon(self._drive())
+
+    def _pins(self, s):
+        if s == '0':
+            return 0, 0
+        j = (s == 'J')
+        return (0, 1) if (j == self.ls) else (1, 0)          # (dp, dm)
+
+    async def _drive(self):
+        while True:
+            await FallingEdge(self.dut.clk)
+            if int(self.dut.uio_oe.value) & 1:
+                dp, dm = 1, 1                                  # release while the device talks
+            else:
+                dp, dm = self._pins(self.lvl)
+            v = (self.dut._ext_shadow & ~3) | dp | (dm << 1)
+            self.dut._ext_shadow = v
+            self.dut.ext_val.value = v
+
+    def line(self):
+        b = int(self.dut.bus.value)
+        dp, dm = b & 1, (b >> 1) & 1
+        if dp == dm:
+            return '0' if dp == 0 else '1'
+        return 'J' if (dp == 1) != self.ls else 'K'
+
+    async def bus_reset(self, clocks=400):
+        self.lvl = '0'
+        await ClockCycles(self.dut.clk, clocks)
+        self.lvl = 'J'
+        await ClockCycles(self.dut.clk, 20 * self.P)
+
+    async def send(self, pkt, corrupt_bit=None):
+        syms = U.encode(pkt)
+        if corrupt_bit is not None:
+            i = 8 + corrupt_bit
+            syms[i] = 'K' if syms[i] == 'J' else 'J'
+        for s in syms:
+            self.lvl = s
+            await ClockCycles(self.dut.clk, self.P)
+        await ClockCycles(self.dut.clk, self.P)
+
+    async def recv(self, timeout_bits=24):
+        dut = self.dut
+        for _ in range(timeout_bits * self.P):
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            if (int(dut.uio_oe.value) & 1) and self.line() == 'K':
+                break
+        else:
+            return None
+        await ClockCycles(dut.clk, self.P // 2)
+        syms = []
+        for _ in range(200):
+            await ReadOnly()
+            s = self.line()
+            syms.append(s)
+            if s == '0':
+                break
+            await ClockCycles(dut.clk, self.P)
+        await ClockCycles(dut.clk, 4 * self.P)
+        pkt, err = U.decode(syms)
+        assert not err, 'device sent a bit-stuffing violation'
+        return pkt
+
+    async def xact(self, pkt):
+        await self.send(pkt)
+        return await self.recv()
+
+    async def handshake(self, name):
+        await self.send([U.pid_byte(name)])
+
+    def check_data(self, pkt, pid):
+        assert pkt is not None, 'no answer'
+        assert pkt[0] == U.pid_byte(pid), (hex(pkt[0]), pid)
+        assert U.residual_ok(pkt[1:], 16), ('bad CRC16 from device', pkt)
+        return pkt[1:-2]
+
+    async def setup_req(self, addr, req):
+        await self.send(U.token('SETUP', addr))
+        r = await self.xact(U.data('DATA0', req))
+        assert r == [U.pid_byte('ACK')], r
+
+    async def control_read(self, addr, req, maxp=8):
+        await self.setup_req(addr, req)
+        out, tog = [], 1
+        while True:
+            await self.send(U.token('IN', addr))
+            d = self.check_data(await self.recv(), 'DATA1' if tog else 'DATA0')
+            await self.handshake('ACK')
+            out += d; tog ^= 1
+            if len(d) < maxp:
+                break
+        await self.send(U.token('OUT', addr))
+        assert await self.xact(U.data('DATA1', [])) == [U.pid_byte('ACK')]
+        return out
+
+    async def control_nodata(self, addr, req):
+        await self.setup_req(addr, req)
+        await self.send(U.token('IN', addr))
+        assert self.check_data(await self.recv(), 'DATA1') == []
+        await self.handshake('ACK')
+
+
+def get_desc(t, n):
+    return [0x80, 6, 0, t, 0, 0, n & 0xFF, n >> 8]
+
+
+async def enumerate_(dut, ls):
+    h = await setup(dut, None, 0)
+    u = UsbHost(dut, h, ls)
+    await ClockCycles(dut.clk, 10)
+    assert int(dut.uio_oe.value) & 0b100 and int(dut.uio_out.value) & 0b100, 'pull-up not driven'
+    await u.bus_reset()
+    assert await u.control_read(0, get_desc(1, 64)) == DEV_DESC
+    await u.control_nodata(0, [0, 5, 0x2A, 0, 0, 0, 0, 0])            # SET_ADDRESS 42
+    await u.send(U.token('IN', 0))
+    assert await u.recv() is None, 'device still answers on address 0'
+    assert await u.control_read(42, get_desc(2, 9)) == CFG_DESC[:9]
+    assert await u.control_read(42, get_desc(2, 255)) == CFG_DESC
+    await u.control_nodata(42, [0, 9, 1, 0, 0, 0, 0, 0])              # SET_CONFIGURATION 1
+    st = await h.xfer([0x06, 0]); req = await h.xfer([0x07, 0]); pk = await h.xfer([0x08, 0])
+    assert st[1] == 0x80 | 42, hex(st[1])
+    assert req[1] == 9
+    dut._log.info(f'enumerated ({"LS" if ls else "FS"}), device counted {pk[1]} good packets')
+    return u, h
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_usb_fs_enumeration(dut):
+    """Full-speed: reset, GET_DESCRIPTOR(device) over 3 packets with toggles, SET_ADDRESS,
+    GET_DESCRIPTOR(config) short and long, SET_CONFIGURATION; host SPI sees the result."""
+    await enumerate_(dut, False)
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_usb_ls_enumeration(dut):
+    """Same sequence at low speed (inverted J/K, 32 clocks per bit)."""
+    await enumerate_(dut, True)
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_usb_error_handling(dut):
+    """Lost ACK -> identical retransmission; bad CRC5/CRC16 and bit errors -> silence;
+    wrong address/endpoint -> silence; idle IN -> NAK; unsupported request -> STALL;
+    bus reset clears the address."""
+    h = await setup(dut, None, 0)
+    u = UsbHost(dut, h)
+    await u.bus_reset()
+    await u.send(U.token('IN', 0))
+    assert await u.recv() == [U.pid_byte('NAK')]
+    await u.setup_req(0, get_desc(1, 18))
+    await u.send(U.token('IN', 0)); a = await u.recv()          # host "loses" this packet
+    await u.send(U.token('IN', 0)); b = await u.recv()
+    assert a == b and a[0] == U.pid_byte('DATA1'), (a, b)
+    await u.handshake('ACK')
+    await u.send(U.token('IN', 0)); c = await u.recv()
+    assert c[0] == U.pid_byte('DATA0') and c[1:-2] == DEV_DESC[8:16]
+    await u.handshake('ACK')
+    # corrupted token (CRC5) and corrupted SETUP data (CRC16): no reply at all
+    for bit in (12, 20):
+        await u.send(U.token('SETUP', 0), corrupt_bit=bit)
+        assert await u.recv() is None
+    await u.send(U.token('SETUP', 0))
+    for bit in (9, 30, 70):
+        await u.send(U.data('DATA0', get_desc(1, 18)), corrupt_bit=bit)
+        assert await u.recv() is None, bit
+    # wrong address and wrong endpoint: ignored
+    await u.send(U.token('IN', 5)); assert await u.recv() is None
+    await u.send(U.token('IN', 0, 1)); assert await u.recv() is None
+    # unsupported request (GET_DESCRIPTOR string) -> STALL in the data stage
+    await u.setup_req(0, get_desc(3, 255))
+    await u.send(U.token('IN', 0))
+    assert await u.recv() == [U.pid_byte('STALL')]
+    # bus reset drops the address
+    await u.control_nodata(0, [0, 5, 7, 0, 0, 0, 0, 0])
+    assert (await h.xfer([0x06, 0]))[1] == 7
+    await u.bus_reset()
+    assert (await h.xfer([0x06, 0]))[1] == 0
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_usb_random_out_packets(dut):
+    """200 random OUT data packets (incl. all-ones payloads that force maximal bit stuffing):
+    good CRC -> ACK, any single flipped bit -> silence."""
+    rnd = random.Random(7)
+    h = await setup(dut, None, 0)
+    u = UsbHost(dut, h)
+    await u.bus_reset()
+    acks = drops = 0
+    for i in range(200):
+        n = rnd.randrange(0, 9)
+        pay = [0xFF] * n if i % 10 == 0 else [rnd.randrange(256) for _ in range(n)]
+        await u.send(U.token('OUT', 0))
+        pkt = U.data(rnd.choice(['DATA0', 'DATA1']), pay)
+        if i % 3 == 2:
+            await u.send(pkt, corrupt_bit=rnd.randrange(8, 8 * (len(pkt) - 1)))
+            assert await u.recv() is None, (i, pay); drops += 1
+        else:
+            assert await u.xact(pkt) == [U.pid_byte('ACK')], (i, pay); acks += 1
+    dut._log.info(f'random OUT packets: {acks} ACKed, {drops} corrupted & ignored')

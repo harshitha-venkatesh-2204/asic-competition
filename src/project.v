@@ -14,17 +14,23 @@
 //   0x03    d0 d1 ..  push bytes into TX FIFO (dropped if full)
 //   0x04    (read)    pop one RX FIFO byte (0 if empty)
 //   0x05    (read)    status {flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,0}
+//   0x06    (read)    USB {configured, address[6:0]}
+//   0x07    (read)    USB last bRequest
+//   0x08    (read)    USB good-packet counter
 // The eight uio pins are the protocol pins driven/sampled by firmware.
+// USB mode (ui_in[3]=1): uio[0]=D+, uio[1]=D-, uio[2]=1.5k pull-up drive are taken over by the
+// hardware USB 1.1 device (usb_dev.v); ui_in[4]=1 selects low speed. Full speed needs clk=48 MHz.
 module tt_um_hvenkatesh_protoemu (
     input  wire [7:0] ui_in, output wire [7:0] uo_out,
     input  wire [7:0] uio_in, output wire [7:0] uio_out, output wire [7:0] uio_oe,
     input  wire ena, input wire clk, input wire rst_n
 );
   // --- synchronizers
-  reg [2:0] s_sck, s_cs, s_mosi; reg [7:0] p0, p1;
+  reg [2:0] s_sck, s_cs, s_mosi; reg [7:0] p0, p1; reg [1:0] s_usb, s_ls;
   always @(posedge clk or negedge rst_n)
-    if (!rst_n) begin s_sck <= 0; s_cs <= 3'b111; s_mosi <= 0; p0 <= 0; p1 <= 0; end
+    if (!rst_n) begin s_sck <= 0; s_cs <= 3'b111; s_mosi <= 0; p0 <= 0; p1 <= 0; s_usb <= 0; s_ls <= 0; end
     else begin
+      s_usb <= {s_usb[0], ui_in[3]}; s_ls <= {s_ls[0], ui_in[4]};
       s_sck <= {s_sck[1:0], ui_in[0]}; s_cs <= {s_cs[1:0], ui_in[1]};
       s_mosi <= {s_mosi[1:0], ui_in[2]}; p0 <= uio_in; p1 <= p0;
     end
@@ -33,6 +39,7 @@ module tt_um_hvenkatesh_protoemu (
   wire sck_fall = !s_sck[1] & s_sck[2];
 
   // --- host SPI slave
+  wire [6:0] usb_addr; wire usb_cfg; wire [7:0] usb_req, usb_pkts; wire udp, udm, uoe, upu;
   reg [2:0] bitc; reg [7:0] sh_in, sh_out; reg [7:0] cmd; reg [1:0] bytec;
   reg [7:0] hi; reg [15:0] clkdiv; reg run, flag_clr;
   reg soft_rst; reg imem_we; reg [5:0] imem_wa; reg [5:0] imem_ra; reg [7:0] lo_hold; reg [15:0] imem_wd;
@@ -62,6 +69,9 @@ module tt_um_hvenkatesh_protoemu (
               cmd <= byte_in;
               if (byte_in == 8'h04) begin sh_out <= rx_rd; rx_re <= 1; end
               else if (byte_in == 8'h05) sh_out <= status;
+              else if (byte_in == 8'h06) sh_out <= {usb_cfg, usb_addr};
+              else if (byte_in == 8'h07) sh_out <= usb_req;
+              else if (byte_in == 8'h08) sh_out <= usb_pkts;
               else if (byte_in[7:6] == 2'b01) begin imem_ra <= byte_in[5:0]; rb_pend <= 1; end
             end else if (cmd[7:6] == 2'b01) begin
               if (bytec == 1) sh_out <= lo_hold;
@@ -93,8 +103,14 @@ module tt_um_hvenkatesh_protoemu (
     if (!rst_n) flag_r <= 0; else if (flag_clr || soft_rst) flag_r <= 0; else if (core_flag) flag_r <= 1;
   assign flag = flag_r;
 
-  assign uio_out = pout;
-  assign uio_oe  = poe;
+  // --- hardware USB 1.1 device (control endpoint 0)
+  wire usb_en = s_usb[1];
+  usb_dev usb (.clk(clk), .rst_n(rst_n), .en(usb_en), .ls(s_ls[1]), .dp_i(p1[0]), .dm_i(p1[1]),
+               .dp_o(udp), .dm_o(udm), .d_oe(uoe), .pu_o(upu),
+               .addr(usb_addr), .configured(usb_cfg), .last_req(usb_req), .pkts(usb_pkts));
+
+  assign uio_out = usb_en ? {pout[7:3], upu, udm, udp} : pout;
+  assign uio_oe  = usb_en ? {poe[7:3], 1'b1, uoe, uoe} : poe;
   assign uo_out  = {pc[2:0], halted, flag, tx_full, !rx_empty, miso};
-  wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:3], pc[5:3], rx_full, 1'b0};
+  wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:5], pc[5:3], rx_full, 1'b0};
 endmodule
