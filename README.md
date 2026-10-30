@@ -48,6 +48,11 @@ I2C master write on an open-drain bus:
 USB full speed: host SETUP + DATA0, then device ACK:
 ![USB](docs/img/usb_fs.png)
 
+The demo-board script `demo/tt_demo.py`, run unmodified in simulation (`TESTMOD=test_demo`): firmware load over SPI,
+UART "Hello from ProtoEmu", then USB enumeration. Full 3 ms run, then a 40 µs zoom on USB traffic:
+![demo](docs/img/tt_demo.png)
+![demo USB](docs/img/tt_demo_usb.png)
+
 To regenerate the images:
 ```
 cd test && VCD=/tmp/u.vcd COCOTB_TEST_FILTER=test_uart_tx python run_cocotb.py
@@ -55,23 +60,25 @@ tools/wave_png.py /tmp/u.vcd docs/img/uart_tx.png "UART TX" 60 "TX=bus[0]"
 ```
 
 ## Verification at a glance
-Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-review: [`docs/COMPETITIVE_REVIEW.md`](docs/COMPETITIVE_REVIEW.md).
 
-| check | result |
+| check | result (2026-10-30) |
 |---|---|
-| cocotb RTL (engine + firmware + host) | **18/18 PASS** |
-| cocotb RTL (USB) | **4/4 PASS** |
-| gate-level sim, yosys netlist on IHP sg13g2 cells | **18/18 + 4/4 PASS**; 15,000-clock pin trace identical to RTL |
+| cocotb RTL: engine, firmware, host, watchdog, I2C multi-master | **21/21 PASS** |
+| cocotb RTL: USB (FS/LS enum, errors, 200 random OUT, chapter-9, bus robustness) | **6/6 PASS** |
+| `demo/tt_demo.py` run unmodified against the RTL (UART hello + USB enumeration) | **1/1 PASS** |
+| gate-level sim on the yosys netlist with IHP sg13g2 cells | **21/21 + 6/6 + demo 1/1 PASS**; 15,000-clock pin trace identical to RTL |
 | formal: core, FIFO | proven (k-induction) |
-| formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded proofs PASS** |
-| formal: USB tx→rx loopback | bounded only: no failure through 151 clocks (one full zero-length packet); unbounded PDR not converged in 22 min |
-| coverage (Verilator) | **97.2 % line / 96.3 % toggle** overall; engine 100 % / 100 % |
-| USB seeded errors | **19/20 killed**; the survivor is provably equivalent |
-| area (yosys, typical corner) | 10,104 cells, 150 k µm², about 26 % of 6x4 after a post-route factor |
-| logic depth | ABC estimate 2.65 ns vs a 20.8 ns clock |
+| formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded PASS**, covers PASS |
+| formal: USB device FSM invariants D1–D11 (`usb_dev`) | **unbounded PASS** (ABC PDR) |
+| formal: USB tx→rx loopback, full speed | **complete for 0–1 byte payloads**; 2-byte payloads to depth 302 (whole packet + idle); 8-byte bounded only; low speed not formal |
+| coverage (Verilator, line / toggle) | **100 % / 100 %** (264/264, 1948/1948; constant-by-construction bits excluded); was 97.2 / 96.3 |
+| USB seeded errors | **22/23 killed**; the survivor (M09) is argued equivalent |
+| area (yosys, typical corner) | 10,159 cells, 1,594 FFs, 152 k µm², about 27 % of 6x4 after a post-route factor |
+| logic depth | ABC estimate 2.61 ns vs a 20.8 ns clock (not signoff STA) |
 
 **Not yet verified:** GDS, DRC/LVS and signoff STA. These need the Tiny Tapeout GitHub Action
-(see [`docs/GITHUB_ACTION.md`](docs/GITHUB_ACTION.md)). There has been no hardware run.
+(see [`docs/GITHUB_ACTION.md`](docs/GITHUB_ACTION.md)). There has been no hardware or FPGA run.
 
 ## Quick start
 ```

@@ -1,0 +1,36 @@
+# Competitive review: how a skeptical MIT/Stanford hardware PhD student would attack ProtoEmu
+
+Written 2026-10-30 as an adversarial self-review. It plays the strongest competing team reading the repo with intent to
+find reasons it should *not* win. Weaknesses are ranked by how much they would hurt with judges, and each has a concrete plan.
+Status: **NO-GO for publish** until Harshitha decides otherwise.
+
+## What they would concede
+* Firmware-level formal proofs are unusual for a TT entry: UART, SPI 0–3 and I2C are proven unbounded on the real core RTL.
+* The verification record is real:
+  * 100 % line/toggle coverage
+  * gate-level = RTL pin trace over 15,000 clocks
+  * 22/23 USB mutants killed
+  * unbounded USB FSM invariants
+  * the real demo script runs against both RTL and netlist
+* AI use is disclosed and audited, including bugs in the AI's own checker.
+
+## Ranked weaknesses
+
+| rank | critique (their words) | why it matters | plan | effort |
+|---|---|---|---|---|
+| 1 | "Zero hardware evidence. Nothing ran on an FPGA, let alone enumerated on a real PC." | Judges weight working demos above simulation. A USB device that has never met a real host is a claim, not a result | Port to an iCE40/ECP5 board (the TT demo-board RP2040 + a cheap iCE40 breakout, or an existing lab FPGA). Get LS enumeration on Linux (`lsusb`, `dmesg`) and a UART/SPI/I2C loop against real parts. Record video + logic-analyser traces. **Needs her OK if any purchase is involved** | 1–2 weeks |
+| 2 | "USB through Tiny Tapeout IHP pads is not USB-compliant. Full speed is fiction on this I/O." | It undercuts the headline feature | Make LS the stated target. Specify external components (22 Ω series, 1.5 kΩ switched pull-up, optional USB PHY such as a USB1T11A). Measure on the FPGA with the same pin constraints. Say this up front in README/info.md | 2 days docs + FPGA check |
+| 3 | "No signoff STA, no GDS, no DRC/LVS. Your 2.61 ns is a yosys/ABC guess." | Unverified physical design is a submission risk | First GitHub Action run, once she approves a push. Treat `GITHUB_ACTION.md` as the pass/fail checklist. Fix density/antenna issues before calling it done | 1 day after push |
+| 4 | "Your USB formal proof is complete only for ≤2-byte full-speed packets; LS and 3–8 bytes are bounded." | Shows the limits of the formal claim | Add a phase/ones-count inductive invariant set for `usb_rx` and `usb_tx` separately (assume-guarantee) so PDR/k-induction converges independent of payload length. Then prove LS with a P-parametric harness | 3–5 days |
+| 5 | "The ISA is a PIO clone. Where is the novelty?" | Originality is a judging axis | Make the differentiator explicit: proven firmware + USB in 6x4. Add one feature the PIO lacks and that the demo uses, e.g. a USB-to-engine FIFO bridge (USB-serial in hardware), to show integration | 1 week |
+| 6 | "Only EP0. A real device needs an interrupt/bulk endpoint to do anything useful." | The USB block is a demo of enumeration only | Add EP1 bulk IN/OUT bridged to the engine FIFOs, with tests, mutants and D-style invariants. Re-check area (~+3 k µm² est.) | 1 week |
+| 7 | "100 % coverage with exclusions." | Exclusions can hide holes | Exclusions are listed (constant-by-construction bits only, VERIFICATION §3). Add a formal assert that those bits really are constant, so the exclusion is proven rather than asserted | 0.5 day |
+| 8 | "The watchdog and I2C multi-master are simulation-only. I2C bus-busy detection uses level only." | Robustness claims lack proofs; a bus that is idle-high but mid-transfer elsewhere can be misjudged | Add a watchdog formal property (fires iff stalled ≥ (w+1)·256 clocks on one PC; never during progress). Add a START/STOP-tracking busy flag in firmware, with an arbitration test against a second master starting mid-byte | 2–3 days |
+| 9 | "The demo is simulated, MicroPython running through a Pin shim." | Same as #1, smaller | It goes away with #1. Keep the shim as a regression test | — |
+| 10 | "One surviving mutant, and the mutant set is hand-written by the same AI." | Possible bias in the error model | M09 has a written equivalence argument. Add an automated mutation tool (e.g. yosys-based operator mutation over all USB expressions) and report the kill rate | 2 days |
+| 11 | "Single 48 MHz clock, no clock-domain or reset-synchroniser analysis for the async USB lines." | Metastability at the D+/D- inputs | Check that the 2-flop synchronisers on the USB inputs exist; document the MTBF estimate; review with a CDC lint pass | 1 day |
+| 12 | "No power estimate." | Minor for TT, but a PhD reviewer will ask | Rough power from switching activity (VCD from the demo run) after the GDS run | 0.5 day |
+
+## Bottom line from the critic
+Strong verification story for a TT-sized design, and well ahead of most entries on rigour. Until #1–#3 are closed it is still
+a well-tested simulation, and a hardware-first competitor with a working FPGA demo would beat it on the stage.

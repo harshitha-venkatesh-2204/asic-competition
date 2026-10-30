@@ -50,63 +50,83 @@ it is asserted, so a wrong invariant fails the proof instead of being assumed.
 cover. Those two are unreachable as a consequence of the proven "never halts" property and of
 the write-only scope. This is why `fw_i2c_cover` and `fw_uart_cover` report FAIL for those covers only.
 
-### 2.1 USB formal status
-Harness: `formal/usb.sv`. `usb_tx` is looped into `usb_rx` at the real full-speed rate (4 clocks/bit). The PID and payload are
-free, and payloads are capped at 1 byte (`LMAX=1`) to keep the state space tractable. Results, capped by time:
+Added this round:
 
-| task | result | time |
+| target | what is proven | result |
 |---|---|---|
-| `bmc1` (assert B1–B4) | **no counterexample through step 151**. A complete zero-length packet (SYNC+PID+CRC16+EOP, about 145 clocks) fits inside that bound. Stopped by hand at the time cap | 13 min |
-| `cover1` (packet with LMAX bytes ends) | not reached by step 175 before the cap. A 1-byte packet needs about 175–185 clocks | 13 min |
-| `pdr1` (unbounded, ABC PDR) | **did not converge.** It was at frame 246 when the 22-minute cap stopped it | 22 min |
+| `usb_dev.sby prove` | D1 mode legal; D2 awaiting ACK only after IN data; D3 descriptor pointer/remaining in range, sent ≤ remaining; D4 lengths ≤ 8; D5 reply PID valid; D6 driving the bus only while the transmitter is busy; D7/D8 no new start or reply while busy; D9 address changes only by reset or the SET_ADDRESS status stage; D10 `configured` rises only by SET_CONFIGURATION; D11 token state legal | **unbounded PASS** (ABC PDR, about 1 min). Checked non-vacuous: a seeded D6 violation is caught |
+| `usb.sby q` (`usb_q.sv`) | lemma: the idle link state set is closed (once quiescent, the tx/rx pair stays quiescent with no start) | **PASS** (k-induction) |
 
-**Earlier run with an invalid setting.** The first harness ran the sampler at 2 clocks/bit. BMC found a CRC16 failure at step 70.
-The receiver's resynchronising sampler needs at least 4 clocks/bit, the minimum it was designed for. The harness now uses the
-real rate, and the constraint is documented in `usb_phy.v`.
+The firmware cover tasks (`fw_uart_cover`, `fw_i2c_cover`) now PASS. Generic module covers that firmware cannot reach
+(`halted`, FIFO full) are now compiled only without `FW_HEX`.
 
-**Bottom line:** the USB bit layer is formally checked only to a bounded depth, about one zero-length packet.
-An unbounded proof needs helper invariants of the kind used for the firmware proofs, and that is still open work.
-Simulation (4 tests, 19/20 mutants killed) remains the main evidence.
+### 2.1 USB formal status
+Harness: `formal/usb.sv`. `usb_tx` is looped into `usb_rx` at the real full-speed rate (P = 4 clocks/bit). PID and payload are
+free, with payloads of 0..LMAX bytes. The harness sends one packet. After a depth D the link is quiescent (asserted).
+
+**Why BMC to D is a complete proof here.** Three facts are each proven:
+* At cycles 2–6, before any start, the link is idle and the receiver's phase counter covers all 4 phases (assert, line 63 of `usb.sv`).
+* The `usb_q` lemma shows that the idle state set is closed.
+* BMC to D+2 shows every packet of ≤ LMAX bytes finishes, with B1–B4 holding, and the link back in that idle set by D.
+
+Together these cover every start time and phase, so there is no deeper behaviour left for that payload bound.
+
+| task | LMAX | depth | result | time |
+|---|---|---|---|---|
+| `bmc1` (abc bmc3) | 1 | 242 | **PASS → complete for 0–1 byte payloads** | 44 s |
+| `bmc2` (abc bmc3) | 2 | 302 | **PASS → complete for 0–2 byte payloads** | 6 min |
+| `bmc8` (abc bmc3) | 8 | 562 needed | **stopped at the 1-hour cap after step BMC8_STEP**; no counterexample to that depth (bounded only) | 60 min |
+| `cover1` | 1 | — | PASS (a 1-byte packet completes) | — |
+
+The earlier PDR attempt did not converge in 22 min. It is superseded by the argument above.
+
+**Not formal:** low speed (P = 32; the state space grows 8×), and payloads of 3–8 bytes beyond the depth above.
+Simulation covers them (200 random OUT packets up to 8 bytes, LS enumeration), and so do 22/23 mutants killed.
+
+**Earlier run with an invalid setting.** The first harness ran the sampler at 2 clocks/bit and found a CRC16 "failure". The
+receiver needs at least 4 clocks/bit by design; this is documented in `usb_phy.v`.
 
 ## 3. Coverage (Verilator line + toggle, all RTL tests incl. USB)
 Command: `SIM=verilator RTL_COV=yes python run_cocotb.py` (plus `TESTMOD=test_usb`). The two runs are merged with
-`verilator_coverage --write`, then reported with `tools/covreport.py`. Full hole list: `docs/coverage/summary.md`.
+`verilator_coverage --write` and reported with `tools/covreport.py`. Full table: `docs/coverage/summary.md`.
 
-| file | line | toggle |
-|---|---|---|
-| pe_core.v | 57/57 (100 %) | 444/444 (100 %) |
-| pe_fifo.v | 11/11 (100 %) | 122/122 (100 %) |
-| project.v | 48/48 (100 %) | 541/560 (96.6 %) |
-| usb_dev.v | 72/77 (93.5 %) | 425/464 (91.6 %) |
-| usb_phy.v | 56/58 (96.6 %) | 345/360 (95.8 %) |
-| **all RTL** | **244/251 (97.2 %)** | **1877/1950 (96.3 %)** |
+| file | line before | line now | toggle before | toggle now |
+|---|---|---|---|---|
+| pe_core.v | 57/57 | 57/57 | 444/444 | 446/446 |
+| pe_fifo.v | 11/11 | 11/11 | 122/122 | 122/122 |
+| project.v | 48/48 | 59/59 | 541/560 | 624/624 |
+| usb_dev.v | 72/77 | 82/82 | 425/464 | 436/436 |
+| usb_phy.v | 56/58 | 55/55 | 345/360 | 320/320 |
+| **all RTL** | **244/251 (97.2 %)** | **264/264 (100 %)** | **1877/1950 (96.3 %)** | **1948/1948 (100 %)** |
 
-**Remaining holes:**
-* unused input pins `ui_in[7:5]`
-* high bits of the USB address and bRequest, since tests only use small values
-* the USB "unsupported descriptor type" and stuff-error branches
+**How 100 % was reached:**
+* New tests filled the holes: chapter-9 corner cases, bus robustness, watchdog, and full-width corner tests.
+* Dead logic was removed: the `half` port, a redundant tx `case` arm, and an unreachable `rpid` branch.
+* Registers were narrowed: `mode` to 2 bits and `rem`/`size`/`want` to 5 bits.
+* A few bits that are **constant by construction** are excluded with `coverage_off`. These are `size` bits 2–3, `last` bits 1:0 (always 3 or 31), and `_unused`.
 
-The engine itself is at 100 %/100 %.
+The exclusion is a judgement call, and it is listed here so a reviewer can check it.
 
 ## 4. Seeded errors (USB)
-`tools/mutate_usb.py` produced `docs/usb_mutants.md`:
-* simulation kills **19/20** mutants
-* the survivor is provably equivalent
+`tools/mutate_usb.py` produced `docs/usb_mutants.md`. Simulation kills **22/23** mutants.
 
-The story is in `docs/AI_USB.md`.
+* The patterns were refreshed to the current RTL this round. M21–M23 re-introduce the bugs found in the review (R1, R2, R5); all three are killed.
+* M09 survives. It is equivalent at the device boundary: a valid PID cannot start with five 1s. The argument is in `usb_mutants.md`.
 
 ## 5. Synthesis, area and timing (local estimate)
 `tools/synth.sh` runs yosys and ABC with the IHP `sg13g2_stdcell_typ_1p20V_25C` library.
 
-| | before USB | with USB (current) |
-|---|---|---|
-| cells | 8,492 | **10,104** |
-| flip-flops | 1,305 | **1,568** |
-| area (µm²) | 126,308 | **150,361** (51 % sequential) |
-| ABC critical-path estimate | 2.44 ns | **2.65 ns** |
-| est. post-route area (×1.34) | ~169 k | **~201 k µm² ≈ 26 % of 6x4 (~760 k µm²)** |
+| | before USB | with USB (start of round) | now |
+|---|---|---|---|
+| cells | 8,492 | 10,104 | **10,159** |
+| flip-flops | 1,305 | 1,568 | **1,594** |
+| area (µm²) | 126,308 | 150,361 | **152,319** |
+| ABC critical-path estimate | 2.44 ns | 2.65 ns | **2.61 ns** |
+| est. post-route area (×1.34) | ~169 k | ~201 k | **~204 k µm² ≈ 27 % of 6x4 (~760 k µm²)** |
 
-**Timing.** The clock target is 48 MHz (20.8 ns). The logic depth estimate leaves about 8× margin.
+The watchdog adds about 26 flip-flops. Narrowing the USB registers gave some of that back.
+
+**Timing.** The clock target is 48 MHz (20.8 ns). The logic-depth estimate leaves about 8× margin.
 
 **Not covered:** wires, clock tree and I/O delays. Hold and real STA come from the GitHub Action.
 
@@ -116,6 +136,8 @@ The story is in `docs/AI_USB.md`.
 ## What is NOT verified yet
 * GDS, DRC/LVS, antenna and signoff STA. They need the TT GitHub Action, which needs a push and Harshitha's OK.
 * Post-PnR gate-level simulation. The `gl_test` job will do it.
+* Watchdog: simulation only, with no formal property yet.
+* USB low speed and 3–8 byte payloads: simulation only (see §2.1).
 * Hardware:
   * no FPGA run yet
   * no enumeration on a real PC

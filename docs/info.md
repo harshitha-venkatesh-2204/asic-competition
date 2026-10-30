@@ -32,11 +32,12 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 | `0x02` | c | bit0 run, bit1 soft reset, bit2 clear FLAG |
 | `0x03` | data... | push to TX FIFO |
 | `0x04` | (dummy) | pop RX FIFO byte (returned on MISO) |
-| `0x05` | (dummy) | status `{flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,0}` |
+| `0x05` | (dummy) | status `{flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,wdt}` |
 | `0x40\|a` | (dummy x2) | read back instruction word `a` (hi, lo) |
 | `0x06` | (dummy) | USB `{configured, address[6:0]}` |
 | `0x07` | (dummy) | USB last bRequest |
 | `0x08` | (dummy) | USB good-packet counter (mod 256) |
+| `0x09` | w | watchdog: if the core sits on the same stalled `wait` for (w+1)×256 clocks, it is soft-reset and status bit0 (WDT) is set. The bit stays set until cleared with control bit2 (`0x02 0x04`). w=0 disables (default) |
 
 ### USB device (ui[3]=1)
 - uio[0]=D+, uio[1]=D-, uio[2] drives a 1.5k pull-up (to D+ at full speed, D- at low speed; ui[4]=1 selects low speed).

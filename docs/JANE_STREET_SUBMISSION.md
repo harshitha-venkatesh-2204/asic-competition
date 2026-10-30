@@ -13,12 +13,18 @@ hardware USB 1.1 device:
 The verification goes past simulation:
 * The firmware itself is formally proven, unbounded, to emit correct UART, SPI and I2C waveforms while running on the real core RTL.
 * The gate-level netlist matches the RTL pin-for-pin over 15,000 clocks.
-* The AI-written USB block was checked with independent models and published vectors, and 19 of 20 seeded errors were caught; the survivor is provably equivalent.
+* The AI-written USB block was reviewed line by line, which found 5 real issues. It was checked with independent models and
+  published vectors, its device FSM has 11 unbounded invariants, and its bit layer loopback is formally complete for short
+  full-speed packets. 22 of 23 seeded errors are caught; the survivor is argued equivalent.
+* Line and toggle coverage are 100 %. The real demo-board script runs end to end in RTL and gate-level simulation.
 
 ## What a judge can verify in 10 minutes
 | claim | where | command |
 |---|---|---|
-| 22 simulation tests pass | `test/` | `cd test && python run_cocotb.py && TESTMOD=test_usb python run_cocotb.py` |
+| 28 simulation tests pass (21 + 6 USB + demo) | `test/` | `cd test && python run_cocotb.py && TESTMOD=test_usb python run_cocotb.py && TESTMOD=test_demo python run_cocotb.py` |
+| USB FSM invariants | `formal/usb_dev.sby` | `sby -f formal/usb_dev.sby prove` (~1 min) |
+| USB loopback complete, ≤1 byte | `formal/usb.sby` | `sby -f formal/usb.sby bmc1 q` (~1 min) |
+| coverage 100/100 | `docs/coverage/summary.md` | `SIM=verilator RTL_COV=yes python run_cocotb.py` (see VERIFICATION §3) |
 | firmware proofs | `formal/fw_*.sby` | `sby -f formal/fw_uart.sby` |
 | USB seeded errors | `docs/usb_mutants.md` | `python3 tools/mutate_usb.py` (several minutes) |
 | gate-level equals RTL | `test/rtl_pin_trace.json` | `GATES=yes ... python run_cocotb.py` |
@@ -33,6 +39,9 @@ in one session (2026-10-30). Acceptance was gated on checks the generated code c
 * formal proofs
 
 `docs/AI_USB.md` lists the bugs caught this way. One of them was in the AI's own checker.
+
+## Honest weaknesses
+See `docs/COMPETITIVE_REVIEW.md`. The biggest is that nothing has run on hardware. Status: **NO-GO for publish** until Harshitha says otherwise.
 
 ## Checklist before submitting (each needs her OK)
 1. Choose the GitHub account, rename `top_module` to `tt_um_<github-user>_protoemu`, and fill `author`/`discord` in `info.yaml`.

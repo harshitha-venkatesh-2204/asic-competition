@@ -50,6 +50,32 @@ Mutation testing also exposed three *test* weaknesses:
 
 All three were fixed, and the mutants are now killed.
 
+## Human-style line review (2026-10-30)
+The whole USB block was reread line by line, the way a reviewer would read a junior engineer's
+first USB core. Each finding has a test or proof that fails on the old RTL.
+
+| # | Finding | Fix | Evidence |
+|---|---|---|---|
+| R1 | SYNC+EOP with no PID byte was handled as a packet with the *previous* PID, and the good-packet counter counted it | `pid_ok` requires `n != 0` | `test_usb_bus_robustness` fails on the old RTL (count 5 vs 4); mutant M21 |
+| R2 | GET_DESCRIPTOR answered without checking bmRequestType | full `b1 == 8'h80` check | `test_usb_chapter9_requests`; mutant M22 |
+| R3 | GET_STATUS and GET_CONFIGURATION STALLed. Both are standard chapter-9 requests that compliance tools use | answered from the descriptor ROM | chapter-9 test fails on the old RTL |
+| R4 | a 4-bit saturating "bits after PID" counter only did a 1-bit job | replaced by a 1-bit `aft` flag, which is smaller and leaves no unreachable counter states | babble test (20-byte packet); coverage; mutant M08 |
+| R5 | SET_CONFIGURATION accepted any value, and SET_ADDRESS accepted >127 | only 0/1, or ≤127; others STALL (request error) | chapter-9 test; mutant M23 |
+
+**Cleanup (area + coverage):**
+* Removed the `half` port and a duplicated tx `case` arm.
+* Removed an unreachable `rpid` branch.
+* Narrowed `mode` (2 bits) and `rem`/`size`/`want` (5 bits).
+
+**Device-FSM invariants D1–D11.** These are written inside `usb_dev.v` under `ifdef FORMAL` and proven unbounded with PDR. See
+`VERIFICATION.md` §2.
+
+**Bugs found by running the demo (`test/test_demo.py`).**
+* `demo/tt_demo.py` mapped USB_EN to the low-speed strap pin and MISO to the wrong GPIO.
+* It also enabled USB in the middle of a UART byte, which gave a stop-bit error.
+
+Both are fixed. The unmodified script now passes in RTL and gate-level simulation.
+
 ## Seeded-error results (NumGate-style)
 `tools/mutate_usb.py` applies 20 hand-written plausible LLM-style errors one at a time and reruns the 4 USB
 cocotb tests. Each row of `docs/usb_mutants.md` shows which tests failed.
@@ -58,9 +84,11 @@ cocotb tests. Each row of `docs/usb_mutants.md` shows which tests failed.
 |---|---|---|
 | first run | 16/20 | M07, M09, M17, M20 |
 | after strengthening tests | **19/20** | M09 |
+| patterns refreshed to reviewed RTL, + M21–M23 for R1/R2/R5 | **22/23** | M09 |
 
-M09 is "the stuff counter ignores the SYNC's final 1". It is **equivalent**: no PID value produces six 1s
-across the SYNC/PID boundary, so no test can tell the mutant from the original.
+M09 is "the stuff counter ignores the SYNC's final 1". It is **equivalent** at the device boundary. A valid PID has bit 4 = ~bit 0, so it cannot start with five 1s.
+Only invalid-PID packets see a difference, and `usb_dev` drops them either way. An MDATA (0x0F) packet was added
+to the robustness test to probe the boundary, and the mutant still survives, as predicted.
 
 Formal checking of the bit layer is in `formal/usb.sv`. It loops `usb_tx` into `usb_rx` with arbitrary PID and payload.
 It checks four things:
@@ -72,6 +100,7 @@ It checks four things:
 The results are in `VERIFICATION.md`.
 
 ## Limits, stated plainly
+* Formal coverage of the bit layer is complete only for full speed with 0–2 byte payloads. Low speed and longer payloads rely on simulation.
 * No real host has enumerated this. Everything is simulation plus formal checks against my own models
   and published vectors. An FPGA or silicon test with a PC is the real proof.
 * The analog side is not covered:

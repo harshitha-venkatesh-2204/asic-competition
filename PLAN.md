@@ -44,3 +44,27 @@
   - a USB interrupt/bulk endpoint bridged to the engine FIFOs
   - a USB formal proof of the device FSM
   - STA results from the Action
+
+## Status 2026-10-30 (iteration 2: proofs, coverage, review)
+- ✅ Tests: RTL 21/21 + USB 6/6 + demo 1/1. Gate-level (current netlist) 21/21 + 6/6 + 1/1.
+- ✅ Coverage 100 % line / 100 % toggle, up from 97.2 / 96.3. The exclusions are listed in VERIFICATION §3.
+- ✅ Formal:
+  - USB FSM invariants D1–D11 unbounded (PDR).
+  - USB loopback complete for 0–1 and 0–2 byte FS payloads.
+  - 8-byte loopback bounded only.
+  - Firmware cover tasks now PASS.
+- ✅ USB line review R1–R5, fixed with regression tests. Mutation testing 22/23 (M09 equivalent, argued).
+- ✅ Robustness: watchdog (cmd 0x09), I2C multi-master arbitration + clock sync, UART 8E1, SPI 0–3.
+- ✅ `demo/tt_demo.py` runs unmodified in simulation. This found 2 demo bugs, both fixed.
+- ✅ Area 152 k µm² (~27 % of 6x4 est.); ABC delay 2.61 ns.
+- ✅ `docs/COMPETITIVE_REVIEW.md`: 12 ranked weaknesses with plans.
+- ⛔ **NO-GO for publish** (her call).
+
+## Next, in priority order (from COMPETITIVE_REVIEW)
+1. FPGA bring-up with real LS enumeration on a PC. Needs her OK if hardware must be bought.
+2. LS-first USB positioning; external-component spec.
+3. First GitHub Action run (GDS, DRC/LVS, STA, gl_test). Needs her OK to push.
+4. Unbounded USB loopback for any payload length and LS (inductive invariants).
+5. EP1 bulk endpoint bridged to engine FIFOs (USB-serial).
+6. Formal for the watchdog; prove coverage exclusions constant; I2C START/STOP busy tracking.
+7. Automated mutation over all USB expressions; CDC review of USB inputs; power estimate.
