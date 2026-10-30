@@ -12,3 +12,4 @@ formal/*_bmc/
 formal/fw_*_prove/
 formal/fw_*_cover/
 formal/fw_spi_m?/
+test/coverage.dat

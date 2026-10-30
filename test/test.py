@@ -800,3 +800,47 @@ async def test_random_programs_vs_golden_model(dut):
         dut.rst_n.value = 0
         await ClockCycles(dut.clk, 2)
     dut._log.info(f'lock-step clocks compared: {checked}')
+
+
+# ---------------------------------------------------------------- coverage closure
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_corners_full_width(dut):
+    """Directed corner cases found as holes by Verilator line/toggle coverage: every pin
+    driven both ways, X/Y bit 7, RX-full stall, oversize host commands, unused inputs,
+    16-bit divider counting to 0xFFFF, and lowering the divider while running
+    (regression for the bug the formal liveness property L1 found)."""
+    src = ['pull']
+    for v in (1, 0):
+        src += [f'set pin {i} {v}' for i in range(8)] + [f'set oe {i} {v}' for i in range(8)]
+    src += ['movx', 'movy', 'set x 0', 'set y 0', 'push', 'push', 'push', 'push', 'push', 'halt']
+    h = await setup(dut, None, 0)
+    h.ui |= 0xF8; h._set()
+    await h.load(assemble('\n'.join(src)))
+    await h.xfer([0x01, 0, 0, 0x55])                  # oversize clkdiv command: extra byte ignored
+    await h.xfer([0x02, 1, 0x00])                     # run, extra byte ignored
+    seen_out, seen_oe = 0, 0
+    await h.push([0xFF])
+    for _ in range(200):
+        await ClockCycles(dut.clk, 1)
+        seen_out |= int(dut.uio_out.value); seen_oe |= int(dut.uio_oe.value)
+    assert seen_out == 0xFF and seen_oe == 0xFF, (hex(seen_out), hex(seen_oe))
+    st = await h.status()
+    assert not st & ST_HALT, 'fifth PUSH must stall on a full RX FIFO'
+    assert await h.pop() == 0
+    await ClockCycles(dut.clk, 20)
+    assert (await h.status()) & ST_HALT
+    # divider: count all 16 bits, then lower it on the fly
+    await h.load(assemble('t: nop\njmp t'), verify=False)
+    await h.ctrl(rst=1)
+    await h.clkdiv(0xFFFF)
+    await h.ctrl(run=1)
+    await ClockCycles(dut.clk, 65600)
+    await h.clkdiv(0)
+    pcs = set()
+    for _ in range(8):
+        await ClockCycles(dut.clk, 1)
+        pcs.add((int(dut.uo_out.value) >> 5) & 7)
+    assert pcs == {0, 1}, f'core must tick immediately after clkdiv is lowered, saw pc {pcs}'
+    await h.xfer([0x80, 0x12, 0x34, 0x99])            # oversize imem write
+    dut.ena.value = 0
+    await ClockCycles(dut.clk, 4)
