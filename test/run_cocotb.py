@@ -20,11 +20,14 @@ else:
     sources = [src / f for f in ('project.v', 'pe_core.v', 'pe_fifo.v', 'usb_phy.v', 'usb_dev.v')]
     defines = {}
 if os.environ.get('VCD'):                     # VCD=path -> plain VCD dump (for tools/wave_png.py)
-    defines['VCD'] = '"%s"' % os.environ['VCD']
+    defines['VCD'] = 1                        # tb.v dumps waves.vcd in the build dir; moved below
 simname = os.environ.get('SIM', 'icarus')     # SIM=verilator RTL_COV=yes -> line/toggle coverage
 cov = os.environ.get('RTL_COV') == 'yes'
 bd = here / ('sim_build/gl' if gl else ('sim_build/vcd' if os.environ.get('VCD') else 'sim_build/rtl')) if simname == 'icarus' else here / 'sim_build/vl'
 r = get_runner(simname)
+if os.environ.get('VCD') and simname == 'icarus':   # cocotb passes vvp '-none' when waves are off; ask for VCD instead
+    _tc = r._test_command
+    r._test_command = lambda: [[('-vcd' if a == '-none' else a) for a in c] for c in _tc()]
 extra = {}
 if simname == 'verilator':
     extra['build_args'] = ['--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style'] + (
@@ -33,3 +36,8 @@ r.build(sources=sources + [here / 'tb.v'], hdl_toplevel='tb', includes=[src], de
         build_dir=bd, always=True, timescale=('1ns', '1ps'), **extra)
 r.test(hdl_toplevel='tb', test_module=os.environ.get('TESTMOD', 'test'), test_dir=here, build_dir=bd,
        results_xml=str(here / 'results.xml'))
+if os.environ.get('VCD'):
+    import shutil
+    for c in (bd / 'waves.vcd', here / 'waves.vcd'):
+        if c.exists():
+            shutil.move(str(c), os.environ['VCD'])

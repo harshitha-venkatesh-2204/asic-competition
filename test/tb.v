@@ -5,7 +5,7 @@
 module tb ();
   initial begin
 `ifdef VCD
-    $dumpfile(`VCD);
+    $dumpfile("waves.vcd");
 `else
     $dumpfile("tb.fst");
 `endif
