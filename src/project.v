@@ -7,7 +7,8 @@
 // Top level: protocol-emulator ASIC for Tiny Tapeout.
 // Host talks SPI (mode 0, MSB first, HSCK <= clk/8) on ui_in[2:0]/uo_out[0].
 // Commands (one per CS-low transaction):
-//   0x80|a  hi lo     write instruction word a (0..31)
+//   0x80|a  hi lo     write instruction word a (0..63)
+//   0x40|a  (read 2)  read back instruction word a: hi then lo (load verification)
 //   0x01    hi lo     clock divider (tick every div+1 clocks)
 //   0x02    c         control: bit0 run, bit1 soft reset, bit2 clear flag
 //   0x03    d0 d1 ..  push bytes into TX FIFO (dropped if full)
@@ -34,19 +35,21 @@ module tt_um_hvenkatesh_protoemu (
   // --- host SPI slave
   reg [2:0] bitc; reg [7:0] sh_in, sh_out; reg [7:0] cmd; reg [1:0] bytec;
   reg [7:0] hi; reg [15:0] clkdiv; reg run, flag_clr;
-  reg soft_rst; reg imem_we; reg [4:0] imem_wa; reg [15:0] imem_wd;
+  reg soft_rst; reg imem_we; reg [5:0] imem_wa; reg [5:0] imem_ra; reg [7:0] lo_hold; reg [15:0] imem_wd;
   reg tx_we; reg [7:0] tx_wd; reg rx_re;
-  wire [7:0] rx_rd; wire tx_full, tx_empty, rx_empty, rx_full, flag, halted; wire [4:0] pc;
+  wire [7:0] rx_rd; wire tx_full, tx_empty, rx_empty, rx_full, flag, halted; wire [5:0] pc; wire [15:0] imem_rd;
   wire [7:0] status = {flag, halted, run, tx_full, tx_empty, rx_full, rx_empty, 1'b0};
   wire [7:0] byte_in = {sh_in[6:0], s_mosi[1]};
-  reg miso;
+  reg miso; reg rb_pend;
 
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin
       bitc <= 0; sh_in <= 0; sh_out <= 0; cmd <= 0; bytec <= 0; hi <= 0; clkdiv <= 0;
-      run <= 0; flag_clr <= 0; soft_rst <= 0; imem_we <= 0; imem_wa <= 0; imem_wd <= 0;
-      tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0;
+      run <= 0; flag_clr <= 0; soft_rst <= 0; imem_we <= 0; imem_wa <= 0; imem_wd <= 0; imem_ra <= 0; lo_hold <= 0;
+      tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0; rb_pend <= 0;
     end else begin
+      rb_pend <= 0;
+      if (rb_pend) begin sh_out <= imem_rd[15:8]; lo_hold <= imem_rd[7:0]; end
       soft_rst <= 0; imem_we <= 0; tx_we <= 0; rx_re <= 0; flag_clr <= 0;
       if (!cs_act) begin bitc <= 0; bytec <= 0; sh_out <= 0; miso <= 0; end
       else begin
@@ -59,9 +62,12 @@ module tt_um_hvenkatesh_protoemu (
               cmd <= byte_in;
               if (byte_in == 8'h04) begin sh_out <= rx_rd; rx_re <= 1; end
               else if (byte_in == 8'h05) sh_out <= status;
-            end else if (cmd[7]) begin
+              else if (byte_in[7:6] == 2'b01) begin imem_ra <= byte_in[5:0]; rb_pend <= 1; end
+            end else if (cmd[7:6] == 2'b01) begin
+              if (bytec == 1) sh_out <= lo_hold;
+            end else if (cmd[7:6] == 2'b10) begin
               if (bytec == 1) hi <= byte_in;
-              else if (bytec == 2) begin imem_we <= 1; imem_wa <= cmd[4:0]; imem_wd <= {hi, byte_in}; end
+              else if (bytec == 2) begin imem_we <= 1; imem_wa <= cmd[5:0]; imem_wd <= {hi, byte_in}; end
             end else case (cmd)
               8'h01: if (bytec == 1) hi <= byte_in; else if (bytec == 2) clkdiv <= {hi, byte_in};
               8'h02: if (bytec == 1) begin run <= byte_in[0]; soft_rst <= byte_in[1]; flag_clr <= byte_in[2]; end
@@ -74,9 +80,10 @@ module tt_um_hvenkatesh_protoemu (
     end
 
   wire [7:0] pout, poe; wire core_flag;
-  pe_core #(.AW(5)) core (
+  pe_core #(.AW(6)) core (
     .clk(clk), .rst_n(rst_n), .run(run), .soft_rst(soft_rst), .clkdiv(clkdiv),
     .imem_we(imem_we), .imem_waddr(imem_wa), .imem_wdata(imem_wd),
+    .imem_raddr(imem_ra), .imem_rdata(imem_rd),
     .tx_we(tx_we), .tx_wdata(tx_wd), .tx_full(tx_full), .tx_empty(tx_empty),
     .rx_re(rx_re), .rx_rdata(rx_rd), .rx_empty(rx_empty), .rx_full(rx_full),
     .pins_in(p1), .pins_out(pout), .pins_oe(poe), .flag(core_flag), .halted(halted), .pc(pc));
@@ -89,5 +96,5 @@ module tt_um_hvenkatesh_protoemu (
   assign uio_out = pout;
   assign uio_oe  = poe;
   assign uo_out  = {pc[2:0], halted, flag, tx_full, !rx_empty, miso};
-  wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:3], pc[4:3], rx_full, 1'b0};
+  wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:3], pc[5:3], rx_full, 1'b0};
 endmodule

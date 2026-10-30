@@ -16,12 +16,13 @@
 //                     2 FLAG<=arg[0]  3 NOP  4 X<=OSR  5 Y<=OSR  6 ISR<=0  7 OSR<=ISR
 //  op6 NOP  op7 HALT (stops until restarted by host)
 // The core advances only on prescaler ticks: tick every (clkdiv+1) clocks.
-module pe_core #(parameter AW = 5) (
+module pe_core #(parameter AW = 6) (
   input  wire        clk, rst_n,
   input  wire        run,          // 0 = hold (state kept)
   input  wire        soft_rst,     // reset PC/registers/pins/FIFOs
   input  wire [15:0] clkdiv,
   input  wire        imem_we, input wire [AW-1:0] imem_waddr, input wire [15:0] imem_wdata,
+  input  wire [AW-1:0] imem_raddr, output wire [15:0] imem_rdata,
   input  wire        tx_we,  input wire [7:0] tx_wdata, output wire tx_full, output wire tx_empty,
   input  wire        rx_re,  output wire [7:0] rx_rdata, output wire rx_empty, output wire rx_full,
   input  wire [7:0]  pins_in,
@@ -31,6 +32,7 @@ module pe_core #(parameter AW = 5) (
 );
   reg [15:0] imem [0:(1<<AW)-1];
   always @(posedge clk) if (imem_we) imem[imem_waddr] <= imem_wdata;
+  assign imem_rdata = imem[imem_raddr];   // host read-back (load verification)
 
   reg [15:0] pcnt;
   wire tick = run && !halted && (pcnt == clkdiv);

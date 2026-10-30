@@ -18,7 +18,7 @@ MISC = dict(pull=0, push=1, flag=2, mnop=3, movx=4, movy=5, clrisr=6, movosr=7)
 class AsmError(Exception):
     pass
 
-def assemble(src, depth=32):
+def assemble(src, depth=64):
     pins, labels, lines = {}, {}, []
     for n, raw in enumerate(src.splitlines(), 1):
         line = raw.split('#')[0].strip()

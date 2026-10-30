@@ -1,0 +1,62 @@
+# General I2C master: a byte-code interpreter. The host pushes commands into the TX FIFO:
+#   0x00 START (also a repeated START)   0x01 STOP
+#   0x02 WRITE <byte>  -> pushes status 0x00 ACK / 0x80 NACK
+#   0x03 READ, master ACKs   -> pushes data byte
+#   0x04 READ, master NACKs  -> pushes data byte
+# Open drain (out=0, oe toggles), clock stretching via 'wait 1 SCL'. Tick = 1/4 SCL.
+# Dispatch uses a jmp x-- chain because the ISA has no compare instruction.
+.pin SCL 6
+.pin SDA 7
+        set pin SCL 0
+        set pin SDA 0
+top:    pull
+        movx
+        jmp x-- n1
+start:  set oe SDA 0 [1]      # release SDA (needed for a repeated START)
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SDA 1 [1]      # SDA falls while SCL is high
+        set oe SCL 1
+        jmp top
+n1:     jmp x-- n2
+stop:   set oe SDA 1 [1]
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SDA 0 [1]      # SDA rises while SCL is high
+        jmp top
+n2:     jmp x-- n3
+write:  pull
+        set x 7
+wbit:   out SDA msb od
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SCL 1
+        jmp x-- wbit
+        set oe SDA 0          # release SDA for the slave ACK
+        set oe SCL 0
+        wait 1 SCL
+        clrisr
+        in SDA                # ACK bit -> ISR[7]
+        set oe SCL 1
+        push
+        jmp top
+n3:     jmp x-- n4
+        set y 1               # READ with ACK
+        jmp read
+n4:     set y 0               # READ with NACK
+read:   set oe SDA 0
+        set x 7
+rbit:   set oe SCL 0
+        wait 1 SCL [1]
+        in SDA msb
+        set oe SCL 1 [1]
+        jmp x-- rbit
+        push
+        jmp y-- ack
+        jmp aclk              # NACK: leave SDA released
+ack:    set oe SDA 1          # ACK: pull SDA low
+aclk:   set oe SCL 0
+        wait 1 SCL [1]
+        set oe SCL 1
+        set oe SDA 0
+        jmp top

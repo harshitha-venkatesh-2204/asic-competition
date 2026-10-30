@@ -51,9 +51,13 @@ class Host:
         await ClockCycles(dut.clk, HALF * 2)
         return out
 
-    async def load(self, words):
+    async def load(self, words, verify=True):
         for a, w in enumerate(words):
             await self.xfer([0x80 | a, w >> 8, w & 0xFF])
+        if verify:                                   # read every word back (0x40|a)
+            for a, w in enumerate(words):
+                r = await self.xfer([0x40 | a, 0, 0])
+                assert (r[1] << 8 | r[2]) == w, f'imem[{a}] readback {r} != {w:#06x}'
 
     async def clkdiv(self, d):
         await self.xfer([0x01, d >> 8, d & 0xFF])
@@ -85,8 +89,9 @@ def fw(name):
         return assemble(f.read())
 
 
-async def setup(dut, prog, div):
-    cocotb.start_soon(Clock(dut.clk, 20, unit='ns').start())
+async def setup(dut, prog, div, clock=True):
+    if clock:
+        cocotb.start_soon(Clock(dut.clk, 20, unit='ns').start())
     dut.ena.value = 1
     dut.ui_in.value = 0b010
     dut.ext_val.value = 0xFF
@@ -161,7 +166,7 @@ async def test_isa_loop_counts(dut):
 @cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_assembler_rejects_bad_input(dut):
     from peasm import AsmError
-    for bad in ('jmp nowhere', 'set x 200', 'out 9', 'frob', 'nop [16]', 'nop\n' * 33):
+    for bad in ('jmp nowhere', 'set x 200', 'out 9', 'frob', 'nop [16]', 'nop\n' * 65):
         try:
             assemble(bad)
         except AsmError:
@@ -420,3 +425,378 @@ async def test_soft_reset_mid_frame(dut):
     await ClockCycles(dut.clk, 20)
     await h.push([0x7E])
     assert await mon == [0x7E]
+
+
+# ================================================================ v2 tests
+async def drain_feed(h, data, nresp):
+    """Feed bytes into the TX FIFO one at a time (never overflow it) while draining
+    responses from the RX FIFO, so neither FIFO can deadlock the engine."""
+    data, got = list(data), []
+    while data or len(got) < nresp:
+        st = await h.status()
+        if not st & ST_RX_EMPTY:
+            got.append(await h.pop())
+        elif data and not st & ST_TX_FULL:
+            await h.push([data.pop(0)])
+    return got
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_imem_64_words_readback(dut):
+    """Fill all 64 words; a jump chain visits the top of memory and HALTs at word 63."""
+    prog = assemble('\n'.join(['nop'] * 62 + ['jmp end', 'end: halt']))
+    assert len(prog) == 64
+    h = await setup(dut, prog, 0)          # load() reads back and compares all 64 words
+    await ClockCycles(dut.clk, 200)
+    st = await h.status()
+    assert st & ST_HALT, hex(st)
+    assert (int(dut.uo_out.value) >> 5) == 63 & 7, 'pc[2:0] on uo[7:5]'
+    assert int(dut.user_project.core.pc.value) == 63
+
+
+async def spi_slave_mode(dut, mode, replies, log):
+    cpol, cpha = mode >> 1, mode & 1
+    act = 1 - cpol
+
+    def sck():
+        return (bus(dut) >> SCK) & 1
+
+    async def until(cond):
+        while not cond():
+            await RisingEdge(dut.clk)
+    for rep in replies:
+        await until(lambda: not (bus(dut) >> CS) & 1)
+        assert sck() == cpol, f'mode {mode}: SCK idle level at CS assert'
+        rx, sh = 0, rep
+        if cpha == 0:
+            set_ext(dut, MISO, (sh >> 7) & 1)
+        for i in range(8):
+            await until(lambda: sck() == act)              # leading edge
+            if cpha == 0:
+                rx = (rx << 1) | ((bus(dut) >> MOSI) & 1)
+            else:
+                set_ext(dut, MISO, (sh >> (7 - i)) & 1)
+            await until(lambda: sck() != act)              # trailing edge
+            if cpha == 0:
+                set_ext(dut, MISO, (sh >> (6 - i)) & 1 if i < 7 else 1)
+            else:
+                rx = (rx << 1) | ((bus(dut) >> MOSI) & 1)
+        await until(lambda: (bus(dut) >> CS) & 1)
+        log.append(rx)
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_spi_modes_0_to_3(dut):
+    rnd = random.Random(11)
+    for mode in range(4):
+        h = await setup(dut, f'spi_mode{mode}.pe', 1 + mode, clock=(mode == 0))   # also vary the clock divider
+        tx = [rnd.randrange(256) for _ in range(5)]
+        rep = [rnd.randrange(256) for _ in range(5)]
+        log = []
+        s = cocotb.start_soon(spi_slave_mode(dut, mode, rep, log))
+        got = await drain_feed(h, tx, len(tx))
+        await s
+        assert log == tx, (mode, 'slave saw', log, tx)
+        assert got == rep, (mode, 'master read', got, rep)
+        dut.rst_n.value = 0                                  # next mode from a clean chip
+        await ClockCycles(dut.clk, 3)
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_uart_tx_8e1_parity(dut):
+    h = await setup(dut, 'uart_tx_8e1.pe', 3)            # 8 ticks/bit * 4 clk = 32 clk/bit
+    data = [0x00, 0xFF, 0x01, 0x80, 0x55, 0xA5, 0x7F, 0x3C]
+    bitc = 32
+
+    async def dec(n):
+        out = []
+        for _ in range(n):
+            while (bus(dut) >> 0) & 1:
+                await RisingEdge(dut.clk)
+            await ClockCycles(dut.clk, bitc // 2)
+            assert (bus(dut) & 1) == 0
+            bits = []
+            for i in range(10):
+                await ClockCycles(dut.clk, bitc)
+                bits.append(bus(dut) & 1)
+            b = sum(v << i for i, v in enumerate(bits[:8]))
+            out.append((b, bits[8], bits[9]))
+        return out
+    mon = cocotb.start_soon(dec(len(data)))
+    for b in data:
+        while (await h.status()) & ST_TX_FULL:
+            pass
+        await h.push([b])
+    got = await mon
+    for (b, p, stop), want in zip(got, data):
+        assert b == want, (hex(b), hex(want))
+        assert p == bin(want).count('1') % 2, f'parity of {want:#x}'
+        assert stop == 1
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_uart_echo_standalone(dut):
+    h = await setup(dut, 'uart_echo.pe', 1)              # 16 clk per bit
+    bitc = 16
+    data = [0x41, 0x00, 0xFF, 0x96]
+    mon = cocotb.start_soon(uart_decode(dut, 0, bitc, len(data)))
+    for b in data:
+        await uart_drive(dut, 1, bitc, b)
+        await ClockCycles(dut.clk, bitc * 11)            # half duplex: let the echo finish
+    assert await mon == data
+    host = [await h.pop() for _ in data]
+    assert host == data
+    # framing error: byte not echoed, flag raised, engine recovers
+    await uart_drive(dut, 1, bitc, 0x12, stop=0)
+    await ClockCycles(dut.clk, bitc * 4)
+    assert (await h.status()) & ST_FLAG
+    assert await h.pop() == 0x12                      # host still sees the raw byte
+    assert (bus(dut) & 1) == 1, 'nothing echoed'
+    mon = cocotb.start_soon(uart_decode(dut, 0, bitc, 1))
+    await uart_drive(dut, 1, bitc, 0x5A)
+    assert await mon == [0x5A]
+
+
+class I2CMem:
+    """I2C EEPROM-like slave: write [addr|0, ptr, data...]; read [addr|1] -> mem[ptr++].
+    Supports repeated START and master ACK/NACK on reads."""
+
+    def __init__(self, dut, addr):
+        self.dut, self.addr = dut, addr
+        self.mem = {}
+        self.ptr = 0
+        self.events = []
+        self.master_acks = []
+
+    def sda(self, low):
+        set_ext(self.dut, SDA, not low)
+
+    async def run(self):
+        dut = self.dut
+        prev = bus(dut)
+        st, bits, n, rd, first = 'idle', 0, 0, False, True
+        out = 0
+        while True:
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            v = bus(dut)
+            scl, sda = (v >> SCL) & 1, (v >> SDA) & 1
+            pscl, psda = (prev >> SCL) & 1, (prev >> SDA) & 1
+            prev = v
+            await Timer(1, 'ns')
+            if scl and pscl and psda and not sda:
+                self.events.append('S'); st, bits, n = 'addr', 0, 0
+                continue
+            if scl and pscl and not psda and sda:
+                self.events.append('P'); st = 'idle'
+                continue
+            if scl and not pscl:                                   # rising
+                if st in ('addr', 'w'):
+                    bits = (bits << 1) | sda; n += 1
+                elif st == 'rack':
+                    self.master_acks.append(sda == 0)
+                continue
+            if not (pscl and not scl):
+                continue
+            # falling edge
+            if st in ('addr', 'w') and n == 8:
+                if st == 'addr':
+                    if (bits >> 1) != self.addr:
+                        st = 'idle'; continue
+                    rd, first = bits & 1, True
+                elif first:
+                    self.ptr, first = bits, False
+                else:
+                    self.mem[self.ptr] = bits; self.ptr = (self.ptr + 1) & 0xFF
+                self.sda(True); st = 'ackclk'
+            elif st == 'ackclk':
+                self.sda(False)
+                if rd:
+                    out = self.mem.get(self.ptr, 0xEE); self.ptr = (self.ptr + 1) & 0xFF
+                    n = 0; self.sda(not ((out >> 7) & 1)); st = 'r'
+                else:
+                    st, bits, n = 'w', 0, 0
+            elif st == 'r':
+                n += 1
+                if n < 8:
+                    self.sda(not ((out >> (7 - n)) & 1))
+                else:
+                    self.sda(False); st = 'rack'
+            elif st == 'rack':
+                if self.master_acks[-1]:
+                    out = self.mem.get(self.ptr, 0xEE); self.ptr = (self.ptr + 1) & 0xFF
+                    n = 0; self.sda(not ((out >> 7) & 1)); st = 'r'
+                else:
+                    st = 'idle'
+
+
+async def idle(h):
+    while not (await h.status()) & ST_TX_EMPTY:
+        pass
+    await ClockCycles(h.dut.clk, 100)
+
+
+I2C_START, I2C_STOP, I2C_WR, I2C_RDA, I2C_RDN = 0, 1, 2, 3, 4
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_i2c_read_repeated_start(dut):
+    h = await setup(dut, 'i2c_master.pe', 1)
+    m = I2CMem(dut, 0x50)
+    cocotb.start_soon(m.run())
+    W = lambda b: [I2C_WR, b]
+    # write 3 bytes at pointer 0x10
+    prog = [I2C_START] + W(0xA0) + W(0x10) + W(0xDE) + W(0xAD) + W(0x5E) + [I2C_STOP]
+    st = await drain_feed(h, prog, 5)
+    await idle(h)
+    assert st == [0] * 5, st
+    assert m.mem == {0x10: 0xDE, 0x11: 0xAD, 0x12: 0x5E}, m.mem
+    # set pointer, repeated START, read 3 bytes (ACK, ACK, NACK)
+    prog = [I2C_START] + W(0xA0) + W(0x10) + [I2C_START] + W(0xA1) + [I2C_RDA, I2C_RDA, I2C_RDN, I2C_STOP]
+    got = await drain_feed(h, prog, 6)
+    await idle(h)
+    assert got[:3] == [0, 0, 0], got
+    assert got[3:] == [0xDE, 0xAD, 0x5E], [hex(x) for x in got]
+    assert m.master_acks == [True, True, False], m.master_acks
+    assert m.events == ['S', 'P', 'S', 'S', 'P'], m.events
+    # address NACK through the interpreter
+    got = await drain_feed(h, [I2C_START] + W(0x42 << 1) + [I2C_STOP], 1)
+    await idle(h)
+    assert got == [0x80], got
+    await ClockCycles(dut.clk, 50)
+    v = bus(dut)
+    assert (v >> SCL) & 1 and (v >> SDA) & 1, 'bus released'
+    assert int(dut.uio_out.value) >> 6 == 0, 'open drain'
+
+
+# ---------------------------------------------------------------- ISA golden model
+def isa_step(s, imem, tick, pins_in, aw=6):
+    """Next-state function of pe_core for one clock, written from the ISA spec in
+    docs/info.md (not from the RTL). FIFO ops are excluded from random programs."""
+    s = dict(s)
+    if not tick:
+        return s
+    if s['dly']:
+        s['dly'] -= 1
+        return s
+    ins = imem[s['pc']]
+    op, dly, arg = ins >> 13, (ins >> 9) & 15, ins & 0x1FF
+    pin = arg & 7
+    pinv = (pins_in >> pin) & 1
+    if op == 1 and pinv != (arg >> 8):
+        return s                                            # WAIT stalls
+    s['dly'] = dly
+    npc = (s['pc'] + 1) % (1 << aw)
+    if op == 0:
+        c, x, y = (arg >> 6) & 7, s['x'], s['y']
+        take = [True, x == 0, x != 0, y == 0, y != 0, s['lb'] == 1, None, None][c]
+        if take:
+            npc = arg & ((1 << aw) - 1)
+        if c == 2 and x:
+            s['x'] = x - 1
+        if c == 4 and y:
+            s['y'] = y - 1
+    elif op == 1:
+        s['lb'] = pinv
+    elif op == 2:
+        s['lb'] = pinv
+        s['isr'] = ((s['isr'] << 1) | pinv) & 0xFF if arg & 8 else (pinv << 7) | (s['isr'] >> 1)
+    elif op == 3:
+        msb = arg & 8
+        bit = (s['osr'] >> 7) & 1 if msb else s['osr'] & 1
+        s['osr'] = (s['osr'] << 1) & 0xFF if msb else s['osr'] >> 1
+        m = 1 << pin
+        if arg & 16:
+            s['out'] &= ~m
+            s['oe'] = (s['oe'] & ~m) | ((0 if bit else 1) << pin)
+        else:
+            s['out'] = (s['out'] & ~m) | (bit << pin)
+            s['oe'] |= m
+    elif op == 4:
+        d, v, m = (arg >> 7) & 3, (arg >> 3) & 1, 1 << pin
+        if d == 0:
+            s['out'] = (s['out'] & ~m) | (v << pin)
+        elif d == 1:
+            s['oe'] = (s['oe'] & ~m) | (v << pin)
+        elif d == 2:
+            s['x'] = arg & 0x7F
+        else:
+            s['y'] = arg & 0x7F
+    elif op == 5:
+        sub = (arg >> 6) & 7
+        if sub == 2:
+            s['flag'] = arg & 1
+        elif sub == 4:
+            s['x'] = s['osr']
+        elif sub == 5:
+            s['y'] = s['osr']
+        elif sub == 6:
+            s['isr'] = 0
+        elif sub == 7:
+            s['osr'] = s['isr']
+    elif op == 7:
+        s['halted'] = 1
+        npc = s['pc']
+    s['pc'] = npc
+    return s
+
+
+def rand_ins(rnd):
+    op = rnd.choice([0, 0, 1, 2, 3, 3, 4, 4, 4, 5, 6, 7])
+    dly = rnd.choice([0, 0, 0, rnd.randrange(16)])
+    if op == 0:
+        arg = (rnd.randrange(6) << 6) | rnd.randrange(64)       # no FIFO conditions
+    elif op == 5:
+        arg = (rnd.choice([2, 3, 4, 5, 6, 7]) << 6) | rnd.randrange(64)  # no PULL/PUSH
+    elif op == 7:
+        if rnd.random() < 0.7:
+            op, arg = 6, rnd.randrange(512)                  # keep HALT rare
+        else:
+            arg = rnd.randrange(512)
+    else:
+        arg = rnd.randrange(512)
+    return (op << 13) | (dly << 9) | arg
+
+
+REGS = ('pc', 'dly', 'x', 'y', 'osr', 'isr', 'lb', 'flag', 'halted')
+
+
+def snap(core):
+    s = {k: int(getattr(core, k).value) for k in REGS}
+    s['out'] = int(core.pins_out.value)
+    s['oe'] = int(core.pins_oe.value)
+    return s
+
+
+@cocotb.test(timeout_time=200, timeout_unit="ms")
+async def test_random_programs_vs_golden_model(dut):
+    """Random 64-word programs; every clock the RTL next state must equal the
+    golden ISA model's next state (lock-step, 10 programs x 1500 clocks)."""
+    rnd = random.Random(int(os.environ.get('SEED', '2026')))
+    core = dut.user_project.core
+    checked = 0
+    for prog_i in range(10):
+        prog = [rand_ins(rnd) for _ in range(64)]
+        ext = rnd.randrange(256)
+        h = await setup(dut, None, 0, clock=(prog_i == 0))
+        set_ext(dut, 0, 1)
+        dut.ext_val.value = ext
+        dut._ext_shadow = ext
+        await h.load(prog, verify=(prog_i == 0))
+        await h.clkdiv(rnd.choice([0, 0, 1, 2]))
+        await h.ctrl(run=1)
+        await ReadOnly()
+        for _ in range(1500):
+            s = snap(core)
+            tick = int(core.tick.value)
+            pins_in = int(core.pins_in.value)
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            want = isa_step(s, prog, tick, pins_in)
+            got = snap(core)
+            assert got == want, (prog_i, s, 'tick', tick, 'want', want, 'got', got)
+            checked += 1
+        await Timer(1, 'ns')
+        dut.rst_n.value = 0
+        await ClockCycles(dut.clk, 2)
+    dut._log.info(f'lock-step clocks compared: {checked}')

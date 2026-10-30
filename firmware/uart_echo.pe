@@ -1,0 +1,25 @@
+# Stand-alone UART echo (loopback demo, no host traffic after load):
+# receive 8N1 on RX, copy ISR->OSR, retransmit on TX. Each byte is also pushed
+# to the RX FIFO so the host can monitor it. Tick = 1/8 bit.
+.pin TX 0
+.pin RX 1
+        set pin TX 1
+        set oe TX 1
+top:    wait 0 RX
+        set x 7 [9]
+rbit:   in RX [6]
+        jmp x-- rbit
+        push                  # host copy (must happen before the stop bit shifts ISR)
+        movosr                # OSR <= ISR
+        in RX                 # stop bit -> LB (2 ticks = 1/4 bit after mid-bit)
+        jmp lb ok
+        flag 1                # framing error: byte not echoed
+        wait 1 RX
+        flag 0
+        jmp top
+ok:     set pin TX 0 [6]
+        set x 7
+tbit:   out TX [6]
+        jmp x-- tbit
+        set pin TX 1 [6]
+        jmp top

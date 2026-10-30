@@ -1,0 +1,25 @@
+# UART TX 8E1 (even parity), LSB first. Tick = 1/8 bit. clkdiv = CLK/(8*BAUD) - 1
+# The ISA has no XOR, so parity is kept in the program counter: the code is
+# duplicated into an "even so far" path and an "odd so far" path. Each data bit
+# reads its own TX pin back (in TX -> LB) to choose the path. Every path takes
+# exactly 8 ticks per bit.
+.pin TX 0
+        set pin TX 1
+        set oe TX 1
+top:    pull
+        set pin TX 0 [6]      # start bit (7 + set x)
+        set x 7
+bitE:   out TX [4]            # 5 ticks
+        in TX                 # read back own pin -> LB
+        jmp lb oE             # bit=1: parity flips to odd
+eE:     jmp x-- bitE
+parE:   set pin TX 0 [6]      # parity bit 0 (even number of ones)
+        jmp stop
+bitO:   out TX [4]
+        in TX
+        jmp lb eE             # bit=1: parity flips back to even
+oE:     jmp x-- bitO
+parO:   set pin TX 1 [6]      # parity bit 1
+        jmp stop
+stop:   set pin TX 1 [6]
+        jmp top
