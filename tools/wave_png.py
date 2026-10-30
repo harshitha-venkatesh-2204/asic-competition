@@ -59,7 +59,7 @@ for k, (lab, tr) in enumerate(traces):
     ax.plot([(x - t0) * 1e6 for x in xs], [y0 + y for y in ys], drawstyle='default', lw=1.3)
     ax.text(-0.01 * dur * 1e6, y0 + 0.4, lab, ha='right', va='center', fontsize=9)
 ax.set_yticks([]); ax.set_xlabel('time (µs, window start = %.1f µs sim time)' % (t0 * 1e6))
-ax.set_title(title); ax.set_xlim(0, dur * 1e6)
+ax.set_title(title); ax.set_xlim(0, dur * 1e6); ax.set_ylim(-0.4, 1.5 * len(traces) - 0.2)
 for s in ('left', 'right', 'top'): ax.spines[s].set_visible(False)
 fig.tight_layout(); fig.savefig(png, dpi=110)
 print(png, 'window', round(t0 * 1e6, 2), 'us')
