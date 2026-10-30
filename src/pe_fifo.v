@@ -53,9 +53,11 @@ module pe_fifo #(parameter AW = 2) (
     if ($past(full) && $past(we) && !$past(re)) assert ($stable(wp));   // overflow is dropped
     if ($past(empty) && $past(re)) assert ($stable(rp));                // underflow is ignored
   end
+`ifndef FW_HEX   // stand-alone FIFO proof only (a write-only firmware never fills its RX FIFO)
   always @(posedge clk) begin
     cover (full);
     cover (f_trk && re && !empty && rp == f_ptr);
   end
+`endif
 `endif
 endmodule

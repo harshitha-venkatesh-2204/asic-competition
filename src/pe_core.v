@@ -191,8 +191,10 @@ module pe_core #(parameter AW = 6) (
     assert ({1'b0, pcnt} == f_since);          // helper invariant for k-induction
   end
   always @(posedge clk) begin
-    cover (halted);
+`ifndef FW_HEX   // stand-alone core proof only: fixed firmware never halts (proven) and may never WAIT;
+    cover (halted);                                       // the firmware harnesses carry their own covers
     cover (f_live && $past(op) == 3'd1 && $past(tick) && $stable(pc));
+`endif
   end
 `endif
 endmodule
