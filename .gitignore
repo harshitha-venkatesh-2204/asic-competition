@@ -20,3 +20,6 @@ formal/usbc_*/
 formal/usbp_*/
 formal/usbc.sby
 formal/usbp.sby
+formal/usb/
+formal/usbc/
+formal/usbp/
