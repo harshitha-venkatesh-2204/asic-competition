@@ -307,3 +307,7 @@ async def test_usb_bus_robustness(dut):
     await u.bus_reset()
     assert (await h.xfer([0x06, 0]))[1] == 0
     assert await u.control_read(0, get_desc(1, 18)) == DEV_DESC
+    # babble: a 20-byte DATA0 with no token before it (byte counter saturates) is ignored
+    await u.send(U.data('DATA0', list(range(20))))
+    assert await u.recv() is None
+    assert await u.control_read(0, get_desc(1, 18)) == DEV_DESC

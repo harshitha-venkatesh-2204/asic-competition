@@ -1006,3 +1006,6 @@ async def test_watchdog_recovers_stuck_bus(dut):
     assert not (await h.status()) & 1, 'fired early'
     await ClockCycles(dut.clk, 8000)
     assert (await h.status()) & 1, 'did not fire at the 0xFF limit'
+    await h.xfer([0x09, 0, 0x5A])                # disable; a trailing byte is ignored
+    await h.xfer([0x02, 0x04])                   # clear flags
+    assert not (await h.status()) & 1

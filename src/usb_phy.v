@@ -17,8 +17,9 @@
 module usb_rx (
     input  wire       clk, input wire rst_n,
     input  wire       en,                 // 0 = held idle (e.g. while we transmit)
-    input  wire [4:0] half,               // P/2 - 1  (P = clocks per bit; requires P >= 4, see formal/usb.sv)
+    /* verilator coverage_off */ // last = 3 or 31: bits 1:0 are always 1 (toggles covered on usb_dev.last)
     input  wire [4:0] last,               // P - 1
+    /* verilator coverage_on */
     input  wire       dj, input wire dk,   // decoded line: J, K (neither = SE0)
     output reg        byte_v, output reg [7:0] byte_d,
     output reg        pkt_start,
@@ -43,7 +44,7 @@ module usb_rx (
   reg  [4:0] c5; reg [15:0] c16;
   assign crc5_ok  = (c5  == 5'b01100);
   assign crc16_ok = (c16 == 16'h800D);
-  wire strobe = (cnt == half);
+  wire strobe = (cnt == {1'b0, last[4:1]});   // mid-bit: P/2 - 1 (P = clocks per bit; requires P >= 4, see formal/usb.sv)
   wire nk = dk;
   wire bit_ = (nk == lastk);  // NRZI: no transition = 1
   wire fb5 = bit_ ^ c5[4], fb16 = bit_ ^ c16[15];
@@ -96,7 +97,9 @@ endmodule
 
 module usb_tx (
     input  wire       clk, input wire rst_n,
+    /* verilator coverage_off */ // last = 3 or 31: bits 1:0 are always 1 (toggles covered on usb_dev.last)
     input  wire [4:0] last,               // P - 1
+    /* verilator coverage_on */
     input  wire       start, input wire [3:0] pid, input wire [3:0] len, input wire crc_en,
     output wire [2:0] idx, input wire [7:0] data,   // data byte idx (0..len-1 <= 7), combinational
     output reg        busy,
@@ -141,8 +144,7 @@ module usb_tx (
               3'd0: ph <= 1;
               3'd1: ph <= (lenr != 0) ? 3'd2 : (crcr ? 3'd3 : 3'd4);
               3'd2: if ({1'b0, bi} == lenr - 4'd1) begin ph <= crcr ? 3'd3 : 3'd4; bi <= 0; end else bi <= bi + 3'd1;
-              3'd3: if (bi[0]) ph <= 4; else bi <= 1;
-              default: ;
+              default: if (bi[0]) ph <= 4; else bi <= 1;   // ph == 3 (ph 4 never gets here)
             endcase
           end
         end

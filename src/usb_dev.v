@@ -20,8 +20,9 @@ module usb_dev (
     output wire pu_o,          // drives the external 1.5k pull-up (D+ for FS, D- for LS)
     output reg  [6:0] addr, output reg configured, output reg [7:0] last_req, output reg [7:0] pkts
 );
+  /* verilator coverage_off */ // P - 1 = 3 or 31: bits 1:0 constant 1 by construction
   wire [4:0] last = ls ? 5'd31 : 5'd3;
-  wire [4:0] half = ls ? 5'd15 : 5'd1;
+  /* verilator coverage_on */
   wire dj = ls ? (!dp_i && dm_i) : (dp_i && !dm_i);
   wire dk = ls ? (dp_i && !dm_i) : (!dp_i && dm_i);
   wire se0 = !dp_i && !dm_i;
@@ -29,7 +30,7 @@ module usb_dev (
   // ---------------- bit layer
   wire byte_v, pkt_start, pkt_end, pkt_ok, crc5_ok, crc16_ok; wire [7:0] byte_d;
   wire tx_busy;
-  usb_rx rx (.clk(clk), .rst_n(rst_n), .en(en && !tx_busy), .half(half), .last(last), .dj(dj), .dk(dk),
+  usb_rx rx (.clk(clk), .rst_n(rst_n), .en(en && !tx_busy), .last(last), .dj(dj), .dk(dk),
              .byte_v(byte_v), .byte_d(byte_d), .pkt_start(pkt_start), .pkt_end(pkt_end), .pkt_ok(pkt_ok),
              .crc5_ok(crc5_ok), .crc16_ok(crc16_ok));
   reg tx_start; reg [3:0] tx_pid, tx_len; reg tx_crc; wire [2:0] tx_idx; wire [7:0] tx_data;
@@ -43,7 +44,7 @@ module usb_dev (
   assign pu_o = en;
 
   // ---------------- descriptor ROM: device (0..17) + configuration+interface (18..35)
-  reg [5:0] ptr; reg [5:0] rem;
+  reg [5:0] ptr; reg [4:0] rem;   // rem <= 18 (formal D3)
   wire [5:0] ra = ptr + {3'b0, tx_idx};
   reg [7:0] rom;
   always @(*) case (ra)
@@ -74,14 +75,16 @@ module usb_dev (
   wire is_data = pid[3:0] == 4'h3 || pid[3:0] == 4'hB;
 
   // ---------------- control endpoint
-  localparam M_IDLE = 3'd0, M_IN = 3'd1, M_STAT_IN = 3'd2, M_STALL = 3'd3;
+  localparam M_IDLE = 2'd0, M_IN = 2'd1, M_STAT_IN = 2'd2, M_STALL = 2'd3;
   localparam T_NONE = 2'd0, T_SETUP = 2'd1, T_OUT = 2'd2;
-  reg [2:0] mode; reg [1:0] tok; reg tog; reg await_ack; reg [3:0] sent; reg [6:0] new_addr; reg set_addr;
+  reg [1:0] mode; reg [1:0] tok; reg tog; reg await_ack; reg [3:0] sent; reg [6:0] new_addr; reg set_addr;
   reg resp; reg [3:0] rpid, rlen; reg rcrc; reg [6:0] ta; reg [7:0] se0c;
   // bytes the host may get: min(wLength, size of the reply)
-  reg [5:0] size;
-  wire [5:0] want = (b8 != 0 || b7 > {2'b0, size}) ? size : b7[5:0];
-  always @(*) case (b2) 8'h00: size = 6'd2; 8'h08: size = 6'd1; default: size = 6'd18; endcase
+  /* verilator coverage_off */ // bits 2,3 of size are 0 in every reply size (2, 1, 18)
+  reg [4:0] size;
+  /* verilator coverage_on */
+  wire [4:0] want = (b8 != 0 || b7 > {3'b0, size}) ? size : b7[4:0];
+  always @(*) case (b2) 8'h00: size = 5'd2; 8'h08: size = 5'd1; default: size = 5'd18; endcase
   wire [3:0] chunk = (rem > 6'd8) ? 4'd8 : rem[3:0];
 
   always @(posedge clk or negedge rst_n)
@@ -140,10 +143,10 @@ module usb_dev (
             end else if (tok == T_OUT) begin
               if (mode == M_IN) mode <= M_IDLE;                       // status stage of a read
               else if (mode == M_STALL) rpid <= 4'hE;
-            end else if (tok == T_SETUP) rpid <= 4'hE;                 // malformed SETUP
+            end else rpid <= 4'hE;                                     // malformed SETUP (tok is T_SETUP here: D11)
           end else if (pid[3:0] == 4'h2 && n == 4'd1 && await_ack) begin      // host ACK
             await_ack <= 0;
-            if (mode == M_IN) begin ptr <= ptr + {2'b0, sent}; rem <= rem - {2'b0, sent}; tog <= !tog; end
+            if (mode == M_IN) begin ptr <= ptr + {2'b0, sent}; rem <= rem - {1'b0, sent}; tog <= !tog; end
             else begin mode <= M_IDLE;   // M_STAT_IN (await_ack implies M_IN or M_STAT_IN: proven, formal/usb_dev.sv D4)
               if (set_addr) addr <= new_addr; set_addr <= 0; end
           end
@@ -163,13 +166,14 @@ module usb_dev (
   always @(*) if (f_past) begin
     assert (mode <= M_STALL);                                    // D1 control FSM in a legal state
     assert (!await_ack || mode == M_IN || mode == M_STAT_IN);    // D2 (makes the line-135 else unreachable)
-    assert (rem <= 6'd18 && {1'b0, ptr} + {1'b0, rem} <= 7'd39); // D3 descriptor reads stay inside the ROM
-    assert (!(await_ack && mode == M_IN) || {2'd0, sent} <= rem); // D3b chunk never past remaining
+    assert (rem <= 5'd18 && {1'b0, ptr} + {2'b0, rem} <= 7'd39); // D3 descriptor reads stay inside the ROM
+    assert (!(await_ack && mode == M_IN) || {1'd0, sent} <= rem); // D3b chunk never past remaining
     assert (sent <= 4'd8 && rlen <= 4'd8 && tx_len <= 4'd8);     // D4 packet length <= wMaxPacketSize
     assert (!resp || rpid == 4'h2 || rpid == 4'h3 || rpid == 4'hA || rpid == 4'hB || rpid == 4'hE); // D5
     assert (!d_oe || tx_busy);                                   // D6 never drive the bus when not sending
     assert (!(tx_start && tx_busy));                             // D7 no start while transmitting
     assert (!(resp && tx_busy));                                 // D8 one reply at a time
+    assert (tok != 2'd3);                                        // D11 token state legal
   end
   always @(posedge clk) if (f_past && $past(f_past) && $past(rst_n)) begin
     // D9 the address only changes by bus reset/disable (to 0) or in the status stage of SET_ADDRESS

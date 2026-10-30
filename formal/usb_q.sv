@@ -13,7 +13,7 @@ module usb_q (input wire clk);
   wire dj = !oe || (!k && !se0), dk = oe && k && !se0;
   wire bv, ps, pe, pok, c5ok, c16ok; wire [7:0] bd;
   wire [1:0] st, pline; wire [2:0] zeros; wire lastk; wire [4:0] rcnt;
-  usb_rx rx (.clk(clk), .rst_n(1'b1), .en(1'b1), .half(5'd1), .last(5'd3), .dj(dj), .dk(dk),
+  usb_rx rx (.clk(clk), .rst_n(1'b1), .en(1'b1), .last(5'd3), .dj(dj), .dk(dk),
              .byte_v(bv), .byte_d(bd), .pkt_start(ps), .pkt_end(pe), .pkt_ok(pok), .crc5_ok(c5ok), .crc16_ok(c16ok),
              .f_st(st), .f_zeros(zeros), .f_lastk(lastk), .f_cnt(rcnt), .f_pline(pline));
   wire idle = !busy && !oe && !k && !se0 && st == 0 && zeros == 0 && !lastk && pline == 2'b01 && rcnt <= 5'd3
