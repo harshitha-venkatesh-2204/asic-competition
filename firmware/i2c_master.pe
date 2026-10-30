@@ -1,3 +1,5 @@
+# Hardened after formal proof fw_i2c found SDA could move with SCL released when the
+# host issued WRITE/READ/STOP from idle (spurious START on the bus).
 # General I2C master: a byte-code interpreter. The host pushes commands into the TX FIFO:
 #   0x00 START (also a repeated START)   0x01 STOP
 #   0x02 WRITE <byte>  -> pushes status 0x00 ACK / 0x80 NACK
@@ -19,13 +21,15 @@ start:  set oe SDA 0 [1]      # release SDA (needed for a repeated START)
         set oe SCL 1
         jmp top
 n1:     jmp x-- n2
-stop:   set oe SDA 1 [1]
+stop:   set oe SCL 1          # hold SCL first: a STOP from idle must not look like a START
+        set oe SDA 1 [1]
         set oe SCL 0
         wait 1 SCL [1]
         set oe SDA 0 [1]      # SDA rises while SCL is high
         jmp top
 n2:     jmp x-- n3
 write:  pull
+        set oe SCL 1          # hold SCL before touching SDA (WRITE without START is safe)
         set x 7
 wbit:   out SDA msb od
         set oe SCL 0
@@ -44,7 +48,8 @@ n3:     jmp x-- n4
         set y 1               # READ with ACK
         jmp read
 n4:     set y 0               # READ with NACK
-read:   set oe SDA 0
+read:   set oe SCL 1          # same hardening for READ
+        set oe SDA 0
         set x 7
 rbit:   set oe SCL 0
         wait 1 SCL [1]

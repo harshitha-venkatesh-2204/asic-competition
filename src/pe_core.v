@@ -29,9 +29,15 @@ module pe_core #(parameter AW = 6) (
   output reg  [7:0]  pins_out, output reg [7:0] pins_oe,
   output reg         flag, output reg halted,
   output reg  [AW-1:0] pc
+`ifdef FORMAL
+  // formal-only observation ports (not present in the synthesized design)
+  , output wire [3:0] f_dly, output wire [7:0] f_x, output wire [7:0] f_y, output wire f_lb
+`endif
 );
   reg [15:0] imem [0:(1<<AW)-1];
+`ifndef FW_HEX
   always @(posedge clk) if (imem_we) imem[imem_waddr] <= imem_wdata;
+`endif
   assign imem_rdata = imem[imem_raddr];   // host read-back (load verification)
 
   reg [15:0] pcnt;
@@ -128,6 +134,7 @@ module pe_core #(parameter AW = 6) (
     end
 
 `ifdef FORMAL
+  assign f_dly = dly; assign f_x = x; assign f_y = y; assign f_lb = lb;
   // ---- formal properties (SymbiYosys, see formal/core.sby and formal/fw_*.sby)
   reg f_past_valid = 1'b0;
   always @(posedge clk) f_past_valid <= 1'b1;

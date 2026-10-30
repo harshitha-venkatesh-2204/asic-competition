@@ -9,3 +9,6 @@ build_sim/
 formal/*_prove/
 formal/*_cover/
 formal/*_bmc/
+formal/fw_*_prove/
+formal/fw_*_cover/
+formal/fw_spi_m?/
