@@ -296,8 +296,13 @@ async def test_usb_bus_robustness(dut):
         u.lvl = '0'; await ClockCycles(dut.clk, 2 * u.P); u.lvl = 'J'
         await ClockCycles(dut.clk, 10 * u.P)
     assert (await h.xfer([0x06, 0]))[1] == 0x15, 'keep-alive must not reset the address'
+    # PID 0x0F (MDATA, unknown to a FS device): counted as a good packet, otherwise ignored.
+    # (Added while hunting mutant M09; M09 is equivalent at the device boundary, see docs/usb_mutants.md.)
+    await u.send([0x0F])
+    assert await u.recv() is None
+    await ClockCycles(dut.clk, 10 * u.P)
     p1 = (await h.xfer([0x08, 0]))[1]
-    assert p1 - p0 == 4, ('zero-byte packet must not count; ACK + 3 SOF do', p0, p1)
+    assert p1 - p0 == 5, ('zero-byte packet must not count; ACK + 3 SOF + MDATA do', p0, p1)
     await u.send(U.token('IN', 0x15))
     assert await u.recv() == [U.pid_byte('NAK')]
     # switch to full speed: polarity and bit time change, pull-up moves to D+
