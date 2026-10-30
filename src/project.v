@@ -13,10 +13,13 @@
 //   0x02    c         control: bit0 run, bit1 soft reset, bit2 clear flag
 //   0x03    d0 d1 ..  push bytes into TX FIFO (dropped if full)
 //   0x04    (read)    pop one RX FIFO byte (0 if empty)
-//   0x05    (read)    status {flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,0}
+//   0x05    (read)    status {flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,wdt}
 //   0x06    (read)    USB {configured, address[6:0]}
 //   0x07    (read)    USB last bRequest
 //   0x08    (read)    USB good-packet counter
+//   0x09    w         watchdog: if the core is stalled on one WAIT instruction (a pin never reaches
+//                     its level, e.g. a stuck I2C bus) for (w+1)*256 clocks it is soft-reset (restarts at pc 0, pins released) and status
+//                     bit0 (WDT) is set until cleared with control bit2. w=0 disables (default).
 // The eight uio pins are the protocol pins driven/sampled by firmware.
 // USB mode (ui_in[3]=1): uio[0]=D+, uio[1]=D-, uio[2]=1.5k pull-up drive are taken over by the
 // hardware USB 1.1 device (usb_dev.v); ui_in[4]=1 selects low speed. Full speed needs clk=48 MHz.
@@ -45,7 +48,8 @@ module tt_um_hvenkatesh_protoemu (
   reg soft_rst; reg imem_we; reg [5:0] imem_wa; reg [5:0] imem_ra; reg [7:0] lo_hold; reg [15:0] imem_wd;
   reg tx_we; reg [7:0] tx_wd; reg rx_re;
   wire [7:0] rx_rd; wire tx_full, tx_empty, rx_empty, rx_full, flag, halted; wire [5:0] pc; wire [15:0] imem_rd;
-  wire [7:0] status = {flag, halted, run, tx_full, tx_empty, rx_full, rx_empty, 1'b0};
+  reg [7:0] wdt_lim; reg wdt_r; wire wdt_fire;
+  wire [7:0] status = {flag, halted, run, tx_full, tx_empty, rx_full, rx_empty, wdt_r};
   wire [7:0] byte_in = {sh_in[6:0], s_mosi[1]};
   reg miso; reg rb_pend;
 
@@ -53,7 +57,7 @@ module tt_um_hvenkatesh_protoemu (
     if (!rst_n) begin
       bitc <= 0; sh_in <= 0; sh_out <= 0; cmd <= 0; bytec <= 0; hi <= 0; clkdiv <= 0;
       run <= 0; flag_clr <= 0; soft_rst <= 0; imem_we <= 0; imem_wa <= 0; imem_wd <= 0; imem_ra <= 0; lo_hold <= 0;
-      tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0; rb_pend <= 0;
+      tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0; rb_pend <= 0; wdt_lim <= 0;
     end else begin
       rb_pend <= 0;
       if (rb_pend) begin sh_out <= imem_rd[15:8]; lo_hold <= imem_rd[7:0]; end
@@ -82,6 +86,7 @@ module tt_um_hvenkatesh_protoemu (
               8'h01: if (bytec == 1) hi <= byte_in; else if (bytec == 2) clkdiv <= {hi, byte_in};
               8'h02: if (bytec == 1) begin run <= byte_in[0]; soft_rst <= byte_in[1]; flag_clr <= byte_in[2]; end
               8'h03: begin tx_we <= 1; tx_wd <= byte_in; end
+              8'h09: if (bytec == 1) wdt_lim <= byte_in;
               default: ;
             endcase
           end
@@ -89,19 +94,32 @@ module tt_um_hvenkatesh_protoemu (
       end
     end
 
-  wire [7:0] pout, poe; wire core_flag;
+  wire [7:0] pout, poe; wire core_flag; wire wstall;
   pe_core #(.AW(6)) core (
-    .clk(clk), .rst_n(rst_n), .run(run), .soft_rst(soft_rst), .clkdiv(clkdiv),
+    .clk(clk), .rst_n(rst_n), .run(run), .soft_rst(soft_rst || wdt_fire), .clkdiv(clkdiv),
     .imem_we(imem_we), .imem_waddr(imem_wa), .imem_wdata(imem_wd),
     .imem_raddr(imem_ra), .imem_rdata(imem_rd),
     .tx_we(tx_we), .tx_wdata(tx_wd), .tx_full(tx_full), .tx_empty(tx_empty),
     .rx_re(rx_re), .rx_rdata(rx_rd), .rx_empty(rx_empty), .rx_full(rx_full),
-    .pins_in(p1), .pins_out(pout), .pins_oe(poe), .flag(core_flag), .halted(halted), .pc(pc));
+    .pins_in(p1), .pins_out(pout), .pins_oe(poe), .flag(core_flag), .halted(halted), .pc(pc),
+    .wait_stall(wstall));
   // sticky flag visible to host, clearable
   reg flag_r;
   always @(posedge clk or negedge rst_n)
     if (!rst_n) flag_r <= 0; else if (flag_clr || soft_rst) flag_r <= 0; else if (core_flag) flag_r <= 1;
   assign flag = flag_r;
+
+  // --- watchdog: stalled on the same WAIT for (wdt_lim+1)*256 clocks -> core soft reset + sticky WDT bit
+  reg [15:0] wdt_cnt; reg [5:0] wdt_pc;
+  assign wdt_fire = wdt_cnt[15:8] == wdt_lim && wdt_lim != 0 && wdt_cnt[7:0] == 8'hff;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin wdt_cnt <= 0; wdt_pc <= 0; wdt_r <= 0; end
+    else begin
+      wdt_pc <= pc;
+      if (!wstall || wdt_lim == 0 || pc != wdt_pc || soft_rst || wdt_fire) wdt_cnt <= 0;
+      else wdt_cnt <= wdt_cnt + 16'd1;
+      if (flag_clr || soft_rst) wdt_r <= 0; else if (wdt_fire) wdt_r <= 1;
+    end
 
   // --- hardware USB 1.1 device (control endpoint 0)
   wire usb_en = s_usb[1];
@@ -112,5 +130,7 @@ module tt_um_hvenkatesh_protoemu (
   assign uio_out = usb_en ? {pout[7:3], upu, udm, udp} : pout;
   assign uio_oe  = usb_en ? {poe[7:3], 1'b1, uoe, uoe} : poe;
   assign uo_out  = {pc[2:0], halted, flag, tx_full, !rx_empty, miso};
+  /* verilator coverage_off */
   wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:5], pc[5:3], rx_full, 1'b0};
+  /* verilator coverage_on */
 endmodule

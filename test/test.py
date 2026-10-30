@@ -861,3 +861,148 @@ async def test_corners_full_width(dut):
     await h.xfer([0x80, 0x12, 0x34, 0x99])            # oversize imem write
     dut.ena.value = 0
     await ClockCycles(dut.clk, 4)
+
+
+# ================================================================ v3 robustness tests
+async def wait_rx(h):
+    while (await h.status()) & ST_RX_EMPTY:
+        pass
+    return await h.pop()
+
+
+async def wait_line(dut, line, val, limit=100000):
+    for _ in range(limit):
+        await RisingEdge(dut.clk)
+        await ReadOnly()
+        if ((bus(dut) >> line) & 1) == val:
+            return True
+    return False
+
+
+class RivalMaster:
+    """Second I2C master on the same wires. It follows the chip's clock bit by bit (wired-AND on
+    SDA); once the chip loses arbitration and lets go of SCL, it clocks the rest of its own byte,
+    the (NACK) bit and a STOP by itself."""
+
+    def __init__(self, dut, byte, half=12):
+        self.dut, self.byte, self.half = dut, byte, half
+        self.lost_at = None
+
+    async def _clk_bit(self, bit):
+        d = self.dut
+        set_ext(d, SDA, bit)
+        await ClockCycles(d.clk, self.half)
+        set_ext(d, SCL, 1)
+        await ClockCycles(d.clk, self.half)
+        set_ext(d, SCL, 0)
+
+    async def run(self):
+        d = self.dut
+        while True:                                         # START by the chip
+            await RisingEdge(d.clk); await ReadOnly()
+            v = bus(d)
+            if (v >> SCL) & 1 and not (v >> SDA) & 1:
+                break
+        await Timer(1, 'ns')
+        set_ext(d, SDA, 0)                                  # both masters issue START together
+        i = 7
+        while i >= 0:
+            if not await wait_line(d, SCL, 0, 400):         # chip released SCL: it lost
+                break
+            await Timer(1, 'ns')
+            set_ext(d, SDA, (self.byte >> i) & 1)
+            await wait_line(d, SCL, 1)
+            i -= 1
+        self.lost_at = i                                    # bits left when the chip gave up
+        await Timer(1, 'ns')
+        set_ext(d, SCL, 0)
+        for j in range(i, -1, -1):
+            await self._clk_bit((self.byte >> j) & 1)
+        await self._clk_bit(1)                              # ACK slot (nobody answers 0x48)
+        set_ext(d, SDA, 0); await ClockCycles(d.clk, self.half)
+        set_ext(d, SCL, 1); await ClockCycles(d.clk, self.half)
+        set_ext(d, SDA, 1)                                  # STOP
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_i2c_multimaster_arbitration(dut):
+    """Two masters start together. Chip sends 0xA0 (addr 0x50), rival sends 0x90 (addr 0x48): the
+    first difference is bit 5 (chip 1, rival 0) so the chip must lose there, release the bus at once,
+    report 0x01 and drop the rest of its message. Its next message must then go through normally."""
+    h = await setup(dut, 'i2c_master_arb.pe', 1)
+    rv = RivalMaster(dut, 0x90)
+    r = cocotb.start_soon(rv.run())
+    await h.push([1, 0xA0, 0x12])
+    assert await wait_rx(h) == 0x01, 'arbitration loss not reported'
+    await r
+    assert rv.lost_at == 4, ('chip must stop right after bit 5, the first differing bit', rv.lost_at)
+    assert (int(dut.uio_oe.value) >> 6) == 0, 'loser must release SCL and SDA'
+    await ClockCycles(dut.clk, 100)
+    assert (await h.status()) & ST_RX_EMPTY, 'dropped bytes must not produce status'
+    sl = I2CSlave(dut, 0x50)
+    cocotb.start_soon(sl.run())
+    assert await i2c_write(h, [0xA0, 0x34, 0x56]) == [0, 0, 0]
+    await ClockCycles(dut.clk, 50)
+    assert sl.frames[-1] == [0xA0, 0x34, 0x56], sl.frames
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_i2c_clock_synchronisation(dut):
+    """A slower master/slave holds SCL low for a random extra 0..40 clocks on every low phase
+    (wired-AND clock synchronisation). Every bit must still arrive and be ACKed."""
+    rnd = random.Random(3)
+    h = await setup(dut, 'i2c_master_arb.pe', 1)
+    sl = I2CSlave(dut, 0x50)
+    cocotb.start_soon(sl.run())
+
+    async def slow_clock():
+        while True:
+            await wait_line(dut, SCL, 0)
+            await Timer(1, 'ns')
+            set_ext(dut, SCL, 0)
+            await ClockCycles(dut.clk, rnd.randrange(0, 41))
+            set_ext(dut, SCL, 1)
+            await wait_line(dut, SCL, 1)
+    cocotb.start_soon(slow_clock())
+    sent = []
+    for _ in range(4):                    # 4-byte messages (TX FIFO depth)
+        data = [0xA0] + [rnd.randrange(256) for _ in range(3)]
+        assert await i2c_write(h, data) == [0] * 4
+        sent.append(data)
+    await ClockCycles(dut.clk, 100)
+    assert sl.frames == sent, sl.frames
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_watchdog_recovers_stuck_bus(dut):
+    """A broken slave holds SCL low forever. Without the watchdog the engine waits forever; with
+    command 0x09 w=1 it is soft-reset after (w+1)*256 clocks, releases the bus, sets status bit0,
+    restarts and works again once the bus is free. 0x09 0 disables it; clearing works."""
+    h = await setup(dut, 'i2c_master_write.pe', 1)
+    await h.push([0, 0xA0])
+    await ClockCycles(dut.clk, 60)
+    set_ext(dut, SCL, 0)                         # stuck bus
+    await ClockCycles(dut.clk, 3000)
+    st = await h.status()
+    assert not st & 1, 'watchdog must be off by default'
+    await h.xfer([0x09, 1])
+    await ClockCycles(dut.clk, 700)
+    st = await h.status()
+    assert st & 1, ('watchdog bit not set', hex(st))
+    assert (int(dut.uio_oe.value) >> 6) == 0, 'bus must be released after watchdog reset'
+    await h.ctrl(run=1, clr=1)
+    assert not (await h.status()) & 1, 'WDT bit clears with control bit2'
+    set_ext(dut, SCL, 1)                         # bus repaired
+    sl = I2CSlave(dut, 0x50)
+    cocotb.start_soon(sl.run())
+    assert await i2c_write(h, [0xA0, 0x77]) == [0, 0]
+    await h.xfer([0x09, 0])
+    await h.xfer([0x09, 0xFF])                   # largest limit
+    await ClockCycles(dut.clk, 70000)            # idle core waits on PULL (host): never a watchdog case
+    assert not (await h.status()) & 1, 'watchdog must ignore an engine idling on PULL'
+    await h.push([0, 0xA0]); await ClockCycles(dut.clk, 60)
+    set_ext(dut, SCL, 0)                         # stuck again: (255+1)*256 = 65536 clocks
+    await ClockCycles(dut.clk, 60000)
+    assert not (await h.status()) & 1, 'fired early'
+    await ClockCycles(dut.clk, 8000)
+    assert (await h.status()) & 1, 'did not fire at the 0xFF limit'

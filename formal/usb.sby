@@ -1,24 +1,37 @@
+# USB bit-layer loopback proof (see usb.sv header). bmcN: BMC to the completeness depth D+1 with
+# abc bmc3; q: closure lemma (k-induction). Together: unbounded for len <= LMAX.
 [tasks]
 bmc1    bmc l1
+bmc2    bmc l2
+bmc8    bmc l8
 cover1  cover l1
-pdr1    prove l1
+q       qq
 
 [options]
 bmc: mode bmc
-bmc: depth 240
+l1: depth 242
+l2: depth 302
+l8: depth 562
 cover: mode cover
-cover: depth 240
-prove: mode prove
+qq: mode prove
+qq: depth 4
 
 [engines]
-bmc: smtbmc yices
+bmc: abc bmc3
 cover: smtbmc yices
-prove: abc pdr
+qq: smtbmc yices
 
 [script]
-l1: read -formal -DLMAX=1 usb_phy.v usb.sv
-prep -top usb_fv
+l1: read -formal -DLMAX=1 -DD=240 usb_phy.v usb.sv
+l2: read -formal -DLMAX=2 -DD=300 usb_phy.v usb.sv
+l8: read -formal -DLMAX=8 -DD=560 usb_phy.v usb.sv
+l1: prep -top usb_fv
+l2: prep -top usb_fv
+l8: prep -top usb_fv
+qq: read -formal usb_phy.v usb_q.sv
+qq: prep -top usb_q
 
 [files]
 ../src/usb_phy.v
 usb.sv
+usb_q.sv

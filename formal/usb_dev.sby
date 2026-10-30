@@ -1,0 +1,21 @@
+# usb_dev safety properties D1-D10 (in src/usb_dev.v), unbounded; any D+/D- waveform, en toggling.
+[tasks]
+prove
+bmc
+
+[options]
+prove: mode prove
+bmc: mode bmc
+bmc: depth 40
+
+[engines]
+prove: abc pdr
+bmc: abc bmc3
+
+[script]
+read -formal usb_phy.v usb_dev.v
+prep -top usb_dev
+
+[files]
+../src/usb_phy.v
+../src/usb_dev.v

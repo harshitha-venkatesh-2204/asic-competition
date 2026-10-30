@@ -32,7 +32,7 @@ module usb_dev (
   usb_rx rx (.clk(clk), .rst_n(rst_n), .en(en && !tx_busy), .half(half), .last(last), .dj(dj), .dk(dk),
              .byte_v(byte_v), .byte_d(byte_d), .pkt_start(pkt_start), .pkt_end(pkt_end), .pkt_ok(pkt_ok),
              .crc5_ok(crc5_ok), .crc16_ok(crc16_ok));
-  reg tx_start; reg [3:0] tx_pid, tx_len; reg tx_crc; wire [3:0] tx_idx; wire [7:0] tx_data;
+  reg tx_start; reg [3:0] tx_pid, tx_len; reg tx_crc; wire [2:0] tx_idx; wire [7:0] tx_data;
   wire tx_oe, tx_k, tx_se0;
   usb_tx tx (.clk(clk), .rst_n(rst_n), .last(last), .start(tx_start), .pid(tx_pid), .len(tx_len),
              .crc_en(tx_crc), .idx(tx_idx), .data(tx_data), .busy(tx_busy), .oe(tx_oe), .drv_k(tx_k), .drv_se0(tx_se0));
@@ -44,7 +44,7 @@ module usb_dev (
 
   // ---------------- descriptor ROM: device (0..17) + configuration+interface (18..35)
   reg [5:0] ptr; reg [5:0] rem;
-  wire [5:0] ra = ptr + {2'b0, tx_idx};
+  wire [5:0] ra = ptr + {3'b0, tx_idx};
   reg [7:0] rom;
   always @(*) case (ra)
     6'd0: rom = 8'h12; 6'd1: rom = 8'h01; 6'd2: rom = 8'h10; 6'd3: rom = 8'h01;
@@ -53,6 +53,8 @@ module usb_dev (
     6'd18: rom = 8'h09; 6'd19: rom = 8'h02; 6'd20: rom = 8'h12; 6'd22: rom = 8'h01; 6'd23: rom = 8'h01;
     6'd25: rom = 8'h80; 6'd26: rom = 8'h32;
     6'd27: rom = 8'h09; 6'd28: rom = 8'h04; 6'd32: rom = 8'hFF;
+    // 36,37: GET_STATUS reply (0,0: bus powered, no remote wakeup); 38: GET_CONFIGURATION reply
+    6'd38: rom = {7'd0, configured};
     default: rom = 8'h00;
   endcase
   assign tx_data = rom;
@@ -67,7 +69,7 @@ module usb_dev (
       case (n) 4'd0: pid <= byte_d; 4'd1: b1 <= byte_d; 4'd2: b2 <= byte_d; 4'd3: b3 <= byte_d;
                4'd4: b4 <= byte_d; 4'd7: b7 <= byte_d; 4'd8: b8 <= byte_d; default: ; endcase
     end
-  wire pid_ok = pid[3:0] == ~pid[7:4];
+  wire pid_ok = pid[3:0] == ~pid[7:4] && n != 0;     // review R1: a SYNC+EOP with no PID must not reuse the old PID
   wire tok_match = n == 4'd3 && crc5_ok && b1[6:0] == addr && {b2[2:0], b1[7]} == 4'd0;
   wire is_data = pid[3:0] == 4'h3 || pid[3:0] == 4'hB;
 
@@ -76,7 +78,10 @@ module usb_dev (
   localparam T_NONE = 2'd0, T_SETUP = 2'd1, T_OUT = 2'd2;
   reg [2:0] mode; reg [1:0] tok; reg tog; reg await_ack; reg [3:0] sent; reg [6:0] new_addr; reg set_addr;
   reg resp; reg [3:0] rpid, rlen; reg rcrc; reg [6:0] ta; reg [7:0] se0c;
-  wire [5:0] want = (b8 != 0 || b7 > 8'd18) ? 6'd18 : b7[5:0];
+  // bytes the host may get: min(wLength, size of the reply)
+  reg [5:0] size;
+  wire [5:0] want = (b8 != 0 || b7 > {2'b0, size}) ? size : b7[5:0];
+  always @(*) case (b2) 8'h00: size = 6'd2; 8'h08: size = 6'd1; default: size = 6'd18; endcase
   wire [3:0] chunk = (rem > 6'd8) ? 4'd8 : rem[3:0];
 
   always @(posedge clk or negedge rst_n)
@@ -120,10 +125,17 @@ module usb_dev (
             tok <= T_NONE; resp <= 1; ta <= 0; rlen <= 0; rcrc <= 0; rpid <= 4'h2;      // ACK
             if (tok == T_SETUP && n == 4'd11 && pid[3:0] == 4'h3) begin
               last_req <= b2; tog <= 1; ptr <= 0; set_addr <= 0;
-              if (b2 == 8'h06 && (b4 == 8'h01 || b4 == 8'h02)) begin
+              // review R2: the request type (b1) is checked; review R3: GET_STATUS / GET_CONFIGURATION
+              // (USB 2.0 ch. 9, used by compliance tools); review R5: SET_CONFIGURATION > 1 and
+              // SET_ADDRESS > 127 are request errors (STALL)
+              if (b1 == 8'h80 && b2 == 8'h06 && (b4 == 8'h01 || b4 == 8'h02)) begin
                 mode <= M_IN; ptr <= (b4 == 8'h02) ? 6'd18 : 6'd0; rem <= want;
-              end else if (b2 == 8'h05) begin mode <= M_STAT_IN; new_addr <= b3[6:0]; set_addr <= 1; end
-              else if (b2 == 8'h09) begin mode <= M_STAT_IN; configured <= b3 != 0; end
+              end else if (b1 == 8'h80 && b2 == 8'h00) begin mode <= M_IN; ptr <= 6'd36; rem <= want; end
+              else if (b1 == 8'h80 && b2 == 8'h08) begin mode <= M_IN; ptr <= 6'd38; rem <= want; end
+              else if (b1 == 8'h00 && b2 == 8'h05 && !b3[7] && b4 == 0) begin
+                mode <= M_STAT_IN; new_addr <= b3[6:0]; set_addr <= 1; end
+              else if (b1 == 8'h00 && b2 == 8'h09 && b3[7:1] == 0 && b4 == 0) begin
+                mode <= M_STAT_IN; configured <= b3[0]; end
               else mode <= M_STALL;
             end else if (tok == T_OUT) begin
               if (mode == M_IN) mode <= M_IDLE;                       // status stage of a read
@@ -132,9 +144,42 @@ module usb_dev (
           end else if (pid[3:0] == 4'h2 && n == 4'd1 && await_ack) begin      // host ACK
             await_ack <= 0;
             if (mode == M_IN) begin ptr <= ptr + {2'b0, sent}; rem <= rem - {2'b0, sent}; tog <= !tog; end
-            else if (mode == M_STAT_IN) begin mode <= M_IDLE; if (set_addr) addr <= new_addr; set_addr <= 0; end
+            else begin mode <= M_IDLE;   // M_STAT_IN (await_ack implies M_IN or M_STAT_IN: proven, formal/usb_dev.sv D4)
+              if (set_addr) addr <= new_addr; set_addr <= 0; end
           end
         end
       end
     end
+
+`ifdef FORMAL
+  // ---- device-level safety properties, unbounded (formal/usb_dev.sby, abc pdr; free D+/D-, en, ls)
+  reg f_past = 1'b0;
+  always @(posedge clk) f_past <= 1'b1;
+  initial assume (!rst_n);
+  always @(*) if (!f_past) assume (!rst_n); else assume (rst_n);
+  (* anyconst *) reg f_ls;
+  always @(*) assume (ls == f_ls);                               // speed strap is static
+  wire f_ack_stat = pkt_end && pkt_ok && pid_ok && pid[3:0] == 4'h2 && n == 4'd1 && await_ack && mode == M_STAT_IN;
+  always @(*) if (f_past) begin
+    assert (mode <= M_STALL);                                    // D1 control FSM in a legal state
+    assert (!await_ack || mode == M_IN || mode == M_STAT_IN);    // D2 (makes the line-135 else unreachable)
+    assert (rem <= 6'd18 && {1'b0, ptr} + {1'b0, rem} <= 7'd39); // D3 descriptor reads stay inside the ROM
+    assert (!(await_ack && mode == M_IN) || {2'd0, sent} <= rem); // D3b chunk never past remaining
+    assert (sent <= 4'd8 && rlen <= 4'd8 && tx_len <= 4'd8);     // D4 packet length <= wMaxPacketSize
+    assert (!resp || rpid == 4'h2 || rpid == 4'h3 || rpid == 4'hA || rpid == 4'hB || rpid == 4'hE); // D5
+    assert (!d_oe || tx_busy);                                   // D6 never drive the bus when not sending
+    assert (!(tx_start && tx_busy));                             // D7 no start while transmitting
+    assert (!(resp && tx_busy));                                 // D8 one reply at a time
+  end
+  always @(posedge clk) if (f_past && $past(f_past) && $past(rst_n)) begin
+    // D9 the address only changes by bus reset/disable (to 0) or in the status stage of SET_ADDRESS
+    if (addr != $past(addr)) assert (addr == 0 || ($past(f_ack_stat) && $past(set_addr) && addr == $past(new_addr)));
+    // D10 configured only rises through SET_CONFIGURATION(1)
+    if (configured && !$past(configured)) assert ($past(pkt_end) && $past(last_req) != 8'h09 || last_req == 8'h09);
+  end
+  always @(posedge clk) begin
+    cover (configured && addr == 7'h2A);
+    cover (mode == M_IN && await_ack);
+  end
+`endif
 endmodule

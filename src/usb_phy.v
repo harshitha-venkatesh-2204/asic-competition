@@ -24,6 +24,10 @@ module usb_rx (
     output reg        pkt_start,
     output reg        pkt_end, output reg pkt_ok,   // pkt_ok: no stuff error, whole bytes
     output wire       crc5_ok, output wire crc16_ok
+`ifdef FORMAL
+  , output wire [1:0] f_st, output wire [2:0] f_zeros, output wire f_lastk, output wire [4:0] f_cnt,
+    output wire [1:0] f_pline
+`endif
 );
   wire se0 = !dj && !dk;
   wire [1:0] line = {dk, dj};
@@ -35,7 +39,7 @@ module usb_rx (
   reg  [2:0] ones;           // de-stuff
   reg  [2:0] bitc;
   reg        err;
-  reg  [3:0] nbits;          // bits after PID counter saturating (CRC gating)
+  reg        aft;            // PID byte complete: CRC covers everything after it (review R4: was a 4-bit counter)
   reg  [4:0] c5; reg [15:0] c16;
   assign crc5_ok  = (c5  == 5'b01100);
   assign crc16_ok = (c16 == 16'h800D);
@@ -43,11 +47,14 @@ module usb_rx (
   wire nk = dk;
   wire bit_ = (nk == lastk);  // NRZI: no transition = 1
   wire fb5 = bit_ ^ c5[4], fb16 = bit_ ^ c16[15];
+`ifdef FORMAL
+  assign f_st = st; assign f_zeros = zeros; assign f_lastk = lastk; assign f_cnt = cnt; assign f_pline = pline;
+`endif
 
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin
       pline <= 0; cnt <= 0; lastk <= 0; st <= 0; zeros <= 0; ones <= 0; bitc <= 0; err <= 0;
-      byte_v <= 0; byte_d <= 0; pkt_start <= 0; pkt_end <= 0; pkt_ok <= 0; nbits <= 0;
+      byte_v <= 0; byte_d <= 0; pkt_start <= 0; pkt_end <= 0; pkt_ok <= 0; aft <= 0;
       c5 <= 5'h1f; c16 <= 16'hffff;
     end else begin
       byte_v <= 0; pkt_start <= 0; pkt_end <= 0;
@@ -61,7 +68,7 @@ module usb_rx (
                   if (!bit_) zeros <= (zeros == 3'd7) ? zeros : zeros + 3'd1;
                   else begin
                     if (zeros >= 3'd3) begin   // tolerate up to 4 SYNC bits dropped by hubs
-                      st <= 1; pkt_start <= 1; ones <= 1; bitc <= 0; err <= 0; nbits <= 0;
+                      st <= 1; pkt_start <= 1; ones <= 1; bitc <= 0; err <= 0; aft <= 0;
                       c5 <= 5'h1f; c16 <= 16'hffff;
                     end
                     zeros <= 0;
@@ -75,8 +82,8 @@ module usb_rx (
                   ones <= bit_ ? ones + 3'd1 : 3'd0;
                   byte_d <= {bit_, byte_d[7:1]};
                   bitc <= bitc + 3'd1;
-                  if (bitc == 3'd7) begin byte_v <= 1; if (nbits != 4'd15) nbits <= nbits + 4'd1; end
-                  if (nbits != 0) begin                   // CRC over everything after the PID
+                  if (bitc == 3'd7) begin byte_v <= 1; aft <= 1; end
+                  if (aft) begin                   // CRC over everything after the PID
                     c5  <= {c5[3:0], 1'b0}  ^ (fb5  ? 5'h05    : 5'h00);
                     c16 <= {c16[14:0], 1'b0} ^ (fb16 ? 16'h8005 : 16'h0000);
                   end
@@ -91,12 +98,12 @@ module usb_tx (
     input  wire       clk, input wire rst_n,
     input  wire [4:0] last,               // P - 1
     input  wire       start, input wire [3:0] pid, input wire [3:0] len, input wire crc_en,
-    output wire [3:0] idx, input wire [7:0] data,   // data byte idx (0..len-1), combinational
+    output wire [2:0] idx, input wire [7:0] data,   // data byte idx (0..len-1 <= 7), combinational
     output reg        busy,
     output reg        oe, output reg drv_k, output reg drv_se0
 );
   reg [4:0] cnt; reg [2:0] ph;   // 0 sync 1 pid 2 data 3 crc 4 eop
-  reg [3:0] bi; reg [2:0] bitc; reg [2:0] ones; reg [15:0] c16; reg [1:0] eopc;
+  reg [2:0] bi; reg [2:0] bitc; reg [2:0] ones; reg [15:0] c16; reg [1:0] eopc;
   reg [3:0] lenr; reg [3:0] pidr; reg crcr;
   assign idx = bi;
   wire [7:0] pidb = {~pidr, pidr};
@@ -133,7 +140,7 @@ module usb_tx (
             case (ph)
               3'd0: ph <= 1;
               3'd1: ph <= (lenr != 0) ? 3'd2 : (crcr ? 3'd3 : 3'd4);
-              3'd2: if (bi == lenr - 4'd1) begin ph <= crcr ? 3'd3 : 3'd4; bi <= 0; end else bi <= bi + 4'd1;
+              3'd2: if ({1'b0, bi} == lenr - 4'd1) begin ph <= crcr ? 3'd3 : 3'd4; bi <= 0; end else bi <= bi + 3'd1;
               3'd3: if (bi[0]) ph <= 4; else bi <= 1;
               default: ;
             endcase

@@ -28,7 +28,8 @@ module pe_core #(parameter AW = 6) (
   input  wire [7:0]  pins_in,
   output reg  [7:0]  pins_out, output reg [7:0] pins_oe,
   output reg         flag, output reg halted,
-  output reg  [AW-1:0] pc
+  output reg  [AW-1:0] pc,
+  output wire        wait_stall    // stalled on a WAIT (pin level not reached): for the watchdog
 `ifdef FORMAL
   // formal-only observation ports (not present in the synthesized design)
   , output wire [3:0] f_dly, output wire [7:0] f_x, output wire [7:0] f_y, output wire f_lb
@@ -83,6 +84,7 @@ module pe_core #(parameter AW = 6) (
     if (op == 3'd5 && arg[8:6] == 3'd1 && rx_full) stall = 1'b1;
   end
   wire obit = arg[3] ? osr[7] : osr[0];
+  assign wait_stall = run && !halted && op == 3'd1 && pinv != arg[8];
 
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin

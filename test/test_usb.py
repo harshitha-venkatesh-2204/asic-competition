@@ -233,3 +233,77 @@ async def test_usb_random_out_packets(dut):
         else:
             assert await u.xact(pkt) == [U.pid_byte('ACK')], (i, pay); acks += 1
     dut._log.info(f'random OUT packets: {acks} ACKed, {drops} corrupted & ignored')
+
+
+def stall():
+    return [U.pid_byte('STALL')]
+
+
+@cocotb.test(timeout_time=40, timeout_unit="ms")
+async def test_usb_chapter9_requests(dut):
+    """USB 2.0 chapter-9 corner cases added after the human-style review (docs/AI_USB.md):
+    GET_STATUS / GET_CONFIGURATION, request-type checking, out-of-range SET_ADDRESS /
+    SET_CONFIGURATION -> STALL, SET_CONFIGURATION 0, short wLength, OUT/SETUP protocol errors."""
+    h = await setup(dut, None, 0)
+    u = UsbHost(dut, h)
+    await u.bus_reset()
+    assert await u.control_read(0, [0x80, 0, 0, 0, 0, 0, 2, 0]) == [0, 0]      # GET_STATUS
+    assert await u.control_read(0, [0x80, 8, 0, 0, 0, 0, 1, 0]) == [0]         # GET_CONFIGURATION
+    assert await u.control_read(0, get_desc(1, 12)) == DEV_DESC[:12]           # 8 + 4 bytes
+    assert await u.control_read(0, [0x80, 0, 0, 0, 0, 0, 1, 0]) == [0]         # GET_STATUS, wLength 1
+    for bad in ([0x00, 6, 0, 1, 0, 0, 18, 0],     # GET_DESCRIPTOR with host->device type
+                [0, 5, 200, 0, 0, 0, 0, 0],       # SET_ADDRESS 200 (> 127)
+                [0, 9, 2, 0, 0, 0, 0, 0],         # SET_CONFIGURATION 2 (only 1 exists)
+                [0x80, 0xF0, 0, 0, 0, 0, 0, 0]):  # vendor/unknown bRequest 0xF0
+        await u.setup_req(0, bad)
+        await u.send(U.token('IN', 0))
+        assert await u.recv() == stall(), bad
+    assert (await h.xfer([0x07, 0]))[1] == 0xF0, 'last bRequest visible to the host'
+    await u.send(U.token('OUT', 0))                                            # OUT while stalled
+    assert await u.xact(U.data('DATA1', [])) == stall()
+    await u.send(U.token('SETUP', 0))                                          # SETUP data as DATA1
+    assert await u.xact(U.data('DATA1', get_desc(1, 18))) == stall()
+    await u.send(U.token('SETUP', 0))                                          # SETUP with 2 bytes
+    assert await u.xact(U.data('DATA0', [0x80, 6])) == stall()
+    await u.control_nodata(0, [0, 5, 0x50, 0, 0, 0, 0, 0])                     # SET_ADDRESS 0x50
+    await u.control_nodata(0x50, [0, 9, 1, 0, 0, 0, 0, 0])
+    assert await u.control_read(0x50, [0x80, 8, 0, 0, 0, 0, 1, 0]) == [1]
+    assert (await h.xfer([0x06, 0]))[1] == 0x80 | 0x50
+    await u.control_nodata(0x50, [0, 9, 0, 0, 0, 0, 0, 0])                     # SET_CONFIGURATION 0
+    assert (await h.xfer([0x06, 0]))[1] == 0x50, 'configured must clear'
+    await u.send(U.token('OUT', 0x50))                                         # OUT while idle: ACK
+    assert await u.xact(U.data('DATA0', [1, 2])) == [U.pid_byte('ACK')]
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_usb_bus_robustness(dut):
+    """Line-level robustness: SYNC+EOP with no PID, SOF tokens and unsolicited ACKs are ignored
+    without disturbing the next transaction; LS keep-alives (2-bit SE0) are not bus resets; the
+    device can be switched LS -> FS and still enumerates."""
+    h = await setup(dut, None, 0)
+    u = UsbHost(dut, h, ls=True)
+    await u.bus_reset()
+    await u.control_nodata(0, [0, 5, 0x15, 0, 0, 0, 0, 0])
+    p0 = (await h.xfer([0x08, 0]))[1]
+    await u.send([])                                   # SYNC then EOP: no PID byte at all
+    assert await u.recv() is None
+    await u.handshake('ACK')                           # ACK nobody asked for
+    assert await u.recv() is None
+    for f in (0, 0x7FF, 0x2AA):                        # SOF frame numbers
+        await u.send(U.token('SOF', f & 0x7F, f >> 7))
+        assert await u.recv() is None
+    for _ in range(3):                                 # LS keep-alive: SE0 for 2 bit times
+        u.lvl = '0'; await ClockCycles(dut.clk, 2 * u.P); u.lvl = 'J'
+        await ClockCycles(dut.clk, 10 * u.P)
+    assert (await h.xfer([0x06, 0]))[1] == 0x15, 'keep-alive must not reset the address'
+    p1 = (await h.xfer([0x08, 0]))[1]
+    assert p1 - p0 == 4, ('zero-byte packet must not count; ACK + 3 SOF do', p0, p1)
+    await u.send(U.token('IN', 0x15))
+    assert await u.recv() == [U.pid_byte('NAK')]
+    # switch to full speed: polarity and bit time change, pull-up moves to D+
+    u.ls, u.P = False, 4
+    h.ui &= ~(1 << 4); dut.ui_in.value = h.ui
+    await ClockCycles(dut.clk, 20)
+    await u.bus_reset()
+    assert (await h.xfer([0x06, 0]))[1] == 0
+    assert await u.control_read(0, get_desc(1, 18)) == DEV_DESC
