@@ -1,0 +1,58 @@
+# Multi-master I2C write: clock synchronisation + bit-wise arbitration (I2C spec UM10204 3.1.7/3.1.8).
+# Host pushes N-1, then N bytes (first = addr<<1|0). Per byte one status byte goes to the RX FIFO:
+#   0x00 ACK, 0x80 NACK, 0x01 ARBITRATION LOST (this master stopped driving at once and released
+#   the bus; the rest of the message is discarded so the next message starts cleanly).
+# Clock sync: SCL is open drain and every high phase starts only after `wait 1 SCL`, so the
+# wired-AND SCL of two masters (or a stretching slave) sets the timing.
+# Bus-free check: START is only issued after SCL and SDA are both seen high.
+# MIR (uio5) mirrors the data bit being sent (push-pull); it is how the core branches on the bit.
+.pin MIR 5
+.pin SCL 6
+.pin SDA 7
+        set pin SCL 0
+        set pin SDA 0
+top:    pull
+        movy
+        wait 1 SCL
+        wait 1 SDA [3]        # bus free (both lines high)
+        set oe SDA 1 [1]      # START
+        set oe SCL 1
+byte:   pull
+        set x 7
+bit:    out MIR msb [2]       # data bit -> mirror pin (settles through the 2-flop input sync)
+        in MIR
+        jmp lb one
+        set oe SDA 1          # send 0: pull SDA low
+        set oe SCL 0
+        wait 1 SCL [1]        # clock sync / stretching
+        jmp nxt
+one:    set oe SDA 0          # send 1: release SDA ...
+        set oe SCL 0
+        wait 1 SCL [1]
+        in SDA                # ... and check it is really high while SCL is high
+        jmp lb nxt
+        jmp lost
+nxt:    set oe SCL 1
+        jmp x-- bit
+        set oe SDA 0          # release SDA for ACK
+        set oe SCL 0
+        wait 1 SCL
+        clrisr
+        in SDA                # ACK bit -> ISR[7]
+        set oe SCL 1
+        push
+        jmp y-- byte
+        set oe SDA 1          # STOP
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SDA 0 [1]
+        jmp top
+lost:   set oe SCL 0          # SDA is already released: give the bus to the winner
+        clrisr
+        set pin MIR 1 [2]
+        in MIR msb            # ISR = 0x01
+        push
+drain:  jmp y-- dpull
+        jmp top
+dpull:  pull
+        jmp drain
