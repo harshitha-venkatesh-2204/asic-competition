@@ -27,3 +27,20 @@
   - gate-level sim
   - SymbiYosys properties
   - USB low-speed feasibility (Dec 14)
+
+## Status 2026-10-30 (hardening pass)
+- ✅ 64-word imem with readback; SPI modes 0–3; UART 8E1 and echo; I2C repeated-start read; random-program golden model.
+- ✅ Formal: core, FIFO, and unbounded firmware proofs for UART 8E1, SPI m0–m3 and I2C. USB loopback BMC/PDR (see VERIFICATION §2.1).
+- ✅ Coverage 97.2 % line / 96.3 % toggle; gate-level sim 18/18 + 4/4 on the IHP-mapped netlist.
+- ✅ USB 1.1 LS/FS device, EP0 enumeration (AI-assisted, 19/20 mutants killed). Pulled in from the Dec 14 stretch.
+- ✅ Area with USB is about 26 % of 6x4 post-route (estimate); clock moved to 48 MHz.
+- ⏳ Needs Harshitha:
+  - GitHub repo, username, and the `tt_um_<user>_protoemu` rename
+  - OK to push (this runs the GDS Action)
+  - review of the AI-written USB RTL
+  - the final Jane Street form
+- ⏳ Next engineering:
+  - FPGA run with a real PC enumerating (LS first)
+  - a USB interrupt/bulk endpoint bridged to the engine FIFOs
+  - a USB formal proof of the device FSM
+  - STA results from the Action

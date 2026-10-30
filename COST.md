@@ -10,3 +10,4 @@
 ## Spend log
 - 2026-10-29 (turn 2): $0. Everything used was free, open-source tooling on the box (oss-cad-suite, cocotb, the IHP Open PDK liberty). Nothing has been bought or signed up for.
 - Running the GDS GitHub Action is free on a public repo, but it needs her OK to push.
+- 2026-10-30 (turn 4): $0. Same free tools, plus matplotlib in a local env for waveform plots. No accounts, forms, emails or purchases.

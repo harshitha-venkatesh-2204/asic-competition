@@ -1,63 +1,124 @@
-# ProtoEmu: a programmable protocol-emulator ASIC (Tiny Tapeout IHP, 6x4)
+# ProtoEmu: a programmable protocol-emulator ASIC with a hardware USB 1.1 device
 
-This is an entry for the Jane Street protocol-emulator ASIC competition (https://blog.janestreet.com/protocol-emulator-asic-competition/). It targets Tiny Tapeout on IHP 130 nm, 6x4 tiles, with a deadline of 18 Jan 2027. It is licensed Apache-2.0.
+**Tiny Tapeout · IHP 130 nm · 6x4 tiles · Apache-2.0** ·
+entry for the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/)
+(deadline 18 Jan 2027).
 
-ProtoEmu is a small PIO-style bit-bang engine. Protocols are **firmware**, not fixed hardware: the same silicon runs UART TX and RX, an SPI master, and an I2C master write with clock stretching.
+ProtoEmu is two things on one die:
+1. **A PIO-style bit-bang engine.** Protocols are *firmware*, not fixed hardware. The same silicon runs UART TX/RX
+   (8N1, 8E1), SPI master in modes 0–3, and I2C master (write, repeated-start read, clock stretching), loaded at
+   run time over a host SPI port.
+2. **A hardware USB 1.1 device**, low or full speed. It has NRZI, bit stuffing, CRC5/CRC16, and an endpoint-0 control
+   pipe that enumerates (GET_DESCRIPTOR, SET_ADDRESS, SET_CONFIGURATION). It was written with an AI agent and
+   checked by independent models, mutation testing and formal proofs. See [`docs/AI_USB.md`](docs/AI_USB.md).
 
-- Chip-level documentation, ISA, host protocol and pinout: `docs/info.md`.
-- Tiny Tapeout metadata: `info.yaml`.
+## Architecture
+```mermaid
+flowchart LR
+  host["Host MCU (RP2040)\nSPI master"] -- "ui[0..2] SCK/CS/MOSI" --> spi["Host SPI slave\n+ command decoder"]
+  spi -- "uo[0] MISO" --> host
+  spi --> imem["Program memory\n64 x 16 bit"]
+  spi <--> fifo["TX / RX FIFOs\n4 deep each"]
+  imem --> core["Engine core\nX, Y, OSR, ISR, LB, FLAG\nclock divider"]
+  fifo <--> core
+  core <--> mux{"uio pin mux"}
+  usb["USB 1.1 device\nusb_rx / usb_tx / EP0"] <--> mux
+  mux <--> pins["uio[0..7]\nUART / SPI / I2C pins\nor USB D+, D-, pull-up"]
+  spi -- "0x06..0x08 USB status" --- usb
+  sel["ui[3] USB enable\nui[4] low speed"] --> mux
+```
 
-## Layout of the repo
-- `src/project.v`: top module `tt_um_hvenkatesh_protoemu`. It contains the host SPI slave, the command decoder, synchronizers and the pin mapping.
-- `src/pe_core.v`: the engine (32×16 instruction memory, X/Y/OSR/ISR/LB/FLAG). `src/pe_fifo.v` holds the 4-deep FIFOs.
-- `tools/peasm.py`: the assembler.
-- `firmware/*.pe`: `uart_tx`, `uart_rx`, `spi_master`, `i2c_master_write`.
-- `ref/`: the fixed-function UART from the first proof of concept, used as a reference model, with its Verilog testbench.
+| block | file | notes |
+|---|---|---|
+| top level, host SPI, synchronizers, pin mux | `src/project.v` | commands are listed in `docs/info.md` |
+| engine | `src/pe_core.v`, `src/pe_fifo.v` | 8-opcode ISA, 0–15 tick delays, open-drain outputs |
+| USB PHY and device | `src/usb_phy.v`, `src/usb_dev.v` | 48 MHz clock, 4 clocks/bit at FS, 32 at LS |
+| assembler | `tools/peasm.py` | `firmware/*.pe` → 16-bit words |
 
-## Verification
-Requirements are cocotb 2.x and Icarus Verilog. Run the suite with:
+## Waveforms (from the cocotb regression)
+UART TX firmware:
+![UART](docs/img/uart_tx.png)
 
-`cd test && python run_cocotb.py`
+SPI master, mode 0:
+![SPI](docs/img/spi_master.png)
 
-The cocotb testbench is in `test/test.py`. It assembles the real firmware and loads it through the host SPI port, exactly as a user would. It checks the pins against independent Python protocol models: a UART decoder and driver, an SPI slave, and an I2C slave on a wired-AND bus with pull-ups. Result: **11/11 tests pass**.
+I2C master write on an open-drain bus:
+![I2C](docs/img/i2c_write.png)
 
-| test | what it checks |
+USB full speed: host SETUP + DATA0, then device ACK:
+![USB](docs/img/usb_fs.png)
+
+To regenerate the images:
+```
+cd test && VCD=/tmp/u.vcd COCOTB_TEST_FILTER=test_uart_tx python run_cocotb.py
+tools/wave_png.py /tmp/u.vcd docs/img/uart_tx.png "UART TX" 60 "TX=bus[0]"
+```
+
+## Verification at a glance
+Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+
+| check | result |
 |---|---|
-| reset_and_status | reset values, status byte |
-| isa_loop_counts | JMP conditions, X/Y loop counts, delays, HALT |
-| assembler_rejects_bad_input | assembler error paths, 32-word limit |
-| uart_tx / uart_tx_slow_baud | 16 back-to-back bytes; two baud rates |
-| uart_rx | byte reception, framing error sets FLAG, recovery |
-| uart_rx_baud_tolerance | ±3 % baud mismatch |
-| spi_master | 6 bytes full-duplex, mode 0, CS framing |
-| i2c_write_ack_nack | start/stop, address+data, ACK and NACK (wrong address) |
-| i2c_clock_stretch | slave holds SCL low; master waits |
-| soft_reset_mid_frame | soft reset aborts a transfer cleanly |
+| cocotb RTL (engine + firmware + host) | **18/18 PASS** |
+| cocotb RTL (USB) | **4/4 PASS** |
+| gate-level sim, yosys netlist on IHP sg13g2 cells | **18/18 + 4/4 PASS**; 15,000-clock pin trace identical to RTL |
+| formal: core, FIFO | proven (k-induction) |
+| formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded proofs PASS** |
+| formal: USB tx→rx loopback | see VERIFICATION §2.1 |
+| coverage (Verilator) | **97.2 % line / 96.3 % toggle** overall; engine 100 % / 100 % |
+| USB seeded errors | **19/20 killed**; the survivor is provably equivalent |
+| area (yosys, typical corner) | 10,104 cells, 150 k µm², about 26 % of 6x4 after a post-route factor |
+| logic depth | ABC estimate 2.65 ns vs a 20.8 ns clock |
 
-Other checks:
-- **Reference UART:** `./run_tests.sh` runs 341 self-checks with 0 errors across 4 parameter sets.
-- **Lint:** Verilator `-Wall` is clean.
-- **Synthesis:** Yosys mapped to the IHP sg13g2 typical liberty gives 2,765 cells, 776 flip-flops and about 63.5k µm². That is a small fraction of 6x4.
+**Not yet verified:** GDS, DRC/LVS and signoff STA. These need the Tiny Tapeout GitHub Action
+(see [`docs/GITHUB_ACTION.md`](docs/GITHUB_ACTION.md)). There has been no hardware run.
 
-**Not yet verified:**
-- GDS hardening, DRC/LVS and timing (needs the Tiny Tapeout GitHub Action)
-- gate-level simulation
-- formal properties
+## Quick start
+```
+pip install cocotb==2.* ; # plus Icarus Verilog >= 12 (oss-cad-suite)
+cd test && python run_cocotb.py                 # 18 engine tests
+TESTMOD=test_usb python run_cocotb.py           # 4 USB tests
+cd ../formal && sby -f fw_uart.sby              # a firmware proof
+python3 tools/peasm.py firmware/uart_tx.pe      # assemble
+```
+Demo on the TT demo board: `python3 demo/make_fw.py`, then copy `demo/tt_demo.py` and `demo/fw_words.py`
+to the RP2040. It has not been run on hardware yet, because no chip exists.
 
-## LLM-assisted design and the NumGate angle
-This design was developed with an LLM assistant. Following the NumGate idea (do not trust model output; gate it with independent checks), nothing generated was accepted without a machine check.
+## Pins (summary)
+| pin | function |
+|---|---|
+| ui[0..2] | host SPI SCK, CS_N, MOSI |
+| ui[3] | USB enable |
+| ui[4] | USB low speed |
+| uo[0] | host MISO |
+| uo[1..7] | status: RX not empty, TX full, FLAG, HALTED, PC[2:0] |
+| uio[0..7] | engine pins P0–P7. With USB enabled: uio[0]=D+, uio[1]=D−, uio[2]=1.5 kΩ pull-up drive |
 
-Every claim in this README is backed by a test or tool log. The testbench uses protocol models written independently of the RTL. Several real bugs were caught this way rather than by review:
-- the MISO response timing
-- FIFO overflow dropping bytes
-- a stale FLAG causing false UART framing errors
-- a test-harness race on the open-drain bus
+The project clock is **48 MHz**, which full-speed USB requires. UART baud rates come from the 16-bit divider.
 
-## Roadmap
-See `PLAN.md`. Next steps:
-- I2C read firmware
-- SPI modes 1–3
-- a 64-word program memory or a second engine (area allows it)
-- a low-speed USB feasibility study
+## How AI was used
+An LLM agent wrote large parts of this design under Harshitha's direction. It drafted the USB block
+and the formal harnesses. Nothing it produced was accepted on trust. Every claim is backed by:
+* independent reference models
+* published known-answer vectors
+* mutation testing
+* formal proofs
 
-USB and Ethernet are **not** implemented.
+Bugs found this way include:
+* MISO timing
+* FIFO overflow drops
+* a stale FLAG that caused false framing errors
+* a test race on the open-drain bus
+* a bug in the AI's own USB checker (CRC5 bit order)
+
+Details are in `docs/AI_USB.md`.
+
+## Repo map
+* `src/`: RTL
+* `test/`: cocotb tests
+* `formal/`: SymbiYosys proofs
+* `tools/`: assembler, reference models, synthesis, mutation testing and plotting scripts
+* `firmware/`: protocol programs
+* `docs/`: datasheet, verification, submission notes
+* `ref/`: the fixed-function UART from the first proof of concept
+* `PLAN.md`, `COST.md`: plan and cost notes

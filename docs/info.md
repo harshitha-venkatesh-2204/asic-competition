@@ -1,6 +1,6 @@
 ## How it works
 
-ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 32-word program of 16-bit instructions. Those programs implement UART, SPI and I2C on the 8 `uio` pins.
+ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI and I2C on the 8 `uio` pins. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
 
 - **Timing:** each instruction takes one *tick*, plus an optional 0–15 tick delay. One tick is `clkdiv+1` system clocks.
 - **Registers:**
@@ -33,6 +33,16 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 | `0x03` | data... | push to TX FIFO |
 | `0x04` | (dummy) | pop RX FIFO byte (returned on MISO) |
 | `0x05` | (dummy) | status `{flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,0}` |
+| `0x40\|a` | (dummy x2) | read back instruction word `a` (hi, lo) |
+| `0x06` | (dummy) | USB `{configured, address[6:0]}` |
+| `0x07` | (dummy) | USB last bRequest |
+| `0x08` | (dummy) | USB good-packet counter (mod 256) |
+
+### USB device (ui[3]=1)
+- uio[0]=D+, uio[1]=D-, uio[2] drives a 1.5k pull-up (to D+ at full speed, D- at low speed; ui[4]=1 selects low speed).
+- Clock must be 48 MHz for full speed; low speed works at 48 MHz too (32 clocks/bit).
+- Endpoint 0 only: GET_DESCRIPTOR (device, configuration), SET_ADDRESS, SET_CONFIGURATION; others STALL. VID:PID 1209:0001 (pid.codes test).
+- Add 22 ohm series resistors on D+/D-. TT pads are not USB-compliant transceivers; low speed is the realistic target.
 
 ## How to test
 
@@ -41,8 +51,11 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 3. Choose the firmware:
    - **UART:** `uart_tx.pe` uses one tick per 1/8 bit; set `clkdiv = clk/(8*baud) - 1`.
    - **SPI master:** `spi_master.pe` uses P2–P5.
-   - **I2C write:** `i2c_master_write.pe` uses P6/P7. It needs external pull-ups.
+   - **I2C:** `i2c_master_write.pe` / `i2c_master.pe` (write + repeated-start read) use P6/P7. They need external pull-ups.
+4. USB: set ui[3]=1 (and ui[4]=1 for low speed), wire D+/D-/pull-up to a USB connector, plug into a PC: it should enumerate as 1209:0001. Read command 0x06 to see the assigned address.
+5. A MicroPython demo is in `demo/tt_demo.py` (untested on hardware).
 
 ## External hardware
 - A host microcontroller (the TT demo board RP2040).
 - For I2C, 4.7k pull-ups on uio[6] and uio[7].
+- For USB: a USB connector, 22 ohm series resistors on D+/D-, 1.5k resistor from uio[2] to D+ (FS) or D- (LS).
