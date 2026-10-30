@@ -51,7 +51,22 @@ cover. Those two are unreachable as a consequence of the proven "never halts" pr
 the write-only scope. This is why `fw_i2c_cover` and `fw_uart_cover` report FAIL for those covers only.
 
 ### 2.1 USB formal status
-USB_FORMAL_PLACEHOLDER
+Harness: `formal/usb.sv`. `usb_tx` is looped into `usb_rx` at the real full-speed rate (4 clocks/bit). The PID and payload are
+free, and payloads are capped at 1 byte (`LMAX=1`) to keep the state space tractable. Results, capped by time:
+
+| task | result | time |
+|---|---|---|
+| `bmc1` (assert B1–B4) | **no counterexample through step 151**. A complete zero-length packet (SYNC+PID+CRC16+EOP, about 145 clocks) fits inside that bound. Stopped by hand at the time cap | 13 min |
+| `cover1` (packet with LMAX bytes ends) | not reached by step 175 before the cap. A 1-byte packet needs about 175–185 clocks | 13 min |
+| `pdr1` (unbounded, ABC PDR) | **did not converge.** It was at frame 246 when the 22-minute cap stopped it | 22 min |
+
+**Earlier run with an invalid setting.** The first harness ran the sampler at 2 clocks/bit. BMC found a CRC16 failure at step 70.
+The receiver's resynchronising sampler needs at least 4 clocks/bit, the minimum it was designed for. The harness now uses the
+real rate, and the constraint is documented in `usb_phy.v`.
+
+**Bottom line:** the USB bit layer is formally checked only to a bounded depth, about one zero-length packet.
+An unbounded proof needs helper invariants of the kind used for the firmware proofs, and that is still open work.
+Simulation (4 tests, 19/20 mutants killed) remains the main evidence.
 
 ## 3. Coverage (Verilator line + toggle, all RTL tests incl. USB)
 Command: `SIM=verilator RTL_COV=yes python run_cocotb.py` (plus `TESTMOD=test_usb`). The two runs are merged with

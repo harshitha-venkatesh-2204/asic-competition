@@ -64,7 +64,7 @@ Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 | gate-level sim, yosys netlist on IHP sg13g2 cells | **18/18 + 4/4 PASS**; 15,000-clock pin trace identical to RTL |
 | formal: core, FIFO | proven (k-induction) |
 | formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded proofs PASS** |
-| formal: USB tx→rx loopback | see VERIFICATION §2.1 |
+| formal: USB tx→rx loopback | bounded only: no failure through 151 clocks (one full zero-length packet); unbounded PDR not converged in 22 min |
 | coverage (Verilator) | **97.2 % line / 96.3 % toggle** overall; engine 100 % / 100 % |
 | USB seeded errors | **19/20 killed**; the survivor is provably equivalent |
 | area (yosys, typical corner) | 10,104 cells, 150 k µm², about 26 % of 6x4 after a post-route factor |

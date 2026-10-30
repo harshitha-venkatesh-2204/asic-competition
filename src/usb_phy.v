@@ -13,10 +13,11 @@
  */
 `default_nettype none
 
+/* verilator lint_off DECLFILENAME */
 module usb_rx (
     input  wire       clk, input wire rst_n,
     input  wire       en,                 // 0 = held idle (e.g. while we transmit)
-    input  wire [4:0] half,               // P/2 - 1
+    input  wire [4:0] half,               // P/2 - 1  (P = clocks per bit; requires P >= 4, see formal/usb.sv)
     input  wire [4:0] last,               // P - 1
     input  wire       dj, input wire dk,   // decoded line: J, K (neither = SE0)
     output reg        byte_v, output reg [7:0] byte_d,
