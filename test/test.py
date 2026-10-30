@@ -5,7 +5,7 @@ Every protocol check uses an independent Python model of the far-end device
 (UART decoder/driver, SPI slave, I2C slave); the expected values come from the
 test stimulus, never from the RTL.
 """
-import os, random, sys
+import json, os, random, sys
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, RisingEdge, FallingEdge, ReadOnly, Timer
@@ -13,6 +13,8 @@ from cocotb.triggers import ClockCycles, RisingEdge, FallingEdge, ReadOnly, Time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'tools'))
 from peasm import assemble  # noqa: E402
 
+GL = os.environ.get('GATES') == 'yes'   # gate-level run: no internal hierarchy available
+TRACE = os.path.join(os.path.dirname(__file__), 'rtl_pin_trace.json')
 FW = os.path.join(os.path.dirname(__file__), '..', 'firmware')
 HALF = 4  # host SPI half period in clocks (HSCK = clk/8)
 
@@ -451,7 +453,8 @@ async def test_imem_64_words_readback(dut):
     st = await h.status()
     assert st & ST_HALT, hex(st)
     assert (int(dut.uo_out.value) >> 5) == 63 & 7, 'pc[2:0] on uo[7:5]'
-    assert int(dut.user_project.core.pc.value) == 63
+    if not GL:
+        assert int(dut.user_project.core.pc.value) == 63
 
 
 async def spi_slave_mode(dut, mode, replies, log):
@@ -771,10 +774,14 @@ def snap(core):
 @cocotb.test(timeout_time=200, timeout_unit="ms")
 async def test_random_programs_vs_golden_model(dut):
     """Random 64-word programs; every clock the RTL next state must equal the
-    golden ISA model's next state (lock-step, 10 programs x 1500 clocks)."""
+    golden ISA model's next state (lock-step, 10 programs x 1500 clocks).
+    RTL run: also records every pin per clock to test/rtl_pin_trace.json.
+    Gate-level run (GATES=yes): the netlist's pins must match that RTL trace clock for clock."""
     rnd = random.Random(int(os.environ.get('SEED', '2026')))
-    core = dut.user_project.core
+    core = None if GL else dut.user_project.core
     checked = 0
+    trace = []
+    ref = json.load(open(TRACE)) if GL else None
     for prog_i in range(10):
         prog = [rand_ins(rnd) for _ in range(64)]
         ext = rnd.randrange(256)
@@ -787,6 +794,14 @@ async def test_random_programs_vs_golden_model(dut):
         await h.ctrl(run=1)
         await ReadOnly()
         for _ in range(1500):
+            pins = [int(dut.uio_out.value), int(dut.uio_oe.value), int(dut.uo_out.value) & 0xFE]
+            if GL:
+                await RisingEdge(dut.clk)
+                await ReadOnly()
+                assert pins == ref[checked], (prog_i, checked, 'gl', pins, 'rtl', ref[checked])
+                checked += 1
+                continue
+            trace.append(pins)
             s = snap(core)
             tick = int(core.tick.value)
             pins_in = int(core.pins_in.value)
@@ -799,6 +814,8 @@ async def test_random_programs_vs_golden_model(dut):
         await Timer(1, 'ns')
         dut.rst_n.value = 0
         await ClockCycles(dut.clk, 2)
+    if not GL:
+        json.dump(trace, open(TRACE, 'w'))
     dut._log.info(f'lock-step clocks compared: {checked}')
 
 

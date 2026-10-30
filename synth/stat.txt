@@ -1,0 +1,43 @@
+
+12. Printing statistics.
+
+=== tt_um_hvenkatesh_protoemu ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     8476        - wires
+     8511        - wire bits
+     1289        - public wires
+     1324        - public wire bits
+        8        - ports
+       43        - port bits
+     8492 1.26E+05 cells
+       26  330.221   sg13g2_a21o_1
+     1661 1.51E+04   sg13g2_a21oi_1
+      105 1.52E+03   sg13g2_a221oi_1
+      222 2.41E+03   sg13g2_a22oi_1
+       28  254.016   sg13g2_and2_1
+        7   88.906   sg13g2_and3_1
+      380 2.76E+03   sg13g2_buf_1
+     1305 6.39E+04   sg13g2_dfrbpq_1
+      922  5018.63   sg13g2_inv_1
+      346 6.28E+03   sg13g2_mux2_1
+      867 6.29E+03   sg13g2_nand2_1
+       20   181.44   sg13g2_nand2b_1
+      581 5.27E+03   sg13g2_nand3_1
+       13   165.11   sg13g2_nand3b_1
+        6   65.318   sg13g2_nand4_1
+      887 6.44E+03   sg13g2_nor2_1
+       10    90.72   sg13g2_nor2b_1
+      117 1.06E+03   sg13g2_nor3_1
+        7   76.205   sg13g2_nor4_1
+      962 8.73E+03   sg13g2_o21ai_1
+        1   12.701   sg13g2_or3_1
+        1    7.258   sg13g2_tiehi
+       15  217.728   sg13g2_xnor2_1
+        3   43.546   sg13g2_xor2_1
+
+   Chip area for module '\tt_um_hvenkatesh_protoemu': 126308.322000
+     of which used for sequential elements: 63930.384000 (50.61%)
+

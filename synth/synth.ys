@@ -1,0 +1,14 @@
+# Local logic synthesis to IHP sg13g2 standard cells (typ corner) for area/timing estimates
+# and gate-level simulation. Not a substitute for the Tiny Tapeout OpenROAD flow (no
+# placement, CTS, routing, parasitics). Run: yosys -c synth/synth.tcl  (see tools/synth.sh)
+read_verilog -DSYNTHESIS src/project.v src/pe_core.v src/pe_fifo.v
+synth -top tt_um_hvenkatesh_protoemu -flatten
+dfflibmap -liberty /home/box/pdk/sg13g2_typ.lib
+abc -liberty /home/box/pdk/sg13g2_typ.lib -D 20000 -script synth/abc.script
+opt_clean -purge
+hilomap -singleton -hicell sg13g2_tiehi L_HI -locell sg13g2_tielo L_LO
+setundef -zero
+splitnets
+opt_clean -purge
+tee -o synth/stat.txt stat -liberty /home/box/pdk/sg13g2_typ.lib
+write_verilog -noattr -noexpr -nohex -nodec test/gate_level_netlist.v

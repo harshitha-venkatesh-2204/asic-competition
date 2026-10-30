@@ -13,3 +13,5 @@ formal/fw_*_prove/
 formal/fw_*_cover/
 formal/fw_spi_m?/
 test/coverage.dat
+test/sim_build/
+formal/fw_uart/
