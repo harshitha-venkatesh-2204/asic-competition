@@ -4,3 +4,5 @@ sim_build/
 results.xml
 *.fst
 __pycache__/
+build_sim/
+*.vcd

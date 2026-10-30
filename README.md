@@ -1,47 +1,63 @@
-# Protocol Emulator ASIC — UART proof of concept
+# ProtoEmu: a programmable protocol-emulator ASIC (Tiny Tapeout IHP, 6x4)
 
-Starting point for an entry to the Jane Street protocol emulator ASIC competition
-(https://blog.janestreet.com/protocol-emulator-asic-competition/): Tiny Tapeout, IHP SG13G2 130nm,
-6x4 tiles, deadline 18 Jan 2027. This repo is open source (Apache-2.0) from day one.
+This is an entry for the Jane Street protocol-emulator ASIC competition (https://blog.janestreet.com/protocol-emulator-asic-competition/). It targets Tiny Tapeout on IHP 130 nm, 6x4 tiles, with a deadline of 18 Jan 2027. It is licensed Apache-2.0.
 
-Status: **fixed-function UART only**. The competition asks for a *programmable* bit-bang engine
-(PIO/PRU-like); this UART is the reference model and the first protocol the programmable core must reproduce.
+ProtoEmu is a small PIO-style bit-bang engine. Protocols are **firmware**, not fixed hardware: the same silicon runs UART TX and RX, an SPI master, and an I2C master write with clock stretching.
 
-## Design
-- `ref/uart_tx.v` — 8N1 transmitter. Params `CLK_HZ`, `BAUD`; divider `DIV = CLK_HZ/BAUD`.
-  valid/ready handshake; 10-bit shift frame; line idles high; async active-low reset.
-- `ref/uart_rx.v` — 8N1 receiver. 2-flop synchronizer, start bit re-checked at mid-bit (glitch
-  rejection), data sampled at mid-bit, `valid` pulse on good stop bit, `frame_err` pulse on low stop bit.
-- Generic Yosys synthesis (not IHP-mapped): uart_tx 107 cells, uart_rx 157 cells at DIV=434.
-  These are generic gate counts, not IHP area numbers.
+- Chip-level documentation, ISA, host protocol and pinout: `docs/info.md`.
+- Tiny Tapeout metadata: `info.yaml`.
+
+## Layout of the repo
+- `src/project.v`: top module `tt_um_hvenkatesh_protoemu`. It contains the host SPI slave, the command decoder, synchronizers and the pin mapping.
+- `src/pe_core.v`: the engine (32×16 instruction memory, X/Y/OSR/ISR/LB/FLAG). `src/pe_fifo.v` holds the 4-deep FIFOs.
+- `tools/peasm.py`: the assembler.
+- `firmware/*.pe`: `uart_tx`, `uart_rx`, `spi_master`, `i2c_master_write`.
+- `ref/`: the fixed-function UART from the first proof of concept, used as a reference model, with its Verilog testbench.
 
 ## Verification
-Run `./run_tests.sh` (or `make lint test`). Tools: Icarus Verilog, Verilator lint, Yosys (oss-cad-suite 2026-10-29).
-`test/tb_uart.v` is a self-checking Verilog testbench; it runs at 4 parameter sets
-(CLK_HZ/BAUD = 1M/62.5k, 50M/115200, 12M/9600, 1M/250k → DIV 16, 434, 1250, 4).
+Requirements are cocotb 2.x and Icarus Verilog. Run the suite with:
 
-| Test | What it checks |
+`cd test && python run_cocotb.py`
+
+The cocotb testbench is in `test/test.py`. It assembles the real firmware and loads it through the host SPI port, exactly as a user would. It checks the pins against independent Python protocol models: a UART decoder and driver, an SPI slave, and an I2C slave on a wired-AND bus with pull-ups. Result: **11/11 tests pass**.
+
+| test | what it checks |
 |---|---|
-| T1 reset | tx idles high in reset, ready after release |
-| T2 transmit | tx line sampled independently mid-bit: start, 8 data LSB-first, stop (0xA5) |
-| T3 back-to-back | 64 random bytes, tx→rx loopback, sent with no idle gap, each byte compared + count |
-| T4 receive | all 256 byte values from a bit-banged driver (independent of uart_tx) |
-| T5 framing error | stop bit low → `frame_err`, no `valid`; next good frame received |
-| T6 glitch | 1/4-bit low pulse on idle line is not taken as a start bit |
-| T7 reset mid-frame | reset during a frame returns both to idle, no spurious bytes, works afterwards |
+| reset_and_status | reset values, status byte |
+| isa_loop_counts | JMP conditions, X/Y loop counts, delays, HALT |
+| assembler_rejects_bad_input | assembler error paths, 32-word limit |
+| uart_tx / uart_tx_slow_baud | 16 back-to-back bytes; two baud rates |
+| uart_rx | byte reception, framing error sets FLAG, recovery |
+| uart_rx_baud_tolerance | ±3 % baud mismatch |
+| spi_master | 6 bytes full-duplex, mode 0, CS framing |
+| i2c_write_ack_nack | start/stop, address+data, ACK and NACK (wrong address) |
+| i2c_clock_stretch | slave holds SCL low; master waits |
+| soft_reset_mid_frame | soft reset aborts a transfer cleanly |
 
-Result (see `sim_results.txt`): 341 checks, 0 errors, at all 4 parameter sets. Verilator `-Wall` lint clean.
+Other checks:
+- **Reference UART:** `./run_tests.sh` runs 341 self-checks with 0 errors across 4 parameter sets.
+- **Lint:** Verilator `-Wall` is clean.
+- **Synthesis:** Yosys mapped to the IHP sg13g2 typical liberty gives 2,765 cells, 776 flip-flops and about 63.5k µm². That is a small fraction of 6x4.
 
-**Coverage**: no code-coverage tool has been run yet; the claim is only *feature* coverage per the table.
-Not covered yet: baud-rate mismatch tolerance (±2–3% clock skew), break condition, parity/2 stop bits,
-formal proofs. Next step: Verilator `--coverage` line/toggle metrics, SymbiYosys properties, cocotb random tests.
+**Not yet verified:**
+- GDS hardening, DRC/LVS and timing (needs the Tiny Tapeout GitHub Action)
+- gate-level simulation
+- formal properties
 
-## Where LLM-assisted generation fits, and how its output gets checked
-LLMs are useful for boilerplate (testbench tasks, protocol driver models, the Tiny Tapeout wrapper,
-`info.yaml`/docs) and for drafting firmware for the programmable core. Following the NumGate idea
-(don't trust generated output without an independent check), nothing generated is accepted on its own word:
-- RTL is checked by a testbench whose reference model is written independently of the RTL (e.g. T4 drives
-  the receiver with a bit-banged model, not with `uart_tx`; T2 samples the line directly).
-- Lint (`verilator -Wall`) and synthesis must be clean; simulation numbers in this README come from logs, not prose.
-- Planned: formal properties (SymbiYosys) for invariants like "tx is high whenever ready", and
-  differential testing of programmable-core firmware against these fixed-function UART/SPI/I2C models.
+## LLM-assisted design and the NumGate angle
+This design was developed with an LLM assistant. Following the NumGate idea (do not trust model output; gate it with independent checks), nothing generated was accepted without a machine check.
+
+Every claim in this README is backed by a test or tool log. The testbench uses protocol models written independently of the RTL. Several real bugs were caught this way rather than by review:
+- the MISO response timing
+- FIFO overflow dropping bytes
+- a stale FLAG causing false UART framing errors
+- a test-harness race on the open-drain bus
+
+## Roadmap
+See `PLAN.md`. Next steps:
+- I2C read firmware
+- SPI modes 1–3
+- a 64-word program memory or a second engine (area allows it)
+- a low-speed USB feasibility study
+
+USB and Ethernet are **not** implemented.
