@@ -9,6 +9,6 @@
 | usb_dev.v | line | 82/82 | 100.0 |
 | usb_dev.v | toggle | 436/436 | 100.0 |
 | usb_phy.v | line | 55/55 | 100.0 |
-| usb_phy.v | toggle | 320/320 | 100.0 |
+| usb_phy.v | toggle | 328/328 | 100.0 |
 | **all RTL** | line | 264/264 | **100.0** |
-| **all RTL** | toggle | 1948/1948 | **100.0** |
+| **all RTL** | toggle | 1956/1956 | **100.0** |

@@ -61,13 +61,14 @@ first USB core. Each finding has a test or proof that fails on the old RTL.
 | R3 | GET_STATUS and GET_CONFIGURATION STALLed. Both are standard chapter-9 requests that compliance tools use | answered from the descriptor ROM | chapter-9 test fails on the old RTL |
 | R4 | a 4-bit saturating "bits after PID" counter only did a 1-bit job | replaced by a 1-bit `aft` flag, which is smaller and leaves no unreachable counter states | babble test (20-byte packet); coverage; mutant M08 |
 | R5 | SET_CONFIGURATION accepted any value, and SET_ADDRESS accepted >127 | only 0/1, or ≤127; others STALL (request error) | chapter-9 test; mutant M23 |
+| R6 (2026-10-30, iteration 3) | the receiver re-synchronised its bit phase twice on a J/K edge where D+ and D- settle one clock apart (a 1-clock SE0/SE1), so the full-speed sample point slid late; with a 0.25 % slow host clock the first SETUP was lost | a 1-clock SE0/SE1 between two different data levels counts as one edge (`skew_tail`, 2 flip-flops) | new `test_usb_line_impairments` fails on the old RTL; mutant M24 |
 
 **Cleanup (area + coverage):**
 * Removed the `half` port and a duplicated tx `case` arm.
 * Removed an unreachable `rpid` branch.
 * Narrowed `mode` (2 bits) and `rem`/`size`/`want` (5 bits).
 
-**Device-FSM invariants D1–D11.** These are written inside `usb_dev.v` under `ifdef FORMAL` and proven unbounded with PDR. See
+**Device-FSM invariants D1–D13.** These are written inside `usb_dev.v` under `ifdef FORMAL` and proven unbounded with PDR. D12/D13 prove that the bits excluded from coverage are constant. See
 `VERIFICATION.md` §2.
 
 **Bugs found by running the demo (`test/test_demo.py`).**
@@ -85,6 +86,7 @@ cocotb tests. Each row of `docs/usb_mutants.md` shows which tests failed.
 | first run | 16/20 | M07, M09, M17, M20 |
 | after strengthening tests | **19/20** | M09 |
 | patterns refreshed to reviewed RTL, + M21–M23 for R1/R2/R5 | **22/23** | M09 |
+| 2026-10-30, + M24 for R6 (double resync on a skewed edge) | **23/24** | M09 |
 
 M09 is "the stuff counter ignores the SYNC's final 1". It is **equivalent** at the device boundary. A valid PID has bit 4 = ~bit 0, so it cannot start with five 1s.
 Only invalid-PID packets see a difference, and `usb_dev` drops them either way. An MDATA (0x0F) packet was added

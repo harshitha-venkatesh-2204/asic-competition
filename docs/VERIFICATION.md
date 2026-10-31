@@ -9,8 +9,9 @@ Command: `cd test && python run_cocotb.py`. For USB, add `TESTMOD=test_usb`.
 
 | suite | tests | RTL | gate-level (yosys netlist, IHP sg13g2 cells) |
 |---|---|---|---|
-| `test/test.py` (engine, firmware, host port) | 18 | **18/18 PASS** | **18/18 PASS** |
-| `test/test_usb.py` (USB device) | 4 | **4/4 PASS** | **4/4 PASS** |
+| `test/test.py` (engine, firmware, host port, watchdog, I2C multi-master) | 22 | **22/22 PASS** | **22/22 PASS** |
+| `test/test_usb.py` (USB device) | 7 | **7/7 PASS** | **7/7 PASS** |
+| `test/test_demo.py` (`demo/tt_demo.py` unmodified) | 1 | **1/1 PASS** | **1/1 PASS** |
 
 **Protocol checks.** The firmware tests drive the pins and compare them with independent Python protocol models:
 * a UART decoder/driver (8N1 and 8E1), checked with ±3 % baud error
@@ -27,6 +28,7 @@ reproduce all pins **clock-for-clock for 15,000 clocks**, and it does.
 * full-speed and low-speed enumeration: GET_DESCRIPTOR (device, config), SET_ADDRESS, SET_CONFIGURATION
 * error handling: NAK, truncated SYNC (1–4 bits), lost-ACK retransmit, CRC5 errors at every CRC bit, a CRC16 error, wrong address or endpoint, STALL, and bus reset
 * 200 random OUT packets
+* line impairments (`test_usb_line_impairments`, added 2026-10-30): the host model changes D+ and D- one clock apart, in random order, on every J/K edge (over 1,000 skewed edges per enumeration), while its bit clock is off by ±0.25 % and ±2 % at full speed and ±1.5 % and ±2 % at low speed. Full enumeration must pass in all 8 cases. A margin sweep run once by hand (not part of the suite) passed FS with skew at ±4 % and LS with skew from -4 % to +2 %
 
 Every USB packet is checked against `tools/usbref.py` and against published known-answer vectors.
 
@@ -54,8 +56,9 @@ Added this round:
 
 | target | what is proven | result |
 |---|---|---|
-| `usb_dev.sby prove` | D1 mode legal; D2 awaiting ACK only after IN data; D3 descriptor pointer/remaining in range, sent ≤ remaining; D4 lengths ≤ 8; D5 reply PID valid; D6 driving the bus only while the transmitter is busy; D7/D8 no new start or reply while busy; D9 address changes only by reset or the SET_ADDRESS status stage; D10 `configured` rises only by SET_CONFIGURATION; D11 token state legal | **unbounded PASS** (ABC PDR, about 1 min). Checked non-vacuous: a seeded D6 violation is caught |
-| `usb.sby q` (`usb_q.sv`) | lemma: the idle link state set is closed (once quiescent, the tx/rx pair stays quiescent with no start) | **PASS** (k-induction) |
+| `usb_dev.sby prove` | D1 mode legal; D2 awaiting ACK only after IN data; D3 descriptor pointer/remaining in range, sent ≤ remaining; D4 lengths ≤ 8; D5 reply PID valid; D6 driving the bus only while the transmitter is busy; D7/D8 no new start or reply while busy; D9 address changes only by reset or the SET_ADDRESS status stage; D10 `configured` rises only by SET_CONFIGURATION; D11 token state legal; D12/D13 the coverage-excluded bits (`last[1:0]`, `size[3:2]`) are constant | **unbounded PASS** (ABC PDR, about 1 min). Checked non-vacuous: a seeded D6 violation is caught |
+| `wdt.sby kind` (watchdog in `project.v`; core and USB replaced by free-output stubs `formal/wdt_stubs.sv`, host pins free) | W1 never fires before (w+1)·256 consecutive stalled clocks on one PC; W2 never misses: a stall on one PC with a steady limit w≠0 never exceeds (w+1)·256 clocks; W3 limit 0 never fires; W4 the sticky status bit only rises after a fire; helper lemmas tie the counter to the reference counters | **unbounded PASS** (k-induction, depth 4, under 1 s). BMC depth 30 PASS. ABC PDR was stopped unconverged after a few minutes (k-induction made it unnecessary). Checked non-vacuous: with the old `==` compare, the induction step fails |
+| `usb.sby q` (`usb_q.sv`) | lemma: the idle link state set is closed (once quiescent, the tx/rx pair stays quiescent with no start) | **PASS** (k-induction; re-run after the skew fix) |
 
 The firmware cover tasks (`fw_uart_cover`, `fw_i2c_cover`) now PASS. Generic module covers that firmware cannot reach
 (`halted`, FIFO full) are now compiled only without `FW_HEX`.
@@ -73,15 +76,15 @@ Together these cover every start time and phase, so there is no deeper behaviour
 
 | task | LMAX | depth | result | time |
 |---|---|---|---|---|
-| `bmc1` (abc bmc3) | 1 | 242 | **PASS → complete for 0–1 byte payloads** | 44 s |
-| `bmc2` (abc bmc3) | 2 | 302 | **PASS → complete for 0–2 byte payloads** | 6 min |
-| `bmc8` (abc bmc3) | 8 | 562 needed | **stopped at the 1-hour cap after step 244 of 562**; no counterexample through step 244 (bounded only) | 60 min |
-| `cover1` | 1 | — | PASS (a 1-byte packet completes) | — |
+| `bmc1` (abc bmc3) | 1 | 242 | **PASS → complete for 0–1 byte payloads** | 34 s (re-run 2026-10-30 after the `usb_rx` skew fix) |
+| `bmc2` (abc bmc3) | 2 | 302 | **PASS → complete for 0–2 byte payloads** | 5.4 min (re-run after the skew fix) |
+| `bmc8` (abc bmc3) | 8 | 562 needed | **stopped at the 1-hour cap after step 244 of 562**; no counterexample through step 244 (bounded only). This run predates the `usb_rx` skew fix and has not been repeated | 60 min |
+| `cover1` | 1 | — | PASS (a 1-byte packet completes) | 2 min (re-run after the skew fix) |
 
 The earlier PDR attempt did not converge in 22 min. It is superseded by the argument above.
 
 **Not formal:** low speed (P = 32; the state space grows 8×), and payloads of 3–8 bytes beyond the depth above.
-Simulation covers them (200 random OUT packets up to 8 bytes, LS enumeration), and so do 22/23 mutants killed.
+Simulation covers them (200 random OUT packets up to 8 bytes, LS enumeration), and so do 23/24 mutants killed.
 
 **Earlier run with an invalid setting.** The first harness ran the sampler at 2 clocks/bit and found a CRC16 "failure". The
 receiver needs at least 4 clocks/bit by design; this is documented in `usb_phy.v`.
@@ -96,8 +99,8 @@ Command: `SIM=verilator RTL_COV=yes python run_cocotb.py` (plus `TESTMOD=test_us
 | pe_fifo.v | 11/11 | 11/11 | 122/122 | 122/122 |
 | project.v | 48/48 | 59/59 | 541/560 | 624/624 |
 | usb_dev.v | 72/77 | 82/82 | 425/464 | 436/436 |
-| usb_phy.v | 56/58 | 55/55 | 345/360 | 320/320 |
-| **all RTL** | **244/251 (97.2 %)** | **264/264 (100 %)** | **1877/1950 (96.3 %)** | **1948/1948 (100 %)** |
+| usb_phy.v | 56/58 | 55/55 | 345/360 | 328/328 (2 new skew-history flops) |
+| **all RTL** | **244/251 (97.2 %)** | **264/264 (100 %)** | **1877/1950 (96.3 %)** | **1956/1956 (100 %)** |
 
 **How 100 % was reached:**
 * New tests filled the holes: chapter-9 corner cases, bus robustness, watchdog, and full-width corner tests.
@@ -105,12 +108,13 @@ Command: `SIM=verilator RTL_COV=yes python run_cocotb.py` (plus `TESTMOD=test_us
 * Registers were narrowed: `mode` to 2 bits and `rem`/`size`/`want` to 5 bits.
 * A few bits that are **constant by construction** are excluded with `coverage_off`. These are `size` bits 2–3, `last` bits 1:0 (always 3 or 31), and `_unused`.
 
-The exclusion is a judgement call, and it is listed here so a reviewer can check it.
+The `size` and `last` exclusions are no longer only a judgement call: usb_dev properties D12/D13 prove those bits constant (unbounded). `_unused` is the Tiny Tapeout unused-input sink.
 
 ## 4. Seeded errors (USB)
-`tools/mutate_usb.py` produced `docs/usb_mutants.md`. Simulation kills **22/23** mutants.
+`tools/mutate_usb.py` produced `docs/usb_mutants.md`. Simulation kills **23/24** mutants (re-run 2026-10-30).
 
 * The patterns were refreshed to the current RTL this round. M21–M23 re-introduce the bugs found in the review (R1, R2, R5); all three are killed.
+* M24 (added 2026-10-30) re-introduces the `usb_rx` double resync on a skewed J/K edge. Only `test_usb_line_impairments` kills it.
 * M09 survives. It is equivalent at the device boundary: a valid PID cannot start with five 1s. The argument is in `usb_mutants.md`.
 
 ## 5. Synthesis, area and timing (local estimate)
@@ -118,10 +122,10 @@ The exclusion is a judgement call, and it is listed here so a reviewer can check
 
 | | before USB | with USB (start of round) | now |
 |---|---|---|---|
-| cells | 8,492 | 10,104 | **10,159** |
-| flip-flops | 1,305 | 1,568 | **1,594** |
-| area (µm²) | 126,308 | 150,361 | **152,319** |
-| ABC critical-path estimate | 2.44 ns | 2.65 ns | **2.61 ns** |
+| cells | 8,492 | 10,104 | **10,408** |
+| flip-flops | 1,305 | 1,568 | **1,596** |
+| area (µm²) | 126,308 | 150,361 | **152,425** |
+| ABC critical-path estimate | 2.44 ns | 2.65 ns | **2.37 ns** |
 | est. post-route area (×1.34) | ~169 k | ~201 k | **~204 k µm² ≈ 27 % of 6x4 (~760 k µm²)** |
 
 The watchdog adds about 26 flip-flops. Narrowing the USB registers gave some of that back.
@@ -130,13 +134,30 @@ The watchdog adds about 26 flip-flops. Narrowing the USB registers gave some of 
 
 **Not covered:** wires, clock tree and I/O delays. Hold and real STA come from the GitHub Action.
 
-## 6. Lint
-`verilator --lint-only -Wall` over all of `src/`: clean.
+## 6. Input synchronisers and two bugs found on 2026-10-30
+**Synchronisers.** `uio_in` D+ and D- each pass through their own two flip-flops (`p0` then `p1` in `project.v`) before
+`usb_dev`, so metastability is confined to the first flop. No MTBF figure has been computed yet. Because D+ and D- are
+synchronised separately, a J/K edge can reach the receiver as one clock of SE0 or SE1 when the two pins settle in
+different clocks.
+
+**Bug 1, USB receiver (AI-written `usb_rx`).** On such a skewed edge the receiver re-synchronised its bit-phase counter twice: once on
+the one-clock glitch and again on the real new level. That moved the full-speed sample point one clock late. With a host clock
+0.25 % slow, the first SETUP was lost. Fix: a one-clock SE0/SE1 between two different data levels is treated as one edge
+(`skew_tail` in `usb_phy.v`, 2 flip-flops). Found by the new `test_usb_line_impairments`, which fails on the old RTL. Mutant M24
+re-introduces it.
+
+**Bug 2, watchdog.** The fire condition compared the stall counter for *equality* with the limit. If the host lowered the
+limit while the engine was already stalled past the new value, the watchdog stayed silent until the 16-bit counter wrapped
+(about 65 k clocks) instead of firing. It was found when property W2 could not be proven, and confirmed by the new
+`test_watchdog_limit_lowered_mid_stall`, which fails on the old RTL. Fix: fire on `wdt_cnt >= {limit, 8'hff}`.
+
+## 7. Lint
+`verilator --lint-only -Wall` over all of `src/`: clean (re-run 2026-10-30 after fixing a WIDTHEXPAND warning at `usb_dev.v:88`; the fix left the synthesized netlist byte-identical).
 
 ## What is NOT verified yet
 * GDS, DRC/LVS, antenna and signoff STA. They need the TT GitHub Action, which needs a push and Harshitha's OK.
 * Post-PnR gate-level simulation. The `gl_test` job will do it.
-* Watchdog: simulation only, with no formal property yet.
+* Watchdog: proven by k-induction (`formal/wdt.sby`) with the PE core and USB device stubbed; not proven together with the real cores.
 * USB low speed and 3–8 byte payloads: simulation only (see §2.1).
 * Hardware:
   * no FPGA run yet

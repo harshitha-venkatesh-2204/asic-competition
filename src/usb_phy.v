@@ -33,6 +33,7 @@ module usb_rx (
   wire se0 = !dj && !dk;
   wire [1:0] line = {dk, dj};
   reg  [1:0] pline;          // line on previous clock (resync)
+  reg  [1:0] ppline;         // line two clocks ago
   reg  [4:0] cnt;
   reg        lastk;          // last sampled data level (1 = K)
   reg  [1:0] st;             // 0 idle/hunt, 1 packet, 2 wait-J
@@ -44,6 +45,12 @@ module usb_rx (
   reg  [4:0] c5; reg [15:0] c16;
   assign crc5_ok  = (c5  == 5'b01100);
   assign crc16_ok = (c16 == 16'h800D);
+  // Resync point. D+ and D- pass through separate synchronisers, so a J<->K edge can show up as one
+  // clock of SE0 or SE1 (both decode as line 0) before the new level. The edge is taken at the first
+  // change; leaving a 1-clock transient into the opposite data level does not re-time the bit again
+  // (found by test_usb_line_impairments: skew + host at -0.25 % lost FS packets).
+  wire skew_tail = (pline == 2'd0) && (ppline != 2'd0) && (line != 2'd0) && (line != ppline);
+  wire edge_ = (line != pline) && !skew_tail;
   wire strobe = (cnt == {1'b0, last[4:1]});   // mid-bit: P/2 - 1 (P = clocks per bit; requires P >= 4, see formal/usb.sv)
   wire nk = dk;
   wire bit_ = (nk == lastk);  // NRZI: no transition = 1
@@ -54,13 +61,13 @@ module usb_rx (
 
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin
-      pline <= 0; cnt <= 0; lastk <= 0; st <= 0; zeros <= 0; ones <= 0; bitc <= 0; err <= 0;
+      pline <= 0; ppline <= 0; cnt <= 0; lastk <= 0; st <= 0; zeros <= 0; ones <= 0; bitc <= 0; err <= 0;
       byte_v <= 0; byte_d <= 0; pkt_start <= 0; pkt_end <= 0; pkt_ok <= 0; aft <= 0;
       c5 <= 5'h1f; c16 <= 16'hffff;
     end else begin
       byte_v <= 0; pkt_start <= 0; pkt_end <= 0;
-      pline <= line;
-      cnt <= (line != pline || cnt == last) ? 5'd0 : cnt + 5'd1;
+      pline <= line; ppline <= pline;
+      cnt <= (edge_ || cnt == last) ? 5'd0 : cnt + 5'd1;
       if (!en) begin st <= 0; zeros <= 0; lastk <= 0; end
       else if (strobe) begin
         if (!se0) lastk <= nk;

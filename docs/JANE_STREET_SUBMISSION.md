@@ -15,7 +15,7 @@ The verification goes past simulation:
 * The gate-level netlist matches the RTL pin-for-pin over 15,000 clocks.
 * The AI-written USB block was reviewed line by line, which found 5 real issues. It was checked with independent models and
   published vectors, its device FSM has 11 unbounded invariants, and its bit layer loopback is formally complete for short
-  full-speed packets. 22 of 23 seeded errors are caught; the survivor is argued equivalent.
+  full-speed packets. 23 of 24 seeded errors are caught; the survivor is argued equivalent.
 * Line and toggle coverage are 100 %. The real demo-board script runs end to end in RTL and gate-level simulation.
 
 ## What a judge can verify in 10 minutes

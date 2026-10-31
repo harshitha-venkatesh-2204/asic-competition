@@ -60,11 +60,20 @@
 - ✅ `docs/COMPETITIVE_REVIEW.md`: 12 ranked weaknesses with plans.
 - ⛔ **NO-GO for publish** (her call).
 
+## Status 2026-10-30 (iteration 3: line impairments, watchdog proof)
+- ✅ Tests: RTL 22/22 + USB 7/7 + demo 1/1. Gate-level (new netlist) 22/22 + 7/7 + 1/1, pin trace identical to RTL.
+- ✅ New `test_usb_line_impairments`: D+/D- skewed one clock apart on every edge plus ±0.25 %/±1.5 %/±2 % host clock drift, FS and LS.
+  It found a real bug in the AI-written receiver (double resync on a skewed edge lost the first SETUP at FS -0.25 %). Fixed; mutant M24 added.
+- ✅ Watchdog formal W1–W4 unbounded (k-induction). It found a real bug: lowering the limit mid-stall missed the fire for ~65 k clocks. Fixed (`>=`), regression test added.
+- ✅ usb_dev D12/D13 prove the coverage-excluded bits constant. Coverage still 100 % / 100 % (264/264, 1956/1956).
+- ✅ Area 10,408 cells, 1,596 FFs, 152 k µm²; ABC delay 2.37 ns.
+- ⛔ **NO-GO for publish** (her call).
+
 ## Next, in priority order (from COMPETITIVE_REVIEW)
 1. FPGA bring-up with real LS enumeration on a PC. Needs her OK if hardware must be bought.
 2. LS-first USB positioning; external-component spec.
 3. First GitHub Action run (GDS, DRC/LVS, STA, gl_test). Needs her OK to push.
 4. Unbounded USB loopback for any payload length and LS (inductive invariants).
 5. EP1 bulk endpoint bridged to engine FIFOs (USB-serial).
-6. Formal for the watchdog; prove coverage exclusions constant; I2C START/STOP busy tracking.
-7. Automated mutation over all USB expressions; CDC review of USB inputs; power estimate.
+6. I2C START/STOP busy tracking (watchdog formal and the coverage-exclusion proofs are done).
+7. Automated mutation over all USB expressions; synchroniser MTBF figure and CDC lint; power estimate.

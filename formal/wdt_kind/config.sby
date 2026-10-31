@@ -1,0 +1,17 @@
+# Watchdog properties W1-W4 (in src/project.v), unbounded. pe_core/usb_dev replaced by free-output
+# stubs (formal/wdt_stubs.sv), host SPI pins free.
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal wdt_stubs.sv
+read -formal project.v
+prep -top tt_um_hvenkatesh_protoemu
+
+[files]
+wdt_stubs.sv
+../src/project.v

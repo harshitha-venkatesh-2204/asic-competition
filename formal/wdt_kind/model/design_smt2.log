@@ -1,0 +1,144 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+277 (git sha1 77dddbd66, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tt_um_hvenkatesh_protoemu'. Setting top module to tt_um_hvenkatesh_protoemu.
+
+2.1. Analyzing design hierarchy..
+Top module:  \tt_um_hvenkatesh_protoemu
+Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
+Used module:     \usb_dev
+
+2.2. Analyzing design hierarchy..
+Top module:  \tt_um_hvenkatesh_protoemu
+Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
+Used module:     \usb_dev
+Removed 0 unused modules.
+Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== $paramod\pe_core\AW=s32'00000000000000000000000000000110 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       31 wires
+      173 wire bits
+       31 public wires
+      173 public wire bits
+       25 ports
+      120 port bits
+        6 cells
+        6   $anyseq
+
+=== tt_um_hvenkatesh_protoemu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      372 wires
+     1778 wire bits
+      119 public wires
+      571 public wire bits
+        8 ports
+       43 port bits
+      346 cells
+        5   $add
+        2   $and
+       39   $anyinit
+        6   $assert
+        2   $assume
+       18   $eq
+        3   $ff
+        3   $ge
+        2   $le
+        8   $logic_and
+       14   $logic_not
+       13   $logic_or
+      226   $mux
+        3   $ne
+        1   $not
+        1   $reduce_bool
+        2 submodules
+        1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        1   usb_dev
+
+=== usb_dev ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+       62 wire bits
+       19 public wires
+       62 public wire bits
+       14 ports
+       34 port bits
+        5 cells
+        5   $anyseq
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      357 tt_um_hvenkatesh_protoemu
+        6 $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        5 usb_dev
+
+        +----------Count including submodules.
+        | 
+      422 wires
+     2013 wire bits
+      169 public wires
+      806 public wire bits
+       47 ports
+      197 port bits
+        - memories
+        - memory bits
+        - processes
+      357 cells
+        5   $add
+        2   $and
+       39   $anyinit
+       11   $anyseq
+        6   $assert
+        2   $assume
+       18   $eq
+        3   $ff
+        3   $ge
+        2   $le
+        8   $logic_and
+       14   $logic_not
+       13   $logic_or
+      226   $mux
+        3   $ne
+        1   $not
+        1   $reduce_bool
+        2 submodules
+        1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        1   usb_dev
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module usb_dev.
+Creating SMT-LIBv2 representation of module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
+Creating SMT-LIBv2 representation of module tt_um_hvenkatesh_protoemu.
+
+End of script. Logfile hash: bfb2808a79, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 18.45 MB peak
+Yosys 0.70+277 (git sha1 77dddbd66, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 66% 2x write_smt2 (0 sec), 22% 2x read_rtlil (0 sec), ...

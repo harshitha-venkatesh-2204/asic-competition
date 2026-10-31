@@ -1009,3 +1009,22 @@ async def test_watchdog_recovers_stuck_bus(dut):
     await h.xfer([0x09, 0, 0x5A])                # disable; a trailing byte is ignored
     await h.xfer([0x02, 0x04])                   # clear flags
     assert not (await h.status()) & 1
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_watchdog_limit_lowered_mid_stall(dut):
+    """Found by the watchdog formal proof (W2): if the host lowers the limit while the engine is
+    already stalled past the new limit, an equality compare would miss and only fire after the
+    16-bit counter wraps (~65k clocks). The limit is now an upper bound: it fires at once."""
+    h = await setup(dut, 'i2c_master_write.pe', 1)
+    await h.xfer([0x09, 8])                      # (8+1)*256 = 2304 clocks
+    await h.push([0, 0xA0])
+    await ClockCycles(dut.clk, 60)
+    set_ext(dut, SCL, 0)                         # stuck bus
+    await ClockCycles(dut.clk, 1500)
+    assert not (await h.status()) & 1, 'fired early at limit 8'
+    await h.xfer([0x09, 1])                      # lower the limit below the elapsed stall
+    await ClockCycles(dut.clk, 800)
+    st = await h.status()
+    assert st & 1, ('watchdog missed after the limit was lowered', hex(st))
+    assert (int(dut.uio_oe.value) >> 6) == 0, 'bus must be released after watchdog reset'

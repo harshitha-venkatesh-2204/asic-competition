@@ -111,7 +111,9 @@ module tt_um_hvenkatesh_protoemu (
 
   // --- watchdog: stalled on the same WAIT for (wdt_lim+1)*256 clocks -> core soft reset + sticky WDT bit
   reg [15:0] wdt_cnt; reg [5:0] wdt_pc;
-  assign wdt_fire = wdt_cnt[15:8] == wdt_lim && wdt_lim != 0 && wdt_cnt[7:0] == 8'hff;
+  // >= (not ==): lowering the limit mid-stall below the elapsed count must still fire at once
+  // (an == compare missed until the 16-bit counter wrapped; found by formal W2, see VERIFICATION.md)
+  assign wdt_fire = wdt_cnt >= {wdt_lim, 8'hff} && wdt_lim != 0;
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin wdt_cnt <= 0; wdt_pc <= 0; wdt_r <= 0; end
     else begin
@@ -133,4 +135,30 @@ module tt_um_hvenkatesh_protoemu (
   /* verilator coverage_off */
   wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:5], pc[5:3], rx_full, 1'b0};
   /* verilator coverage_on */
+`ifdef FORMAL
+  // ---- watchdog properties W1-W4 (formal/wdt.sby: core and USB abstracted to free outputs, so pc and
+  // wait_stall are arbitrary; host SPI commands are free too). f_any counts consecutive clocks stalled
+  // on one WAIT pc with the watchdog enabled; f_lim additionally restarts when the limit changes or
+  // the watchdog fires.
+  reg f_init = 1'b1; always @(posedge clk) f_init <= 1'b0;
+  always @(*) if (f_init) assume (!rst_n);
+  reg [16:0] f_any, f_lim; reg [7:0] f_plim; reg f_pwdt;
+  wire f_stall = wstall && pc == wdt_pc && wdt_lim != 0 && !soft_rst;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin f_any <= 0; f_lim <= 0; f_plim <= 0; f_pwdt <= 0; end
+    else begin
+      f_plim <= wdt_lim; f_pwdt <= wdt_r;
+      f_any <= !f_stall ? 17'd0 : (f_any == 17'h1ffff ? f_any : f_any + 17'd1);
+      f_lim <= (!f_stall || wdt_fire || wdt_lim != f_plim) ? 17'd0 : (f_lim == 17'h1ffff ? f_lim : f_lim + 17'd1);
+    end
+  always @(*) if (rst_n && !f_init) begin
+    W1_no_early_fire: assert (!wdt_fire || f_any >= {1'b0, wdt_lim, 8'hff});
+    W2_no_missed_fire: assert (f_lim <= {1'b0, wdt_lim, 8'hff} || wdt_lim == 0 || wdt_lim != f_plim);
+    W3_disabled_never_fires: assert (wdt_lim != 0 || !wdt_fire);
+    H_cnt_le_any: assert ({1'b0, wdt_cnt} <= f_any);
+    H_cnt_ge_lim: assert ({1'b0, wdt_cnt} >= f_lim);
+  end
+  always @(posedge clk) if (rst_n && !f_init && !$past(f_init) && $past(rst_n))
+    W4_sticky_only_by_fire: assert (!(wdt_r && !f_pwdt) || $past(wdt_fire));
+`endif
 endmodule

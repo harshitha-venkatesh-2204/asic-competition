@@ -1,0 +1,9 @@
+# running in wdt_kind/src/
+read -formal wdt_stubs.sv
+read -formal project.v
+prep -top tt_um_hvenkatesh_protoemu
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

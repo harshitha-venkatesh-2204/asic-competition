@@ -15,13 +15,19 @@ CFG_DESC = [9, 2, 18, 0, 1, 1, 0, 0x80, 50, 9, 4, 0, 0, 0, 0xFF, 0, 0, 0]
 
 
 class UsbHost:
-    def __init__(self, dut, h, ls=False):
+    def __init__(self, dut, h, ls=False, skew=False, drift=0.0, seed=1):
         self.dut, self.h, self.ls = dut, h, ls
         self.P = 32 if ls else 4
         self.lvl = 'J'
+        # Real-line impairments (off by default): `skew` makes D+ and D- change one clock apart in a
+        # random order on every J<->K transition, so the device sees a 1-clock SE0 or SE1 glitch;
+        # `drift` is the host's bit-rate error (e.g. +0.0025 = +0.25 %), applied by accumulating
+        # fractional bit times so edges wander across the device's sampling phase.
+        self.skew, self.drift, self.rnd = skew, drift, random.Random(seed)
+        self.cur, self.pend, self.glitches = (1, 1), None, 0
         h.ui |= (1 << 3) | ((1 << 4) if ls else 0)
         dut.ui_in.value = h.ui
-        cocotb.start_soon(self._drive())
+        self.task = cocotb.start_soon(self._drive())
 
     def _pins(self, s):
         if s == '0':
@@ -34,8 +40,15 @@ class UsbHost:
             await FallingEdge(self.dut.clk)
             if int(self.dut.uio_oe.value) & 1:
                 dp, dm = 1, 1                                  # release while the device talks
+                self.pend = None
+            elif self.pend is not None:                        # second half of a skewed edge
+                dp, dm = self.pend; self.pend = None
             else:
                 dp, dm = self._pins(self.lvl)
+                if self.skew and dp != self.cur[0] and dm != self.cur[1]:
+                    self.pend = (dp, dm); self.glitches += 1
+                    dp, dm = (dp, self.cur[1]) if self.rnd.random() < 0.5 else (self.cur[0], dm)
+            self.cur = (dp, dm)
             v = (self.dut._ext_shadow & ~3) | dp | (dm << 1)
             self.dut._ext_shadow = v
             self.dut.ext_val.value = v
@@ -58,9 +71,12 @@ class UsbHost:
         if corrupt_bit is not None:
             i = 8 + corrupt_bit
             syms[i] = 'K' if syms[i] == 'J' else 'J'
+        t = 0.0; done = 0
         for s in syms:
             self.lvl = s
-            await ClockCycles(self.dut.clk, self.P)
+            t += self.P * (1.0 + self.drift)
+            n = int(round(t)) - done; done += n
+            await ClockCycles(self.dut.clk, n)
         await ClockCycles(self.dut.clk, self.P)
 
     async def recv(self, timeout_bits=24):
@@ -135,9 +151,9 @@ def get_desc(t, n):
     return [0x80, 6, 0, t, 0, 0, n & 0xFF, n >> 8]
 
 
-async def enumerate_(dut, ls):
-    h = await setup(dut, None, 0)
-    u = UsbHost(dut, h, ls)
+async def enumerate_(dut, ls, clock=True, **imp):
+    h = await setup(dut, None, 0, clock=clock)
+    u = UsbHost(dut, h, ls, **imp)
     await ClockCycles(dut.clk, 10)
     assert int(dut.uio_oe.value) & 0b100 and int(dut.uio_out.value) & 0b100, 'pull-up not driven'
     await u.bus_reset()
@@ -316,3 +332,17 @@ async def test_usb_bus_robustness(dut):
     await u.send(U.data('DATA0', list(range(20))))
     assert await u.recv() is None
     assert await u.control_read(0, get_desc(1, 18)) == DEV_DESC
+
+
+@cocotb.test(timeout_time=200, timeout_unit="ms")
+async def test_usb_line_impairments(dut):
+    """Full enumeration with D+/D- skew (1-clock SE0/SE1 glitch on every J<->K edge, random order)
+    combined with host bit-rate error at the USB 1.1 tolerance limits (FS +-0.25 %, LS +-1.5 %) and at
+    +-2 % for margin. Before the usb_rx resync fix, FS at -0.25 % with skew lost the first SETUP.
+    D+ and D- go through separate 2-flop synchronisers, so this is the case a CDC reviewer asks about."""
+    for i, (ls, d) in enumerate(((False, +0.0025), (False, -0.0025), (True, +0.015), (True, -0.015),
+                                   (False, +0.02), (False, -0.02), (True, +0.02), (True, -0.02))):
+        u, h = await enumerate_(dut, ls, clock=(i == 0), skew=True, drift=d, seed=int(1e4 * d) & 0xFFFF)
+        u.task.cancel()
+        assert u.glitches > 500, u.glitches
+        dut._log.info(f'{"LS" if ls else "FS"} drift {d:+.2%}: enumerated through {u.glitches} skewed edges')

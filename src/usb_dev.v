@@ -85,7 +85,7 @@ module usb_dev (
   /* verilator coverage_on */
   wire [4:0] want = (b8 != 0 || b7 > {3'b0, size}) ? size : b7[4:0];
   always @(*) case (b2) 8'h00: size = 5'd2; 8'h08: size = 5'd1; default: size = 5'd18; endcase
-  wire [3:0] chunk = (rem > 6'd8) ? 4'd8 : rem[3:0];
+  wire [3:0] chunk = (rem > 5'd8) ? 4'd8 : rem[3:0];
 
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin
@@ -174,6 +174,9 @@ module usb_dev (
     assert (!(tx_start && tx_busy));                             // D7 no start while transmitting
     assert (!(resp && tx_busy));                                 // D8 one reply at a time
     assert (tok != 2'd3);                                        // D11 token state legal
+    // D12/D13 justify the Verilator coverage exclusions (VERIFICATION §3): these bits never toggle
+    assert (last[1:0] == 2'b11);                                 // D12 bit time is 4 or 32 clocks
+    assert (size[3:2] == 2'b00);                                 // D13 reply sizes 2, 1, 18 only
   end
   always @(posedge clk) if (f_past && $past(f_past) && $past(rst_n)) begin
     // D9 the address only changes by bus reset/disable (to 0) or in the status stage of SET_ADDRESS

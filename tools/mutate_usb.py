@@ -33,6 +33,8 @@ M = [  # (id, file, old, new, description)
  ('M18', 'usb_dev.v', "is_data && crc16_ok &&", "is_data &&", 'data CRC16 not checked'),
  ('M19', 'usb_dev.v', "if (ta == {last, 1'b0} + {2'b0, last}) begin", "if (1'b1) begin", 'no bus turnaround delay'),
  ('M20', 'usb_phy.v', "if (zeros >= 3'd3) begin", "if (zeros >= 3'd7) begin", 'SYNC hunt needs all 7 zeros'),
+ # added 2026-10-30 (iteration 3): re-introduces the RX double-resync on a skewed D+/D- edge
+ ('M24', 'usb_phy.v', "wire edge_ = (line != pline) && !skew_tail;", "wire edge_ = (line != pline);", 'RX resyncs twice on a skewed J/K edge'),
 ]
 env = dict(os.environ, TESTMOD='test_usb', PATH='/home/box/venv312/bin:/home/box/oss-cad-suite/bin:' + os.environ['PATH'])
 rows = []
