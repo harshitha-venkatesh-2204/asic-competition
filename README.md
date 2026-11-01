@@ -62,21 +62,23 @@ tools/wave_png.py /tmp/u.vcd docs/img/uart_tx.png "UART TX" 60 "TX=bus[0]"
 ## Verification at a glance
 Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-review: [`docs/COMPETITIVE_REVIEW.md`](docs/COMPETITIVE_REVIEW.md).
 
-| check | result (2026-10-30) |
+| check | result (2026-11-01) |
 |---|---|
-| cocotb RTL: engine, firmware, host, watchdog, I2C multi-master | **22/22 PASS** (new: watchdog limit lowered mid-stall) |
-| cocotb RTL: USB (FS/LS enum, errors, 200 random OUT, chapter-9, bus robustness, D+/D- skew + clock drift) | **7/7 PASS** |
+| cocotb RTL: engine, firmware, host, watchdog, I2C multi-master | **23/23 PASS** (incl. fuzz fault kinds vs golden model) |
+| cocotb RTL: USB (FS/LS enum, errors, 200 random OUT, chapter-9, bus robustness, D+/D- skew + clock drift) | **8/8 PASS** |
+| cocotb RTL: protocol monitor + fuzzer closed loop | **13/13 PASS** (one unreproduced intermittent failure seen on Icarus 2026-11-01, see VERIFICATION §9) |
 | `demo/tt_demo.py` run unmodified against the RTL (UART hello + USB enumeration) | **1/1 PASS** |
-| gate-level sim on the yosys netlist with IHP sg13g2 cells | **22/22 + 7/7 + demo 1/1 PASS**; 15,000-clock pin trace identical to RTL |
+| gate-level sim on the yosys netlist with IHP sg13g2 cells | **test 22/22 (+1 RTL-only skip), usb 8/8, monitor 13/13 PASS** (2026-11-01 netlist) |
 | formal: core, FIFO | proven (k-induction) |
+| formal: FUZZ with P=0 is output-identical to the unfuzzed core (any 64-word program) | **unbounded PASS** (ABC PDR, 337 s); vacuity check without the P=0 assumption FAILs as expected |
 | formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded PASS**, covers PASS |
 | formal: USB device FSM invariants D1–D13 (`usb_dev`; D12/D13 prove the coverage-excluded bits constant) | **unbounded PASS** (ABC PDR) |
 | formal: watchdog W1–W4 (never early, never missed, off when 0, sticky bit only by a fire) | **unbounded PASS** (k-induction); found and fixed a missed-fire bug |
 | formal: USB tx→rx loopback, full speed | **complete for 0–2 byte payloads**; 8-byte bounded to step 244 of 562 (run before the 2026-10-30 receiver fix, not repeated); low speed not formal |
-| coverage (Verilator, line / toggle) | **100 % / 100 %** (264/264, 1956/1956; excluded bits are now proven constant by D12/D13) |
+| coverage (Verilator, line / toggle) | **100 % / 100 %** (304/304, 2404/2404, all 4 test modules merged; only the unreachable opcode `default` is excluded) |
 | USB seeded errors | **23/24 killed** (M24 added 2026-10-30 for the skew bug); the survivor (M09) is argued equivalent |
-| area (yosys, typical corner) | 10,408 cells, 1,596 FFs, 152 k µm², about 27 % of 6x4 after a post-route factor |
-| logic depth | ABC estimate 2.37 ns vs a 20.8 ns clock (not signoff STA) |
+| area (yosys, typical corner) | 10,895 cells, 163,559 µm², about 29 % of 6x4 after a post-route factor |
+| logic depth | ABC estimate 3.03 ns vs a 20.8 ns clock (not signoff STA) |
 
 **Not yet verified:** GDS, DRC/LVS and signoff STA. These need the Tiny Tapeout GitHub Action
 (see [`docs/GITHUB_ACTION.md`](docs/GITHUB_ACTION.md)). There has been no hardware or FPGA run.
@@ -138,3 +140,6 @@ ProtoEmu can also *check* a bus and not just emulate it:
 - **Proof-carrying firmware.** `tools/pcprove.py`, with a scripted proposer (no LLM), proved 125 of 129 proposed properties. Those properties killed 23 % of program mutants.
 
 Area cost: +717 cells (+6.5 %, 162 k µm²), still about 29 % of 6x4. Details are in [`docs/MONITOR_FUZZ_PCF.md`](docs/MONITOR_FUZZ_PCF.md).
+
+## Novelty update (2026-11-01)
+The FUZZ instruction now injects four fault kinds from silicon: data flip, start/stop-bit flip, dropped drive (lost ACK), and a one-tick glitch (edge-timing shift). A formal miter proves P=0 is exactly the original program, and the on-chip monitor flags injected start/stop faults with its own violation codes with zero false alarms.

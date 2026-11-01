@@ -70,9 +70,19 @@ Its citations were checked against Crossref/arXiv in commit e144c66. No new cita
 
     All three are within 1σ.
   - Closed loop: the UART TX is fuzzed and `chk_uart` sniffs it. 71 injected bit faults in 27 frames; all 27 corrupted frames were caught, with 0 false alarms.
-- Limits:
-  - Only the flip kind exists. Period ±k %, drop-ACK, glitch and duplicate kinds were not built.
-  - Start and stop bits are not corrupted, because FUZZ only touches OUT. So the closed loop catches faults by comparing sniffed data, not with protocol codes.
+- Fault kinds (2026-11-01): `fuzz P [flip|flipx|drop|glitch]`, kind in arg[5:4].
+  - flip: OUT bits only. flipx: OUT and SET (corrupts UART start/stop). drop: the pin is released (lost ACK on open drain). glitch: inverted value for one tick, then restored (also a one-tick edge shift).
+- P=0 equivalence: `formal/fuzz_p0.sby` proves (unbounded, ABC PDR, 337 s) that a core with FUZZ P=0 is output-identical to a core with the fuzzer compiled out, for any 64-word program. Removing the P=0 assumption makes it FAIL (vacuity check).
+- Closed loop on monitor codes (24 frames each, zero false alarms):
+
+  | run | wire-changed frames | caught by violation code | caught by code or sniff |
+  |---|---|---|---|
+  | flipx start/stop | 21 | 18 (codes 2/3) | 21 |
+  | glitch | 24 | 0 (tolerated by design) | 0 |
+  | drop | 21 | 0 | 21 (sniff) |
+  | flipx all bits | 24 | 16 | 24 |
+- Fuzzer mutants Z01–Z08: 8/8 killed (`docs/fuzzer_mutants.md`).
+- Limits: data-bit flips need sniff compare; there is no closed loop for I2C drop-ACK (directed test only); a ±k % bit-period shift is only approximated by the one-tick glitch.
 
 ## Direction 3: proof-carrying firmware (`tools/pcprove.py`)
 See `docs/pcprove_results.md`.

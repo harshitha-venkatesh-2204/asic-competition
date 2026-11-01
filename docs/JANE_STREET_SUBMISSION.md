@@ -59,3 +59,11 @@ These features are built and verified in simulation and formal; there is no hard
 - Proof-carrying firmware. Its proposer is scripted; state this honestly on the form, and do not call it AI-proposed.
 
 Still DRAFT. Nothing is submitted or pushed. The form submission and any public push need Harshitha's OK.
+
+## Update 2026-11-01: numbers to quote
+- Coverage 100 % line / 100 % toggle (304/304, 2404/2404).
+- RTL tests 23 + 8 + 1 + 13 PASS; gate level 22 (+1 skip) + 8 + 13 PASS.
+- All formal proofs PASS, including a 337 s unbounded proof that FUZZ P=0 equals the original program.
+- 10,895 cells, ~163.6 k µm², ~29 % of 6x4.
+- Honest weaknesses to add: one unreproduced intermittent monitor-test failure; data-bit faults need sniff compare; Direction 3 proposer is scripted (no LLM).
+- Status: NOT submitted. Every checklist item still needs her OK.

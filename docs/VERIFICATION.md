@@ -178,3 +178,26 @@ See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_resu
 | pcprove | 125/129 accepted, 31/137 program mutants killed |
 | synthesis | 11,125 cells, 1,702 FFs, 162,315 µm² (+6.5 %), ABC delay 2.72 ns |
 | coverage (Verilator) | **not rerun** after the CHK/monitor RTL: the box lost `make`/`g++` on 2026-10-31 and apt is failing. The last 100 % / 100 % figure predates the CHK RTL. |
+
+## 9. Update 2026-11-01: fuzzer hardening, clean coverage, full re-proof
+| check | result |
+|---|---|
+| cocotb RTL | test 23/23, test_usb 8/8, test_demo 1/1, test_monitor 13/13 PASS |
+| gate level (resynthesized netlist) | test 22/22 (+1 skip: golden-model fuzz test is RTL-only), usb 8/8, monitor 13/13 PASS |
+| coverage (Verilator, 4 modules merged, clean run) | line 304/304 (100 %), toggle 2404/2404 (100 %); exclusion: unreachable opcode `default` (`coverage_off`) |
+| formal core (R1–R5, C1–C4, F1–F3) | PASS |
+| formal fifo, wdt kind, wdt bmc, usb_dev | PASS |
+| formal fw_uart, fw_i2c, fw_spi m0–m3 (+ fw_uart/fw_i2c covers) | PASS after fix (below) |
+| formal fuzz_p0 (P=0 miter, any 64-word program) | prove PASS, 337 s, unbounded; bmc task not run (superseded) |
+| fuzz_p0 vacuity check (P=0 assumption removed, `fuzz_p0_vac.sby`) | FAIL in 4 s, as expected: the miter is not vacuous |
+| fuzzer mutants Z01–Z08 | 8/8 killed by simulation; core.sby alone kills only counting bugs |
+| synthesis | 10,895 cells, 163,559 µm², ABC delay 3.03 ns, ~29 % of 6x4 |
+| usb loopback (usb.sby) | not rerun |
+
+**Regression found and fixed.** Adding the GLITCH restore state (`gl_pend`) broke k-induction for all firmware proofs (base case passed, induction found an unreachable state with a pending glitch while the fuzzer was disarmed). Fixed with formal-only strengthening: F3 in `pe_core` (`fz_p==0 ⇒ !gl_pend`) and I0b in `fw_common.vh` (firmware has no FUZZ instruction, so the fuzzer stays disarmed). No synthesized logic changed.
+
+**Design bug found by the golden model.** Kind 0 (FLIP) also corrupted the SET pin. Fixed before commit `18b36ff`.
+
+**Intermittent.** One `test_monitor` run on Icarus reported 12/13. Five later runs (Icarus, Verilator, gate level) were all 13/13; the failing test and seed were not captured. Treat it as open.
+
+**Gaps.** Data-bit flips are not visible to the UART violation codes (only to sniff-compare). Glitches are tolerated by design. Dropped I2C ACK has only a directed test, not a closed loop. No proof covers fault-kind behaviour at P≠0.
