@@ -670,3 +670,40 @@ top:    out P
     else:
         assert False, ('fault counter did not wrap', prev)
     await h.ctrl(run=0)
+
+
+@cocotb.test(timeout_time=50, timeout_unit="ms")
+async def test_fuzz_glitch_and_drop_open_drain(dut):
+    """Open-drain OUT of a '1' (= release): GLITCH pulls the line low for one tick, then
+    releases it again; DROP of an open-drain '0' (an ACK) releases the line."""
+    for kind, byte in (('glitch', 0xFF), ('drop', 0x00)):
+        h = await setup(dut, None, 0)
+        await h.load(assemble(f'''
+.pin P 0
+        fuzz 15 {kind}
+        pull
+        out P od [7]
+        halt
+'''))
+        await h.clkdiv(3)
+        await h.ctrl(run=1, rst=1)
+        await h.ctrl(run=1)
+        oes = []
+
+        async def rec():
+            while True:
+                await RisingEdge(dut.clk)
+                await ReadOnly()
+                oes.append(int(dut.uio_oe.value) & 1)
+        t = cocotb.start_soon(rec())
+        await h.push([byte])
+        await ClockCycles(dut.clk, 100)
+        t.kill()
+        await RisingEdge(dut.clk)
+        n = await fzcnt(h)
+        assert n == 1, n                             # reset seed 0xACE1: lfsr[3:0] = 1 < 15
+        if kind == 'glitch':
+            assert 1 in oes and oes[-1] == 0, ('glitch not restored to released', oes)
+            assert 4 <= sum(oes) <= 4, ('glitch must last exactly one tick (clkdiv 3)', oes)
+        else:
+            assert sum(oes) == 0, ('dropped ACK still driven', oes)
