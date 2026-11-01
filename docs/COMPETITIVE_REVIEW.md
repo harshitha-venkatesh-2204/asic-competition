@@ -4,6 +4,8 @@ Written 2026-10-30 as an adversarial self-review. It plays the strongest competi
 find reasons it should *not* win. Weaknesses are ranked by how much they would hurt with judges, and each has a concrete plan.
 Status: **NO-GO for publish** until Harshitha decides otherwise.
 
+The research foundation for the AI-verification angle is NumGate (H. Venkatesh, *When the Checker Is Noisier Than the Model*, preprint 2026; [PDF](../paper/NumGate_Harshitha_Venkatesh.pdf), [code](https://github.com/harshitha-venkatesh-2204/NumGate)). The link is methodological, since that paper is about LLM-written business notes. It is a preprint with no arXiv id and no peer review.
+
 ## What they would concede
 * Firmware-level formal proofs are unusual for a TT entry: UART, SPI 0–3 and I2C are proven unbounded on the real core RTL.
 * The verification record is real:

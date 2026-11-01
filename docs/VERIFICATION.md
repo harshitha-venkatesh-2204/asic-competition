@@ -111,6 +111,7 @@ Command: `SIM=verilator RTL_COV=yes python run_cocotb.py` (plus `TESTMOD=test_us
 The `size` and `last` exclusions are no longer only a judgement call: usb_dev properties D12/D13 prove those bits constant (unbounded). `_unused` is the Tiny Tapeout unused-input sink.
 
 ## 4. Seeded errors (USB)
+The method follows NumGate (H. Venkatesh, *When the Checker Is Noisier Than the Model*, preprint 2026; [PDF](../paper/NumGate_Harshitha_Venkatesh.pdf), [code](https://github.com/harshitha-venkatesh-2204/NumGate)).
 `tools/mutate_usb.py` produced `docs/usb_mutants.md`. Simulation kills **23/24** mutants (re-run 2026-10-30).
 
 * The patterns were refreshed to the current RTL this round. M21–M23 re-introduce the bugs found in the review (R1, R2, R5); all three are killed.

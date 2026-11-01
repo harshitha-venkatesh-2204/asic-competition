@@ -84,7 +84,7 @@ The prize is "most novel", so **novelty is the swing category**.
    AI-written USB block"), plus a requirement-by-requirement table like Tempo's. This matches what the previous contest rewarded.
 
 ### 3b. Novelty ideas that fit our architecture
-* **A. Inline protocol checker ("NumGate in silicon").** A second, small engine (or a mode of the existing one) runs a *monitor program* that
+* **A. Inline protocol checker ("NumGate in silicon").** (The name is from NumGate (H. Venkatesh, *When the Checker Is Noisier Than the Model*, preprint 2026; [PDF](../paper/NumGate_Harshitha_Venkatesh.pdf), [code](https://github.com/harshitha-venkatesh-2204/NumGate)).) A second, small engine (or a mode of the existing one) runs a *monitor program* that
   watches pins instead of driving them. It checks protocol rules such as stuffing, parity, framing, I2C START/STOP legality and SPI CPOL/CPHA,
   and raises a violation flag with a timestamp and the PC. Monitor programs are generated from the same specs as our formal properties, so a
   property proven in SBY becomes a runtime checker in silicon. Use cases are a sniffer/anomaly detector for an LLM-generated or unknown device's

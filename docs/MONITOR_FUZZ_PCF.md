@@ -4,6 +4,7 @@ Related work and citations: `docs/NOVELTY_LITERATURE.md` §1A (runtime verificat
 Its citations were checked against Crossref/arXiv in commit e144c66. No new citations were added here.
 
 ## Direction 1: monitor / checker mode ("verifier on a chip")
+This is "NumGate in silicon": a rule-based gate checks live traffic against the spec, after NumGate (H. Venkatesh, *When the Checker Is Noisier Than the Model*, preprint 2026; [PDF](../paper/NumGate_Harshitha_Venkatesh.pdf), [code](https://github.com/harshitha-venkatesh-2204/NumGate)). In Direction 3, the AI proposes and formal checks the proposal, which is the same pattern.
 **Hardware** (`src/pe_core.v`, `src/project.v`)
 - Host ctrl bit 3 (`mon`): in monitor mode `uio_oe` is forced to 0, so the chip only listens.
 - Opcode 6 (`CHK`):

@@ -78,6 +78,7 @@ first USB core. Each finding has a test or proof that fails on the old RTL.
 Both are fixed. The unmodified script now passes in RTL and gate-level simulation.
 
 ## Seeded-error results (NumGate-style)
+The method follows NumGate (H. Venkatesh, *When the Checker Is Noisier Than the Model*, preprint 2026; [PDF](../paper/NumGate_Harshitha_Venkatesh.pdf), [code](https://github.com/harshitha-venkatesh-2204/NumGate)): seed realistic errors and measure what the checker catches.
 `tools/mutate_usb.py` applies 20 hand-written plausible LLM-style errors one at a time and reruns the 4 USB
 cocotb tests. Each row of `docs/usb_mutants.md` shows which tests failed.
 

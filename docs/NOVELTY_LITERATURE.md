@@ -67,6 +67,7 @@ Open-silicon context: Venn et al., *Tiny Tapeout: A Shared Silicon Tapeout Platf
 | C8 | X, @gojimmypi, 2026-10-20/22. <https://x.com/gojimmypi/status/2112885069144825955> | A hobbyist bringing up a 48 MHz USB bootloader on an FPGA: timing closure at 48 MHz failed over 100 seeds, and a Thunderbolt port caused ACK errors | Practical warning for our FPGA USB demo: use LS (1.5 Mb/s) first, and go through a USB hub |
 
 ## 2. The most transferable ideas, mapped to ProtoEmu
+The author's own preprint underlies the AI-assisted verification angle (seeded errors, an AI that proposes and a checker that decides, checker precision): NumGate (H. Venkatesh, *When the Checker Is Noisier Than the Model*, preprint 2026; [PDF](../paper/NumGate_Harshitha_Venkatesh.pdf), [code](https://github.com/harshitha-venkatesh-2204/NumGate)). See README "Connection to NumGate".
 Ranked by novelty impact / effort. Area estimates are ours, unverified until synthesis.
 
 | rank | idea (papers) | ProtoEmu feature | novelty | effort / area | feasible by 18 Jan? |
