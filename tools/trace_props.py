@@ -2,7 +2,7 @@
 """Trace-guided property generation for DISTINGUISHABLE surviving mutants (deterministic, no LLM).
 For each mutant classified DISTINGUISHABLE by tools/mutant_equiv.py, read its miter counterexample
 (formal/equiv_mut/<prog>/<mut>/m_bmc/engine_0/trace.vcd), find the first cycle T where the golden (A)
-and mutant (B) observable outputs differ, and emit pc-conditioned output facts taken from the GOLDEN
+and mutant (B) observable outputs differ, and emit pc-conditioned output facts (oe, driven pins, viol_valid/viol_code) taken from the GOLDEN
 core over a window before T, at both A's and B's pc:  !(c_pc==P) || c_oe==V  /  (c_out&c_oe)==V.
 Candidates are proved on the real program (pcprove harness, depth 12, k=4); PROVED ones are re-checked
 on the mutant. A kill = BMC counterexample on the mutant at depth 12 (same as the certificate check), and,
@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pcprove
 R = pcprove.R; EQ = R / 'formal/equiv_mut'; OUT = R / 'formal/pc_trace'
-SIG = ('apc', 'ao', 'ae', 'bpc', 'bo', 'be')
+SIG = ('apc', 'ao', 'ae', 'av', 'ac', 'bpc', 'bo', 'be', 'bv', 'bc')
 
 def vcd(path):
     ids, scope, cur, rows, t = {}, [], {}, [], None
@@ -34,12 +34,15 @@ def vcd(path):
 
 def candidates(rows, win):
     T = next((i for i, r in enumerate(rows) if None not in (r.get('ao'), r.get('ae'), r.get('bo'), r.get('be'))
-              and ((r['ao'] & r['ae']) != (r['bo'] & r['be']) or r['ae'] != r['be'])), len(rows) - 1)
+              and ((r['ao'] & r['ae']) != (r['bo'] & r['be']) or r['ae'] != r['be'] or r.get('av') != r.get('bv') or (r.get('av') and r.get('ac') != r.get('bc')))), len(rows) - 1)
     C = {}
     for r in rows[max(0, T - win):T + 1]:
         if r.get('apc') is None: continue
         for P in {r['apc'], r.get('bpc')} - {None}:
             C[f'tr_pc{P}_oe{r["ae"]}'] = f'!(c_pc == {P}) || c_oe == 8\'d{r["ae"]}'
+            if r.get('av') is not None:
+                C[f'tr_pc{P}_v{r["av"]}'] = f'!(c_pc == {P}) || viol_valid == {r["av"]}'
+                if r['av']: C[f'tr_pc{P}_vc{r["ac"]}'] = f'!(c_pc == {P}) || !viol_valid || viol_code == {r["ac"]}'
             C[f'tr_pc{P}_po{r["ao"] & r["ae"]}'] = f'!(c_pc == {P}) || (c_out & c_oe) == 8\'d{r["ao"] & r["ae"]}'
     return T, [dict(id=k, expr=v) for k, v in C.items()]
 
