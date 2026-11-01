@@ -182,8 +182,8 @@ See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_resu
 ## 9. Update 2026-11-01: fuzzer hardening, clean coverage, full re-proof
 | check | result |
 |---|---|
-| cocotb RTL | test 23/23, test_usb 8/8, test_demo 1/1, test_monitor 13/13 PASS |
-| gate level (resynthesized netlist) | test 22/22 (+1 skip: golden-model fuzz test is RTL-only), usb 8/8, monitor 13/13 PASS |
+| cocotb RTL | test 23/23, test_usb 8/8, test_demo 1/1, test_monitor 14/14 PASS |
+| gate level (resynthesized netlist) | test 22/22 (+1 skip: golden-model fuzz test is RTL-only), usb 8/8, monitor 14/14 PASS |
 | coverage (Verilator, 4 modules merged, clean run) | line 304/304 (100 %), toggle 2404/2404 (100 %); exclusion: unreachable opcode `default` (`coverage_off`) |
 | formal core (R1–R5, C1–C4, F1–F3) | PASS |
 | formal fifo, wdt kind, wdt bmc, usb_dev | PASS |
@@ -198,6 +198,10 @@ See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_resu
 
 **Design bug found by the golden model.** Kind 0 (FLIP) also corrupted the SET pin. Fixed before commit `18b36ff`.
 
-**Intermittent.** One `test_monitor` run on Icarus reported 12/13. Five later runs (Icarus, Verilator, gate level) were all 13/13; the failing test and seed were not captured. Treat it as open.
+**Intermittent failure: root cause found and fixed (2026-11-01).** The flaky test was `test_fuzz_kinds_closed_loop_violation_codes` (FLIPX-all step). cocotb 2.x reseeds `random` per test (regression seed + hash of the test name), overriding the module's `random.seed`, so the test data changed every run. Two test-bench bugs then showed on some seeds (first captured: seed 47; also 21, 34, 61, 64, 83, 112, 117): (1) the recording window per frame was 13 bit-times but push-to-wire latency is ~9 bit-times, so frames straddled windows and replay truncated them (fixed: 24-bit window, and the golden frame must finish inside it); (2) a real protocol blind spot: start bit flipped high + data bit 0 flipped low on 0xFF is a *valid* 0xFF frame one bit later, so no protocol monitor can see it. The test now uses an independent reference 8N1 decoder (`sw_uart_decode`) as an alias oracle: every wire-changed frame must be flagged (code or sniff) OR decode, from an idle line, to a clean frame with the same byte. Stability: 63/63 seeds (1–63) pass both closed-loop tests; 7/63 seeds contained one aliased frame. No RTL change.
 
-**Gaps.** Data-bit flips are not visible to the UART violation codes (only to sniff-compare). Glitches are tolerated by design. Dropped I2C ACK has only a directed test, not a closed loop. No proof covers fault-kind behaviour at P≠0.
+**I2C dropped-ACK closed loop (new).** A fuzzed I2C target (`fuzz 6 drop`) ACKs 24 bytes; the trace is replayed into `chk_i2c`. Ground truth = SDA high at the 9th SCL rise. Across 63 seeds: 567 dropped ACKs, 567 flagged with code 5, 0 false alarms (the LFSR seed is fixed, so the drop pattern is the same 9/24 per run; only the data varies).
+
+**Audit for FLIP-on-SET-style bugs.** Checked `pe_core.v` fault gating: `fz_ev` counts SET only for kinds 1/3; DROP acts on OUT only; SET corruption (`sbit`) only for FLIPX/GLITCH. No new bug. Known non-visible case: DROP on an OUT that already releases the line (open-drain 1) is counted in `fz_cnt` but does not change the wire.
+
+**Gaps.** Data-bit flips are not visible to the UART violation codes by design (a flipped data bit is a legal frame); they are caught only by sniff-compare, and the test checks every changed frame is caught that way or is a provable alias. Glitches are tolerated by design (the monitors sample mid-bit). No proof covers fault-kind behaviour at P≠0 (only P=0 transparency, F1/F2/F3). A ±k % bit-period shift kind was not added: it needs a per-pin timing state machine in the core and would change synthesized logic for little new coverage beyond the one-tick glitch.

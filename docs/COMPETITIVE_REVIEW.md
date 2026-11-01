@@ -42,3 +42,9 @@ See `docs/COMPETITIVE_BENCHMARK.md`. Summary:
 * We trail Tempo (routed 6x4 GDS) and WilliamZhang20 (SRAM imem, action lanes, GDS preflight) on physical evidence and novelty.
 * Weaknesses #1 (no hardware) and #2 (no GDS) are confirmed as the top gaps. Novelty is added as the swing gap ("most novel" designs get taped out).
 * New top actions: inline protocol-checker mode; GDS via the Action (needs push OK); FPGA USB demo (needs purchase OK); SRAM imem; paper-style write-up.
+
+
+## Update 2026-11-01 (Direction 2)
+- Intermittent monitor-test failure root-caused (test-bench window bug + a provable UART protocol alias) and fixed; 63/63 random seeds pass.
+- New I2C dropped-ACK closed loop: 567/567 dropped ACKs flagged, 0 false alarms.
+- Remaining honest gaps: no silicon, no GDS, no P≠0 fault-kind proof, data-bit faults need sniff compare, Direction 3 proposer not yet LLM-backed.

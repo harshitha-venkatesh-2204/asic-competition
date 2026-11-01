@@ -66,9 +66,9 @@ Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-revi
 |---|---|
 | cocotb RTL: engine, firmware, host, watchdog, I2C multi-master | **23/23 PASS** (incl. fuzz fault kinds vs golden model) |
 | cocotb RTL: USB (FS/LS enum, errors, 200 random OUT, chapter-9, bus robustness, D+/D- skew + clock drift) | **8/8 PASS** |
-| cocotb RTL: protocol monitor + fuzzer closed loop | **13/13 PASS** (one unreproduced intermittent failure seen on Icarus 2026-11-01, see VERIFICATION §9) |
+| cocotb RTL: protocol monitor + fuzzer closed loop | **14/14 PASS**; the intermittent failure was a test-bench bug, fixed; 63/63 random seeds pass (VERIFICATION §9) |
 | `demo/tt_demo.py` run unmodified against the RTL (UART hello + USB enumeration) | **1/1 PASS** |
-| gate-level sim on the yosys netlist with IHP sg13g2 cells | **test 22/22 (+1 RTL-only skip), usb 8/8, monitor 13/13 PASS** (2026-11-01 netlist) |
+| gate-level sim on the yosys netlist with IHP sg13g2 cells | **test 22/22 (+1 RTL-only skip), usb 8/8, monitor 14/14 PASS** (2026-11-01 netlist) |
 | formal: core, FIFO | proven (k-induction) |
 | formal: FUZZ with P=0 is output-identical to the unfuzzed core (any 64-word program) | **unbounded PASS** (ABC PDR, 337 s); vacuity check without the P=0 assumption FAILs as expected |
 | formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded PASS**, covers PASS |

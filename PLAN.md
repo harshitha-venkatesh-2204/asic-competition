@@ -110,7 +110,8 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ FUZZ kinds flip/flipx/drop/glitch; P=0 miter proven; closed loop on monitor codes; fuzzer mutants 8/8.
 - ✅ Coverage 100 %/100 % (304/304, 2404/2404). Resynth 10,895 cells, 163,559 µm².
 - ✅ All formal proofs PASS (fixed fw_* induction regression with F3/I0b).
-- ⏳ Chase the intermittent test_monitor failure (capture seed).
-- ⏳ I2C drop-ACK closed loop; ±k % period kind; usb.sby rerun.
+- ✅ Intermittent test_monitor failure: test-bench bug (window + protocol alias), fixed; 63/63 seeds pass.
+- ✅ I2C drop-ACK closed loop (567/567, 0 false alarms).
+- ⏳ ±k % period kind (deferred, needs RTL); usb.sby rerun.
 - ⏳ Direction 3: replace scripted proposer with an LLM (needs her OK for an API).
 - ⛔ Publish / push / submit: NO-GO until she approves.

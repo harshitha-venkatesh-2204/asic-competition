@@ -82,7 +82,9 @@ Its citations were checked against Crossref/arXiv in commit e144c66. No new cita
   | drop | 21 | 0 | 21 (sniff) |
   | flipx all bits | 24 | 16 | 24 |
 - Fuzzer mutants Z01–Z08: 8/8 killed (`docs/fuzzer_mutants.md`).
-- Limits: data-bit flips need sniff compare; there is no closed loop for I2C drop-ACK (directed test only); a ±k % bit-period shift is only approximated by the one-tick glitch.
+- I2C dropped-ACK closed loop: fuzzed target, 63 seeds, 567/567 dropped ACKs flagged with code 5, 0 false alarms.
+- Protocol alias: start flipped high + bit 0 flipped low on 0xFF is a valid frame; a reference decoder proves such frames undetectable (7 of 63 seeds had one). Every other changed frame is caught.
+- Limits: data-bit flips need sniff compare (legal frames by construction); glitches tolerated by design; no proof of kind behaviour at P≠0; a ±k % bit-period shift is not implemented (only approximated by the one-tick glitch).
 
 ## Direction 3: proof-carrying firmware (`tools/pcprove.py`)
 See `docs/pcprove_results.md`.
