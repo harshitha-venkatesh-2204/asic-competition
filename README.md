@@ -144,5 +144,21 @@ Local-LLM proposer (Qwen2.5-Coder-7B Q4_K_M through llama.cpp on CPU, bound to 1
 
 Area cost: +717 cells (+6.5 %, 162 k µm²), still about 29 % of 6x4. Details are in [`docs/MONITOR_FUZZ_PCF.md`](docs/MONITOR_FUZZ_PCF.md).
 
+## Connection to NumGate (preprint)
+ProtoEmu's verification method comes from the author's own preprint, [NumGate](paper/NumGate_Harshitha_Venkatesh.pdf):
+*When the Checker Is Noisier Than the Model: Measuring Number Faithfulness in LLM-Written Business Notes* (H. Venkatesh, 2026).
+The code is at [github.com/harshitha-venkatesh-2204/NumGate](https://github.com/harshitha-venkatesh-2204/NumGate), and the citation is in [CITATION.cff](CITATION.cff).
+NumGate checks the numbers in LLM-written business notes, not hardware. What carries over is its method, which is that an AI writes something, a mechanical checker gates it, and the checker itself is measured.
+
+| NumGate idea | ProtoEmu counterpart |
+|---|---|
+| Seed realistic errors and measure what the checker catches | `tools/mutate_usb.py` puts 24 plausible LLM-style RTL errors through the USB tests and kills 23 (the survivor, M09, is equivalent). Results: [docs/AI_USB.md](docs/AI_USB.md). |
+| A rule-based gate checks every claim against a source of truth | The on-chip monitor/checker mode is "NumGate in silicon" (Direction 1). It checks live bus traffic against the protocol. See [docs/MONITOR_FUZZ_PCF.md](docs/MONITOR_FUZZ_PCF.md). |
+| The model proposes and the checker decides | In Direction 3, proposers suggest firmware properties and SymbiYosys proves or rejects each one. See [docs/pcasm_llm_results.md](docs/pcasm_llm_results.md). |
+| Report the checker's own precision, not just raw rates | Every proposer is scored by accepted proofs **and** by mutants killed, not by proposal count. |
+
+To be clear about the Direction 3 result, the **scripted proposer outperforms the local LLM**. It gets 125/129 properties accepted and kills 31/137 mutants (23%).
+The 7B LLM gets 40/131 accepted and kills 4/137 (3%). The LLM is an honest baseline, not the headline.
+
 ## Novelty update (2026-11-01)
 The FUZZ instruction now injects four fault kinds from silicon: data flip, start/stop-bit flip, dropped drive (lost ACK), and a one-tick glitch (edge-timing shift). A formal miter proves P=0 is exactly the original program, and the on-chip monitor flags injected start/stop faults with its own violation codes with zero false alarms.
