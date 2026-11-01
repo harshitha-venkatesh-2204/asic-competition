@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "ProtoEmu's verification methodology builds on the NumGate preprint. If you use that idea, please cite the preprint below."
+title: "ProtoEmu"
+authors:
+  - family-names: Venkatesh
+    given-names: Harshitha
+references:
+  - type: article
+    title: "When the Checker Is Noisier Than the Model: Measuring Number Faithfulness in LLM-Written Business Notes"
+    authors:
+      - family-names: Venkatesh
+        given-names: Harshitha
+    year: 2026
+    month: 10
+    status: preprint
+    notes: "NumGate. Preprint dated October 20, 2026. Not on arXiv as of 2026-11-01 (no arXiv id found). No licence is stated in the paper or its repository."
+    url: "https://github.com/harshitha-venkatesh-2204/NumGate"
+    repository-code: "https://github.com/harshitha-venkatesh-2204/NumGate"
