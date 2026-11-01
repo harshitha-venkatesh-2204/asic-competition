@@ -8,6 +8,8 @@ AI proposes, formal verification checks. For each firmware program:
   2. parse the JSON it returns, validate every expression (identifier whitelist, operator whitelist,
      balanced parens, bit-index range) - invalid ones are counted and dropped;
   3. prove each valid property with the SAME harness as tools/pcprove.py (BMC depth 12, then k-induction k=4);
+  3b. vacuity: a PROVED implication !(A)||B whose antecedent A is itself provably unreachable is VACUOUS (not accepted);
+      a PROVED property that holds for ALL signal values (no design needed, e.g. c_x >= 0) is TAUTOLOGY (not accepted);
   4. optionally (--mutants) re-check the PROVED set against pcprove's program mutants.
 Nothing leaves the box: the only network socket is the loopback llama-server.
 Results: formal/pc_llm/<model-tag>/<prog>/report.json (+ raw prompt/response for reproducibility).
@@ -53,8 +55,13 @@ Firmware source ({name}.pe):
 ```
 {src}
 ```
-Assembled listing (pc: source line):
+Assembled listing (pc: source line). The program has exactly {n} instructions, so c_pc is always 0..{last};
+never write a property about a pc >= {n}. Pin names: {pins}.
 {listing}
+
+Rules: at most {maxp} properties, each about something DIFFERENT (do not enumerate the same template over many pcs);
+use only pins the program actually touches unless you are claiming a pin is never driven; remember the [n] delay means
+an instruction occupies its pc for n+1 ticks, and a `set pin` takes effect at the end of its instruction.
 
 Answer with ONLY a JSON array, no prose, like:
 [{{"id": "short_snake_name", "expr": "!(c_pc == 3) || c_out[0] == 1", "why": "one sentence"}}, ...]'''
@@ -90,6 +97,33 @@ def validate(expr):
     return None
 
 
+TAUT_SV = """module taut(input wire clk, input wire [5:0] c_pc, viol_code, viol_pc, input wire [3:0] c_dly,
+  input wire [7:0] c_out, c_oe, c_x, c_y, viol_cnt, input wire [15:0] fz_cnt,
+  input wire c_lb, c_halted, viol_valid, txe, txf, rxe, rxf);
+  always @(*) assert ({expr});
+endmodule
+"""
+TAUT_SBY = """[options]
+mode prove
+depth 1
+[engines]
+smtbmc yices
+[script]
+read_verilog -formal -sv t.sv
+prep -top taut
+[files]
+t.sv
+"""
+
+
+def tautology(expr, d):
+    """True if expr holds for ALL values of the signals, independent of the design (vacuously useless)."""
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 't.sv').write_text(TAUT_SV.format(expr=expr)); (d / 't.sby').write_text(TAUT_SBY)
+    r = subprocess.run([pcprove.SBY, '-f', 't.sby'], cwd=d, capture_output=True, text=True, timeout=300)
+    return 'DONE (PASS' in r.stdout
+
+
 def listing(src):
     lines = [l.split('#')[0].rstrip() for l in src.splitlines()]
     out, pc = [], 0
@@ -121,7 +155,7 @@ def start_server(model, port, threads):
 
 def ask(port, prompt, temp, seed):
     body = json.dumps(dict(messages=[dict(role='user', content=prompt)], temperature=temp, seed=seed,
-                           max_tokens=2048)).encode()
+                           max_tokens=1500, repeat_penalty=1.1, frequency_penalty=0.3)).encode()
     req = urllib.request.Request(f'http://127.0.0.1:{port}/v1/chat/completions', body, {'Content-Type': 'application/json'})
     t = time.time(); r = json.load(urllib.request.urlopen(req, timeout=1800))
     return r['choices'][0]['message']['content'], time.time() - t, r.get('usage', {})
@@ -163,9 +197,11 @@ def main():
         for name in progs:
             src = (R / 'firmware' / f'{name}.pe').read_text(); words = assemble(src)
             outd = R / 'formal' / 'pc_llm' / tag / name; outd.mkdir(parents=True, exist_ok=True)
-            prompt = PROMPT.format(maxp=maxp, signals=SIGNALS, name=name, src=src.strip(), listing=listing(src))
+            pins = ', '.join(f'{m[0]} = pin {m[1]}' for m in re.findall(r'^\.pin\s+(\w+)\s+(\d)', src, re.M)) or 'none declared'
+            prompt = PROMPT.format(maxp=maxp, signals=SIGNALS, name=name, src=src.strip(), listing=listing(src),
+                                   n=len(words), last=len(words) - 1, pins=pins)
             (outd / 'prompt.txt').write_text(prompt)
-            raw, props, invalid, gen_s = [], [], [], 0.0
+            raw, props, invalid, gen_s, dupes = [], [], [], 0.0, 0
             for s in range(samples):
                 text, dt, usage = ask(port, prompt, temp, 1234 + s); gen_s += dt
                 raw.append(dict(seed=1234 + s, secs=round(dt, 1), usage=usage, text=text))
@@ -177,8 +213,9 @@ def main():
                     why = validate(e)
                     rec = dict(id=f'L{len(props) + len(invalid)}_{pid}', expr=e, why=str(p.get('why', ''))[:200])
                     if why: invalid.append(dict(rec, error=why)); continue
-                    if any(norm(q['expr']) == norm(e) for q in props): continue   # dedupe
-                    props.append(rec)
+                    if any(norm(q['expr']) == norm(e) for q in props): dupes += 1; continue   # dedupe
+                    if len(props) < maxp * samples: props.append(rec)
+                    else: invalid.append(dict(rec, error='over cap (dropped)'))
             (outd / 'raw_responses.json').write_text(json.dumps(raw, indent=1))
             nprop = sum(len(parse(r['text'])[0]) for r in raw)
             scripted = {norm(p['expr']) for p in pcprove.scripted_proposer(src, words)}
@@ -186,15 +223,27 @@ def main():
             res = pcprove.prove_all(name, src, words, props, pcprove.DEPTH, tag='_llm') if props else []
             prove_s = time.time() - t
             for r in res: r['in_scripted'] = norm(r['expr']) in scripted
+            # vacuity: for a PROVED "!(A) || B", prove "!(A)"; if that is PROVED too, A is unreachable -> vacuous
+            vac = []
+            for r in res:
+                m = re.match(r'^\s*!\s*\((.*?)\)\s*\|\|', r['expr'])
+                if r['status'] == 'PROVED' and m and validate(m.group(1)) is None:
+                    vac.append(dict(id=r['id'] + '__vac', expr=f'!({m.group(1)})', why='vacuity check', of=r['id']))
+            vres = pcprove.prove_all(name, src, words, vac, pcprove.DEPTH, tag='_llm') if vac else []
+            vacuous = {v['of'] for v in vres if v['status'] == 'PROVED'}
+            for r in res:
+                if r['id'] in vacuous: r['status'] = 'VACUOUS'
+                elif r['status'] == 'PROVED' and tautology(r['expr'], R / 'formal' / 'pc' / (name + '_llm') / (r['id'] + '__taut')):
+                    r['status'] = 'TAUTOLOGY'
             cnt = lambda st: sum(r['status'] == st for r in res)
             acc = [r for r in res if r['status'] == 'PROVED']
             rep = dict(program=name, proposer=f'local LLM {model.name} via llama.cpp (127.0.0.1, CPU)',
                        samples=samples, temperature=temp, gen_secs=round(gen_s, 1), prove_secs=round(prove_s, 1),
-                       proposed=nprop, valid=len(props), invalid=invalid, proved=cnt('PROVED'),
-                       refuted=cnt('REFUTED'), bounded=cnt('BOUNDED'), inv_fail=cnt('INV-FAIL'), error=cnt('ERROR'),
+                       proposed=nprop, duplicates=dupes, valid=len(props), invalid=invalid, proved=cnt('PROVED'),
+                       refuted=cnt('REFUTED'), vacuous=cnt('VACUOUS'), tautology=cnt('TAUTOLOGY'), bounded=cnt('BOUNDED'), inv_fail=cnt('INV-FAIL'), error=cnt('ERROR'),
                        novel_proved=[r['id'] for r in acc if not r['in_scripted']], results=res)
-            print(name, f"proposed={nprop} valid={len(props)} proved={rep['proved']} refuted={rep['refuted']} "
-                  f"bounded={rep['bounded']} err={rep['error']} gen={gen_s:.0f}s prove={prove_s:.0f}s", flush=True)
+            print(name, f"proposed={nprop} dup={dupes} valid={len(props)} proved={rep['proved']} refuted={rep['refuted']} "
+                  f"vacuous={rep['vacuous']} taut={rep['tautology']} bounded={rep['bounded']} err={rep['error']} gen={gen_s:.0f}s prove={prove_s:.0f}s", flush=True)
             if do_mut and acc:
                 pcprove.REF[:] = [str(R / 'formal' / 'pc' / (name + '_llm') / 'prog_inv.vh')]
                 mres = []; t = time.time()
@@ -212,7 +261,7 @@ def main():
                 rep['mutants_killed'] = f"{sum(m['killed'] for m in mres)}/{len(mres)}"
                 print('  mutants killed', rep['mutants_killed'], flush=True)
             (outd / 'report.json').write_text(json.dumps(rep, indent=1))
-            allsum[name] = {k: rep[k] for k in ('proposed', 'valid', 'proved', 'refuted', 'bounded', 'error',
+            allsum[name] = {k: rep[k] for k in ('proposed', 'duplicates', 'valid', 'proved', 'refuted', 'vacuous', 'tautology', 'bounded', 'error',
                                                  'gen_secs', 'prove_secs') } | {'mutants_killed': rep.get('mutants_killed')}
         (R / 'formal' / 'pc_llm' / tag / 'summary.json').write_text(json.dumps(allsum, indent=1))
     finally:
