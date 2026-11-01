@@ -176,6 +176,7 @@ See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_resu
 | formal usb loopback (usb.sby) | not rerun by this pass (the nightly routine's bmc3/bmc8 runs were in progress) |
 | checker mutants | 21/23 killed |
 | pcprove | 125/129 accepted, 31/137 program mutants killed |
+| pcasm_llm_propose (local Qwen2.5-Coder-7B) | 40/131 accepted (24 refuted, 14 bounded, 14 tautology, 2 vacuous, 0 timeouts), 4/137 mutants killed |
 | synthesis | 11,125 cells, 1,702 FFs, 162,315 µm² (+6.5 %), ABC delay 2.72 ns |
 | coverage (Verilator) | **not rerun** after the CHK/monitor RTL: the box lost `make`/`g++` on 2026-10-31 and apt is failing. The last 100 % / 100 % figure predates the CHK RTL. |
 
@@ -205,3 +206,7 @@ See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_resu
 **Audit for FLIP-on-SET-style bugs.** Checked `pe_core.v` fault gating: `fz_ev` counts SET only for kinds 1/3; DROP acts on OUT only; SET corruption (`sbit`) only for FLIPX/GLITCH. No new bug. Known non-visible case: DROP on an OUT that already releases the line (open-drain 1) is counted in `fz_cnt` but does not change the wire.
 
 **Gaps.** Data-bit flips are not visible to the UART violation codes by design (a flipped data bit is a legal frame); they are caught only by sniff-compare, and the test checks every changed frame is caught that way or is a provable alias. Glitches are tolerated by design (the monitors sample mid-bit). No proof covers fault-kind behaviour at P≠0 (only P=0 transparency, F1/F2/F3). A ±k % bit-period shift kind was not added: it needs a per-pin timing state machine in the core and would change synthesized logic for little new coverage beyond the one-tick glitch.
+
+## 10. AI-driven property proposal (local LLM), 2026-11-01
+Local-LLM proposer (Qwen2.5-Coder-7B Q4_K_M through llama.cpp on CPU, bound to 127.0.0.1 only, no API, key or cloud): `tools/pcasm_llm_propose.py`, same harness and mutants as pcprove. On the same 7 programs it made 131 proposals. 94 passed the syntax check, 40 were PROVED, 24 were refuted with a counterexample, 14 were BOUNDED, 14 were rejected as tautologies and 2 as vacuous, with 0 timeouts. Accepted properties killed **4/137 (3 %)** of mutants, against 31/137 (23 %) for the scripted proposer, and none that the script missed. The 3B model did worse: 9 accepted, 1/137 killed. Formal rejected every false proposal. The LLM is weaker than the script but adds timing/relational properties. Details and reproduction are in `docs/pcasm_llm_results.md`.
+Reproduce: `tools/run_llm_pcf.sh [MODEL.gguf]` then `tools/llm_pcf_compare.py <tag>...`. The models and runtime are local files in /home/box/llm. No proprietary data leaves the box.

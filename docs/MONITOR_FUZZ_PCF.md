@@ -92,3 +92,6 @@ See `docs/pcprove_results.md`.
 - Acceptance was **125/129 (97 %)** across 7 programs. This is high because the proposer is conservative.
 - Accepted properties killed **31/137 (23 %)** of program mutants. They are shape and safety invariants, not functional specs.
 - The P4-style spec generator was not built.
+
+### AI-driven property proposal (local LLM)
+Local-LLM proposer (Qwen2.5-Coder-7B Q4_K_M through llama.cpp on CPU, bound to 127.0.0.1 only, no API, key or cloud): `tools/pcasm_llm_propose.py`, same harness and mutants as pcprove. On the same 7 programs it made 131 proposals. 94 passed the syntax check, 40 were PROVED, 24 were refuted with a counterexample, 14 were BOUNDED, 14 were rejected as tautologies and 2 as vacuous, with 0 timeouts. Accepted properties killed **4/137 (3 %)** of mutants, against 31/137 (23 %) for the scripted proposer, and none that the script missed. The 3B model did worse: 9 accepted, 1/137 killed. Formal rejected every false proposal. The LLM is weaker than the script but adds timing/relational properties. Details and reproduction are in `docs/pcasm_llm_results.md`.

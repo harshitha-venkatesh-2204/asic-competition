@@ -113,5 +113,6 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Intermittent test_monitor failure: test-bench bug (window + protocol alias), fixed; 63/63 seeds pass.
 - ✅ I2C drop-ACK closed loop (567/567, 0 false alarms).
 - ⏳ ±k % period kind (deferred, needs RTL); usb.sby rerun.
-- ⏳ Direction 3: replace scripted proposer with an LLM (needs her OK for an API).
+- ✅ Direction 3: local LLM proposer (llama.cpp + Qwen2.5-Coder-7B, no API) built and measured: 40/131 accepted, 4/137 mutants killed (scripted 31/137). See docs/pcasm_llm_results.md.
+- ⏳ Direction 3 next: CEGIS counterexample feedback, hybrid prompting (script certificate + LLM extras), bigger local model.
 - ⛔ Publish / push / submit: NO-GO until she approves.

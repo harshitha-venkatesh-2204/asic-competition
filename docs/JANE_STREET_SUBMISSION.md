@@ -65,5 +65,5 @@ Still DRAFT. Nothing is submitted or pushed. The form submission and any public 
 - RTL tests 23 + 8 + 1 + 13 PASS; gate level 22 (+1 skip) + 8 + 13 PASS.
 - All formal proofs PASS, including a 337 s unbounded proof that FUZZ P=0 equals the original program.
 - 10,895 cells, ~163.6 k µm², ~29 % of 6x4.
-- Honest weaknesses to add: data-bit faults need sniff compare (one provable protocol alias found); no proof of fault behaviour at P≠0; (the earlier intermittent monitor-test failure was a test-bench bug, fixed, 63/63 seeds pass); Direction 3 proposer is scripted (no LLM).
+- Honest weaknesses to add: data-bit faults need sniff compare (one provable protocol alias found); no proof of fault behaviour at P≠0; (the earlier intermittent monitor-test failure was a test-bench bug, fixed, 63/63 seeds pass); Direction 3: the scripted proposer remains the stronger one. A local open LLM proposer now exists (40/131 accepted, 4/137 mutants killed vs scripted 31/137). Present it as "AI proposes, formal checks", with these numbers, and do not overclaim.
 - Status: NOT submitted. Every checklist item still needs her OK.
