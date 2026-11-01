@@ -79,3 +79,6 @@ Still DRAFT. Nothing is submitted or pushed. The form submission and any public 
 - 10,895 cells, ~163.6 k µm², ~29 % of 6x4.
 - Honest weaknesses to add: data-bit faults need sniff compare (one provable protocol alias found); no proof of fault behaviour at P≠0; (the earlier intermittent monitor-test failure was a test-bench bug, fixed, 63/63 seeds pass); Direction 3: the scripted proposer remains the stronger one. A local open LLM proposer now exists (40/131 accepted, 4/137 mutants killed vs scripted 31/137). Present it as "AI proposes, formal checks", with these numbers, and do not overclaim.
 - Status: NOT submitted. Every checklist item still needs her OK.
+
+### Local LLM property proposer, v2 update (Nov 2026)
+The scripted proposer is still stronger: 125/129 proved, 31/137 mutants killed. The local 7B LLM v2 (grammar, few-shot, 3 samples) proved 130 properties and killed 16/137, up from 4/137 in v1. Scripted ∪ LLM kills 32/137, with one new kill (i2c_master pc11_jmp+1). Counterexample repair and a proposer targeted at surviving mutants were measured and gave **no** extra kills. Formal verification rejected every false proposal. Full numbers are in docs/pcasm_llm_results.md. This is a supporting experiment, not a headline claim. Publish: NO-GO.

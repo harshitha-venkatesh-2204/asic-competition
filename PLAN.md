@@ -114,5 +114,6 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ I2C drop-ACK closed loop (567/567, 0 false alarms).
 - ⏳ ±k % period kind (deferred, needs RTL); usb.sby rerun.
 - ✅ Direction 3: local LLM proposer (llama.cpp + Qwen2.5-Coder-7B, no API) built and measured: 40/131 accepted, 4/137 mutants killed (scripted 31/137). See docs/pcasm_llm_results.md.
-- ⏳ Direction 3 next: CEGIS counterexample feedback, hybrid prompting (script certificate + LLM extras), bigger local model.
+- ✅ Direction 3 v2: grammar/few-shot/multi-sample got 16/137 kills (hybrid 32/137). Cex repair and the targeted proposer were measured and gave no gain.
+- ⏳ Direction 3 next: bigger local model, repair driven by mutant results. Publish NO-GO.
 - ⛔ Publish / push / submit: NO-GO until she approves.

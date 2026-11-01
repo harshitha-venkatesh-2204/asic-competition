@@ -140,7 +140,7 @@ ProtoEmu can also *check* a bus and not just emulate it:
 - **Proof-carrying firmware.** `tools/pcprove.py`, with a scripted proposer (no LLM), proved 125 of 129 proposed properties. Those properties killed 23 % of program mutants.
 
 ### AI-driven property proposal (local LLM)
-Local-LLM proposer (Qwen2.5-Coder-7B Q4_K_M through llama.cpp on CPU, bound to 127.0.0.1 only, no API, key or cloud): `tools/pcasm_llm_propose.py`, same harness and mutants as pcprove. On the same 7 programs it made 131 proposals. 94 passed the syntax check, 40 were PROVED, 24 were refuted with a counterexample, 14 were BOUNDED, 14 were rejected as tautologies and 2 as vacuous, with 0 timeouts. Accepted properties killed **4/137 (3 %)** of mutants, against 31/137 (23 %) for the scripted proposer, and none that the script missed. The 3B model did worse: 9 accepted, 1/137 killed. Formal rejected every false proposal. The LLM is weaker than the script but adds timing/relational properties. Details and reproduction are in `docs/pcasm_llm_results.md`.
+Local-LLM proposer (Qwen2.5-Coder-7B Q4_K_M through llama.cpp on CPU, bound to 127.0.0.1 only, no API, key or cloud): `tools/pcasm_llm_propose.py`, same harness and mutants as pcprove. On the same 7 programs it made 131 proposals. 94 passed the syntax check, 40 were PROVED, 24 were refuted with a counterexample, 14 were BOUNDED, 14 were rejected as tautologies and 2 as vacuous, with 0 timeouts. Accepted properties killed **4/137 (3 %)** of mutants, against 31/137 (23 %) for the scripted proposer, and none that the script missed. The 3B model did worse: 9 accepted, 1/137 killed. Formal rejected every false proposal. The LLM is weaker than the script but adds timing/relational properties. **v2 (grammar, few-shot, 3 samples, cex repair):** 130 PROVED of 287 valid, and **16/137 (12 %)** mutants killed. Scripted ∪ LLM kills 32/137, with one new kill. Counterexample repair and the targeted proposer did not add kills. Details and reproduction are in `docs/pcasm_llm_results.md`.
 
 Area cost: +717 cells (+6.5 %, 162 k µm²), still about 29 % of 6x4. Details are in [`docs/MONITOR_FUZZ_PCF.md`](docs/MONITOR_FUZZ_PCF.md).
 
@@ -158,7 +158,7 @@ NumGate checks the numbers in LLM-written business notes, not hardware. What car
 | Report the checker's own precision, not just raw rates | Every proposer is scored by accepted proofs **and** by mutants killed, not by proposal count. |
 
 To be clear about the Direction 3 result, the **scripted proposer outperforms the local LLM**. It gets 125/129 properties accepted and kills 31/137 mutants (23%).
-The 7B LLM gets 40/131 accepted and kills 4/137 (3%). The LLM is an honest baseline, not the headline.
+The 7B LLM gets 40/131 accepted and kills 4/137 (3%). The LLM is an honest baseline, not the headline. v2 raises it to 16/137, and the hybrid reaches 32/137.
 
 ## Novelty update (2026-11-01)
 The FUZZ instruction now injects four fault kinds from silicon: data flip, start/stop-bit flip, dropped drive (lost ACK), and a one-tick glitch (edge-timing shift). A formal miter proves P=0 is exactly the original program, and the on-chip monitor flags injected start/stop faults with its own violation codes with zero false alarms.

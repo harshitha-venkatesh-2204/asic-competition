@@ -13,3 +13,4 @@
 - 10:08 CST: resumed; checking v2_7b completion
 - queued targeted run v2_7b_tgt (2 samples, 1 repair round) after v2_7b -> logs/llm_v2_7b_tgt.log
 - 10:57 CST: resumed after interrupt; tgt run status check
+- 11:05 CST: v2 + targeted measured & committed; docs updated. v2 16/137, hybrid 32/137; repair +0, targeted 1/137. No new long run started. Chunk end.
