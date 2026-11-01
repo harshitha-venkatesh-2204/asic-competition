@@ -177,3 +177,4 @@ See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_resu
 | checker mutants | 21/23 killed |
 | pcprove | 125/129 accepted, 31/137 program mutants killed |
 | synthesis | 11,125 cells, 1,702 FFs, 162,315 µm² (+6.5 %), ABC delay 2.72 ns |
+| coverage (Verilator) | **not rerun** after the CHK/monitor RTL: the box lost `make`/`g++` on 2026-10-31 and apt is failing. The last 100 % / 100 % figure predates the CHK RTL. |
