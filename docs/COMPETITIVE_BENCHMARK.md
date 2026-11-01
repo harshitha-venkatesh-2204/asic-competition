@@ -4,6 +4,8 @@ Prepared 2026-10-31. Every comparable listed below was found and opened this ses
 Competitor scores are based **only on their public READMEs**. We have not cloned or rerun their code, so treat
 their claims as claims. Status: **NO-GO for publish** (Harshitha's call).
 
+See also `docs/NOVELTY_LITERATURE.md` (25-paper literature review and recommended novelty directions).
+
 ## 0. What the judges say they want (primary source)
 Jane Street blog, 10 Sep 2026: <https://blog.janestreet.com/protocol-emulator-asic-competition/>
 * "We're particularly interested in projects with **unique functionality**, as well as those that demonstrate

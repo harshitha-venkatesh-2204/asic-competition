@@ -85,3 +85,9 @@
 4. USB bulk loader / runtime protocol switch (novelty B) - Nov 30; SRAM imem - Dec 7
 5. Proof-carrying firmware + coverage-guided fuzzing (C) - Dec 14; freeze Dec 28; write-up Jan 4; submit only on her OK.
 Status: NO-GO for publish.
+
+## Novelty directions (docs/NOVELTY_LITERATURE.md, 2026-10-31)
+1. Monitor mode ("verifier on a chip") - Nov 2-22
+2. Chip-as-fuzzer fault injection - Nov 23-Dec 6
+3. Proof-carrying firmware + LLM-proposed properties - Dec 7-20
+Stretch: authenticated firmware load (MIT-inspired).
