@@ -1,0 +1,361 @@
+{
+ "program": "chk_i2c",
+ "proposer": "scripted (rule-based, no LLM/API)",
+ "depth": 12,
+ "results": [
+  {
+   "id": "pc_range",
+   "expr": "c_pc < 36",
+   "why": "PC stays inside the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.8
+  },
+  {
+   "id": "pin0_never_driven",
+   "expr": "!c_oe[0]",
+   "why": "no OUT / set oe 1 on pin 0",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "pin1_never_driven",
+   "expr": "!c_oe[1]",
+   "why": "no OUT / set oe 1 on pin 1",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.3
+  },
+  {
+   "id": "pin2_never_driven",
+   "expr": "!c_oe[2]",
+   "why": "no OUT / set oe 1 on pin 2",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 5.0
+  },
+  {
+   "id": "pin3_never_driven",
+   "expr": "!c_oe[3]",
+   "why": "no OUT / set oe 1 on pin 3",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.3
+  },
+  {
+   "id": "pin4_never_driven",
+   "expr": "!c_oe[4]",
+   "why": "no OUT / set oe 1 on pin 4",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.5
+  },
+  {
+   "id": "pin5_never_driven",
+   "expr": "!c_oe[5]",
+   "why": "no OUT / set oe 1 on pin 5",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.4
+  },
+  {
+   "id": "pin6_never_driven",
+   "expr": "!c_oe[6]",
+   "why": "no OUT / set oe 1 on pin 6",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.3
+  },
+  {
+   "id": "pin7_never_driven",
+   "expr": "!c_oe[7]",
+   "why": "no OUT / set oe 1 on pin 7",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.6
+  },
+  {
+   "id": "never_halts",
+   "expr": "!c_halted",
+   "why": "no HALT instruction in the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.3
+  },
+  {
+   "id": "viol_code_set",
+   "expr": "!viol_valid || (viol_code == 1 || viol_code == 2 || viol_code == 5)",
+   "why": "latched code is one the program can raise [1, 2, 5]",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "viol_pc_set",
+   "expr": "!viol_valid || (viol_pc == 2 || viol_pc == 24 || viol_pc == 27 || viol_pc == 33)",
+   "why": "latched PC is a checking instruction",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.7
+  },
+  {
+   "id": "viol_code_nonzero",
+   "expr": "!viol_valid || viol_code != 0",
+   "why": "a latched violation has a code",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.4
+  },
+  {
+   "id": "no_fuzz",
+   "expr": "fz_cnt == 0",
+   "why": "no FUZZ instruction: no fault is ever injected",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "x_bound",
+   "expr": "c_x <= 7",
+   "why": "x only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.5
+  },
+  {
+   "id": "y_bound",
+   "expr": "c_y <= 1",
+   "why": "y only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.5
+  },
+  {
+   "id": "cert_state_space",
+   "expr": "f_ref",
+   "why": "certificate: the control/pin state stays inside the original program's reachable set (tools/fwinv.py coarse); trivially PROVED on the original, re-checked on edits",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.0
+  },
+  {
+   "id": "dly_bound",
+   "expr": "c_dly <= 0",
+   "why": "delay counter never exceeds the largest [d]",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "idle_idle_lb",
+   "expr": "!(c_pc == 1 && c_dly == 0) || c_lb == 1",
+   "why": "guess: after `wait` at idle, lb holds the awaited level",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "idle_start_lb",
+   "expr": "!(c_pc == 6 && c_dly == 0) || c_lb == 0",
+   "why": "guess: after `wait` at start, lb holds the awaited level",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "idle_bit_lb",
+   "expr": "!(c_pc == 10 && c_dly == 0) || c_lb == 1",
+   "why": "guess: after `wait` at bit, lb holds the awaited level",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 3.1
+  }
+ ],
+ "accepted": [
+  "pc_range",
+  "pin0_never_driven",
+  "pin1_never_driven",
+  "pin2_never_driven",
+  "pin3_never_driven",
+  "pin4_never_driven",
+  "pin5_never_driven",
+  "pin6_never_driven",
+  "pin7_never_driven",
+  "never_halts",
+  "viol_code_set",
+  "viol_pc_set",
+  "viol_code_nonzero",
+  "no_fuzz",
+  "x_bound",
+  "y_bound",
+  "cert_state_space",
+  "dly_bound",
+  "idle_idle_lb",
+  "idle_start_lb",
+  "idle_bit_lb"
+ ],
+ "acceptance": "21/21",
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc3_jmp+1",
+   "desc": "jump target off by one",
+   "killed": true,
+   "by": [
+    "idle_start_lb"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc4_jmp+1",
+   "desc": "jump target off by one",
+   "killed": true,
+   "by": [
+    "idle_idle_lb"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc6_const+1",
+   "desc": "loop constant +1",
+   "killed": true,
+   "by": [
+    "x_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc13_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc19_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc22_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc25_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "idle_idle_lb"
+   ]
+  },
+  {
+   "id": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc29_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "y_bound"
+   ]
+  },
+  {
+   "id": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "idle_bit_lb"
+   ]
+  },
+  {
+   "id": "pc33_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  }
+ ],
+ "mutants_killed": "3/21"
+}

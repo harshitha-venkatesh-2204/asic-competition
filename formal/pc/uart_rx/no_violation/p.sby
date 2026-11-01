@@ -1,0 +1,24 @@
+[tasks]
+bmc
+prove
+[options]
+bmc: mode bmc
+bmc: depth 12
+prove: mode prove
+prove: depth 4
+[engines]
+smtbmc yices
+[script]
+read_verilog -formal -DFW_HEX="prog.hex" pe_fifo.v pe_core.v
+read_verilog -formal -sv h.sv
+prep -top pc_h
+memory_map
+opt -fast
+[files]
+/tmp/clean_src/pe_fifo.v
+/tmp/clean_src/pe_core.v
+/workspace/asic-competition/formal/fw_common.vh
+h.sv
+ref_inv.vh
+prog.hex
+/workspace/asic-competition/formal/pc/uart_rx/prog_inv.vh

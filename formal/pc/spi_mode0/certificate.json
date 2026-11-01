@@ -1,0 +1,266 @@
+{
+ "program": "spi_mode0",
+ "proposer": "scripted (rule-based, no LLM/API)",
+ "depth": 12,
+ "results": [
+  {
+   "id": "pc_range",
+   "expr": "c_pc < 16",
+   "why": "PC stays inside the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "pin0_never_driven",
+   "expr": "!c_oe[0]",
+   "why": "no OUT / set oe 1 on pin 0",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "pin1_never_driven",
+   "expr": "!c_oe[1]",
+   "why": "no OUT / set oe 1 on pin 1",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "pin4_never_driven",
+   "expr": "!c_oe[4]",
+   "why": "no OUT / set oe 1 on pin 4",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.7
+  },
+  {
+   "id": "pin6_never_driven",
+   "expr": "!c_oe[6]",
+   "why": "no OUT / set oe 1 on pin 6",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "pin7_never_driven",
+   "expr": "!c_oe[7]",
+   "why": "no OUT / set oe 1 on pin 7",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "never_halts",
+   "expr": "!c_halted",
+   "why": "no HALT instruction in the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "no_violation",
+   "expr": "!viol_valid",
+   "why": "program has no EXPECT/WITHIN/VIOL with a code",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.7
+  },
+  {
+   "id": "no_fuzz",
+   "expr": "fz_cnt == 0",
+   "why": "no FUZZ instruction: no fault is ever injected",
+   "guess": false,
+   "status": "BOUNDED",
+   "secs": 3.7
+  },
+  {
+   "id": "x_bound",
+   "expr": "c_x <= 7",
+   "why": "x only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "y_bound",
+   "expr": "c_y <= 0",
+   "why": "y only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "cert_state_space",
+   "expr": "f_ref",
+   "why": "certificate: the control/pin state stays inside the original program's reachable set (tools/fwinv.py coarse); trivially PROVED on the original, re-checked on edits",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "dly_bound",
+   "expr": "c_dly <= 3",
+   "why": "delay counter never exceeds the largest [d]",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "pin2_oe_sticky",
+   "expr": "!(c_pc > 3) || c_oe[2]",
+   "why": "guess: once past the last `set oe` on pin 2, it stays an output",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "pin3_oe_sticky",
+   "expr": "!(c_pc > 4) || c_oe[3]",
+   "why": "guess: once past the last `set oe` on pin 3, it stays an output",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "pin5_oe_sticky",
+   "expr": "!(c_pc > 2) || c_oe[5]",
+   "why": "guess: once past the last `set oe` on pin 5, it stays an output",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "pin2_idle_at_top",
+   "expr": "!(c_pc == 5) || c_out[2] == 0",
+   "why": "guess: pin 2 is at its idle level 0 whenever the loop restarts",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 2.0
+  },
+  {
+   "id": "pin5_idle_at_top",
+   "expr": "!(c_pc == 5) || c_out[5] == 1",
+   "why": "guess: pin 5 is at its idle level 1 whenever the loop restarts",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 1.9
+  }
+ ],
+ "accepted": [
+  "pc_range",
+  "pin0_never_driven",
+  "pin1_never_driven",
+  "pin4_never_driven",
+  "pin6_never_driven",
+  "pin7_never_driven",
+  "never_halts",
+  "no_violation",
+  "x_bound",
+  "y_bound",
+  "cert_state_space",
+  "dly_bound",
+  "pin2_oe_sticky",
+  "pin3_oe_sticky",
+  "pin5_oe_sticky",
+  "pin2_idle_at_top",
+  "pin5_idle_at_top"
+ ],
+ "acceptance": "17/18",
+ "mutants": [
+  {
+   "id": "pc2_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "pin6_never_driven",
+    "cert_state_space",
+    "pin5_oe_sticky"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc3_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "cert_state_space",
+    "pin2_oe_sticky"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc4_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "pin4_never_driven",
+    "cert_state_space",
+    "pin3_oe_sticky"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "killed": true,
+   "by": [
+    "x_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc8_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc9_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc14_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc15_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  }
+ ],
+ "mutants_killed": "6/10"
+}

@@ -24,3 +24,5 @@ formal/usb/
 formal/usbc/
 formal/usbp/
 formal/*/status.sqlite*
+formal/pc/*_mut/
+formal/pc/*/*/*/

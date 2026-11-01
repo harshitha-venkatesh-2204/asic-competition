@@ -1,0 +1,219 @@
+{
+ "program": "uart_rx",
+ "proposer": "scripted (rule-based, no LLM/API)",
+ "depth": 12,
+ "results": [
+  {
+   "id": "pc_range",
+   "expr": "c_pc < 11",
+   "why": "PC stays inside the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.4
+  },
+  {
+   "id": "pin0_never_driven",
+   "expr": "!c_oe[0]",
+   "why": "no OUT / set oe 1 on pin 0",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.3
+  },
+  {
+   "id": "pin1_never_driven",
+   "expr": "!c_oe[1]",
+   "why": "no OUT / set oe 1 on pin 1",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.5
+  },
+  {
+   "id": "pin2_never_driven",
+   "expr": "!c_oe[2]",
+   "why": "no OUT / set oe 1 on pin 2",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "pin3_never_driven",
+   "expr": "!c_oe[3]",
+   "why": "no OUT / set oe 1 on pin 3",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.3
+  },
+  {
+   "id": "pin4_never_driven",
+   "expr": "!c_oe[4]",
+   "why": "no OUT / set oe 1 on pin 4",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.2
+  },
+  {
+   "id": "pin5_never_driven",
+   "expr": "!c_oe[5]",
+   "why": "no OUT / set oe 1 on pin 5",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "pin6_never_driven",
+   "expr": "!c_oe[6]",
+   "why": "no OUT / set oe 1 on pin 6",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "pin7_never_driven",
+   "expr": "!c_oe[7]",
+   "why": "no OUT / set oe 1 on pin 7",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "never_halts",
+   "expr": "!c_halted",
+   "why": "no HALT instruction in the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "no_violation",
+   "expr": "!viol_valid",
+   "why": "program has no EXPECT/WITHIN/VIOL with a code",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.7
+  },
+  {
+   "id": "no_fuzz",
+   "expr": "fz_cnt == 0",
+   "why": "no FUZZ instruction: no fault is ever injected",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "x_bound",
+   "expr": "c_x <= 7",
+   "why": "x only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "y_bound",
+   "expr": "c_y <= 0",
+   "why": "y only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "cert_state_space",
+   "expr": "f_ref",
+   "why": "certificate: the control/pin state stays inside the original program's reachable set (tools/fwinv.py coarse); trivially PROVED on the original, re-checked on edits",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "dly_bound",
+   "expr": "c_dly <= 9",
+   "why": "delay counter never exceeds the largest [d]",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "idle_top_lb",
+   "expr": "!(c_pc == 1 && c_dly == 0) || c_lb == 0",
+   "why": "guess: after `wait` at top, lb holds the awaited level",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 2.0
+  }
+ ],
+ "accepted": [
+  "pc_range",
+  "pin0_never_driven",
+  "pin1_never_driven",
+  "pin2_never_driven",
+  "pin3_never_driven",
+  "pin4_never_driven",
+  "pin5_never_driven",
+  "pin6_never_driven",
+  "pin7_never_driven",
+  "never_halts",
+  "no_violation",
+  "no_fuzz",
+  "x_bound",
+  "y_bound",
+  "cert_state_space",
+  "dly_bound",
+  "idle_top_lb"
+ ],
+ "acceptance": "17/17",
+ "mutants": [
+  {
+   "id": "pc1_const+1",
+   "desc": "loop constant +1",
+   "killed": true,
+   "by": [
+    "x_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc1_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "cert_state_space",
+    "dly_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc2_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc3_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "idle_top_lb"
+   ]
+  },
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "idle_top_lb"
+   ]
+  }
+ ],
+ "mutants_killed": "2/6"
+}

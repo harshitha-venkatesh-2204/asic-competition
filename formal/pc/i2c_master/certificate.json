@@ -1,0 +1,593 @@
+{
+ "program": "i2c_master",
+ "proposer": "scripted (rule-based, no LLM/API)",
+ "depth": 12,
+ "results": [
+  {
+   "id": "pc_range",
+   "expr": "c_pc < 56",
+   "why": "PC stays inside the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.5
+  },
+  {
+   "id": "pin0_never_driven",
+   "expr": "!c_oe[0]",
+   "why": "no OUT / set oe 1 on pin 0",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "pin1_never_driven",
+   "expr": "!c_oe[1]",
+   "why": "no OUT / set oe 1 on pin 1",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.6
+  },
+  {
+   "id": "pin2_never_driven",
+   "expr": "!c_oe[2]",
+   "why": "no OUT / set oe 1 on pin 2",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "pin3_never_driven",
+   "expr": "!c_oe[3]",
+   "why": "no OUT / set oe 1 on pin 3",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "pin4_never_driven",
+   "expr": "!c_oe[4]",
+   "why": "no OUT / set oe 1 on pin 4",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "pin5_never_driven",
+   "expr": "!c_oe[5]",
+   "why": "no OUT / set oe 1 on pin 5",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.0
+  },
+  {
+   "id": "never_halts",
+   "expr": "!c_halted",
+   "why": "no HALT instruction in the program",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.4
+  },
+  {
+   "id": "no_violation",
+   "expr": "!viol_valid",
+   "why": "program has no EXPECT/WITHIN/VIOL with a code",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "no_fuzz",
+   "expr": "fz_cnt == 0",
+   "why": "no FUZZ instruction: no fault is ever injected",
+   "guess": false,
+   "status": "BOUNDED",
+   "secs": 4.0
+  },
+  {
+   "id": "y_bound",
+   "expr": "c_y <= 1",
+   "why": "y only loaded with constants",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "cert_state_space",
+   "expr": "f_ref",
+   "why": "certificate: the control/pin state stays inside the original program's reachable set (tools/fwinv.py coarse); trivially PROVED on the original, re-checked on edits",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "dly_bound",
+   "expr": "c_dly <= 1",
+   "why": "delay counter never exceeds the largest [d]",
+   "guess": false,
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "pin6_oe_sticky",
+   "expr": "!(c_pc > 53) || c_oe[6]",
+   "why": "guess: once past the last `set oe` on pin 6, it stays an output",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "pin7_oe_sticky",
+   "expr": "!(c_pc > 54) || c_oe[7]",
+   "why": "guess: once past the last `set oe` on pin 7, it stays an output",
+   "guess": true,
+   "status": "BOUNDED",
+   "secs": 4.0
+  },
+  {
+   "id": "pin6_idle_at_top",
+   "expr": "!(c_pc == 2) || c_out[6] == 0",
+   "why": "guess: pin 6 is at its idle level 0 whenever the loop restarts",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "pin7_idle_at_top",
+   "expr": "!(c_pc == 2) || c_out[7] == 0",
+   "why": "guess: pin 7 is at its idle level 0 whenever the loop restarts",
+   "guess": true,
+   "status": "PROVED",
+   "secs": 2.8
+  }
+ ],
+ "accepted": [
+  "pc_range",
+  "pin0_never_driven",
+  "pin1_never_driven",
+  "pin2_never_driven",
+  "pin3_never_driven",
+  "pin4_never_driven",
+  "pin5_never_driven",
+  "never_halts",
+  "no_violation",
+  "y_bound",
+  "cert_state_space",
+  "dly_bound",
+  "pin6_oe_sticky",
+  "pin6_idle_at_top",
+  "pin7_idle_at_top"
+ ],
+ "acceptance": "15/17",
+ "mutants": [
+  {
+   "id": "pc4_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc5_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "cert_state_space",
+    "dly_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc6_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "cert_state_space",
+    "dly_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc8_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "pin0_never_driven",
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc8_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc9_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc12_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc13_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "pin0_never_driven",
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc13_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "cert_state_space",
+    "dly_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc14_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc15_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc16_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc16_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc20_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc21_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc23_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc24_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc25_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc27_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc28_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc32_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc36_const+1",
+   "desc": "loop constant +1",
+   "killed": true,
+   "by": [
+    "y_bound"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc37_jmp+1",
+   "desc": "jump target off by one",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc38_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc39_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "cert_state_space"
+   ],
+   "induction_lost": []
+  },
+  {
+   "id": "pc40_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc41_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc42_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc43_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc45_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc45_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc46_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc48_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  },
+  {
+   "id": "pc49_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc50_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "pin0_never_driven",
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc51_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc52_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "dly_bound"
+   ]
+  },
+  {
+   "id": "pc53_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space",
+    "pin6_oe_sticky"
+   ]
+  },
+  {
+   "id": "pc54_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": [],
+   "induction_lost": [
+    "cert_state_space"
+   ]
+  },
+  {
+   "id": "pc55_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "induction_lost": []
+  }
+ ],
+ "mutants_killed": "10/49"
+}
