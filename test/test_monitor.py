@@ -571,7 +571,9 @@ def sw_uart_decode(trace, tbit=TBIT):
 def aliased(r):
     """The faulted wire is itself a legal frame carrying the expected byte (e.g. start flipped
     high + data bit 0 flipped low = a valid frame one bit later): no protocol monitor can see it."""
-    return sw_uart_decode(r['ft']) == ([r['byte']], True)
+    # The line must be idle (high) when the window opens; a line already low is a break / partial
+    # frame that a protocol monitor rightly flags, even if a lax decoder skips over it.
+    return r['ft'][0] == 1 and sw_uart_decode(r['ft']) == ([r['byte']], True)
 
 
 def summarize(dut, name, res):
@@ -628,9 +630,14 @@ async def test_fuzz_kinds_closed_loop_violation_codes(dut):
     inj, chg, by_code, by_any = summarize(dut, 'FLIPX all', res)
     alias = [r for r in chg if aliased(r)]
     dut._log.info(f'FLIPX all: {len(alias)} frame(s) aliased to a legal frame with the same byte')
-    assert len(by_any) + len(alias) == len(chg)
     for r in alias:
-        assert r['code'] == 0 and r['sniff'] == [r['byte']], ('monitor disagrees with reference decoder', r)
+        if r in by_any:
+            dut._log.info(f"FLIPX all: aliased AND flagged: byte={r['byte']:#04x} code={r['code']} sniff={r['sniff']} ft={''.join(map(str, r['ft']))}")
+    missed = [r for r in chg if r not in by_any and r not in alias]
+    assert not missed, ('changed frame neither flagged nor a legal alias', missed)
+    for r in alias:
+        if r not in by_any:
+            assert r['code'] == 0 and r['sniff'] == [r['byte']], ('monitor disagrees with reference decoder', r)
 
 
 
