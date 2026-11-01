@@ -1,0 +1,36 @@
+{
+ "uart_tx_8e1": [
+  "c_pc < 19",
+  "!(c_pc >= 2) || c_oe[0]",
+  "c_oe <= 1",
+  "!(c_pc == 2) || c_out[0] == 1",
+  "!(c_pc == 4) || c_out[0] == 0",
+  "!(c_pc == 3) || c_dly <= 6",
+  "!(c_pc == 5 || c_pc == 11) || c_dly <= 4",
+  "!(c_pc <= 2) || c_dly == 0",
+  "c_x <= 7",
+  "!(c_pc == 10) || c_out[0] == 0",
+  "!(c_pc == 16) || c_out[0] == 1",
+  "!(c_pc == 18) || c_out[0] == 1",
+  "!viol_valid",
+  "fz_cnt == 0",
+  "!c_halted",
+  "!(c_pc == 9) || c_x == 0",
+  "!(c_pc == 15) || c_x == 0"
+ ],
+ "chk_spi_mode1": [
+  "c_oe == 0",
+  "!viol_valid || viol_code == 1 || viol_code == 2 || viol_code == 3",
+  "!viol_valid || viol_pc == 2 || viol_pc == 17 || viol_pc == 23 || viol_pc == 34 || viol_pc == 35 || viol_pc == 37",
+  "!(c_pc == 30) || c_x == 7",
+  "c_x <= 7",
+  "!(c_pc == 34) || c_x == 0",
+  "!(c_pc == 37) || c_x != 0",
+  "c_dly == 0",
+  "!(c_pc == 13) || c_lb == 0",
+  "!(c_pc == 8) || c_lb == 0",
+  "c_y == 0",
+  "c_pc < 39",
+  "!(c_pc == 1) || c_lb == 1"
+ ]
+}
