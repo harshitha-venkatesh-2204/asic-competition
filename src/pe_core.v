@@ -20,13 +20,18 @@
 //        sub2 WITHIN  wait for pin==level with a Y-tick budget: each stalled tick Y--; if Y==0 and
 //                     pin != level -> violation(code) and continue (lb<=pin)
 //        sub3 arg[6]=0: VIOL  unconditional violation, code = arg[5:0]
-//             arg[6]=1: FUZZ  fault probability P = arg[3:0]/16 for every following OUT
-//                       (arg[5:4] mode, 0 = bit flip; others reserved, assembler rejects)
+//             arg[6]=1: FUZZ  fault probability P = arg[3:0]/16, kind K = arg[5:4]:
+//                       K0 FLIP   OUT bit inverted (OUT only)
+//                       K1 FLIPX  OUT bit or SET-pin value inverted (corrupts start/stop bits)
+//                       K2 DROP   OUT releases the pin instead of driving (dropped ACK / bit)
+//                       K3 GLITCH OUT / SET-pin drives the inverted value for one tick, then the
+//                                 correct one (a 1-tick glitch, or a 1-tick edge-timing shift)
 //  op7 HALT (stops until restarted by host)
 // Violations: the first one latches {code, pc, timestamp} (timestamp = ticks since soft reset);
 // every one bumps a saturating 8-bit counter. Cleared by viol_clr or soft reset.
-// Fuzzer: a 16-bit Galois LFSR (reloaded from `seed` on soft reset) advances once per OUT while
-// P != 0; the OUT bit is inverted when lfsr[3:0] < P. fz_cnt counts inverted bits (wraps at 2^16).
+// Fuzzer: a 16-bit Galois LFSR (reloaded from `seed` on soft reset) advances once per fuzzable
+// pin write (OUT; plus SET pin for K1/K3) while P != 0; the write is corrupted when lfsr[3:0] < P.
+// fz_cnt counts corrupted writes (wraps at 2^16).
 // The core advances only on prescaler ticks: tick every (clkdiv+1) clocks.
 module pe_core #(parameter AW = 6) (
   input  wire        clk, rst_n,
@@ -108,19 +113,26 @@ module pe_core #(parameter AW = 6) (
       (csub == 2'd2 && ccode != 0 && pinv != arg[6]) ||   // stall cleared => y==0 timeout
       (csub == 2'd3 && !arg[6]));
   wire [5:0] vcode = csub == 2'd3 ? arg[5:0] : {3'b000, ccode};
-  reg [3:0] fz_p; reg [15:0] lfsr, ts;
+  reg [3:0] fz_p; reg [1:0] fz_k; reg [15:0] lfsr, ts;
+  reg gl_pend, gl_out, gl_oe; reg [2:0] gl_pin;
   wire [15:0] seed_nz = seed == 0 ? 16'h0001 : seed;
   wire fz_hit = fz_p != 0 && lfsr[3:0] < fz_p;
   wire obit_n = arg[3] ? osr[7] : osr[0];
-  wire obit = obit_n ^ fz_hit;
   wire out_ex = exec && op == 3'd3;
+  wire set_ex = exec && op == 3'd4 && arg[8:7] == 2'd0;
+  wire fz_ev = fz_p != 0 && (out_ex || (set_ex && fz_k[0]));       // fuzzable write executes
+  wire fz_flip = fz_hit && (fz_k == 2'd0 || fz_k == 2'd1);
+  wire fz_drop = fz_hit && fz_k == 2'd2;
+  wire fz_gl = fz_hit && fz_k == 2'd3;
+  wire obit = obit_n ^ (fz_flip | fz_gl);
+  wire sbit = arg[3] ^ (fz_hit && fz_k[0]);                     // SET pin: K1 FLIPX, K3 GLITCH only
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin
       viol_valid <= 0; viol_code <= 0; viol_pc <= 0; viol_ts <= 0; viol_cnt <= 0;
-      fz_p <= 0; lfsr <= 16'hACE1; fz_cnt <= 0; ts <= 0;
+      fz_p <= 0; fz_k <= 0; lfsr <= 16'hACE1; fz_cnt <= 0; ts <= 0;
     end else if (soft_rst) begin
       viol_valid <= 0; viol_code <= 0; viol_pc <= 0; viol_ts <= 0; viol_cnt <= 0;
-      fz_p <= 0; lfsr <= seed_nz; fz_cnt <= 0; ts <= 0;
+      fz_p <= 0; fz_k <= 0; lfsr <= seed_nz; fz_cnt <= 0; ts <= 0;
     end else begin
       if (tick) ts <= ts + 1'b1;
       if (viol_clr) begin viol_valid <= 0; viol_cnt <= 0; end
@@ -128,8 +140,8 @@ module pe_core #(parameter AW = 6) (
         if (!viol_valid) begin viol_valid <= 1; viol_code <= vcode; viol_pc <= pc; viol_ts <= ts; end
         if (viol_cnt != 8'hff) viol_cnt <= viol_cnt + 1'b1;
       end
-      if (exec && chk && csub == 2'd3 && arg[6]) fz_p <= arg[3:0];
-      if (out_ex && fz_p != 0) begin
+      if (exec && chk && csub == 2'd3 && arg[6]) begin fz_p <= arg[3:0]; fz_k <= arg[5:4]; end
+      if (fz_ev) begin
         lfsr <= {1'b0, lfsr[15:1]} ^ (lfsr[0] ? 16'hB400 : 16'h0000);
         if (fz_hit) fz_cnt <= fz_cnt + 1'b1;
       end
@@ -140,10 +152,15 @@ module pe_core #(parameter AW = 6) (
     if (!rst_n) begin
       pc <= 0; dly <= 0; x <= 0; y <= 0; osr <= 0; isr <= 0; lb <= 0;
       pins_out <= 0; pins_oe <= 0; flag <= 0; halted <= 0;
+      gl_pend <= 0; gl_out <= 0; gl_oe <= 0; gl_pin <= 0;
     end else if (soft_rst) begin
       pc <= 0; dly <= 0; x <= 0; y <= 0; osr <= 0; isr <= 0; lb <= 0;
       pins_out <= 0; pins_oe <= 0; flag <= 0; halted <= 0;
+      gl_pend <= 0; gl_out <= 0; gl_oe <= 0; gl_pin <= 0;
     end else if (tick) begin
+      // GLITCH: one tick after a glitched write, restore the value the program asked for
+      // (a write by the instruction executing this tick takes precedence: it comes later)
+      if (gl_pend) begin pins_out[gl_pin] <= gl_out; pins_oe[gl_pin] <= gl_oe; gl_pend <= 1'b0; end
       if (dly != 0) dly <= dly - 1'b1;
       else if (within_wait) y <= y - 1'b1;
       else if (!stall) begin
@@ -162,11 +179,19 @@ module pe_core #(parameter AW = 6) (
           end
           3'd3: begin
             osr <= arg[3] ? {osr[6:0], 1'b0} : {1'b0, osr[7:1]};
-            if (arg[4]) begin pins_out[pin] <= 1'b0; pins_oe[pin] <= ~obit; end
+            if (fz_drop) begin pins_out[pin] <= 1'b0; pins_oe[pin] <= 1'b0; end
+            else if (arg[4]) begin pins_out[pin] <= 1'b0; pins_oe[pin] <= ~obit; end
             else begin pins_out[pin] <= obit; pins_oe[pin] <= 1'b1; end
+            if (fz_gl) begin
+              gl_pend <= 1'b1; gl_pin <= pin;
+              gl_out <= arg[4] ? 1'b0 : obit_n; gl_oe <= arg[4] ? ~obit_n : 1'b1;
+            end
           end
           3'd4: case (arg[8:7])
-            2'd0: pins_out[pin] <= arg[3];
+            2'd0: begin
+              pins_out[pin] <= sbit;
+              if (fz_gl) begin gl_pend <= 1'b1; gl_pin <= pin; gl_out <= arg[3]; gl_oe <= pins_oe[pin]; end
+            end
             2'd1: pins_oe[pin]  <= arg[3];
             2'd2: x <= {1'b0, arg[6:0]};
             2'd3: y <= {1'b0, arg[6:0]};
@@ -216,7 +241,7 @@ module pe_core #(parameter AW = 6) (
     if ($past(halted) && !$past(soft_rst))
       assert (halted && $stable(pc) && $stable(pins_out) && $stable(pins_oe));
     // R4 at most one pin changes per instruction (no glitches on other pins)
-    if (!$past(soft_rst)) begin
+    if (!$past(soft_rst) && !$past(gl_pend)) begin   // (a GLITCH restore may coincide with one write)
       assert ((((pins_out ^ $past(pins_out)) | (pins_oe ^ $past(pins_oe))) &
               (((pins_out ^ $past(pins_out)) | (pins_oe ^ $past(pins_oe))) - 8'd1)) == 0);
     end
@@ -246,10 +271,10 @@ module pe_core #(parameter AW = 6) (
       assert (y == $past(y) - 8'd1 && $stable(pc));
     // F2 fz_cnt counts exactly the inverted OUT bits
     if (!$past(soft_rst))
-      assert (fz_cnt == $past(fz_cnt) + {15'd0, $past(out_ex) && ($past(obit) != $past(obit_n))});
+      assert (fz_cnt == $past(fz_cnt) + {15'd0, $past(fz_ev) && $past(fz_hit)});
   end
   // F1 FUZZ P=0 is transparent
-  always @(*) if (fz_p == 0) assert (obit == obit_n);
+  always @(*) if (fz_p == 0) assert (obit == obit_n && sbit == arg[3] && !fz_drop && !fz_gl && !fz_ev);
   wire f_exec = tick && dly == 0 && !stall;
   wire f_fail = f_exec && ins[15:13] == 3'd6 && (
       (ins[8:7] == 2'd1 && ins[5:3] != 0 && pins_in[ins[2:0]] != ins[6]) ||

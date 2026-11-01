@@ -680,6 +680,11 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     if not tick:
         return s
     s['ts'] = (s['ts'] + 1) & 0xFFFF
+    if s['gl_pend']:                                        # GLITCH: restore 1 tick later
+        m = 1 << s['gl_pin']
+        s['out'] = (s['out'] & ~m) | (s['gl_out'] << s['gl_pin'])
+        s['oe'] = (s['oe'] & ~m) | (s['gl_oe'] << s['gl_pin'])
+        s['gl_pend'] = 0
     if s['dly']:
         s['dly'] -= 1
         return s
@@ -703,6 +708,7 @@ def isa_step(s, imem, tick, pins_in, aw=6):
             v = arg & 63
         elif sub == 3:
             s['fz_p'] = arg & 15
+            s['fz_k'] = (arg >> 4) & 3
         if v is not None:
             if not s['viol_valid']:
                 s.update(viol_valid=1, viol_code=v, viol_pc=s['pc'], viol_ts=(s['ts'] - 1) & 0xFFFF)
@@ -726,14 +732,20 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     elif op == 3:
         msb = arg & 8
         bit = (s['osr'] >> 7) & 1 if msb else s['osr'] & 1
-        if s['fz_p']:                                       # fuzzer: P/16 bit flips, LFSR per OUT
-            hit = (s['lfsr'] & 15) < s['fz_p']
-            bit ^= hit
-            s['fz_cnt'] = (s['fz_cnt'] + hit) & 0xFFFF
-            s['lfsr'] = (s['lfsr'] >> 1) ^ (0xB400 if s['lfsr'] & 1 else 0)
+        hit = fuzz_event(s)
+        k = s['fz_k']
+        nbit = bit
+        if hit and k != 2:
+            bit ^= 1
         s['osr'] = (s['osr'] << 1) & 0xFF if msb else s['osr'] >> 1
         m = 1 << pin
-        if arg & 16:
+        if hit and k == 3:
+            s.update(gl_pend=1, gl_pin=pin, gl_out=0 if arg & 16 else nbit,
+                     gl_oe=(1 - nbit) if arg & 16 else 1)
+        if hit and k == 2:                                  # DROP: release instead of drive
+            s['out'] &= ~m
+            s['oe'] &= ~m
+        elif arg & 16:
             s['out'] &= ~m
             s['oe'] = (s['oe'] & ~m) | ((0 if bit else 1) << pin)
         else:
@@ -742,7 +754,10 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     elif op == 4:
         d, v, m = (arg >> 7) & 3, (arg >> 3) & 1, 1 << pin
         if d == 0:
-            s['out'] = (s['out'] & ~m) | (v << pin)
+            hit = fuzz_event(s) if s['fz_k'] & 1 else 0
+            if hit and s['fz_k'] == 3:
+                s.update(gl_pend=1, gl_pin=pin, gl_out=v, gl_oe=(s['oe'] >> pin) & 1)
+            s['out'] = (s['out'] & ~m) | ((v ^ hit) << pin)
         elif d == 1:
             s['oe'] = (s['oe'] & ~m) | (v << pin)
         elif d == 2:
@@ -768,6 +783,16 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     return s
 
 
+def fuzz_event(s):
+    """One fuzzable pin write: returns 1 if corrupted; advances the LFSR while P != 0."""
+    if not s['fz_p']:
+        return 0
+    hit = int((s['lfsr'] & 15) < s['fz_p'])
+    s['fz_cnt'] = (s['fz_cnt'] + hit) & 0xFFFF
+    s['lfsr'] = (s['lfsr'] >> 1) ^ (0xB400 if s['lfsr'] & 1 else 0)
+    return hit
+
+
 def rand_ins(rnd):
     op = rnd.choice([0, 0, 1, 2, 3, 3, 4, 4, 4, 5, 6, 7])
     dly = rnd.choice([0, 0, 0, rnd.randrange(16)])
@@ -785,7 +810,8 @@ def rand_ins(rnd):
     return (op << 13) | (dly << 9) | arg
 
 
-REGS = ('pc', 'dly', 'x', 'y', 'osr', 'isr', 'lb', 'flag', 'halted', 'ts', 'fz_p', 'lfsr', 'fz_cnt',
+REGS = ('pc', 'dly', 'x', 'y', 'osr', 'isr', 'lb', 'flag', 'halted', 'ts', 'fz_p', 'fz_k', 'lfsr', 'fz_cnt',
+        'gl_pend', 'gl_pin', 'gl_out', 'gl_oe',
         'viol_valid', 'viol_code', 'viol_pc', 'viol_ts', 'viol_cnt')
 
 

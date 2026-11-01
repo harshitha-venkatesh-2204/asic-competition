@@ -12,7 +12,9 @@ Checker/fuzzer (op6):
   tst PIN               lb <= PIN (an expect with code 0: never a violation)
   within PIN 0|1 CODE   wait for PIN==level, at most Y stalled ticks, else violation CODE (0 = silent)
   viol CODE             unconditional violation, CODE 1..63
-  fuzz P                every following OUT bit is inverted with probability P/16 (P 0..15)
+  fuzz P [KIND]         corrupt following pin writes with probability P/16 (P 0..15); KIND:
+                        flip (default, OUT bits), flipx (OUT + SET pin: start/stop bits),
+                        drop (OUT releases the pin), glitch (inverted for 1 tick, OUT + SET pin)
 PIN is 0..7 or a name given with '.pin NAME N'.
 """
 import re, sys
@@ -105,7 +107,13 @@ def assemble(src, depth=64, labels_out=None):
         elif o == 'viol':
             op, arg = 6, (3 << 7) | num(a[0], n, 1, 63)
         elif o == 'fuzz':
-            op, arg = 6, (3 << 7) | (1 << 6) | num(a[0], n, 0, 15)
+            kinds = {'flip': 0, 'flipx': 1, 'drop': 2, 'glitch': 3}
+            k = 0
+            if len(a) > 1:
+                if a[1].lower() not in kinds:
+                    raise SystemExit(f'line {n}: fuzz kind must be one of {list(kinds)}')
+                k = kinds[a[1].lower()]
+            op, arg = 6, (3 << 7) | (1 << 6) | (k << 4) | num(a[0], n, 0, 15)
         elif o == 'nop':
             op, arg = 6, 0
         elif o == 'halt':
