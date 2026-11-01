@@ -148,3 +148,32 @@ Only the sound row should be quoted. The DISTINGUISHABLE mutants are the real ta
 ## Trace-guided follow-up
 
 See [TRACE_PROPS.md](TRACE_PROPS.md). Scripted trace-guided facts kill 1 of the 67 distinguishable mutants at depth 12, and 13 counting deeper BMC.
+
+## Timeout retry
+
+The 20 UNKNOWN (timeout) cases were rerun with `EQ_RETRY=1` at a **shallower** depth 30, k=12 and a 1800 s timeout (`logs/llm_exp4.sh`, `formal/equiv_mut_retry/retry.json`). Result: {'EQUIV-BOUNDED': 20}.
+
+EQUIV-BOUNDED here only means no difference within 30 cycles, which is weaker than the main run's 60. These cases stay in the denominator. A case moves out of the denominator only if it reaches EQUIV-PROVED, and the sound revised rate changes only then.
+
+| program | mutant | retry class | secs |
+|---|---|---|---|
+| chk_i2c | `pc29_const+1` | EQUIV-BOUNDED | 95.6 |
+| chk_i2c | `pc33_code` | EQUIV-BOUNDED | 95.4 |
+| chk_i2c | `pc35_jmp+1` | EQUIV-BOUNDED | 92.2 |
+| chk_spi_mode0 | `pc31_const+1` | EQUIV-BOUNDED | 81.3 |
+| chk_spi_mode0 | `pc35_jmp+1` | EQUIV-BOUNDED | 83.5 |
+| i2c_master | `pc21_const+1` | EQUIV-BOUNDED | 344.3 |
+| i2c_master | `pc27_oe_pin+1` | EQUIV-BOUNDED | 345.8 |
+| i2c_master | `pc28_oe_pin+1` | EQUIV-BOUNDED | 342.0 |
+| i2c_master | `pc32_oe_pin+1` | EQUIV-BOUNDED | 353.2 |
+| i2c_master | `pc34_jmp+1` | EQUIV-BOUNDED | 365.8 |
+| i2c_master | `pc38_const+1` | EQUIV-BOUNDED | 350.4 |
+| i2c_master | `pc41_const+1` | EQUIV-BOUNDED | 373.4 |
+| i2c_master | `pc48_jmp+1` | EQUIV-BOUNDED | 354.0 |
+| i2c_master | `pc49_jmp+1` | EQUIV-BOUNDED | 354.0 |
+| i2c_master | `pc50_oe_pin+1` | EQUIV-BOUNDED | 359.0 |
+| i2c_master | `pc51_oe_pin+1` | EQUIV-BOUNDED | 351.8 |
+| i2c_master | `pc52_dly+1` | EQUIV-BOUNDED | 358.9 |
+| i2c_master | `pc53_oe_pin+1` | EQUIV-BOUNDED | 378.3 |
+| i2c_master | `pc54_oe_pin+1` | EQUIV-BOUNDED | 370.7 |
+| i2c_master | `pc55_jmp+1` | EQUIV-BOUNDED | 371.4 |
