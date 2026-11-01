@@ -1,0 +1,133 @@
+{
+ "program": "spi_mode0",
+ "summary": {
+  "distinguishable": 2,
+  "candidates": 17,
+  "proved": 5,
+  "killed12": 0,
+  "killed_deep": 0,
+  "secs": 58.1
+ },
+ "golden": [
+  {
+   "id": "tr_pc10_oe44",
+   "expr": "!(c_pc == 10) || c_oe == 8'd44",
+   "status": "PROVED",
+   "secs": 2.4
+  },
+  {
+   "id": "tr_pc10_v0",
+   "expr": "!(c_pc == 10) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.5
+  },
+  {
+   "id": "tr_pc10_po4",
+   "expr": "!(c_pc == 10) || (c_out & c_oe) == 8'd4",
+   "status": "BOUNDED",
+   "secs": 2.8
+  },
+  {
+   "id": "tr_pc11_oe44",
+   "expr": "!(c_pc == 11) || c_oe == 8'd44",
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc11_v0",
+   "expr": "!(c_pc == 11) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc11_po4",
+   "expr": "!(c_pc == 11) || (c_out & c_oe) == 8'd4",
+   "status": "BOUNDED",
+   "secs": 2.7
+  },
+  {
+   "id": "tr_pc11_po0",
+   "expr": "!(c_pc == 11) || (c_out & c_oe) == 8'd0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc12_oe44",
+   "expr": "!(c_pc == 12) || c_oe == 8'd44",
+   "status": "PROVED",
+   "secs": 2.7
+  },
+  {
+   "id": "tr_pc12_v0",
+   "expr": "!(c_pc == 12) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc12_po0",
+   "expr": "!(c_pc == 12) || (c_out & c_oe) == 8'd0",
+   "status": "BOUNDED",
+   "secs": 2.7
+  },
+  {
+   "id": "tr_pc8_oe44",
+   "expr": "!(c_pc == 8) || c_oe == 8'd44",
+   "status": "PROVED",
+   "secs": 2.5
+  },
+  {
+   "id": "tr_pc8_v0",
+   "expr": "!(c_pc == 8) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc8_po0",
+   "expr": "!(c_pc == 8) || (c_out & c_oe) == 8'd0",
+   "status": "BOUNDED",
+   "secs": 2.7
+  },
+  {
+   "id": "tr_pc9_oe44",
+   "expr": "!(c_pc == 9) || c_oe == 8'd44",
+   "status": "PROVED",
+   "secs": 2.4
+  },
+  {
+   "id": "tr_pc9_v0",
+   "expr": "!(c_pc == 9) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc9_po0",
+   "expr": "!(c_pc == 9) || (c_out & c_oe) == 8'd0",
+   "status": "REFUTED",
+   "secs": 1.8
+  },
+  {
+   "id": "tr_pc10_po0",
+   "expr": "!(c_pc == 10) || (c_out & c_oe) == 8'd0",
+   "status": "BOUNDED",
+   "secs": 2.5
+  }
+ ],
+ "records": [
+  {
+   "mutant": "pc9_dly+1",
+   "T": 32,
+   "proposed": 10,
+   "proved": 3,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc12_jmp+1",
+   "T": 36,
+   "proposed": 15,
+   "proved": 5,
+   "kill12": [],
+   "kill_deep": []
+  }
+ ]
+}

@@ -29,3 +29,17 @@
 - 14:34 CST: PR #6 merged. NEXT: distinguishable-targeted property gen from trace.vcd hints (not started).
 - 14:36 CST: exp3 START (tools/trace_props.py)
 - 14:41 CST: exp3 START (tools/trace_props.py)
+- 14:50 CST: exp3 START (tools/trace_props.py)
+- 14:54 CST: PR #7 (trace_props script) merged; exp3 running nohup (logs/llm_exp3.log, resumable per program). Then results PR + timeout rerun (queued).
+- 14:58 CST: PR #8 (retry mode) merged. exp3 running (trace_props, nohup); exp4 queued (waits for exp3). Next: results PR for exp3 (+exp4) -> docs/TRACE_PROPS.md.
+- 14:59 CST: exp5 script on exp/trace-llm (PR), runner queued after exp3+exp4.
+- 15:15 CST: exp3 at 11 log lines (chk_i2c still), 1 kill; TRACE_PROPS report generator written on exp/trace-llm (uncommitted, tools/trace_props_report.py).
+- 15:25 CST: exp3 chk_i2c DONE 1/15 kill (report.json written). Next programs running.
+- 15:40 CST: exp3 in chk_spi_mode0; kills so far chk_i2c pc2_code(@12), chk_spi_mode0 pc18_code(deep)
+- 15:49 CST: resumed; exp3 in chk_spi_mode0 (chk_i2c done 1/15); kills: chk_i2c pc2_code@12; chk_spi_mode0 pc18_code,pc20_jmp+1,pc25_code,pc27_jmp+1 deep. exp4/exp5 waiters alive.
+- 15:57 CST: exp3 chk_spi_mode0 done; now chk_uart
+- 16:05 CST: exp3 chk_uart done; i2c_master running (23)
+- 16:12 CST: exp3 i2c_master mid-run, 9 kills total so far
+- 16:20 CST: exp3 i2c_master done 8 deep; spi_mode0+uart_tx left
+- 16:22 CST: exp3 END rc=0 SUMMARY {'distinguishable': 67, 'candidates': 432, 'proved': 220, 'killed12': 1, 'killed_deep': 13, 'per_program': {'chk_i2c': {'distinguishable': 15, 'candidates': 92, 'proved': 54, 'killed12': 1, 'k
+- 16:22 CST: exp3 DONE (1@12, 13 deep). results PR on exp/trace-props-results. exp4 now starting.
