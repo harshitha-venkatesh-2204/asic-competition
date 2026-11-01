@@ -28,6 +28,8 @@ There are 67 surviving mutants that `tools/mutant_equiv.py` showed are DISTINGUI
 | hybrid kill rate, raw /137 | 32/137 = 23% | 33/137 = 24% | 45/137 = 33% |
 | excluding 4 proved-equivalent /133 | 32/133 = 24% | 33/133 = 25% | 45/133 = 34% |
 
+**Caveat:** the baseline's 32 kills were measured at depth 12 only. The existing certificate properties were not re-run at the deeper depth, so some deep kills might also fall to old properties checked deeper. The depth-12 column is the like-for-like comparison.
+
 Killed mutants: chk_i2c `pc2_code`, chk_spi_mode0 `pc18_code` (deep), chk_spi_mode0 `pc20_jmp+1` (deep), chk_spi_mode0 `pc25_code` (deep), chk_spi_mode0 `pc27_jmp+1` (deep), i2c_master `pc16_oe_pin+1` (deep), i2c_master `pc40_oe_pin+1` (deep), i2c_master `pc42_oe_pin+1` (deep), i2c_master `pc45_oe_pin+1` (deep), i2c_master `pc46_jmp+1` (deep), i2c_master `pc6_oe_pin+1` (deep), i2c_master `pc8_oe_pin+1` (deep), i2c_master `pc9_oe_pin+1` (deep).
 
 ## Why most survive

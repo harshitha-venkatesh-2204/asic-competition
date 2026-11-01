@@ -29,6 +29,7 @@ L += ['', '## Kill rates', '', '| metric | before | after (@12) | after (incl. d
  f'| distinguishable survivors killed | 0/{nd} | {len(a12)}/{nd} | {len(ad)}/{nd} |',
  f'| hybrid kill rate, raw /137 | {BASE}/{TOT} = {100*BASE/TOT:.0f}% | {BASE+len(a12)}/{TOT} = {100*(BASE+len(a12))/TOT:.0f}% | {BASE+len(ad)}/{TOT} = {100*(BASE+len(ad))/TOT:.0f}% |',
  f'| excluding {EQP} proved-equivalent /133 | {BASE}/133 = {100*BASE/133:.0f}% | {BASE+len(a12)}/133 = {100*(BASE+len(a12))/133:.0f}% | {BASE+len(ad)}/133 = {100*(BASE+len(ad))/133:.0f}% |', '',
+ '**Caveat:** the baseline\'s 32 kills were measured at depth 12 only. The existing certificate properties were not re-run at the deeper depth, so some deep kills might also fall to old properties checked deeper. The depth-12 column is the like-for-like comparison.', '',
  'Killed mutants: ' + (', '.join(f'{p} `{m}`' + ('' if (p, m) in a12 else ' (deep)') for p, m in sorted(ad)) or 'none') + '.', '',
  '## Why most survive', '',
  'The pc-conditioned pin and oe facts are mostly true on the mutant as well. Most of these bugs change *when* something happens, such as a jump landing one instruction later or a delay one cycle longer, not *what state* the program is in at a given pc. Catching them needs relational or temporal properties, for example a counter or cycle budget between two pcs. Those are beyond single-state invariants at k=4. Publish stays NO-GO.']
