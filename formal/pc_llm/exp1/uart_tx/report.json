@@ -1,0 +1,223 @@
+{
+ "program": "uart_tx",
+ "summary": {
+  "targeted": 5,
+  "killed": 0,
+  "proposed": 20,
+  "proved": 8,
+  "secs": 115.2,
+  "new_kills": []
+ },
+ "records": [
+  {
+   "mutant": "pc6_jmp+1",
+   "bug": "pc6_jmp+1 (jump target off by one): original \"6: [0] jmp x-- bit\"; with the bug it jumps to pc 6 instead of pc 5, skipping \"5: [6] bit:    out TX [6]\"",
+   "gen_secs": 15.2,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==6) || (c_oe[5]==0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc==6) || (c_lb==0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc==6) || (c_dly==0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc==6) || (c_x[7]==0)\"}\n]",
+   "results": [
+    {
+     "id": "M0_0_1",
+     "expr": "!(c_pc==6) || (c_oe[5]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.1
+    },
+    {
+     "id": "M0_1_2",
+     "expr": "!(c_pc==6) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.2
+    },
+    {
+     "id": "M0_2_3",
+     "expr": "!(c_pc==6) || (c_dly==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.2
+    },
+    {
+     "id": "M0_3_4",
+     "expr": "!(c_pc==6) || (c_x[7]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.1
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc8_jmp+1",
+   "bug": "pc8_jmp+1 (jump target off by one): original \"8: [0] jmp top\"; with the bug it jumps to pc 3 instead of pc 2, skipping \"2: [0] top:    pull\"",
+   "gen_secs": 14.3,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==8) || (c_oe[5]==0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc==7) || (c_lb==0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc==6) || (c_x[7]==0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc==5) || (c_lb==0)\"}\n]",
+   "results": [
+    {
+     "id": "M1_0_1",
+     "expr": "!(c_pc==8) || (c_oe[5]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.1
+    },
+    {
+     "id": "M1_1_2",
+     "expr": "!(c_pc==7) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.3
+    },
+    {
+     "id": "M1_2_3",
+     "expr": "!(c_pc==6) || (c_x[7]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.2
+    },
+    {
+     "id": "M1_3_4",
+     "expr": "!(c_pc==5) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.4
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc5_dly+1",
+   "bug": "pc5_dly+1 (delay +1): original \"5: [6] bit:    out TX [6]\"",
+   "gen_secs": 16.5,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 5) || (c_dly == 6)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc == 5) || (c_out[7] == 0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc == 5) || (c_oe[7] == 1)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc == 5) || (c_x[7] == 7)\"}\n]",
+   "results": [
+    {
+     "id": "M2_0_1",
+     "expr": "!(c_pc == 5) || (c_dly == 6)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    },
+    {
+     "id": "M2_1_2",
+     "expr": "!(c_pc == 5) || (c_out[7] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "M2_2_3",
+     "expr": "!(c_pc == 5) || (c_oe[7] == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M2_3_4",
+     "expr": "!(c_pc == 5) || (c_x[7] == 7)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc7_dly+1",
+   "bug": "pc7_dly+1 (delay +1): original \"7: [6] set pin TX 1 [6]\"",
+   "gen_secs": 15.8,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 7) || (c_dly == 6)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc == 7) || (c_out[5] == 0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc == 7) || (c_oe[5] == 1)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc == 7) || (c_lb == 0)\"}\n]",
+   "results": [
+    {
+     "id": "M3_0_1",
+     "expr": "!(c_pc == 7) || (c_dly == 6)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.4
+    },
+    {
+     "id": "M3_1_2",
+     "expr": "!(c_pc == 7) || (c_out[5] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.2
+    },
+    {
+     "id": "M3_2_3",
+     "expr": "!(c_pc == 7) || (c_oe[5] == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.4
+    },
+    {
+     "id": "M3_3_4",
+     "expr": "!(c_pc == 7) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.4
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc4_const+1",
+   "bug": "pc4_const+1 (loop constant +1): original \"4: [0] set x 7\"",
+   "gen_secs": 16.9,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 4) || (c_x[7] == 7)\"}, \n{\"id\": \"2\", \"expr\": \"!(c_pc == 6) || (c_x[7] == 0)\"}, \n{\"id\": \"3\", \"expr\": \"!(c_pc == 8) || (c_x[7] == 0)\"}, \n{\"id\": \"4\", \"expr\": \"!(c_pc == 10) || (c_x[7] == 0)\"}\n]",
+   "results": [
+    {
+     "id": "M4_0_1",
+     "expr": "!(c_pc == 4) || (c_x[7] == 7)",
+     "sample": 0,
+     "round": 0,
+     "status": "REFUTED",
+     "secs": 0.9
+    },
+    {
+     "id": "M4_1_2",
+     "expr": "!(c_pc == 6) || (c_x[7] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.2
+    },
+    {
+     "id": "M4_2_3",
+     "expr": "!(c_pc == 8) || (c_x[7] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.2
+    },
+    {
+     "id": "M4_3_4",
+     "expr": "!(c_pc == 10) || (c_x[7] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.2
+    }
+   ],
+   "killed": false,
+   "by": []
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "program": "chk_i2c",
+ "summary": {
+  "targeted": 6,
+  "killed": 0,
+  "proposed": 24,
+  "proved": 12,
+  "secs": 157.3,
+  "new_kills": []
+ },
+ "records": [
+  {
+   "mutant": "pc11_jmp+1",
+   "bug": "pc11_jmp+1 (jump target off by one): original \"11: [0] jmp lb h1\"; with the bug it jumps to pc 19 instead of pc 18, skipping \"18: [0] h1:     tst SCL\"",
+   "gen_secs": 28.1,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==19) || (c_lb==0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc==18) || (c_lb==1)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc==17) || (c_lb==0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc==16) || (c_lb==1)\"}\n]",
+   "results": [
+    {
+     "id": "M0_0_1",
+     "expr": "!(c_pc==19) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.8
+    },
+    {
+     "id": "M0_1_2",
+     "expr": "!(c_pc==18) || (c_lb==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.7
+    },
+    {
+     "id": "M0_2_3",
+     "expr": "!(c_pc==17) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    },
+    {
+     "id": "M0_3_4",
+     "expr": "!(c_pc==16) || (c_lb==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc13_jmp+1",
+   "bug": "pc13_jmp+1 (jump target off by one): original \"13: [0] jmp lb h0b\"; with the bug it jumps to pc 16 instead of pc 15, skipping \"15: [0] h0b:    tst SDA\"",
+   "gen_secs": 16.8,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 15) || (c_lb == 0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc == 16) || (c_lb == 1)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc == 17) || (c_lb == 0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc == 18) || (c_lb == 1)\"}\n]",
+   "results": [
+    {
+     "id": "M1_0_1",
+     "expr": "!(c_pc == 15) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M1_1_2",
+     "expr": "!(c_pc == 16) || (c_lb == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M1_2_3",
+     "expr": "!(c_pc == 17) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "M1_3_4",
+     "expr": "!(c_pc == 18) || (c_lb == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc14_jmp+1",
+   "bug": "pc14_jmp+1 (jump target off by one): original \"14: [0] jmp next\"; with the bug it jumps to pc 30 instead of pc 29, skipping \"29: [0] next:   set y 1\"",
+   "gen_secs": 16.8,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==29) || (c_oe[5]==0)\"}, \n{\"id\": \"2\", \"expr\": \"!(c_pc==29) || (c_x[7]==0)\"}, \n{\"id\": \"3\", \"expr\": \"!(c_pc==29) || (c_y[7]==1)\"}, \n{\"id\": \"4\", \"expr\": \"!(c_pc==29) || (c_dly[3]==0)\"}\n]",
+   "results": [
+    {
+     "id": "M2_0_1",
+     "expr": "!(c_pc==29) || (c_oe[5]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "M2_1_2",
+     "expr": "!(c_pc==29) || (c_x[7]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M2_2_3",
+     "expr": "!(c_pc==29) || (c_y[7]==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    },
+    {
+     "id": "M2_3_4",
+     "expr": "!(c_pc==29) || (c_dly[3]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc16_jmp+1",
+   "bug": "pc16_jmp+1 (jump target off by one): original \"16: [0] jmp lb rise\"; with the bug it jumps to pc 27 instead of pc 26, skipping \"26: [0] rise:   jmp !y idle\"",
+   "gen_secs": 16.3,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==26) || (c_oe[0]==0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc==27) || (c_lb==0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc==28) || (c_oe[0]==0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc==29) || (c_y==1)\"}\n]",
+   "results": [
+    {
+     "id": "M3_0_1",
+     "expr": "!(c_pc==26) || (c_oe[0]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    },
+    {
+     "id": "M3_1_2",
+     "expr": "!(c_pc==27) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M3_2_3",
+     "expr": "!(c_pc==28) || (c_oe[0]==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "M3_3_4",
+     "expr": "!(c_pc==29) || (c_y==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc17_jmp+1",
+   "bug": "pc17_jmp+1 (jump target off by one): original \"17: [0] jmp h0\"; with the bug it jumps to pc 13 instead of pc 12, skipping \"12: [0] h0:     tst SCL\"",
+   "gen_secs": 14.4,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==17) || (c_lb==0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc==18) || (c_lb==1)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc==21) || (c_lb==1)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc==27) || (c_lb==0)\"}\n]",
+   "results": [
+    {
+     "id": "M4_0_1",
+     "expr": "!(c_pc==17) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "M4_1_2",
+     "expr": "!(c_pc==18) || (c_lb==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "M4_2_3",
+     "expr": "!(c_pc==21) || (c_lb==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "M4_3_4",
+     "expr": "!(c_pc==27) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.5
+    }
+   ],
+   "killed": false,
+   "by": []
+  },
+  {
+   "mutant": "pc19_jmp+1",
+   "bug": "pc19_jmp+1 (jump target off by one): original \"19: [0] jmp lb h1b\"; with the bug it jumps to pc 22 instead of pc 21, skipping \"21: [0] h1b:    tst SDA\"",
+   "gen_secs": 16.1,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc==21) || (c_lb==0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc==22) || (c_lb==1)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc==23) || (c_lb==0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc==24) || (c_lb==1)\"}\n]",
+   "results": [
+    {
+     "id": "M5_0_1",
+     "expr": "!(c_pc==21) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M5_1_2",
+     "expr": "!(c_pc==22) || (c_lb==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "M5_2_3",
+     "expr": "!(c_pc==23) || (c_lb==0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    },
+    {
+     "id": "M5_3_4",
+     "expr": "!(c_pc==24) || (c_lb==1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    }
+   ],
+   "killed": false,
+   "by": []
+  }
+ ]
+}

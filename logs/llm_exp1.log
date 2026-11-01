@@ -1,0 +1,45 @@
+uart_tx pc6_jmp+1 15s props=4 proved=2 survived
+uart_tx pc8_jmp+1 14s props=4 proved=2 survived
+uart_tx pc5_dly+1 16s props=4 proved=1 survived
+uart_tx pc7_dly+1 16s props=4 proved=1 survived
+uart_tx pc4_const+1 17s props=4 proved=2 survived
+uart_tx {'targeted': 5, 'killed': 0, 'proposed': 20, 'proved': 8, 'secs': 115.2, 'new_kills': []}
+uart_rx pc3_jmp+1 22s props=4 proved=2 survived
+uart_rx pc6_jmp+1 15s props=4 proved=2 survived
+uart_rx pc10_jmp+1 17s props=4 proved=0 survived
+uart_rx pc2_dly+1 15s props=4 proved=0 survived
+uart_rx {'targeted': 4, 'killed': 0, 'proposed': 16, 'proved': 4, 'secs': 89.7, 'new_kills': []}
+chk_uart pc8_jmp+1 19s props=4 proved=1 survived
+chk_uart pc11_jmp+1 15s props=4 proved=0 survived
+chk_uart pc14_jmp+1 19s props=4 proved=1 survived
+chk_uart pc16_jmp+1 19s props=4 proved=0 survived
+chk_uart pc18_jmp+1 14s props=4 proved=2 survived
+chk_uart pc21_jmp+1 134s props=4 proved=1 survived
+chk_uart {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 5, 'secs': 256.6, 'new_kills': []}
+i2c_master pc4_jmp+1 394s props=4 proved=2 survived
+i2c_master pc10_jmp+1 17s props=4 proved=3 survived
+i2c_master pc17_jmp+1 20s props=4 proved=3 survived
+i2c_master pc18_jmp+1 23s props=4 proved=0 survived
+i2c_master pc26_jmp+1 22s props=4 proved=0 survived
+i2c_master pc34_jmp+1 24s props=4 proved=4 survived
+i2c_master {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 12, 'secs': 536.6, 'new_kills': []}
+chk_i2c pc11_jmp+1 28s props=4 proved=2 survived
+chk_i2c pc13_jmp+1 17s props=4 proved=2 survived
+chk_i2c pc14_jmp+1 17s props=4 proved=2 survived
+chk_i2c pc16_jmp+1 16s props=4 proved=2 survived
+chk_i2c pc17_jmp+1 14s props=4 proved=3 survived
+chk_i2c pc19_jmp+1 16s props=4 proved=1 survived
+chk_i2c {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 12, 'secs': 157.3, 'new_kills': []}
+spi_mode0 pc12_jmp+1 16s props=4 proved=2 survived
+spi_mode0 pc15_jmp+1 16s props=4 proved=2 survived
+spi_mode0 pc9_dly+1 14s props=4 proved=1 survived
+spi_mode0 pc14_dly+1 15s props=4 proved=0 survived
+spi_mode0 {'targeted': 4, 'killed': 0, 'proposed': 16, 'proved': 5, 'secs': 83.6, 'new_kills': []}
+chk_spi_mode0 pc5_jmp+1 18s props=4 proved=0 survived
+chk_spi_mode0 pc7_jmp+1 24s props=4 proved=0 survived
+chk_spi_mode0 pc9_jmp+1 21s props=4 proved=0 survived
+chk_spi_mode0 pc11_jmp+1 23s props=4 proved=1 survived
+chk_spi_mode0 pc12_jmp+1 24s props=4 proved=0 survived
+chk_spi_mode0 pc14_jmp+1 21s props=4 proved=1 survived
+chk_spi_mode0 {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 2, 'secs': 156.7, 'new_kills': []}
+SUMMARY {'targeted': 37, 'killed': 0, 'new_kills': {}, 'per_program': {'uart_tx': {'targeted': 5, 'killed': 0, 'proposed': 20, 'proved': 8, 'secs': 115.2, 'new_kills': []}, 'uart_rx': {'targeted': 4, 'killed': 0, 'proposed': 16, 'proved': 4, 'secs': 89.7, 'new_kills': []}, 'chk_uart': {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 5, 'secs': 256.6, 'new_kills': []}, 'i2c_master': {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 12, 'secs': 536.6, 'new_kills': []}, 'chk_i2c': {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 12, 'secs': 157.3, 'new_kills': []}, 'spi_mode0': {'targeted': 4, 'killed': 0, 'proposed': 16, 'proved': 5, 'secs': 83.6, 'new_kills': []}, 'chk_spi_mode0': {'targeted': 6, 'killed': 0, 'proposed': 24, 'proved': 2, 'secs': 156.7, 'new_kills': []}}, 'baseline_hybrid_kills': '32/137', 'hybrid_after': '32/137'}
