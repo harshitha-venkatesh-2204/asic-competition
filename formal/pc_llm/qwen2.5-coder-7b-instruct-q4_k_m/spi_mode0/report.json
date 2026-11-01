@@ -1,0 +1,256 @@
+{
+ "program": "spi_mode0",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 235.9,
+ "prove_secs": 7.1,
+ "proposed": 19,
+ "duplicates": 0,
+ "valid": 18,
+ "invalid": [
+  {
+   "id": "L6_correct_jump_target",
+   "expr": "!((c_pc == 12) && ((c_x[7] & 0x80) != 0))",
+   "why": "Jump target should be within valid range",
+   "error": "unknown identifier x80"
+  }
+ ],
+ "proved": 9,
+ "refuted": 4,
+ "vacuous": 0,
+ "tautology": 2,
+ "bounded": 3,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_cs_active_during_spi_transfer",
+  "L1_sck_high_before_mosi_out",
+  "L2_sck_low_after_mosi_out",
+  "L3_miso_in_before_sck_high",
+  "L9_correct_cs_state",
+  "L10_no_unhandled_pins",
+  "L12_no_output_on_read",
+  "L15_correct_output_enable_order",
+  "L18_no_output_on_no_cs"
+ ],
+ "results": [
+  {
+   "id": "L0_cs_active_during_spi_transfer",
+   "expr": "!((c_pc >= 6 && c_pc <= 12) && (c_oe[5] != 1))",
+   "why": "CS should be active during SPI transfer",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_sck_high_before_mosi_out",
+   "expr": "!((c_pc == 8) && (c_dly == 0) && (c_oe[2] != 1))",
+   "why": "SCK should be high before MOSI is driven",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_sck_low_after_mosi_out",
+   "expr": "!((c_pc == 9) && (c_dly == 0) && (c_oe[2] != 1))",
+   "why": "SCK should be low after MOSI is driven",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_miso_in_before_sck_high",
+   "expr": "!((c_pc == 10) && (c_dly == 0) && (c_oe[4] != 0))",
+   "why": "MISO should be sampled before SCK goes high",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_sck_low_before_cs_inactive",
+   "expr": "!((c_pc >= 13 && c_pc <= 15) && (c_dly == 0) && (c_oe[2] != 0))",
+   "why": "SCK should be low before CS is deactivated",
+   "status": "BOUNDED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_x_counter_non_negative",
+   "expr": "!((c_pc >= 7 && c_pc <= 12) && (c_x[7] < 0))",
+   "why": "X counter should not go negative during SPI transfer",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_output_enable_correct_pins",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && (c_oe[2] == 1 || c_oe[3] == 1 || c_oe[4] == 0))",
+   "why": "Output enable should be correct for SPI pins",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_correct_spi_mode",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && (c_out[2] != 0 || c_out[3] != 0 || c_out[4] != 0))",
+   "why": "SPI mode should be set correctly",
+   "status": "REFUTED",
+   "secs": 2.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_correct_cs_state",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && (c_oe[5] == 0))",
+   "why": "CS should always be driven by the core",
+   "status": "PROVED",
+   "secs": 3.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_no_unhandled_pins",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && ((c_out[6] != 0 || c_out[7] != 0)))",
+   "why": "No pins other than SPI should be driven by the core",
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_correct_push_state",
+   "expr": "!((c_pc == 13) && (c_oe[2] != 0))",
+   "why": "Push operation should not drive SCK",
+   "status": "BOUNDED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_no_output_on_read",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && ((c_out[2] == 1 || c_out[3] == 1 || c_out[4] == 1) && (c_oe[0] != 0)))",
+   "why": "No output should be driven on read operations",
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_correct_spi_transfer_length",
+   "expr": "!((c_pc >= 6 && c_pc <= 12) && (c_x[7] > 8))",
+   "why": "SPI transfer length should not exceed 8 bits",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_no_output_on_halt",
+   "expr": "!((c_pc == 15) && ((c_out[2] != 0 || c_out[3] != 0 || c_out[4] != 0)))",
+   "why": "No output should be driven during halt",
+   "status": "BOUNDED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L15_correct_output_enable_order",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && ((c_oe[2] == 1 && c_oe[3] == 0) || (c_oe[2] == 0 && c_oe[3] == 1)))",
+   "why": "Output enable should be set in correct order",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_correct_spi_transfer_order",
+   "expr": "!((c_pc >= 6 && c_pc <= 12) && ((c_out[2] != 0 && c_out[4] != 0) || (c_out[3] != 0)))",
+   "why": "SPI transfer should be done in correct order",
+   "status": "REFUTED",
+   "secs": 2.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_correct_spi_transfer_end",
+   "expr": "!((c_pc >= 6 && c_pc <= 12) && ((c_x[7] == 0) && (c_oe[2] != 0)))",
+   "why": "SPI transfer should end correctly",
+   "status": "REFUTED",
+   "secs": 1.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L18_no_output_on_no_cs",
+   "expr": "!((c_pc >= 5 && c_pc <= 14) && ((c_out[2] != 0 || c_out[3] != 0 || c_out[4] != 0) && (c_oe[5] == 0)))",
+   "why": "No output should be driven when CS is not active",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc2_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "L0_cs_active_during_spi_transfer",
+    "L9_correct_cs_state",
+    "L18_no_output_on_no_cs"
+   ]
+  },
+  {
+   "id": "pc3_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "L1_sck_high_before_mosi_out",
+    "L15_correct_output_enable_order"
+   ]
+  },
+  {
+   "id": "pc4_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "L15_correct_output_enable_order"
+   ]
+  },
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc15_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 302.1,
+ "mutants_killed": "3/10"
+}

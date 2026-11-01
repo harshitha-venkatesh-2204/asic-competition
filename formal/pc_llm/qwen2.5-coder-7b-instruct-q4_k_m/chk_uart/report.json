@@ -1,0 +1,222 @@
+{
+ "program": "chk_uart",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 210.6,
+ "prove_secs": 2.7,
+ "proposed": 18,
+ "duplicates": 4,
+ "valid": 6,
+ "invalid": [
+  {
+   "id": "L4_expect_rx_codes",
+   "expr": "(c_pc == 2 || c_pc == 3) || !(c_viol_valid && (c_viol_code == 1 || c_viol_code == 2))",
+   "why": "During expect RX checks, no violation should be latched for codes 1 or 2.",
+   "error": "unknown identifier c_viol_valid"
+  },
+  {
+   "id": "L5_push_no_overflow",
+   "expr": "(c_pc == 4) || !(c_rxf && !c_txe)",
+   "why": "After pushing a byte to the RX FIFO, TX FIFO should not be full and RX FIFO should not be empty.",
+   "error": "unknown identifier c_rxf"
+  },
+  {
+   "id": "L6_violation_code_latched",
+   "expr": "(c_pc == 19) || !(c_viol_valid && c_viol_code == 3)",
+   "why": "During violation code 3, the violation should be latched.",
+   "error": "unknown identifier c_viol_valid"
+  },
+  {
+   "id": "L9_expect_rx_codes_2",
+   "expr": "(c_pc == 2 || c_pc == 3) || !(c_viol_valid && (c_viol_code == 1 || c_viol_code == 2))",
+   "why": "During expect RX checks, no violation should be latched for codes 1 or 2.",
+   "error": "unknown identifier c_viol_valid"
+  },
+  {
+   "id": "L10_push_no_overflow_2",
+   "expr": "(c_pc == 4) || !(c_rxf && !c_txe)",
+   "why": "After pushing a byte to the RX FIFO, TX FIFO should not be full and RX FIFO should not be empty.",
+   "error": "unknown identifier c_rxf"
+  },
+  {
+   "id": "L11_violation_code_latched_2",
+   "expr": "(c_pc == 19) || !(c_viol_valid && c_viol_code == 3)",
+   "why": "During violation code 3, the violation should be latched.",
+   "error": "unknown identifier c_viol_valid"
+  },
+  {
+   "id": "L12_expect_rx_codes_3",
+   "expr": "(c_pc == 2 || c_pc == 3) || !(c_viol_valid && (c_viol_code == 1 || c_viol_code == 2))",
+   "why": "During expect RX checks, no violation should be latched for codes 1 or 2.",
+   "error": "unknown identifier c_viol_valid"
+  },
+  {
+   "id": "L13_push_no_overflow_3",
+   "expr": "(c_pc == 4) || !(c_rxf && !c_txe)",
+   "why": "After pushing a byte to the RX FIFO, TX FIFO should not be full and RX FIFO should not be empty.",
+   "error": "unknown identifier c_rxf"
+  }
+ ],
+ "proved": 2,
+ "refuted": 4,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 0,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_halted_state",
+  "L1_start_edge_wait"
+ ],
+ "results": [
+  {
+   "id": "L0_halted_state",
+   "expr": "!c_halted || (c_pc == 21 && c_dly == 0)",
+   "why": "The core should be halted only when it reaches the end of the program and there is no delay.",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_start_edge_wait",
+   "expr": "(c_pc == 5) || !(c_out[1] == 1 && c_oe[1] == 1)",
+   "why": "After waiting for a start edge, pin RX should not be driven by the core.",
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_bit_in_range",
+   "expr": "(c_pc >= 9 && c_pc <= 20) || !(c_x[6] < 8)",
+   "why": "During bit processing, X register should always hold values between 0 and 7.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_tst_rx_check",
+   "expr": "(c_pc == 13) || !(c_lb != c_out[1])",
+   "why": "After testing RX, the output on pin RX should match the last sampled level.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_nop_delay",
+   "expr": "(c_pc == 6) || !(c_dly != 0)",
+   "why": "After a nop with delay, the delay counter should not be zero.",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_bit_in_range_2",
+   "expr": "(c_pc >= 11 && c_pc <= 20) || !(c_x[6] < 8)",
+   "why": "During bit processing, X register should always hold values between 0 and 7.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc10_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc12_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc15_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 43.1,
+ "mutants_killed": "0/16"
+}

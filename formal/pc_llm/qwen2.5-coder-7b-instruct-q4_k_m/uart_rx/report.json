@@ -1,0 +1,202 @@
+{
+ "program": "uart_rx",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 199.4,
+ "prove_secs": 4.1,
+ "proposed": 19,
+ "duplicates": 2,
+ "valid": 16,
+ "invalid": [
+  {
+   "id": "L5_fuzz_counter_range",
+   "expr": "!(c_pc >= 2 && c_pc <= 6) || (c_x[7:0] < 8)",
+   "why": "X register should not exceed 7 during bit instructions.",
+   "error": "bad token at ':0] < 8)'"
+  }
+ ],
+ "proved": 4,
+ "refuted": 8,
+ "vacuous": 0,
+ "tautology": 2,
+ "bounded": 2,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_halted_state",
+  "L2_bit_instruction_output",
+  "L6_output_enable_reset",
+  "L13_output_enable_no_change"
+ ],
+ "results": [
+  {
+   "id": "L0_halted_state",
+   "expr": "!c_halted || (c_pc == 10 && c_dly == 0)",
+   "why": "If halted, PC should be at the last instruction and delay should be zero.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_start_bit_wait",
+   "expr": "(c_pc == 0) || (c_lb != 0 && c_out[1] == 1)",
+   "why": "During start-bit wait, RX pin should not drive anything except for the first cycle.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_bit_instruction_output",
+   "expr": "(c_pc >= 2 && c_pc <= 6) || (c_oe[1] == 0)",
+   "why": "During bit instructions, only RX pin is driven. Otherwise, no pins should be driven.",
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_flag_set_before_jump",
+   "expr": "(c_pc == 7) || (viol_valid && viol_code != 1)",
+   "why": "Framing error flag can only be set during the flag instruction and not during a violation.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_stop_bit_wait",
+   "expr": "(c_pc == 6) || (c_lb == 0 && c_out[1] == 1)",
+   "why": "During stop-bit wait, RX pin should not drive anything except for the first cycle.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_output_enable_reset",
+   "expr": "(c_pc == 10) || (c_oe[1] == 0)",
+   "why": "After the last instruction, no pins should be driven except for RX.",
+   "status": "PROVED",
+   "secs": 2.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_violation_code_range",
+   "expr": "!viol_valid || (viol_code < 64)",
+   "why": "Violation code should not exceed 63.",
+   "status": "TAUTOLOGY",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_halted_flag_reset",
+   "expr": "(c_pc == 10) || (!c_halted && c_out[1] == 1)",
+   "why": "After the last instruction, halted flag should be reset and RX pin should not drive anything except for the first cycle.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_fuzz_count_range",
+   "expr": "!viol_valid || (fz_cnt < 65536)",
+   "why": "Fuzz count should not exceed 65535.",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_tx_fifo_full_reset",
+   "expr": "(c_pc == 10) || (!txf && c_out[2] == 1)",
+   "why": "After the last instruction, TX FIFO full flag should be reset and TX pin should not drive anything except for the first cycle.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_rx_fifo_empty_reset",
+   "expr": "(c_pc == 10) || (rxf && c_out[3] == 1)",
+   "why": "After the last instruction, RX FIFO empty flag should be reset and RX pin should not drive anything except for the first cycle.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_violation_code_no_change",
+   "expr": "!viol_valid || (c_pc != viol_pc) || (viol_code == c_lb)",
+   "why": "Violation code should not change if no violation is detected or if it matches the last sampled pin level.",
+   "status": "BOUNDED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_output_enable_no_change",
+   "expr": "(c_oe[1] == 0) || (c_out[1] == c_lb)",
+   "why": "Output enable for RX pin should match the last sampled pin level unless it is not driven.",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_fuzz_count_no_change",
+   "expr": "!viol_valid || (c_pc != viol_pc) || (fz_cnt == c_lb)",
+   "why": "Fuzz count should not change if no violation is detected or if it matches the last sampled pin level.",
+   "status": "BOUNDED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L15_tx_fifo_full_no_change",
+   "expr": "(c_pc == 10) || (!txf && c_out[2] == c_lb)",
+   "why": "TX FIFO full flag should match the last sampled pin level unless it is not driven.",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_rx_fifo_empty_no_change",
+   "expr": "(c_pc == 10) || (rxf && c_out[3] == c_lb)",
+   "why": "RX FIFO empty flag should match the last sampled pin level unless it is not driven.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc1_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc2_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 13.4,
+ "mutants_killed": "0/6"
+}

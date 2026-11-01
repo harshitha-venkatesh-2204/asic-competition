@@ -1,0 +1,222 @@
+{
+ "program": "uart_tx",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 239.7,
+ "prove_secs": 5.1,
+ "proposed": 19,
+ "duplicates": 0,
+ "valid": 15,
+ "invalid": [
+  {
+   "id": "L9_violation_code_valid",
+   "expr": "!viol_valid || viol_code[5:0] < 64",
+   "why": "The latched violation code should be within a valid range.",
+   "error": "bad token at ':0] < 64'"
+  },
+  {
+   "id": "L10_fault_count_non_negative",
+   "expr": "!fz_cnt[15:0] < 0",
+   "why": "The fault count should not go negative.",
+   "error": "bad token at ':0] < 0'"
+  },
+  {
+   "id": "L12_output_enable_matches_output",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || ((c_oe[0] == 1) == (c_out[0] != 4'bzzzz))",
+   "why": "The output enable should match the actual output level.",
+   "error": "bad token at \"'bzzzz))\""
+  },
+  {
+   "id": "L18_output_never_zzzz",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || (c_out[0] != 4'bzzzz)",
+   "why": "The output should never be 'zzzz' during the 'bit' instructions and at pc=3.",
+   "error": "bad token at \"'bzzzz)\""
+  }
+ ],
+ "proved": 5,
+ "refuted": 4,
+ "vacuous": 0,
+ "tautology": 3,
+ "bounded": 3,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_start_bit_high",
+  "L5_oe_enabled_at_start",
+  "L7_rx_fifo_empty",
+  "L14_y_counter_not_used",
+  "L15_output_enable_never_low"
+ ],
+ "results": [
+  {
+   "id": "L0_start_bit_high",
+   "expr": "!((c_pc == 3 && c_dly == 6) || (c_pc == 7 && c_dly == 6)) || c_out[0] == 1",
+   "why": "The start bit should be high for exactly 7 ticks at pc=3 and pc=7.",
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_stop_bit_high",
+   "expr": "!((c_pc == 7 && (c_dly >= 0 && c_dly <= 6)) || (c_pc == 8 && c_dly == 0)) || c_out[0] == 1",
+   "why": "The stop bit should be high for exactly 7 ticks at pc=7 and the first tick of pc=8.",
+   "status": "BOUNDED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_bit_output_valid",
+   "expr": "!((c_pc >= 5 && c_pc <= 6) || (c_pc == 2)) || (c_out[0] == ((c_x & 1) ^ 1))",
+   "why": "The TX bit should be the inverse of X[0] during the 'bit' instructions and at pc=2.",
+   "status": "BOUNDED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_x_counter_non_negative",
+   "expr": "!((c_pc >= 5 && c_pc <= 6) || (c_pc == 4)) || (c_x >= 0)",
+   "why": "The X counter should not go negative during the 'bit' instructions and at pc=4.",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_x_counter_non_zero",
+   "expr": "!((c_pc >= 5 && c_pc <= 6) || (c_pc == 4)) || (c_x != 0)",
+   "why": "The X counter should not be zero during the 'bit' instructions and at pc=4.",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_oe_enabled_at_start",
+   "expr": "!((c_pc == 1 && c_dly == 6) || (c_pc == 2)) || c_oe[0] == 1",
+   "why": "The output enable should be set to high for exactly 7 ticks at pc=1 and the first tick of pc=2.",
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_tx_fifo_not_full",
+   "expr": "!((c_pc >= 3 && c_dly <= 6) || (c_pc == 8)) || !txf",
+   "why": "The TX FIFO should not be full during the 'bit' instructions and at pc=8.",
+   "status": "REFUTED",
+   "secs": 1.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_rx_fifo_empty",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || rxe",
+   "why": "The RX FIFO should be empty during the 'bit' instructions and at pc=3.",
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_halted_state_reached",
+   "expr": "!((c_pc == 8 && c_dly == 0) || (c_pc >= 9)) || c_halted == 1",
+   "why": "The halted state should be reached after the last instruction at pc=8.",
+   "status": "BOUNDED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_last_sampled_pin_valid",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || (c_lb == 0 || c_lb == 1)",
+   "why": "The last sampled pin level should be either low or high.",
+   "status": "TAUTOLOGY",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_x_counter_not_overflowing",
+   "expr": "!((c_pc >= 5 && c_pc <= 6) || (c_pc == 4)) || (c_x < 256)",
+   "why": "The X counter should not overflow during the 'bit' instructions and at pc=4.",
+   "status": "TAUTOLOGY",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_y_counter_not_used",
+   "expr": "!((c_pc >= 0 && c_pc <= 8) || (c_pc == 9)) || (c_y == 0)",
+   "why": "The Y counter should not be used in the program.",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L15_output_enable_never_low",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || (c_oe[0] != 0)",
+   "why": "The output enable should never be low during the 'bit' instructions and at pc=3.",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_output_never_high",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || (c_out[0] != 1)",
+   "why": "The output should never be high during the 'bit' instructions and at pc=3.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_output_never_low",
+   "expr": "!((c_pc >= 2 && c_dly <= 6) || (c_pc == 3)) || (c_out[0] != 0)",
+   "why": "The output should never be low during the 'bit' instructions and at pc=3.",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "L5_oe_enabled_at_start",
+    "L15_output_enable_never_low"
+   ]
+  },
+  {
+   "id": "pc3_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc4_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 16.8,
+ "mutants_killed": "1/7"
+}

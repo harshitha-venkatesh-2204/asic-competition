@@ -1,0 +1,310 @@
+{
+ "program": "chk_i2c",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 299.2,
+ "prove_secs": 8.1,
+ "proposed": 19,
+ "duplicates": 1,
+ "valid": 18,
+ "invalid": [],
+ "proved": 13,
+ "refuted": 1,
+ "vacuous": 0,
+ "tautology": 3,
+ "bounded": 1,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_halted_state",
+  "L1_idle_sda_wait",
+  "L2_start_scl_expect",
+  "L3_byte_sda_wait",
+  "L4_bit_scl_wait",
+  "L5_h0_scl_tst",
+  "L6_h1_scl_tst",
+  "L7_rise_scl_wait",
+  "L8_viol_code_range",
+  "L14_delay_non_negative",
+  "L15_out_enable_consistent",
+  "L16_violation_pc_valid",
+  "L17_sda_out_when_scl_low"
+ ],
+ "results": [
+  {
+   "id": "L0_halted_state",
+   "expr": "!c_halted || (c_pc == 35 && c_dly == 0)",
+   "why": "If halted, PC should be at the last instruction and delay should be zero.",
+   "status": "PROVED",
+   "secs": 3.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_idle_sda_wait",
+   "expr": "(c_pc == 0) || !(c_out[7] == 1 && c_oe[7] == 1)",
+   "why": "In idle state, SDA pin is not driven.",
+   "status": "PROVED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_start_scl_expect",
+   "expr": "(c_pc == 2) || (c_lb != 1 && c_dly > 0) || !(c_out[6] == 1 && c_oe[6] == 1)",
+   "why": "In start state, SCL pin is driven when expected.",
+   "status": "PROVED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_byte_sda_wait",
+   "expr": "(c_pc == 6) || (c_lb != 0 && c_dly > 0) || !(c_out[7] == 1 && c_oe[7] == 1)",
+   "why": "In byte state, SDA pin is driven when expected.",
+   "status": "PROVED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_bit_scl_wait",
+   "expr": "(c_pc >= 9 && c_pc <= 20) || (c_lb != 1 && c_dly > 0) || !(c_out[6] == 1 && c_oe[6] == 1)",
+   "why": "In bit state, SCL pin is driven when expected.",
+   "status": "PROVED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_h0_scl_tst",
+   "expr": "(c_pc >= 12 && c_pc <= 17) || (c_lb != 1 && c_dly > 0) || !(c_out[6] == 1 && c_oe[6] == 1)",
+   "why": "In h0 state, SCL pin is driven when expected.",
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_h1_scl_tst",
+   "expr": "(c_pc >= 18 && c_pc <= 23) || (c_lb != 1 && c_dly > 0) || !(c_out[6] == 1 && c_oe[6] == 1)",
+   "why": "In h1 state, SCL pin is driven when expected.",
+   "status": "PROVED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_rise_scl_wait",
+   "expr": "(c_pc >= 26 && c_pc <= 30) || (c_lb != 0 && c_dly > 0) || !(c_out[6] == 1 && c_oe[6] == 1)",
+   "why": "In rise state, SCL pin is driven when expected.",
+   "status": "PROVED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_viol_code_range",
+   "expr": "(viol_valid && viol_code >= 1 && viol_code <= 5) || !viol_valid",
+   "why": "Violation code should be within the valid range or invalid.",
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_fz_cnt_non_negative",
+   "expr": "fz_cnt >= 0",
+   "why": "Fault injection count should not be negative.",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_txe_txf_consistent",
+   "expr": "(txe && !txf) || (!txe && txf)",
+   "why": "TX FIFO empty and full states are mutually exclusive.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_rxe_rxf_consistent",
+   "expr": "(rxe && !rxf) || (!rxe && rxf)",
+   "why": "RX FIFO empty and full states are mutually exclusive.",
+   "status": "BOUNDED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_x_counter_non_negative",
+   "expr": "c_x >= 0",
+   "why": "X counter should not be negative.",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_y_counter_non_negative",
+   "expr": "c_y >= 0",
+   "why": "Y counter should not be negative.",
+   "status": "TAUTOLOGY",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_delay_non_negative",
+   "expr": "(c_dly == 0) || (c_pc < 36 && c_dly > 0)",
+   "why": "Delay should be non-negative unless at the last instruction.",
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L15_out_enable_consistent",
+   "expr": "!((c_oe[7] == 1 && c_out[7] == 0) || (c_oe[6] == 1 && c_out[6] == 0))",
+   "why": "Output enable and output level should be consistent.",
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_violation_pc_valid",
+   "expr": "(viol_valid && viol_pc < 36) || !viol_valid",
+   "why": "Violation PC should be within the valid range or invalid.",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_sda_out_when_scl_low",
+   "expr": "(c_lb == 1 && c_dly > 0) || !(c_out[7] == 1 && c_oe[7] == 1)",
+   "why": "SDA pin is driven only when SCL is low and delay is active.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc4_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc13_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc19_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc22_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc25_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc29_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc33_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 113.5,
+ "mutants_killed": "0/21"
+}

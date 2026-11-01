@@ -1,0 +1,388 @@
+{
+ "program": "i2c_master",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 293.0,
+ "prove_secs": 4.1,
+ "proposed": 19,
+ "duplicates": 11,
+ "valid": 8,
+ "invalid": [],
+ "proved": 3,
+ "refuted": 1,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 4,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_halted_state",
+  "L1_start_sequence",
+  "L2_stop_sequence"
+ ],
+ "results": [
+  {
+   "id": "L0_halted_state",
+   "expr": "!c_halted || (c_pc == 56 && c_dly == 0)",
+   "why": "If halted, PC should be at the end and delay should be zero.",
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_start_sequence",
+   "expr": "(c_pc == 5) || !(c_out[7] == 1 && c_oe[7] == 1)",
+   "why": "SDA must be released before SCL in START sequence.",
+   "status": "PROVED",
+   "secs": 3.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_stop_sequence",
+   "expr": "(c_pc == 12) || !(c_out[6] == 1 && c_oe[6] == 1)",
+   "why": "SCL must be held high before releasing SDA in STOP sequence.",
+   "status": "PROVED",
+   "secs": 4.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_write_cycle",
+   "expr": "(c_pc >= 20 && c_pc <= 34) || !(c_out[7] != (c_lb & 1) && c_oe[7] == 1)",
+   "why": "SDA should match the bit being written during WRITE cycle.",
+   "status": "BOUNDED",
+   "secs": 3.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_read_cycle",
+   "expr": "(c_pc >= 42 && c_pc <= 56) || !(c_out[7] != (c_lb & 1) && c_oe[7] == 1)",
+   "why": "SDA should match the bit being read during READ cycle.",
+   "status": "BOUNDED",
+   "secs": 3.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_ack_cycle",
+   "expr": "(c_pc >= 48 && c_pc <= 56) || !(c_out[7] != (c_lb & 1) && c_oe[7] == 1)",
+   "why": "SDA should match the ACK bit during ACK cycle.",
+   "status": "BOUNDED",
+   "secs": 3.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_no_unhandled_pins",
+   "expr": "!((c_pc >= 20 && c_pc <= 34) || (c_pc >= 42 && c_pc <= 56)) || !(c_oe[7] == 1)",
+   "why": "SDA should be driven during WRITE, READ, and ACK cycles.",
+   "status": "BOUNDED",
+   "secs": 3.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_no_unhandled_pins",
+   "expr": "!((c_pc >= 20 && c_pc <= 34) || (c_pc >= 42 && c_pc <= 56)) || !(c_oe[6] == 1)",
+   "why": "SCL should be driven during START and STOP sequences.",
+   "status": "REFUTED",
+   "secs": 2.3,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc4_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc12_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc13_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc13_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc15_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc20_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc21_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc23_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc24_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc25_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc27_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc28_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc32_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc36_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc37_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc38_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc39_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc40_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc41_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc42_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc43_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc45_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc45_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc46_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc48_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc49_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc50_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc51_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc52_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc53_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc54_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc55_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 151.4,
+ "mutants_killed": "0/49"
+}

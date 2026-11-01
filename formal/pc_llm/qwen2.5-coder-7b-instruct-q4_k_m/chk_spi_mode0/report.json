@@ -1,0 +1,334 @@
+{
+ "program": "chk_spi_mode0",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 254.4,
+ "prove_secs": 29.9,
+ "proposed": 18,
+ "duplicates": 0,
+ "valid": 13,
+ "invalid": [
+  {
+   "id": "L4_cs_rise_count",
+   "expr": "!((c_pc >= 8) && (c_lb == 0) && ((c_x % 8) != 0)) || ((c_pc >= 16) && (c_lb == 0) && ((c_x % 8) != 0))",
+   "why": "CS rises after a number of sampling edges that is always a multiple of 8.",
+   "error": "bad token at ' % 8) !='"
+  },
+  {
+   "id": "L5_violation_code_validity",
+   "expr": "!viol_valid || viol_code[5:0] == 1 || viol_code[5:0] == 2 || viol_code[5:0] == 3",
+   "why": "Latched violation code is always one of the expected codes.",
+   "error": "bad token at ':0] == 1'"
+  },
+  {
+   "id": "L6_violation_count_non_decreasing",
+   "expr": "!((c_pc >= 6) && (viol_cnt < c_prev_viol_cnt))",
+   "why": "Violation count does not decrease.",
+   "error": "unknown identifier c_prev_viol_cnt"
+  },
+  {
+   "id": "L7_fuzz_count_non_decreasing",
+   "expr": "!((c_pc >= 6) && (fz_cnt < c_prev_fz_cnt))",
+   "why": "Fuzz count does not decrease.",
+   "error": "unknown identifier c_prev_fz_cnt"
+  },
+  {
+   "id": "L9_rx_fifo_empty_when_full",
+   "expr": "!(rxe && !rfx)",
+   "why": "RX FIFO is empty when it should be full.",
+   "error": "unknown identifier rfx"
+  }
+ ],
+ "proved": 4,
+ "refuted": 2,
+ "vacuous": 2,
+ "tautology": 4,
+ "bounded": 1,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_pc_range",
+  "L1_halt_condition",
+  "L2_sck_polarity",
+  "L16_x_counter_within_range"
+ ],
+ "results": [
+  {
+   "id": "L0_pc_range",
+   "expr": "!((c_pc >= 41) || (c_pc < 0))",
+   "why": "Program counter is always within valid range.",
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_halt_condition",
+   "expr": "!c_halted || c_lb == 1",
+   "why": "Core halts only when CS falls from high to low.",
+   "status": "PROVED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_sck_polarity",
+   "expr": "!((c_pc >= 2) && (c_lb != 0) && (c_out[2] != 0))",
+   "why": "SCK polarity is always CPOL=0.",
+   "status": "PROVED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_mosi_hold_time",
+   "expr": "!((c_pc >= 13) && (c_lb == 1) && (c_out[3] != c_lb)) || ((c_pc >= 25) && (c_lb == 1) && (c_out[3] != c_lb))",
+   "why": "MOSI holds for at least 2 ticks after the shift edge.",
+   "status": "BOUNDED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_tx_fifo_full_when_empty",
+   "expr": "!(!txe && txf)",
+   "why": "TX FIFO is full when it should be empty.",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_output_enable_on_output_pins",
+   "expr": "!((c_pc >= 4) && (c_oe[2] == 0)) || ((c_pc >= 13) && (c_oe[3] == 0)) || ((c_pc >= 8) && (c_oe[4] == 0))",
+   "why": "Output enable is set for output pins.",
+   "status": "REFUTED",
+   "secs": 1.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_output_disable_on_non_output_pins",
+   "expr": "!((c_pc >= 4) && (c_oe[5] != 0)) || ((c_pc >= 13) && (c_oe[6] != 0)) || ((c_pc >= 8) && (c_oe[7] != 0))",
+   "why": "Output enable is not set for non-output pins.",
+   "status": "VACUOUS",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_delay_ticks_non_negative",
+   "expr": "!((c_pc >= 5) && (c_dly < 0)) || ((c_pc >= 11) && (c_dly < 0)) || ((c_pc >= 23) && (c_dly < 0)) || ((c_pc >= 36) && (c_dly < 0))",
+   "why": "Delay ticks are always non-negative.",
+   "status": "VACUOUS",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_delay_ticks_non_zero",
+   "expr": "!((c_pc == 5) && (c_dly == 0)) || !((c_pc == 11) && (c_dly == 0)) || !((c_pc == 23) && (c_dly == 0)) || !((c_pc == 36) && (c_dly == 0))",
+   "why": "Delay ticks are always non-zero.",
+   "status": "TAUTOLOGY",
+   "secs": 27.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_x_counter_non_negative",
+   "expr": "!((c_pc >= 4) && (c_x < 0))",
+   "why": "X counter is always non-negative.",
+   "status": "TAUTOLOGY",
+   "secs": 27.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L15_y_counter_non_negative",
+   "expr": "!((c_pc >= 31) && (c_y < 0))",
+   "why": "Y counter is always non-negative.",
+   "status": "TAUTOLOGY",
+   "secs": 26.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_x_counter_within_range",
+   "expr": "!((c_pc >= 4) && (c_x > 7))",
+   "why": "X counter is within the range of 0 to 7.",
+   "status": "PROVED",
+   "secs": 26.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_y_counter_within_range",
+   "expr": "!((c_pc >= 31) && (c_y > 255))",
+   "why": "Y counter is within the range of 0 to 255.",
+   "status": "TAUTOLOGY",
+   "secs": 26.9,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc18_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc24_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc25_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc27_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc29_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc31_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc32_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc33_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc37_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc38_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc40_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 386.1,
+ "mutants_killed": "0/28"
+}

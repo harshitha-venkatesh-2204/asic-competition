@@ -15,7 +15,7 @@ Nothing leaves the box: the only network socket is the loopback llama-server.
 Results: formal/pc_llm/<model-tag>/<prog>/report.json (+ raw prompt/response for reproducibility).
 
 usage: pcasm_llm_propose.py PROG [PROG...] [--model GGUF] [--samples N] [--mutants] [--mut-cap N]
-                            [--temp T] [--port P] [--max-props N] [--threads N]"""
+                            [--temp T] [--port P] [--max-props N] [--threads N] [--tag SUFFIX]"""
 import json, os, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))
@@ -188,9 +188,10 @@ def main():
     model = Path(opt('--model', str(LLM / 'qwen2.5-coder-3b-instruct-q4_k_m.gguf')))
     samples = opt('--samples', 1, int); temp = opt('--temp', 0.2, float); port = opt('--port', 8089, int)
     maxp = opt('--max-props', 20, int); mut_cap = opt('--mut-cap', 10**6, int)
+    run_tag = opt('--tag', '', str)
     threads = opt('--threads', int(os.environ.get('LLM_THREADS', 4)), int)
     do_mut = '--mutants' in a; progs = [x for x in a if not x.startswith('--')]
-    tag = model.stem
+    tag = model.stem + run_tag
     srv = start_server(model, port, threads)
     allsum = {}
     try:
