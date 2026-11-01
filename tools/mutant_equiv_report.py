@@ -32,6 +32,7 @@ L += ['## Results', '', '| class | survivors |', '|---|---|'] + [f'| {k} | {v} |
  f'| excluding proved-equivalent mutants (sound) | {KILLED}/{TOTAL-eqp} = {100*KILLED/(TOTAL-eqp):.0f}% |',
  f'| upper bound if all EQUIV-BOUNDED were equivalent (not claimed) | {KILLED}/{TOTAL-eqp-eqb} = {100*KILLED/max(1,TOTAL-eqp-eqb):.0f}% |',
  f'| observable bugs still uncaught (DISTINGUISHABLE) | {dist} |', '',
+ f'UNKNOWN ({unk}) are all solver timeouts. By program: ' + ', '.join(f'{k} {v}' for k, v in collections.Counter(r['program'] for r in recs if r['cls'] == 'UNKNOWN').most_common()) + '. The I2C programs have the deepest state. Rerunning them at a shallower depth or with a longer timeout is future work. They stay in the denominator.', '',
  'Only the sound row should be quoted. The DISTINGUISHABLE mutants are the real targets for new properties, and each one has a concrete distinguishing trace in its `m_bmc/engine_0/trace.vcd`.', '',
  '## Per mutant', '', '| program | mutant | class | first differing output | secs |', '|---|---|---|---|---|']
 L += [f'| {r["program"]} | `{r["mutant"]}` | {r["cls"]} | {r.get("diff","")} | {r["secs"]} |' for r in sorted(recs, key=lambda r: (r['program'], r['cls'], r['mutant']))]

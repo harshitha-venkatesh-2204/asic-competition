@@ -22,3 +22,7 @@
 - 12:37 CST exp2 (mutant equivalence) START
 
 - 13:27 CST: exp2 interim 38/106 lines; interim PR with docs/MUTANT_EQUIV.md; final PR after COUNTS.
+- 14:21 CST: exp2 at 104/106 lines; finisher logs/llm_exp2_finish.sh (pid 2251886) regenerates report on COUNTS. Then: branch verif/mutant-equiv-final, commit results.json+log+docs, PR, merge.
+- 14:30 CST exp2 END -> formal/equiv_mut/results.json
+- 14:30 CST: exp2 DONE; MUTANT_EQUIV.md regenerated (finisher)
+- 14:31 CST: exp2 final COUNTS 67 dist / 4 proved / 14 bounded / 20 unknown; final PR.
