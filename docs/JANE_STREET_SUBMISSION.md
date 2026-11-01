@@ -18,6 +18,18 @@ The verification goes past simulation:
   full-speed packets. 23 of 24 seeded errors are caught; the survivor is argued equivalent.
 * Line and toggle coverage are 100 %. The real demo-board script runs end to end in RTL and gate-level simulation.
 
+## Research foundation: NumGate
+- The AI-assisted verification angle builds on the author's preprint NumGate, *When the Checker Is Noisier Than the Model* (2026). The PDF is at `paper/NumGate_Harshitha_Venkatesh.pdf`, the code at https://github.com/harshitha-venkatesh-2204/NumGate, and the citation in `CITATION.cff`.
+- The idea carried over is that an AI proposes, a mechanical checker decides, and the checker is itself measured with seeded errors.
+- That idea shows up three ways in the chip:
+  - USB mutants: 23/24 killed.
+  - The on-chip monitor ("NumGate in silicon").
+  - AI-proposed properties checked by SymbiYosys.
+- Being honest about it:
+  - NumGate studies LLM-written business notes, not hardware, so the link is methodological.
+  - The preprint is not peer reviewed and has no arXiv id.
+  - In Direction 3 the scripted proposer beats the local LLM: 31/137 mutants killed against 4/137.
+
 ## What a judge can verify in 10 minutes
 | claim | where | command |
 |---|---|---|
