@@ -1,0 +1,43 @@
+# MONITOR firmware: I2C bus checker + sniffer (listen-only). Tick >= 16x SCL rate.
+# Codes: 1 SDA fell while SCL low on an idle bus (activity without a START)
+#        2 SDA changed while SCL high inside a byte (only legal as START/STOP on a byte's first clock)
+#        5 NACK on the 9th clock (missing/dropped ACK, or a master ending a read)
+# Each data/address byte is pushed to the RX FIFO (host must drain it).
+.pin SCL 6
+.pin SDA 7
+idle:   wait 1 SDA
+        wait 0 SDA
+        expect SCL 1 1        # START: SDA falls while SCL high
+        jmp lb start
+        jmp idle
+start:  wait 0 SCL
+byte:   set x 7
+        set y 0               # y=0: first clock of the byte (START/STOP allowed)
+        clrisr
+bit:    wait 1 SCL
+        in SDA msb
+        jmp lb h1
+h0:     tst SCL               # SDA=0 while SCL high
+        jmp lb h0b
+        jmp next
+h0b:    tst SDA
+        jmp lb rise
+        jmp h0
+h1:     tst SCL               # SDA=1 while SCL high
+        jmp lb h1b
+        jmp next
+h1b:    tst SDA
+        jmp lb h1
+        jmp !y start          # repeated START on a first clock
+        viol 2
+        jmp idle
+rise:   jmp !y idle           # STOP on a first clock
+        viol 2
+        jmp idle
+next:   set y 1
+        jmp x-- bit
+        push
+        wait 1 SCL            # 9th clock
+        expect SDA 0 5
+        wait 0 SCL
+        jmp byte
