@@ -77,3 +77,11 @@
 5. EP1 bulk endpoint bridged to engine FIFOs (USB-serial).
 6. I2C START/STOP busy tracking (watchdog formal and the coverage-exclusion proofs are done).
 7. Automated mutation over all USB expressions; synchroniser MTBF figure and CDC lint; power estimate.
+
+## Plan to 18 Jan 2027 (from COMPETITIVE_BENCHMARK.md, 2026-10-31)
+1. Monitor/checker mode (novelty A) - Nov 2-16
+2. GDS/precheck/STA via TT Action - week of Nov 23 (needs her OK to push)
+3. FPGA USB LS enumeration + protocol captures - Nov 16 to Dec 21 (needs board purchase OK: Tang Nano 20K $26.90 and/or TT FPGA kit EUR 90)
+4. USB bulk loader / runtime protocol switch (novelty B) - Nov 30; SRAM imem - Dec 7
+5. Proof-carrying firmware + coverage-guided fuzzing (C) - Dec 14; freeze Dec 28; write-up Jan 4; submit only on her OK.
+Status: NO-GO for publish.

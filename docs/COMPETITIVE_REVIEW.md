@@ -35,3 +35,10 @@ Status: **NO-GO for publish** until Harshitha decides otherwise.
 ## Bottom line from the critic
 Strong verification story for a TT-sized design, and well ahead of most entries on rigour. Until #1–#3 are closed it is still
 a well-tested simulation, and a hardware-first competitor with a working FPGA demo would beat it on the stage.
+
+## Update 2026-10-31: head-to-head benchmark
+See `docs/COMPETITIVE_BENCHMARK.md`. Summary:
+* We lead on verification and the AI story.
+* We trail Tempo (routed 6x4 GDS) and WilliamZhang20 (SRAM imem, action lanes, GDS preflight) on physical evidence and novelty.
+* Weaknesses #1 (no hardware) and #2 (no GDS) are confirmed as the top gaps. Novelty is added as the swing gap ("most novel" designs get taped out).
+* New top actions: inline protocol-checker mode; GDS via the Action (needs push OK); FPGA USB demo (needs purchase OK); SRAM imem; paper-style write-up.
