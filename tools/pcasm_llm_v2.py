@@ -42,7 +42,10 @@ sp ::= " "?
 ws ::= [ \\n]{{0,2}}
 '''
 
-ISA = '''ISA cheat sheet (one instruction per tick; "[n]" suffix = the instruction then stays n extra ticks, c_dly counts them down n..0):
+ISA = '''ISA cheat sheet (one instruction per tick). Delay timing matters: when the instruction at pc K with suffix "[n]" executes,
+  the core moves on to its successor (K+1, or the jump target) and loads c_dly = n there; it waits at the SUCCESSOR while
+  c_dly counts n..1 and executes it when c_dly == 0. So c_dly at a pc is bounded by the largest [n] of the instructions that
+  lead INTO that pc, and is 0 at a pc whose predecessors all have no delay.
   set pin P v / set oe P v : drive level / enable of pin P (visible from the NEXT pc on);  set x k / set y k : load counter
   out P [msb] : shift one data bit to pin P (level is data dependent);  in P / tst P : sample pin P into c_lb
   wait L P : stay at this pc until pin P == L (then c_lb == L);  pull / push : TX/RX FIFO (pull stalls while TX empty)
@@ -60,7 +63,8 @@ Each invariant is a single-cycle Verilog boolean over these signals, checked in 
 Good invariants are SPECIFIC to this program and would break if the program had a bug such as a wrong jump target,
 a loop constant off by one, a delay off by one, `set oe` on the wrong pin, or a wrong violation code. Useful shapes:
   "!(c_pc == K) || c_out[P] == V"   pin level known at pc K (after a `set pin`, idle level at `pull`/`wait`)
-  "!(c_pc == K) || c_dly <= D"      delay counter bound at pc K (D = that pc's [n], 0 if none)
+  "!(c_pc == K) || c_dly <= D"      delay bound at pc K, D = largest [n] of the instructions leading into K
+  "!(c_pc == K) || c_dly == 0"      pc K is only entered from instructions without a delay
   "!(c_pc == K) || c_x == V"        counter value right after `set x V` or after a `jmp x--` falls through (x == 0)
   "!(c_pc >= K) || c_oe[P]"         pin P enabled once past its `set oe`;  "c_oe <= M" / "!c_oe[P]" pins never driven
   "!viol_valid || viol_code == A || viol_code == B"   only the codes the program raises; same for viol_pc
@@ -82,7 +86,7 @@ Write up to {maxp} DIFFERENT invariants for {name} as a JSON array [{{"id": "...
 
 REPAIR = '''The formal prover checked some of your invariants for {name} and they FAILED. Repair each one so it is TRUE in every
 reachable state but still as specific as possible (keep the same intent; narrow the pc condition, fix the value, or add a
-condition). If an invariant cannot be fixed, replace it with a different specific invariant. Program listing:
+condition). Never repeat a failed expression unchanged. If an invariant cannot be fixed, replace it with a different specific invariant. Program listing:
 {listing}
 
 Failures:
