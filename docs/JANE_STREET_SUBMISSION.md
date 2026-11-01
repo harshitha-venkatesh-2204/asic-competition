@@ -51,3 +51,11 @@ See `docs/COMPETITIVE_REVIEW.md`. The biggest is that nothing has run on hardwar
 4. Optional: the Jane Street interest sign-up form. Non-binding, but it is a sign-up.
 5. Final Jane Street submission form when it is published (before 18 Jan 2027).
 6. No payment is needed. Jane Street funds the winners' tapeout. A self-funded TT shuttle would be about €1,680 for 24 tiles and is **not** planned.
+
+## Update 2026-10-31: novelty features
+These features are built and verified in simulation and formal; there is no hardware run. See README "Novelty".
+- Monitor and checker mode.
+- FUZZ.
+- Proof-carrying firmware. Its proposer is scripted; state this honestly on the form, and do not call it AI-proposed.
+
+Still DRAFT. Nothing is submitted or pushed. The form submission and any public push need Harshitha's OK.

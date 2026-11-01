@@ -1,0 +1,82 @@
+# Directions 1–3 as built (2026-10-31)
+
+Related work and citations: `docs/NOVELTY_LITERATURE.md` §1A (runtime verification), §1B (formal/LLM), §1C (fuzzing).
+Its citations were checked against Crossref/arXiv in commit e144c66. No new citations were added here.
+
+## Direction 1: monitor / checker mode ("verifier on a chip")
+**Hardware** (`src/pe_core.v`, `src/project.v`)
+- Host ctrl bit 3 (`mon`): in monitor mode `uio_oe` is forced to 0, so the chip only listens.
+- Opcode 6 (`CHK`):
+  - `expect PIN LVL CODE`: a violation if the pin is not at LVL.
+  - `tst PIN`: sets `lb`, no violation.
+  - `within PIN LVL CODE`: stalls up to Y ticks, decrementing Y, and raises a violation on timeout.
+  - `viol CODE`: an unconditional violation.
+- Violation latch: valid, 6-bit code, PC and 16-bit timestamp are kept for the *first* violation. A saturating 8-bit count records all of them. Cleared by ctrl bit 2.
+- Host readout: commands 0x0A–0x0C.
+
+**Firmware**
+| file | checks | codes |
+|---|---|---|
+| `firmware/chk_uart.pe` (22 words) | false start, framing, baud window; sniffed bytes go to the RX FIFO | 1, 2, 3 |
+| `firmware/chk_i2c.pe` (36 words) | SDA falls while SCL is low on an idle bus; SDA changes while SCL is high mid-byte; NACK; sniffed bytes | 1, 2, 5 |
+| `firmware/chk_spi_mode{0..3}.pe` (39–41 words, from `tools/gen_chk_spi.py`) | CPOL at CS, bit count is a multiple of 8, MOSI hold | 1, 2, 3 |
+
+**Tests** (`test/test_monitor.py`, 10 tests)
+- Every test runs a watchdog that asserts `uio_oe == 0` on every clock.
+- Valid traffic produces no violations:
+  - UART: 32 bytes.
+  - I2C: writes and a repeated START.
+  - SPI: all 4 modes with 1-, 2- and 4-byte frames.
+- Corrupted traffic is flagged with the expected code:
+  - UART: framing, glitch, late stop-bit fall.
+  - I2C: dropped ACK, SDA glitch while SCL is high (rising and falling), idle fall.
+  - SPI: bad CPOL, 7 and 9 bits, hold violation on a 1 bit and on a 0 bit.
+  - A protocol-legal data bit flip is caught by comparing the sniffed bytes.
+- Measured UART baud tolerance is −1.6 %..+1.6 % with no violations. ±12.5 % is flagged. The test pins the band to at most ±3.1 %.
+- WITHIN test: a pin that comes back in time causes no violation; a stuck pin gives code 3.
+
+**Formal**
+- M1 (`project.v`): `mon → uio_oe == 0`. Proven unbounded by k-induction in `wdt.sby`.
+- C1–C4 (`pe_core.v`, `core.sby`, k-induction, PASS). Failing checks are re-decoded independently from the instruction bits.
+  - C1 soundness: the latch or count only moves after an executed failing check.
+  - C2 completeness: every executed failing check is latched and counted (saturating).
+  - C3 first violation wins: code, PC and timestamp are frozen once latched and match the check when it is latched. Clear works.
+  - C4 WITHIN: each stalled tick decrements Y, so the wait is bounded.
+- Assertion sanity, by mutating the RTL against `core.sby`:
+  - 4 of 6 RTL mutants fail the proof.
+  - 1 is UNKNOWN: the count saturating at 0xFE cannot be reached in 8-step induction.
+  - 1 is equivalent: dropping `fz_p != 0` changes nothing because `lfsr < 0` is never true.
+- **No-false-alarm is not proven formally against an abstract protocol model.** Evidence for it comes from simulation (the valid traffic above) and from pcprove's `cert_state_space`, `pc_range` and `pinN_never_driven` proofs on the checker programs. A per-protocol "iff" proof against a reference model is still open.
+
+**Mutants** (`docs/checker_mutants.md`): **21/23 killed**. F03 (late window) is likely near-equivalent at tick = bit/8. F08 (I2C mid-byte START accepted) has no distinguishing test yet.
+
+## Direction 2: FUZZ
+- `fuzz P` (opcode 6, sub-op 3, arg[6]=1): each OUT bit is inverted when `lfsr[3:0] < P`, so P is in 16ths.
+- The 16-bit Galois LFSR is seeded from the host (soft reset reloads the seed; 0 is replaced by 1). It only advances on OUT while P≠0.
+- The 16-bit `fz_cnt` is read with command 0x0D.
+- Formal (`core.sby`, PASS):
+  - F1: P=0 ⇒ the emitted bit equals the program's bit, for every state.
+  - F2: `fz_cnt` goes up by exactly one per inverted OUT bit and is otherwise stable.
+- Tests:
+  - With P=0 the output is bit-identical to the plain program.
+  - The same seed gives the same output; `fz_cnt` equals the number of flips counted on the wire.
+  - Rate over 512 bits:
+
+    | P | flips | expected (±1σ) |
+    |---|---|---|
+    | 1 | 30 | 32 ± 5.5 |
+    | 4 | 125 | 128 ± 9.8 |
+    | 8 | 259 | 256 ± 11.3 |
+
+    All three are within 1σ.
+  - Closed loop: the UART TX is fuzzed and `chk_uart` sniffs it. 71 injected bit faults in 27 frames; all 27 corrupted frames were caught, with 0 false alarms.
+- Limits:
+  - Only the flip kind exists. Period ±k %, drop-ACK, glitch and duplicate kinds were not built.
+  - Start and stop bits are not corrupted, because FUZZ only touches OUT. So the closed loop catches faults by comparing sniffed data, not with protocol codes.
+
+## Direction 3: proof-carrying firmware (`tools/pcprove.py`)
+See `docs/pcprove_results.md`.
+- The proposer is **scripted and rule-based. No LLM or API was used.**
+- Acceptance was **125/129 (97 %)** across 7 programs. This is high because the proposer is conservative.
+- Accepted properties killed **31/137 (23 %)** of program mutants. They are shape and safety invariants, not functional specs.
+- The P4-style spec generator was not built.

@@ -130,3 +130,11 @@ Details are in `docs/AI_USB.md`.
 * `docs/`: datasheet, verification, submission notes
 * `ref/`: the fixed-function UART from the first proof of concept
 * `PLAN.md`, `COST.md`: plan and cost notes
+
+## Novelty: monitor, fuzzer, proof-carrying firmware (2026-10-31)
+ProtoEmu can also *check* a bus and not just emulate it:
+- **Monitor mode.** Pins are forced high-Z, which is proven formally. CHK instructions (EXPECT/WITHIN/VIOL) latch the first violation's code, PC and timestamp. Checker firmware covers UART, I2C and SPI modes 0–3. 21/23 checker mutants are killed.
+- **FUZZ.** Seeded, reproducible bit-flip injection with an exact fault counter, proven formally. The rate test lands within 1σ of the expected count. In the closed loop the monitor caught every corrupted frame.
+- **Proof-carrying firmware.** `tools/pcprove.py`, with a scripted proposer (no LLM), proved 125 of 129 proposed properties. Those properties killed 23 % of program mutants.
+
+Area cost: +717 cells (+6.5 %, 162 k µm²), still about 29 % of 6x4. Details are in [`docs/MONITOR_FUZZ_PCF.md`](docs/MONITOR_FUZZ_PCF.md).

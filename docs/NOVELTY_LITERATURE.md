@@ -127,3 +127,11 @@ Stretch (MIT-flavoured): Direction 5's authenticated firmware load (inspired by 
 * F1/Azul (Sanchez/Emer, CSAIL) → compiler-visible timing and SRAM instruction memory.
 
 We did not find an MIT paper on programmable I/O or protocol engines specifically.
+
+## 5. Build status (2026-10-31)
+Directions 1, 2 and 3 are implemented. See `docs/MONITOR_FUZZ_PCF.md`.
+- Differences from the sketches above:
+  - FUZZ granularity is P/16, not p/256, and only the flip kind exists.
+  - The Direction 3 proposer is scripted, not an LLM.
+  - No signed manifest is produced; `certificate.json` holds only results.
+- Citations unchanged; verified in e144c66.

@@ -92,3 +92,16 @@ Status: NO-GO for publish.
 3. Proof-carrying firmware + LLM-proposed properties - Dec 7-20
 Stretch: authenticated firmware load (MIT-inspired).
 Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-style protocol spec in toolchain.
+
+## Status 2026-10-31 (Directions 1–3 built)
+- Done:
+  - Monitor mode, the CHK ISA, the violation latch, UART/I2C/SPI checkers, C1–C4 and M1 proofs, checker mutants (21/23 killed).
+  - FUZZ flip with F1/F2 proofs, the rate test and the closed loop.
+  - pcprove with a scripted proposer.
+- Open:
+  - An "iff" proof of each checker against an abstract protocol model.
+  - More FUZZ kinds (period, drop-ACK, glitch).
+  - An LLM proposer.
+  - A P4-style spec generator.
+  - Killing F03/F08.
+  - A USB sniff mode.

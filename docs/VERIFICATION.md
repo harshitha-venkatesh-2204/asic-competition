@@ -163,3 +163,17 @@ limit while the engine was already stalled past the new value, the watchdog stay
   * no FPGA run yet
   * no enumeration on a real PC
   * USB electrical compliance through TT pads is doubtful at full speed
+
+## 8. Directions 1–3 (2026-10-31): monitor, FUZZ, proof-carrying firmware
+See `docs/MONITOR_FUZZ_PCF.md`, `docs/checker_mutants.md` and `docs/pcprove_results.md`.
+
+| check | result |
+|---|---|
+| cocotb RTL | test 22/22, test_usb 8/8, test_demo 1/1, test_monitor 10/10 PASS |
+| formal core (R1–R5, C1–C4, F1, F2) | k-induction PASS |
+| formal wdt (W1–W4, M1 monitor never drives) | kind PASS, bmc PASS (PDR not rerun) |
+| formal fw_uart / fw_i2c / fw_spi m0–m3 / usb_dev / fifo | PASS (rerun after the CHK RTL) |
+| formal usb loopback (usb.sby) | not rerun by this pass (the nightly routine's bmc3/bmc8 runs were in progress) |
+| checker mutants | 21/23 killed |
+| pcprove | 125/129 accepted, 31/137 program mutants killed |
+| synthesis | 11,125 cells, 1,702 FFs, 162,315 µm² (+6.5 %), ABC delay 2.72 ns |

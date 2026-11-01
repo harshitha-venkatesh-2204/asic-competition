@@ -60,3 +60,8 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 - A host microcontroller (the TT demo board RP2040).
 - For I2C, 4.7k pull-ups on uio[6] and uio[7].
 - For USB: a USB connector, 22 ohm series resistors on D+/D-, 1.5k resistor from uio[2] to D+ (FS) or D- (LS).
+
+## Monitor and fuzz modes
+- **Monitor mode:** set ctrl bit 3 (host command 0x02). The chip then drives no pins and runs a checker program, for example `chk_uart.pe`, `chk_i2c.pe` or `chk_spi_modeN.pe`.
+- **Violation readout:** read the first violation with command 0x0A (valid and code, PC), 0x0B (timestamp) and 0x0C (count). Clear it with ctrl bit 2.
+- **Fuzzing:** the `fuzz P` instruction flips OUT bits with probability P/16. The seed is set with command 0x0E (then a soft reset), and the number of injected faults is read with command 0x0D.
