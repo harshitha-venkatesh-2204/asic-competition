@@ -1,7 +1,7 @@
 # Novelty literature review: unconventional chip-design ideas for ProtoEmu
 
 Prepared 2026-10-31. Every paper below was found in a search this session, and its URL or DOI resolved in the search results.
-"MIT" marks MIT CSAIL/MTL work. Authors for #1, 6, 16, 24 and 25 were confirmed on the source pages. The other author names are from memory: **check them before citing in the write-up**. Titles, venues and URLs all came from search results.
+"MIT" marks MIT CSAIL/MTL work. **Authors were checked on 2026-10-31** against Crossref (DOIs) and the arXiv abstract pages. All named authors match. Two were corrected: #4's venue is LATS 2018 (IEEE Latin-American Test Symposium) and its full title now reads "A synthesis toolset of…". Not machine-checked: #14 (Hur et al.), #15 (Chen et al.) and #18 (Zhang, Tehranipoor), whose first authors come from the linked PDF/slides only.
 
 ## 1. Papers (25)
 
@@ -9,17 +9,17 @@ Prepared 2026-10-31. Every paper below was found in a search this session, and i
 | # | paper | summary | why it inspires us |
 |---|---|---|---|
 | 1 | Jakšić, Bartocci, Grosu, Kloibhofer, Nguyen, Ničković, *From Signal Temporal Logic to FPGA Monitors*, MEMOCODE 2015. <https://doi.org/10.1109/memcod.2015.7340489> | Compiles temporal-logic assertions (past and bounded-future operators) into FPGA runtime monitors. One case study is **the SPI protocol** | Direct precedent for turning our SBY protocol properties into an on-chip checker |
-| 2 | *In-circuit temporal monitors for runtime verification of reconfigurable designs*, DAC 2015. <https://doi.org/10.1145/2744769.2744856> | Low-overhead monitor circuits built from shift registers and memory that run at the speed of the design they monitor | Shows a monitor can be cheap: it fits in our area budget |
-| 3 | *A Survey on Assertion-Based Hardware Monitor Synthesis*, Chips (MDPI), May 2026. <https://doi.org/10.3390/chips5020012> | Survey of synthesising SVA/PSL assertions into hardware monitors for debug, post-silicon validation and runtime checking | Up-to-date related-work anchor for our write-up |
-| 4 | *TDevCGen: synthesis of HW/SW communication protocol monitors from high-level specifications*, LATW 2018. <https://doi.org/10.1109/latw.2018.8349686> | A small DSL to describe a protocol, which generates monitors; demonstrated on a UART and an Ethernet chip | Model for a "protocol spec → monitor program" compiler |
-| 5 | *Checker Design for On-line Testing of Xilinx FPGA Communication Protocols*, DFT 2007. <https://doi.org/10.1109/dft.2007.21> | A formal protocol language generates synthesizable VHDL checkers | Older precedent. Our twist: the checker is **firmware**, loadable after fab |
+| 2 | Todman, Stilkerich, Luk, *In-circuit temporal monitors for runtime verification of reconfigurable designs*, DAC 2015. <https://doi.org/10.1145/2744769.2744856> | Low-overhead monitor circuits built from shift registers and memory that run at the speed of the design they monitor | Shows a monitor can be cheap: it fits in our area budget |
+| 3 | Alatoun, Saxena, Alenazi, Vemuri, *A Survey on Assertion-Based Hardware Monitor Synthesis*, Chips (MDPI), May 2026. <https://doi.org/10.3390/chips5020012> | Survey of synthesising SVA/PSL assertions into hardware monitors for debug, post-silicon validation and runtime checking | Up-to-date related-work anchor for our write-up |
+| 4 | Macieira, Barros, *TDevCGen: A synthesis toolset of HW/SW communication protocol monitors from high-level specifications*, LATS 2018. <https://doi.org/10.1109/latw.2018.8349686> | A small DSL to describe a protocol, which generates monitors; demonstrated on a UART and an Ethernet chip | Model for a "protocol spec → monitor program" compiler |
+| 5 | Straka, Tobola, Kotásek, *Checker Design for On-line Testing of Xilinx FPGA Communication Protocols*, DFT 2007. <https://doi.org/10.1109/dft.2007.21> | A formal protocol language generates synthesizable VHDL checkers | Older precedent. Our twist: the checker is **firmware**, loadable after fab |
 
 ### B. Formal guarantees and AI/LLM-generated hardware
 | # | paper | summary | why |
 |---|---|---|---|
 | 6 | **MIT**: Choi, Vijayaraghavan, Sherman, Chlipala, Arvind, *Kami: a platform for high-level parametric hardware specification and its modular verification*, ICFP 2017. <https://doi.org/10.1145/3110268> | A Coq framework that proves Bluespec-style hardware correct (an infinite family of RISC-V multicores) and extracts it to FPGA | Inspires "proof-carrying firmware": every program loaded comes with a machine-checked proof against the core |
 | 7 | Kande et al., *(Security) Assertions by Large Language Models*, IEEE TIFS 2024. arXiv <https://arxiv.org/abs/2306.14027> | Evaluates LLMs writing SystemVerilog security assertions and scores them against golden assertions | Our AI story: LLM proposes properties, formal tools and mutants judge them |
-| 8 | *FVEval: Understanding Language Model Capabilities in Formal Verification of Digital Hardware*, 2024. <https://arxiv.org/abs/2410.23299> | Benchmark for LLMs generating assertions and reasoning about RTL | Cite it to frame the "AI writes, formal checks" pipeline |
+| 8 | Kang, Liu, Bany Hamad, Suhaib, Ren (NVIDIA), *FVEval: Understanding Language Model Capabilities in Formal Verification of Digital Hardware*, 2024. <https://arxiv.org/abs/2410.23299> | Benchmark for LLMs generating assertions and reasoning about RTL | Cite it to frame the "AI writes, formal checks" pipeline |
 | 9 | Liu et al. (NVIDIA), *VerilogEval*, 2023. <https://arxiv.org/abs/2309.07544>; v2: <https://arxiv.org/abs/2408.11053> | LLM Verilog benchmark; ~63 % pass for GPT-4o on spec-to-RTL | Evidence that AI RTL needs independent verification, which motivates our audit |
 | 10 | Lu et al., *RTLLM*, 2023. <https://arxiv.org/abs/2308.05345> | NL → RTL benchmark: syntax, function, quality | Same |
 | 11 | Blocklove, Garg, Karri, Pearce, *Chip-Chat*, MLCAD 2023. <https://arxiv.org/abs/2305.13243> | The first conversationally designed chip taped out on SKY130 (through Tiny Tapeout) | The closest precedent for an AI-assisted TT tapeout. We add formal audit and mutation testing |
@@ -28,7 +28,7 @@ Prepared 2026-10-31. Every paper below was found in a search this session, and i
 ### C. Hardware fuzzing
 | # | paper | summary | why |
 |---|---|---|---|
-| 13 | Laeufer et al., *RFUZZ: coverage-directed fuzz testing of RTL on FPGAs*, ICCAD 2018. <https://doi.org/10.1145/3240765.3240842> | Mux-toggle coverage-guided RTL fuzzing, FPGA-accelerated | Template for our coverage-guided ISA fuzzer |
+| 13 | Laeufer, Koenig, Kim, Bachrach, Sen (UC Berkeley), *RFUZZ: coverage-directed fuzz testing of RTL on FPGAs*, ICCAD 2018. <https://doi.org/10.1145/3240765.3240842> | Mux-toggle coverage-guided RTL fuzzing, FPGA-accelerated | Template for our coverage-guided ISA fuzzer |
 | 14 | Hur et al., *DifuzzRTL*, IEEE S&P 2021. <https://lifeasageek.github.io/papers/jaewon-difuzzrtl.pdf> | Register-coverage differential fuzzing against a golden model; 16 CPU bugs | We already have a golden model (`tools/pe_model.py`). Add coverage feedback |
 | 15 | Chen et al., *HyPFuzz: formal-assisted processor fuzzing*, USENIX Security 2023. <https://www.usenix.org/system/files/sec23_slides_chen-chen.pdf> | Formal tools reach coverage points that fuzzing misses | Matches our SBY + cocotb hybrid; cite as methodology |
 
@@ -43,7 +43,7 @@ Prepared 2026-10-31. Every paper below was found in a search this session, and i
 | # | paper | summary | why |
 |---|---|---|---|
 | 19 | Jeppu, Melham, Kroening, O'Leary, *Learning Concise Models from Long Execution Traces*, DAC 2020. <https://arxiv.org/abs/2001.05230> | Learns finite-state models from long hardware/software traces | Idea: the chip **records** an unknown bus and a host tool **learns** the protocol FSM, then emits firmware |
-| 20 | *PISE: Protocol Inference using Symbolic Execution and Automata Learning*, BAR 2023. <https://doi.org/10.14722/bar.2023.23002> | L*-style learning of protocol state machines | Same direction: active learning, where the chip probes the device |
+| 20 | Marcovich, Grumberg, Nakibly, *PISE: Protocol Inference using Symbolic Execution and Automata Learning*, BAR 2023. <https://doi.org/10.14722/bar.2023.23002> | L*-style learning of protocol state machines | Same direction: active learning, where the chip probes the device |
 | 21 | Alaghi, Hayes, *Survey of Stochastic Computing*, ACM TECS 2013. <https://doi.org/10.1145/2465787.2465794> | Computing with random bitstreams built from LFSRs | Our engine already has an LFSR/CRC. Random bitstreams make good **fault and jitter injectors** |
 | 22 | Podobas, Sano, Matsuoka, *A Survey on Coarse-Grained Reconfigurable Architectures from a Performance Perspective*, IEEE Access 2020. <https://arxiv.org/abs/2004.04509> | CGRA design-space survey | Frames multi-lane engines (the Zhang competitor) in the literature |
 | 23 | Davies et al., *Advancing Neuromorphic Computing With Loihi*, Proc. IEEE 2021. <https://doi.org/10.1109/jproc.2021.3067593> | Event-driven, spike-message cores that work only when events arrive | Idea: event-driven sleep/wake on pin edges; events stamped with time |
