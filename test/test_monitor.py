@@ -509,7 +509,9 @@ async def tx_traces(dut, src, data, seed):
     for b in data:
         i0 = len(rec)
         await h.push([b])
-        await ClockCycles(dut.clk, 13 * TBIT)
+        # the whole frame (push latency ~9 bits + 10-bit frame) must fall inside this window,
+        # otherwise the frame tail lands in the next window and replay truncates it (flaky miss)
+        await ClockCycles(dut.clk, 24 * TBIT)
         n = await fzcnt(h)
         res.append((rec[i0:], (n - last) & 0xFFFF))
         last = n
@@ -534,6 +536,7 @@ async def closed_loop(dut, src, p, kind, data, seed):
     out = []
     for i, ((gt, gn), (ft, fn)) in enumerate(zip(golden, fuzzed)):
         assert gn == 0
+        assert all(gt[-2 * TBIT:]), 'golden frame did not finish inside its window'
         r = {}
         for name, tr in (('g', gt), ('f', ft)):
             await clear(h)
@@ -543,9 +546,32 @@ async def closed_loop(dut, src, p, kind, data, seed):
             r[name] = (v['code'] if v['valid'] else 0, await drain(h))
         L = min(len(gt), len(ft))
         out.append(dict(byte=data[i], injected=fn, changed=gt[:L] != ft[:L],
-                        g_code=r['g'][0], g_sniff=r['g'][1], code=r['f'][0], sniff=r['f'][1]))
+                        g_code=r['g'][0], g_sniff=r['g'][1], code=r['f'][0], sniff=r['f'][1], gt=''.join(map(str,gt)), ft=''.join(map(str,ft))))
     st['on'] = False
     return out
+
+
+def sw_uart_decode(trace, tbit=TBIT):
+    """Independent reference 8N1 decoder (mid-bit sampling). Returns (bytes, clean)."""
+    out, clean, i = [], True, 1
+    while i < len(trace):
+        if trace[i - 1] == 1 and trace[i] == 0:
+            smp = [i + tbit // 2 + k * tbit for k in range(10)]
+            if smp[-1] >= len(trace):
+                return out, False
+            bits = [trace[j] for j in smp]
+            if bits[0] != 0 or bits[9] != 1:
+                clean = False
+            out.append(sum(b << k for k, b in enumerate(bits[1:9])))
+            i = smp[9]
+        i += 1
+    return out, clean
+
+
+def aliased(r):
+    """The faulted wire is itself a legal frame carrying the expected byte (e.g. start flipped
+    high + data bit 0 flipped low = a valid frame one bit later): no protocol monitor can see it."""
+    return sw_uart_decode(r['ft']) == ([r['byte']], True)
 
 
 def summarize(dut, name, res):
@@ -596,10 +622,15 @@ async def test_fuzz_kinds_closed_loop_violation_codes(dut):
     inj, chg, by_code, by_any = summarize(dut, 'DROP', res)
     for r in chg:
         assert r['sniff'] != [r['byte']], ('missed dropped bit', r)
-    # 4) FLIPX everywhere: every wire change is flagged by code or sniff
+    # 4) FLIPX everywhere: every wire change is flagged by code or sniff, unless the faulted
+    #    wire is itself a legal frame with the same byte (checked by an independent decoder)
     res = await closed_loop(dut, TX_ALL, 6, 'flipx', data, 0x7E57)
     inj, chg, by_code, by_any = summarize(dut, 'FLIPX all', res)
-    assert len(by_any) == len(chg)
+    alias = [r for r in chg if aliased(r)]
+    dut._log.info(f'FLIPX all: {len(alias)} frame(s) aliased to a legal frame with the same byte')
+    assert len(by_any) + len(alias) == len(chg)
+    for r in alias:
+        assert r['code'] == 0 and r['sniff'] == [r['byte']], ('monitor disagrees with reference decoder', r)
 
 
 
@@ -707,3 +738,93 @@ async def test_fuzz_glitch_and_drop_open_drain(dut):
             assert 4 <= sum(oes) <= 4, ('glitch must last exactly one tick (clkdiv 3)', oes)
         else:
             assert sum(oes) == 0, ('dropped ACK still driven', oes)
+
+
+# ------------------------------------------------------------------ closed loop: I2C dropped ACK
+I2C_ACKER = '''
+.pin SCL 6
+.pin SDA 7
+        fuzz {p} drop
+top:    pull                  # host pre-loads one 0x02 per byte: bit0 = ACK (0), bit1 = release (1)
+        wait 1 SCL            # bus idle / STOP
+        wait 0 SCL            # SCL falls after the START
+        set x 7
+bit:    wait 1 SCL
+        wait 0 SCL
+        jmp x-- bit
+        out SDA od            # ACK: pull SDA low on the 9th clock (DROP releases it)
+        wait 1 SCL
+        wait 0 SCL
+        out SDA od            # release after the 9th clock
+        jmp top
+'''
+
+
+@cocotb.test(timeout_time=400, timeout_unit="ms")
+async def test_fuzz_i2c_dropped_ack_closed_loop(dut):
+    """Closed loop for DROP on an open-drain ACK. A fuzzed I2C target (the core) ACKs every
+    byte of a Python master; the SCL/SDA bus is recorded per byte and replayed into chk_i2c.
+    Ground truth = SDA on the 9th clock in the recorded wire, cross-checked against fz_cnt.
+    The monitor must report code 5 exactly on the dropped ACKs (zero false alarms)."""
+    nbytes = 24
+    data = [random.randrange(256) for _ in range(nbytes)]
+    h = await setup(dut, None, 0)
+    await h.load(assemble(I2C_ACKER.format(p=6)))
+    await h.clkdiv(0)
+    await h.ctrl(run=1, rst=1)
+    await h.ctrl(run=1)
+    await h.push([0x02] * 4)
+    bus = I2CBus(dut)
+    rec = []
+
+    async def recorder():
+        while True:
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            b = int(dut.bus.value)
+            rec.append(((b >> SCL) & 1, (b >> SDA) & 1))
+    task = cocotb.start_soon(recorder())
+    await bus.q(4)
+    frames, last = [], await fzcnt(h)
+    for b in data:
+        i0 = len(rec)
+        await bus.start()
+        await bus.byte(b, ack=1)               # master releases SDA on the 9th clock
+        await bus.stop()
+        await bus.q(2)
+        n = await fzcnt(h)
+        tr = rec[i0:]
+        # SDA at the 9th rising SCL edge after START
+        rises = [i for i in range(1, len(tr)) if tr[i][0] and not tr[i - 1][0]]
+        nack = tr[rises[8] + Q // 2][1]
+        frames.append(dict(byte=b, trace=tr, nack=nack, hits=(n - last) & 0xFFFF))
+        last = n
+        await h.push([0x02])                     # keep the target's TX FIFO topped up
+    task.kill()
+    dropped = [f for f in frames if f['nack']]
+    for f in frames:
+        if f['nack']:
+            assert f['hits'] >= 1, ('ACK missing without an injected fault', f['byte'])
+    assert 4 <= len(dropped) < nbytes, len(dropped)
+    # replay into the monitor
+    h, st, _ = await start_mon(dut, 'chk_i2c.pe', IDIV)
+    set_ext(dut, SCL, 1); set_ext(dut, SDA, 1)
+    await ClockCycles(dut.clk, 4 * Q)
+    caught = false_alarm = 0
+    for f in frames:
+        await clear(h); await drain(h)
+        for scl, sda in f['trace']:
+            set_ext(dut, SCL, scl); set_ext(dut, SDA, sda)
+            await RisingEdge(dut.clk)
+        set_ext(dut, SCL, 1); set_ext(dut, SDA, 1)
+        await ClockCycles(dut.clk, 4 * Q)
+        v = await viol(h)
+        sniff = await drain(h)
+        assert sniff == [f['byte']], ('sniffed byte', f['byte'], sniff)
+        if f['nack']:
+            assert v['valid'] and v['code'] == 5, ('dropped ACK not flagged', v)
+            caught += 1
+        else:
+            assert not v['valid'], ('false alarm', v)
+    st['on'] = False
+    dut._log.info(f'I2C DROP: bytes={nbytes} dropped-ACKs={len(dropped)} flagged-code-5={caught} false-alarms=0')
