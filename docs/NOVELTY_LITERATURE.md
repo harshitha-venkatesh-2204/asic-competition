@@ -52,6 +52,20 @@ Prepared 2026-10-31. Every paper below was found in a search this session, and i
 
 Open-silicon context: Venn et al., *Tiny Tapeout: A Shared Silicon Tapeout Platform* (TechRxiv 2024) <https://doi.org/10.36227/techrxiv.172055642.27780676/v1>; *From RTL to Prompt Coding* (2026) <https://arxiv.org/abs/2601.13815>.
 
+## 1b. Community (X & Reddit, plus notable open-source projects)
+⚠️ Social-media items are **unverified** claims by their posters. Dates are post dates in UTC. All of this was read only; nothing was posted, liked or signed into.
+
+| # | source | what it is | idea for ProtoEmu |
+|---|---|---|---|
+| C1 | X, @DamirWallener, 2026-10-02. <https://x.com/DamirWallener/status/2106062073516155240> | Claims a tool that captures serial buses with full injection and custom protocol definitions, and "figures out dozens of fake protocols invented specifically to test" (unverified; product not identified) | Confirms appetite for **capture + inject + infer unknown protocols**, which supports Learn mode (#4) and the fuzzer (Direction 2) |
+| C2 | X, Harmonic "Aristotle" for C/Verilog, reported 2026-10-27/28, e.g. @praxisvectorai <https://x.com/praxisvectorai/status/2115450054404378807>, @Shadowfetch <https://x.com/Shadowfetch/status/2115177600767414761> | Posts say Aristotle now proposes properties for Verilog and returns machine-checked proofs or counterexamples, usable in CI (unverified; we have not used it) | Strengthens Direction 3 ("AI proposes, formal disposes"). Using it likely needs **sign-up, so her OK first**. Cite it as current context only |
+| C3 | Reddit r/FPGA, u/Other-Biscotti6871, 2026-09-20, in "protocol emulator ASIC competition". <https://www.reddit.com/r/FPGA/comments/1wkn4lj/protocol_emulator_asic_competition/> | Suggests looking at the **P4 language** (programmable packet processing) and a "protocol compiler/synthesizer" | Idea: a P4-style **declarative protocol description** (fields, framing, CRC) compiled to ProtoEmu firmware *and* its monitor/proof. Fits Direction 3 |
+| C4 | Reddit r/chipdesign, u/fishslinger, 2026-09-12. <https://www.reddit.com/r/chipdesign/comments/1wedgsf/anyone_looking_at_this_jane_street_protocol/> | Another entrant, planning to test on an Artix-7 | Competition signal: FPGA validation is expected |
+| C5 | Reddit r/embedded, 2025-03-27. <https://www.reddit.com/r/embedded/comments/1jl2mr0/>; projects: tana/pico_usb_sniffer <https://github.com/tana/pico_usb_sniffer>, angeloINTJ/USBSnifferPIO_RP2040 <https://github.com/angeloINTJ/USBSnifferPIO_RP2040>, ataradov/usb-sniffer-lite | RP2040 PIO **passive USB LS/FS sniffers**: 8× oversampling, NRZI/unstuff/CRC5/CRC16 decode, pcap output | We already have a USB PHY with CRC checks, so a **passive USB sniff mode** (rx only, never drives, timestamps) is cheap and fits Direction 1. Glasgow's native peripheral comparison: a fixed USB block cannot observe a bus, ours could |
+| C6 | Glasgow Interface Explorer (open-source, Catherine "whitequark" et al.). <https://glasgow-embedded.org/en/intro.html>, applets <https://glasgow-embedded.org/en/applets/index.html> | FPGA protocol multitool with 40+ applets, including **`jtag-pinout`** (auto-discovers JTAG pins), analyzers and a built-in cycle-accurate logic analyser | Idea: **auto-discovery mode**, run as firmware: probe pins to find JTAG TDO/TDI or a UART baud rate (autobaud from edge timing). That is very "reverse engineering", which is Jane Street's stated use |
+| C7 | Reddit r/FPGA "IC design ideas", 2026-06-10. <https://www.reddit.com/r/FPGA/comments/1u2e6my/ic_design_ideas/> | Commenters note ~1k gates per TT tile; suggest PDM/DDS/CORDIC, a one-bit PUF and AES | The area reality check. The "One Bit PUF" on TT GF0p2 (<https://app.tinytapeout.com/shuttles/ttgf0p2>) shows PUF experiments do get submitted to TT, though without a silicon confirmation listed |
+| C8 | X, @gojimmypi, 2026-10-20/22. <https://x.com/gojimmypi/status/2112885069144825955> | A hobbyist bringing up a 48 MHz USB bootloader on an FPGA: timing closure at 48 MHz failed over 100 seeds, and a Thunderbolt port caused ACK errors | Practical warning for our FPGA USB demo: use LS (1.5 Mb/s) first, and go through a USB hub |
+
 ## 2. The most transferable ideas, mapped to ProtoEmu
 Ranked by novelty impact / effort. Area estimates are ours, unverified until synthesis.
 
@@ -64,6 +78,8 @@ Ranked by novelty impact / effort. Area estimates are ours, unverified until syn
 | 5 | Authenticated wake/command (17), PUF (16) | Firmware-load **MAC check** (e.g. a lightweight keyed CRC/LFSR tag, not crypto-strong) plus a lock bit | Medium; good security story | ~1 wk; MAC ~200–400 cells. A real PUF is **not** recommended (loops/precheck risk) | MAC yes; PUF no |
 | 6 | Compiler-visible timing (24) | Assembler proves cycle-exact bit timing for each program (a WCET table in the docs) | Medium | ~3 days | Yes |
 | 7 | Event-driven operation (23) | Wait-for-edge clock-gate/sleep + event counter | Low for judges | ~3 days | Yes, low value |
+| 4b | Community: passive sniffing + auto-discovery (C1, C5, C6) | **Passive USB sniff mode** (reuse the PHY, rx-only) + **autobaud / JTAG pin-finder** firmware | High: a reverse-engineering demo the judges directly asked for | Sniff ~1 wk, small; autobaud is firmware only | Yes |
+| 3b | Community: P4-style protocol description (C3) + AI provers (C2) | One `.proto` spec generates firmware + monitor + SBY proof | High for the methodology story | Folds into Direction 3 | Yes (toolchain) |
 | 8 | SRAM / distributed memory (25) | IHP SRAM instruction memory | Low novelty, high area value | ~1–2 wk, macro integration risk | Maybe |
 
 ## 3. Recommended directions (build next)
@@ -99,6 +115,9 @@ The two directions verify each other, which makes a strong story.
 *Sketch.* `tools/pcasm.py` generalises `fw_*.sby`: assemble → emit a harness → LLM drafts properties and helper invariants → SBY proves → mutation testing confirms the properties are non-vacuous → a signed manifest records the program hash and proven properties. Report per-protocol property counts and the LLM acceptance rate (how many proposed properties were false or vacuous). Add coverage feedback to the ISA fuzzer, reporting coverage holes over time (RFUZZ/DifuzzRTL style).
 *Verification.* The tool is its own evidence: tables of proven, rejected and vacuous properties. A CI target re-proves all shipped firmware.
 *Timeline.* Dec 7–20, in parallel with FPGA work. Write-up Jan 4–10.
+
+**Direction 1 extension (from the community survey):** add a passive USB sniff mode and autobaud/JTAG-pin-finder firmware (C5, C6), Dec 1–6. Taken together, Directions 1 and 2 plus these give a "reverse-engineering toolkit on a chip" (observe, check, fuzz, discover).
+**Direction 3 extension:** a P4-style declarative protocol spec (C3) as the single source of firmware, monitor and proof.
 
 Stretch (MIT-flavoured): Direction 5's authenticated firmware load (inspired by Chandrakasan's authenticated wake-up receiver and Devadas's PUF work), only if area and time remain after Dec 20.
 

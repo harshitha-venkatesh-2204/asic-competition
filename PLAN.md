@@ -91,3 +91,4 @@ Status: NO-GO for publish.
 2. Chip-as-fuzzer fault injection - Nov 23-Dec 6
 3. Proof-carrying firmware + LLM-proposed properties - Dec 7-20
 Stretch: authenticated firmware load (MIT-inspired).
+Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-style protocol spec in toolchain.
