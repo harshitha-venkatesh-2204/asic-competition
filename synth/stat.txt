@@ -6,39 +6,40 @@
         +----------Local Count, excluding submodules.
         |        +-Local Area, excluding submodules.
         |        | 
-    11109        - wires
-    11144        - wire bits
-     1644        - public wires
-     1679        - public wire bits
+    10879        - wires
+    10914        - wire bits
+     1652        - public wires
+     1687        - public wire bits
         8        - ports
        43        - port bits
-    11125 1.62E+05 cells
-       50   635.04   sg13g2_a21o_1
-     1365 1.24E+04   sg13g2_a21oi_1
-      151 2.19E+03   sg13g2_a221oi_1
-      212  2.3E+03   sg13g2_a22oi_1
-       64  580.608   sg13g2_and2_1
-        8  101.606   sg13g2_and3_1
-        5   72.576   sg13g2_and4_1
-      550  3991.68   sg13g2_buf_1
-     1702 8.34E+04   sg13g2_dfrbpq_1
-     1071 5.83E+03   sg13g2_inv_1
-      103 1.87E+03   sg13g2_mux2_1
-     1848 1.34E+04   sg13g2_nand2_1
-      133 1.21E+03   sg13g2_nand2b_1
-      633 5.74E+03   sg13g2_nand3_1
-       22  279.418   sg13g2_nand3b_1
-       55  598.752   sg13g2_nand4_1
-      746  5414.17   sg13g2_nor2_1
+    10895 1.64E+05 cells
+       35  444.528   sg13g2_a21o_1
+     1764  1.6E+04   sg13g2_a21oi_1
+      140 2.03E+03   sg13g2_a221oi_1
+      254 2.76E+03   sg13g2_a22oi_1
+       51  462.672   sg13g2_and2_1
+       12   152.41   sg13g2_and3_1
+        2    29.03   sg13g2_and4_1
+      433 3.14E+03   sg13g2_buf_1
+     1710 8.38E+04   sg13g2_dfrbpq_1
+     1273 6.93E+03   sg13g2_inv_1
+      437 7.93E+03   sg13g2_mux2_1
+     1178 8.55E+03   sg13g2_nand2_1
+       55   498.96   sg13g2_nand2b_1
+      595  5397.84   sg13g2_nand3_1
+       13   165.11   sg13g2_nand3b_1
+       53  576.979   sg13g2_nand4_1
+     1108 8.04E+03   sg13g2_nor2_1
        32  290.304   sg13g2_nor2b_1
-      231  2.1E+03   sg13g2_nor3_1
-       44  479.002   sg13g2_nor4_1
-     2019 1.83E+04   sg13g2_o21ai_1
-        4   36.288   sg13g2_or2_1
+      282 2.56E+03   sg13g2_nor3_1
+       45  489.888   sg13g2_nor4_1
+     1340 1.22E+04   sg13g2_o21ai_1
+        2   18.144   sg13g2_or2_1
+        2   25.402   sg13g2_or3_1
         1    7.258   sg13g2_tiehi
-       50   725.76   sg13g2_xnor2_1
-       26  377.395   sg13g2_xor2_1
+       51  740.275   sg13g2_xnor2_1
+       27   391.91   sg13g2_xor2_1
 
-   Chip area for module '\tt_um_hvenkatesh_protoemu': 162315.468000
-     of which used for sequential elements: 83378.937600 (51.37%)
+   Chip area for module '\tt_um_hvenkatesh_protoemu': 163558.558800
+     of which used for sequential elements: 83770.848000 (51.22%)
 
