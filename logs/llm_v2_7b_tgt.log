@@ -1,0 +1,155 @@
+uart_tx sample 0: 82s valid so far 10
+uart_tx sample 1: 74s valid so far 18
+uart_tx repair 1: 66s new=0 proved=0
+uart_tx {'proposed': 42, 'valid': 18, 'proved': 1, 'refuted': 3, 'bounded': 11, 'vacuous': 0, 'tautology': 3, 'gen_secs': 221.7}
+   pc1_oe_pin+1 survived []
+   pc3_dly+1 survived []
+   pc4_const+1 survived []
+   pc5_dly+1 survived []
+   pc6_jmp+1 survived []
+   pc7_dly+1 survived []
+   pc8_jmp+1 survived []
+  mutants killed 0/7
+uart_rx sample 0: 76s valid so far 10
+uart_rx sample 1: 77s valid so far 24
+uart_rx repair 1: 62s new=9 proved=0
+uart_rx {'proposed': 41, 'valid': 33, 'proved': 2, 'refuted': 12, 'bounded': 19, 'vacuous': 0, 'tautology': 0, 'gen_secs': 214.7}
+   pc1_const+1 survived []
+   pc1_dly+1 survived []
+   pc2_dly+1 survived []
+   pc3_jmp+1 survived []
+   pc6_jmp+1 survived []
+   pc10_jmp+1 survived []
+  mutants killed 0/6
+chk_uart sample 0: 96s valid so far 14
+chk_uart sample 1: 63s valid so far 26
+chk_uart repair 1: 61s new=2 proved=0
+chk_uart {'proposed': 39, 'valid': 28, 'proved': 0, 'refuted': 3, 'bounded': 19, 'vacuous': 6, 'tautology': 0, 'gen_secs': 220.8}
+i2c_master sample 0: 109s valid so far 14
+i2c_master sample 1: 63s valid so far 28
+i2c_master repair 1: 91s new=10 proved=0
+i2c_master {'proposed': 38, 'valid': 38, 'proved': 4, 'refuted': 30, 'bounded': 4, 'vacuous': 0, 'tautology': 0, 'gen_secs': 263.4}
+   pc4_jmp+1 survived []
+   pc5_oe_pin+1 survived []
+   pc5_dly+1 survived []
+   pc6_oe_pin+1 survived []
+   pc7_dly+1 KILLED ['L4_i2c_master_pc8_dly']
+   pc8_oe_pin+1 survived []
+   pc8_dly+1 survived []
+   pc9_oe_pin+1 survived []
+   pc10_jmp+1 survived []
+   pc11_jmp+1 survived []
+   pc12_oe_pin+1 survived []
+   pc13_oe_pin+1 survived []
+   pc13_dly+1 survived []
+   pc14_oe_pin+1 survived []
+   pc15_dly+1 survived []
+   pc16_oe_pin+1 survived []
+   pc16_dly+1 survived []
+   pc17_jmp+1 survived []
+   pc18_jmp+1 survived []
+   pc20_oe_pin+1 survived []
+   pc21_const+1 survived []
+   pc23_oe_pin+1 survived []
+   pc24_dly+1 survived []
+   pc25_oe_pin+1 survived []
+   pc26_jmp+1 survived []
+   pc27_oe_pin+1 survived []
+   pc28_oe_pin+1 survived []
+   pc32_oe_pin+1 survived []
+   pc34_jmp+1 survived []
+   pc35_jmp+1 survived []
+   pc36_const+1 survived []
+   pc37_jmp+1 survived []
+   pc38_const+1 survived []
+   pc39_oe_pin+1 survived []
+   pc40_oe_pin+1 survived []
+   pc41_const+1 survived []
+   pc42_oe_pin+1 survived []
+   pc43_dly+1 survived []
+   pc45_oe_pin+1 survived []
+   pc45_dly+1 survived []
+   pc46_jmp+1 survived []
+   pc48_jmp+1 survived []
+   pc49_jmp+1 survived []
+   pc50_oe_pin+1 survived []
+   pc51_oe_pin+1 survived []
+   pc52_dly+1 survived []
+   pc53_oe_pin+1 survived []
+   pc54_oe_pin+1 survived []
+   pc55_jmp+1 survived []
+  mutants killed 1/49
+chk_i2c sample 0: 87s valid so far 15
+chk_i2c sample 1: 82s valid so far 30
+chk_i2c repair 1: 48s new=10 proved=0
+chk_i2c {'proposed': 40, 'valid': 40, 'proved': 7, 'refuted': 15, 'bounded': 18, 'vacuous': 0, 'tautology': 0, 'gen_secs': 217.0}
+   pc2_code survived []
+   pc3_jmp+1 survived []
+   pc4_jmp+1 survived []
+   pc6_const+1 survived []
+   pc7_const+1 survived []
+   pc11_jmp+1 survived []
+   pc13_jmp+1 survived []
+   pc14_jmp+1 survived []
+   pc16_jmp+1 survived []
+   pc17_jmp+1 survived []
+   pc19_jmp+1 survived []
+   pc20_jmp+1 survived []
+   pc22_jmp+1 survived []
+   pc23_jmp+1 survived []
+   pc25_jmp+1 survived []
+   pc26_jmp+1 survived []
+   pc28_jmp+1 survived []
+   pc29_const+1 survived []
+   pc30_jmp+1 survived []
+   pc33_code survived []
+   pc35_jmp+1 survived []
+  mutants killed 0/21
+spi_mode0 sample 0: 68s valid so far 15
+spi_mode0 sample 1: 76s valid so far 26
+spi_mode0 repair 1: 37s new=8 proved=0
+spi_mode0 {'proposed': 37, 'valid': 34, 'proved': 7, 'refuted': 9, 'bounded': 14, 'vacuous': 3, 'tautology': 1, 'gen_secs': 181.6}
+   pc2_oe_pin+1 survived []
+   pc3_oe_pin+1 survived []
+   pc4_oe_pin+1 survived []
+   pc7_const+1 survived []
+   pc7_dly+1 survived []
+   pc8_dly+1 survived []
+   pc9_dly+1 survived []
+   pc12_jmp+1 survived []
+   pc14_dly+1 survived []
+   pc15_jmp+1 survived []
+  mutants killed 0/10
+chk_spi_mode0 sample 0: 100s valid so far 15
+chk_spi_mode0 sample 1: 86s valid so far 30
+chk_spi_mode0 repair 1: 62s new=10 proved=0
+chk_spi_mode0 {'proposed': 40, 'valid': 40, 'proved': 6, 'refuted': 17, 'bounded': 17, 'vacuous': 0, 'tautology': 0, 'gen_secs': 248.0}
+   pc2_code survived []
+   pc3_const+1 survived []
+   pc5_jmp+1 survived []
+   pc7_jmp+1 survived []
+   pc9_jmp+1 survived []
+   pc11_jmp+1 survived []
+   pc12_jmp+1 survived []
+   pc14_jmp+1 survived []
+   pc16_jmp+1 survived []
+   pc17_jmp+1 survived []
+   pc18_code survived []
+   pc20_jmp+1 survived []
+   pc21_jmp+1 survived []
+   pc23_jmp+1 survived []
+   pc24_jmp+1 survived []
+   pc25_code survived []
+   pc27_jmp+1 survived []
+   pc28_jmp+1 survived []
+   pc29_jmp+1 survived []
+   pc30_jmp+1 survived []
+   pc31_const+1 survived []
+   pc32_jmp+1 survived []
+   pc33_jmp+1 survived []
+   pc34_jmp+1 survived []
+   pc35_jmp+1 survived []
+   pc37_code survived []
+   pc38_jmp+1 survived []
+   pc40_jmp+1 survived []
+  mutants killed 0/28

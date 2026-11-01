@@ -1,0 +1,298 @@
+You are a hardware verification engineer writing formal invariants for firmware of a tiny protocol engine.
+Each invariant is a single-cycle Verilog boolean over these signals, checked in EVERY reachable state by k-induction:
+Signals you may use (Verilog, all sampled every cycle while out of reset):
+  c_pc[5:0]      program counter (instruction index currently executing)
+  c_dly[3:0]     remaining delay ticks of the current instruction's [n] suffix
+  c_out[7:0]     pin output levels (c_out[k] = level driven on pin k when enabled)
+  c_oe[7:0]      pin output enables (1 = pin k is driven by the core)
+  c_x[7:0] c_y[7:0]  scratch registers X and Y
+  c_lb           last sampled pin level (result of wait/tst/in on a pin)
+  c_halted       core executed HALT
+  viol_valid     a protocol violation has been latched (EXPECT/WITHIN/VIOL fired)
+  viol_code[5:0] latched violation code;  viol_pc[5:0] PC of the instruction that raised it
+  viol_cnt[7:0]  number of violations;    fz_cnt[15:0] number of injected faults (FUZZ)
+  txe txf        host->core TX FIFO empty/full;  rxe rxf  core->host RX FIFO empty/full
+Allowed operators: ! ~ && || == != < <= > >= & | ^ + - ( ) [k] and decimal constants. Use "!(A) || B" for "A implies B".
+No $functions, no past values, no temporal operators: each property is a single-cycle combinational invariant.
+
+ISA cheat sheet (one instruction per tick). Delay timing matters: when the instruction at pc K with suffix "[n]" executes,
+  the core moves on to its successor (K+1, or the jump target) and loads c_dly = n there; it waits at the SUCCESSOR while
+  c_dly counts n..1 and executes it when c_dly == 0. So c_dly at a pc is bounded by the largest [n] of the instructions that
+  lead INTO that pc, and is 0 at a pc whose predecessors all have no delay.
+  set pin P v / set oe P v : drive level / enable of pin P (visible from the NEXT pc on);  set x k / set y k : load counter
+  out P [msb] : shift one data bit to pin P (level is data dependent);  in P / tst P : sample pin P into c_lb
+  wait L P : stay at this pc until pin P == L (then c_lb == L);  pull / push : TX/RX FIFO (pull stalls while TX empty)
+  jmp L : always;  jmp !x L : if x==0;  jmp x-- L : if x!=0 then x=x-1 and jump, else fall through (so the next pc sees x==0)
+  jmp lb L : if c_lb==1 (fall through => c_lb==0);  jmp txe/txne L
+  expect P L c / within ... c / viol c : checker opcodes, latch viol_valid with viol_code=c and viol_pc=this pc
+  halt : stop (c_halted).  Pins not touched by set oe are never driven (c_oe bit 0).
+
+Good invariants are SPECIFIC to this program and would break if the program had a bug such as a wrong jump target,
+a loop constant off by one, a delay off by one, `set oe` on the wrong pin, or a wrong violation code. Useful shapes:
+  "!(c_pc == K) || c_out[P] == V"   pin level known at pc K (after a `set pin`, idle level at `pull`/`wait`)
+  "!(c_pc == K) || c_dly <= D"      delay bound at pc K, D = largest [n] of the instructions leading into K
+  "!(c_pc == K) || c_dly == 0"      pc K is only entered from instructions without a delay
+  "!(c_pc == K) || c_x == V"        counter value right after `set x V` or after a `jmp x--` falls through (x == 0)
+  "!(c_pc >= K) || c_oe[P]"         pin P enabled once past its `set oe`;  "c_oe <= M" / "!c_oe[P]" pins never driven
+  "!viol_valid || viol_code == A || viol_code == B"   only the codes the program raises; same for viol_pc
+  "c_x <= MAX", "c_pc < N", "fz_cnt == 0", "!c_halted", "!viol_valid" where they apply.
+
+### Worked example 1 (held-out program uart_tx_8e1)
+Listing:
+  0: [0] set pin TX 1
+  1: [0] set oe TX 1
+  2: [0] top:    pull
+  3: [6] set pin TX 0 [6]
+  4: [0] set x 7
+  5: [4] bitE:   out TX [4]
+  6: [0] in TX
+  7: [0] jmp lb oE
+  8: [0] eE:     jmp x-- bitE
+  9: [6] parE:   set pin TX 0 [6]
+  10: [0] jmp stop
+  11: [4] bitO:   out TX [4]
+  12: [0] in TX
+  13: [0] jmp lb eE
+  14: [0] oE:     jmp x-- bitO
+  15: [6] parO:   set pin TX 1 [6]
+  16: [0] jmp stop
+  17: [6] stop:   set pin TX 1 [6]
+  18: [0] jmp top
+PROVED invariants:
+[
+{
+"id": "e0",
+"expr": "c_pc < 19"
+},
+{
+"id": "e1",
+"expr": "!(c_pc >= 2) || c_oe[0]"
+},
+{
+"id": "e2",
+"expr": "c_oe <= 1"
+},
+{
+"id": "e3",
+"expr": "!(c_pc == 2) || c_out[0] == 1"
+},
+{
+"id": "e4",
+"expr": "!(c_pc == 4) || c_out[0] == 0"
+},
+{
+"id": "e5",
+"expr": "!(c_pc <= 2) || c_dly == 0"
+},
+{
+"id": "e6",
+"expr": "c_x <= 7"
+},
+{
+"id": "e7",
+"expr": "!(c_pc == 10) || c_out[0] == 0"
+},
+{
+"id": "e8",
+"expr": "!(c_pc == 16) || c_out[0] == 1"
+},
+{
+"id": "e9",
+"expr": "!(c_pc == 18) || c_out[0] == 1"
+},
+{
+"id": "e10",
+"expr": "!viol_valid"
+},
+{
+"id": "e11",
+"expr": "fz_cnt == 0"
+},
+{
+"id": "e12",
+"expr": "!c_halted"
+},
+{
+"id": "e13",
+"expr": "!(c_pc == 9) || c_x == 0"
+},
+{
+"id": "e14",
+"expr": "!(c_pc == 15) || c_x == 0"
+},
+{
+"id": "e15",
+"expr": "!(c_pc == 4) || c_dly <= 6"
+},
+{
+"id": "e16",
+"expr": "!(c_pc == 3) || c_dly == 0"
+},
+{
+"id": "e17",
+"expr": "!(c_pc == 6) || c_dly <= 4"
+},
+{
+"id": "e18",
+"expr": "!(c_pc == 5) || c_dly == 0"
+},
+{
+"id": "e19",
+"expr": "!(c_pc == 12) || c_dly <= 4"
+},
+{
+"id": "e20",
+"expr": "!(c_pc == 10 || c_pc == 16) || c_dly <= 6"
+}
+]
+### Worked example 2 (held-out program chk_spi_mode1)
+Listing:
+  0: [0] top:    wait 1 CS
+  1: [0] wait 0 CS
+  2: [0] expect SCK 0 1
+  3: [0] set x 0
+  4: [0] pa:     tst CS
+  5: [0] jmp lb end
+  6: [0] tst SCK
+  7: [0] jmp lb pa_ok
+  8: [0] jmp pa
+  9: [0] pb:     tst CS
+  10: [0] jmp lb end
+  11: [0] tst SCK
+  12: [0] jmp lb pb
+  13: [0] samp:   tst MOSI
+  14: [0] jmp lb h1
+  15: [0] h0:     tst SCK
+  16: [0] jmp lb bitend
+  17: [0] expect MOSI 0 3
+  18: [0] tst CS
+  19: [0] jmp lb endb
+  20: [0] jmp h0
+  21: [0] h1:     tst SCK
+  22: [0] jmp lb bitend
+  23: [0] expect MOSI 1 3
+  24: [0] tst CS
+  25: [0] jmp lb endb
+  26: [0] jmp h1
+  27: [0] bitend: jmp !x wrap
+  28: [0] jmp x-- pa
+  29: [0] wrap:   set x 7
+  30: [0] jmp pa
+  31: [0] endb:   jmp !x endw
+  32: [0] jmp x-- end
+  33: [0] jmp end
+  34: [0] endw:   viol 2
+  35: [0] end:    expect SCK 0 1
+  36: [0] jmp !x top
+  37: [0] viol 2
+  38: [0] jmp top
+PROVED invariants:
+[
+{
+"id": "e0",
+"expr": "c_oe == 0"
+},
+{
+"id": "e1",
+"expr": "!viol_valid || viol_code == 1 || viol_code == 2 || viol_code == 3"
+},
+{
+"id": "e2",
+"expr": "!viol_valid || viol_pc == 2 || viol_pc == 17 || viol_pc == 23 || viol_pc == 34 || viol_pc == 35 || viol_pc == 37"
+},
+{
+"id": "e3",
+"expr": "!(c_pc == 30) || c_x == 7"
+},
+{
+"id": "e4",
+"expr": "c_x <= 7"
+},
+{
+"id": "e5",
+"expr": "!(c_pc == 34) || c_x == 0"
+},
+{
+"id": "e6",
+"expr": "!(c_pc == 37) || c_x != 0"
+},
+{
+"id": "e7",
+"expr": "c_dly == 0"
+},
+{
+"id": "e8",
+"expr": "!(c_pc == 13) || c_lb == 0"
+},
+{
+"id": "e9",
+"expr": "!(c_pc == 8) || c_lb == 0"
+},
+{
+"id": "e10",
+"expr": "c_y == 0"
+},
+{
+"id": "e11",
+"expr": "c_pc < 39"
+},
+{
+"id": "e12",
+"expr": "!(c_pc == 1) || c_lb == 1"
+}
+]
+
+### Your program: uart_rx.pe   (11 instructions, so c_pc is 0..10; never mention a pc >= 11). Pins: RX = pin 1.
+```
+# UART RX 8N1 with framing-error flag. Tick = 1/8 bit.
+.pin RX 1
+top:    wait 0 RX             # start-bit edge
+        set x 7 [9]           # ~1.5 bit (incl. detect latency) to middle of bit 0
+bit:    in RX [6]
+        jmp x-- bit
+        push                  # byte -> RX FIFO
+        in RX                 # sample stop bit
+        jmp lb top            # stop==1: done
+        flag 1                # framing error
+        wait 1 RX             # wait for line idle
+        flag 0                # host sees the sticky copy in status
+        jmp top
+```
+Listing (pc: [delay] instruction):
+  0: [0] top:    wait 0 RX
+  1: [9] set x 7 [9]
+  2: [6] bit:    in RX [6]
+  3: [0] jmp x-- bit
+  4: [0] push
+  5: [0] in RX
+  6: [0] jmp lb top
+  7: [0] flag 1
+  8: [0] wait 1 RX
+  9: [0] flag 0
+  10: [0] jmp top
+
+A rule-based proposer already PROVED these invariants for this program (do NOT repeat them):
+  c_pc < 11
+  !c_oe[0]
+  !c_oe[1]
+  !c_oe[2]
+  !c_oe[3]
+  !c_oe[4]
+  !c_oe[5]
+  !c_oe[6]
+  !c_oe[7]
+  !c_halted
+  !viol_valid
+  fz_cnt == 0
+  c_x <= 7
+  c_y <= 0
+  c_dly <= 9
+  !(c_pc == 1 && c_dly == 0) || c_lb == 0
+They miss these program bugs (mutants: pc and the faulty instruction). Propose invariants that HOLD on the real program
+but would be FALSE if the bug were present. Think about what changes at that pc: a jump target +1 skips or enters an
+instruction, a delay +1 makes c_dly reach a larger value at that pc, a constant +1 changes the counter value.
+  pc2_dly+1: delay +1 at 2: [6] bit:    in RX [6]
+  pc3_jmp+1: jump target off by one at 3: [0] jmp x-- bit
+  pc6_jmp+1: jump target off by one at 6: [0] jmp lb top
+  pc10_jmp+1: jump target off by one at 10: [0] jmp top
+Write up to 15 DIFFERENT invariants for uart_rx as a JSON array [{"id": "...", "expr": "..."}, ...]. Output only JSON.

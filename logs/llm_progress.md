@@ -12,3 +12,4 @@
 - NEXT: targeted run (--targeted, tag v2_7b_tgt), then tools/llm_v2_compare.py v2_7b v2_7b_tgt > logs/llm_v2_compare.md, then docs.
 - 10:08 CST: resumed; checking v2_7b completion
 - queued targeted run v2_7b_tgt (2 samples, 1 repair round) after v2_7b -> logs/llm_v2_7b_tgt.log
+- 10:57 CST: resumed after interrupt; tgt run status check

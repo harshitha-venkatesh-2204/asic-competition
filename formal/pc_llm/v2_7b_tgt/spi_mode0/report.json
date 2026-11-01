@@ -1,0 +1,424 @@
+{
+ "program": "spi_mode0",
+ "proposer": "local LLM v2 qwen2.5-coder-7b-instruct-q4_k_m.gguf (llama.cpp, 127.0.0.1)",
+ "tag": "v2_7b_tgt",
+ "flags": [
+  "--mutants",
+  "--targeted"
+ ],
+ "samples": 2,
+ "temp0": 0.2,
+ "temp": 0.7,
+ "rounds": 1,
+ "grammar": true,
+ "gen_secs": 181.6,
+ "prove_secs": 20.1,
+ "proposed": 37,
+ "valid": 34,
+ "invalid": [
+  {
+   "id": "L15_pc9_dly_1",
+   "expr": "!(c_pc == 9) || c_dly <= 2",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L17_pc14_dly_1",
+   "expr": "!(c_pc == 14) || c_dly <= 4",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L23_pc9_dly_3",
+   "expr": "!(c_pc == 9) || c_lb == 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  }
+ ],
+ "duplicates": 3,
+ "proved": 7,
+ "refuted": 9,
+ "bounded": 14,
+ "vacuous": 3,
+ "tautology": 1,
+ "inv_fail": 0,
+ "error": 0,
+ "results": [
+  {
+   "id": "L0_i1",
+   "expr": "!(c_pc == 9) || c_dly <= 2",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_i2",
+   "expr": "!(c_pc == 12) || c_x == 8",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_i3",
+   "expr": "!(c_pc == 14) || c_dly <= 4",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_i4",
+   "expr": "!(c_pc == 15) || c_pc != 16",
+   "sample": 0,
+   "round": 0,
+   "status": "TAUTOLOGY",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_i5",
+   "expr": "!(c_pc == 9) || c_out[2] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 2.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_i6",
+   "expr": "!(c_pc == 9) || c_out[5] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_i7",
+   "expr": "!(c_pc == 12) || c_x != 0",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_i8",
+   "expr": "!(c_pc == 14) || c_dly <= 2",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_i9",
+   "expr": "!(c_pc == 15) || c_pc == 16",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_i10",
+   "expr": "!(c_pc == 9) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_i11",
+   "expr": "!(c_pc == 12) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_i12",
+   "expr": "!(c_pc == 14) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_i13",
+   "expr": "!(c_pc == 9) || c_dly == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 2.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_i14",
+   "expr": "!(c_pc == 12) || c_dly == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_i15",
+   "expr": "!(c_pc == 14) || c_dly == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_pc12_jmp_1",
+   "expr": "!(c_pc >= 12) || c_x == 8",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L18_pc15_jmp_1",
+   "expr": "!(c_pc == 16) || c_pc == 15",
+   "sample": 1,
+   "round": 0,
+   "status": "VACUOUS",
+   "secs": 3.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L19_pc9_dly_2",
+   "expr": "!(c_pc == 9) || c_out[2] == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L20_pc12_jmp_2",
+   "expr": "!(c_pc >= 12) || c_out[3] == 1",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L21_pc14_dly_2",
+   "expr": "!(c_pc == 14) || c_out[6] == 1",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L22_pc15_jmp_2",
+   "expr": "!(c_pc == 16) || c_halted",
+   "sample": 1,
+   "round": 0,
+   "status": "VACUOUS",
+   "secs": 3.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L24_pc12_jmp_3",
+   "expr": "!(c_pc >= 12) || c_lb == 1",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L25_pc14_dly_3",
+   "expr": "!(c_pc == 14) || c_lb == 1",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L26_pc15_jmp_3",
+   "expr": "!(c_pc == 16) || !viol_valid",
+   "sample": 1,
+   "round": 0,
+   "status": "VACUOUS",
+   "secs": 3.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L27_pc9_dly_4",
+   "expr": "!(c_pc == 9) || c_x <= 7",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L28_pc12_jmp_4",
+   "expr": "!(c_pc >= 12) || c_y <= 0",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_29_0",
+   "expr": "c_pc == 6",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_30_1",
+   "expr": "c_out[2] == 0",
+   "sample": null,
+   "round": 1,
+   "status": "BOUNDED",
+   "secs": 2.2,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_31_2",
+   "expr": "c_x != 7",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 1.3,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_32_3",
+   "expr": "c_pc == 15",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_33_4",
+   "expr": "c_lb == 1",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_34_5",
+   "expr": "c_dly == 1",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_35_6",
+   "expr": "c_x == 8",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_36_7",
+   "expr": "c_out[3] == 0",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 1.7,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc2_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc4_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc15_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 25.1,
+ "mutants_killed": "0/10"
+}
