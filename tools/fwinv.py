@@ -113,6 +113,15 @@ def core_succ(c, exact, loop):
         if exact and sub in (4, 5): raise SystemExit('exact mode cannot track movx/movy')
         go()
         if sub in (0, 1): R.append(c)
+    elif op == 6:                   # CHK: EXPECT/TST (sub1), WITHIN (sub2), VIOL/FUZZ (sub3)
+        sub, lvl = arg >> 7, (arg >> 6) & 1
+        if sub in (1, 2):
+            for v in both(pv):
+                if sub == 2 and v != lvl and y != 0:          # WITHIN stalls, y--
+                    R.append((pc, dly, out, oe, x, y - 1 if y != U else U, lb))
+                    if y != U: continue
+                go(l=v if exact else U)
+        else: go()
     elif op == 7: R.append('HALT')
     else: go()
     return R
