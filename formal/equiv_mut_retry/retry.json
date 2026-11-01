@@ -1,0 +1,150 @@
+{
+ "depth": 30,
+ "k": 12,
+ "timeout": 1800,
+ "counts": {
+  "EQUIV-BOUNDED": 20
+ },
+ "results": [
+  {
+   "program": "i2c_master",
+   "mutant": "pc21_const+1",
+   "desc": "loop constant +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 344.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc27_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 345.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc28_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 342.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc32_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 353.2
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 365.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc38_const+1",
+   "desc": "loop constant +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 350.4
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc41_const+1",
+   "desc": "loop constant +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 373.4
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc48_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 354.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc49_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 354.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc50_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 359.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc51_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 351.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc52_dly+1",
+   "desc": "delay +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 358.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc53_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 378.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc54_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 370.7
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc55_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 371.4
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc29_const+1",
+   "desc": "loop constant +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 95.6
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc33_code",
+   "desc": "wrong violation code",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 95.4
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 92.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc31_const+1",
+   "desc": "loop constant +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 81.3
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 83.5
+  }
+ ]
+}

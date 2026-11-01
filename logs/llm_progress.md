@@ -43,3 +43,9 @@
 - 16:20 CST: exp3 i2c_master done 8 deep; spi_mode0+uart_tx left
 - 16:22 CST: exp3 END rc=0 SUMMARY {'distinguishable': 67, 'candidates': 432, 'proved': 220, 'killed12': 1, 'killed_deep': 13, 'per_program': {'chk_i2c': {'distinguishable': 15, 'candidates': 92, 'proved': 54, 'killed12': 1, 'k
 - 16:22 CST: exp3 DONE (1@12, 13 deep). results PR on exp/trace-props-results. exp4 now starting.
+- 16:23 CST: exp4 START (timeout retry)
+- 16:26 CST: PR #10 merged (exp3 results). exp4 running (logs/llm_exp4.log); exp5 queued after.
+- 16:39 CST: exp4 17/20 done; tools/equiv_retry_report.py written (uncommitted). Next: on COUNTS, branch verif/equiv-retry-results, run it, PR.
+- 16:41 CST: exp4 END COUNTS {'EQUIV-BOUNDED': 20}
+- 16:41 CST: exp5 START (trace_llm)
+- 16:42 CST exp4 done: 20/20 EQUIV-BOUNDED (depth 30); docs PR next
