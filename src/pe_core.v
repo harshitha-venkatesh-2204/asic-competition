@@ -219,7 +219,9 @@ module pe_core #(parameter AW = 6) (
           endcase
           3'd6: if (csub == 2'd1 || csub == 2'd2) lb <= pinv;
           3'd7: begin halted <= 1'b1; pc <= pc; end
-          default: ;
+          // verilator coverage_off
+          default: ;   // unreachable: all eight opcodes are listed
+          // verilator coverage_on
         endcase
       end
     end

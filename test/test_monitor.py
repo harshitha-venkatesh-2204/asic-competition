@@ -600,3 +600,73 @@ async def test_fuzz_kinds_closed_loop_violation_codes(dut):
     res = await closed_loop(dut, TX_ALL, 6, 'flipx', data, 0x7E57)
     inj, chg, by_code, by_any = summarize(dut, 'FLIPX all', res)
     assert len(by_any) == len(chg)
+
+
+
+# ------------------------------------------------------------------ coverage closure (counters)
+@cocotb.test(timeout_time=600, timeout_unit="ms")
+async def test_counters_wrap_saturate_and_high_codes(dut):
+    """Corner cases of the violation/fuzz counters: codes up to 63, count saturating at 255,
+    a timestamp past 2^15, the fault counter wrapping at 2^16, and an over-long seed command."""
+    h = await setup(dut, None, 0)
+    await h.xfer([0x0E, 0x12, 0x34, 0x56])           # 3rd byte ignored
+    await h.load(assemble('''
+        viol 63
+        viol 56
+        halt
+    '''))
+    await h.clkdiv(0)
+    await h.ctrl(run=1, rst=1); await h.ctrl(run=1)
+    await ClockCycles(dut.clk, 50)
+    v = await viol(h)
+    assert v['valid'] and v['code'] == 63 and v['cnt'] == 2, v
+    # > 255 violations: saturation, then clear
+    await h.load(assemble('''
+top:    viol 7
+        jmp top
+    '''))
+    await h.ctrl(run=1, rst=1); await h.ctrl(run=1)
+    await ClockCycles(dut.clk, 700)
+    v = await viol(h)
+    assert v['code'] == 7 and v['cnt'] == 255, v
+    await h.ctrl(run=0)
+    await mon_ctrl(h, run=0, clr=1, mon=0)
+    assert (await viol(h))['cnt'] == 0
+    # timestamp past 2^15: violation after ~33k ticks, then an early one
+    await h.load(assemble('''
+        set x 127
+l1:     set y 127
+l2:     jmp y-- l2 [2]
+        jmp x-- l1
+        viol 9
+        halt
+    '''))
+    await h.ctrl(run=1, rst=1); await h.ctrl(run=1)
+    await ClockCycles(dut.clk, 52000)
+    v = await viol(h)
+    assert v['valid'] and v['code'] == 9 and v['ts'] >= 0x8000, v
+    await h.load(assemble('viol 4\nhalt'))
+    await h.ctrl(run=1, rst=1); await h.ctrl(run=1)
+    await ClockCycles(dut.clk, 30)
+    v = await viol(h)
+    assert v['code'] == 4 and v['ts'] < 16, v
+    # fault counter wraps at 2^16
+    await h.load(assemble('''
+.pin P 0
+        fuzz 15
+top:    out P
+        jmp top
+    '''))
+    await h.ctrl(run=1, rst=1); await h.ctrl(run=1)
+    seen_hi = False
+    prev = 0
+    for _ in range(200):
+        await ClockCycles(dut.clk, 1000)
+        n = await fzcnt(h)
+        seen_hi |= n >= 0x8000
+        if seen_hi and n < prev:
+            break
+        prev = n
+    else:
+        assert False, ('fault counter did not wrap', prev)
+    await h.ctrl(run=0)

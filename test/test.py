@@ -870,6 +870,52 @@ async def test_random_programs_vs_golden_model(dut):
     dut._log.info(f'lock-step clocks compared: {checked}')
 
 
+
+@cocotb.test(timeout_time=200, timeout_unit="ms", skip=GL)
+async def test_fuzz_kinds_vs_golden_model(dut):
+    """Fuzzer-biased random programs (word 0 = fuzz P>=8 of each kind; OUT/SET heavy, incl.
+    open-drain OUT): lock-step against the golden ISA model, 8 programs x 1500 clocks."""
+    rnd = random.Random(int(os.environ.get('SEED', '2026')) + 7)
+    core = dut.user_project.core
+    faulted = 0
+    for prog_i in range(8):
+        k, p = prog_i % 4, rnd.randrange(8, 16)
+        prog = [(6 << 13) | (3 << 7) | (1 << 6) | (k << 4) | p]
+        while len(prog) < 64:
+            op = rnd.choice([3, 3, 3, 4, 4, 0, 2, 5])       # IN + MOV osr<-isr give non-zero OUT data
+            if op == 5:
+                arg = 7 << 6
+            elif op == 0:
+                arg = rnd.randrange(64)                     # JMP always, anywhere
+            elif op == 4:
+                arg = rnd.choice([0, 0, 1]) << 7 | rnd.randrange(128)
+            else:
+                arg = rnd.randrange(512)
+            prog.append((op << 13) | (rnd.choice([0, 0, 1, 3]) << 9) | arg)
+        h = await setup(dut, None, 0, clock=(prog_i == 0))
+        set_ext(dut, 0, 1)
+        ext = rnd.randrange(256)
+        dut.ext_val.value = ext
+        dut._ext_shadow = ext
+        await h.load(prog)
+        await h.clkdiv(rnd.choice([0, 1]))
+        await h.ctrl(run=1)
+        await ReadOnly()
+        for _ in range(1500):
+            s = snap(core)
+            tick = int(core.tick.value)
+            pins_in = int(core.pins_in.value)
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            want = isa_step(s, prog, tick, pins_in)
+            got = snap(core)
+            assert got == want, (prog_i, k, s, 'want', want, 'got', got)
+        faulted += int(core.fz_cnt.value) > 0
+        await Timer(1, 'ns')
+        dut.rst_n.value = 0
+        await ClockCycles(dut.clk, 2)
+    assert faulted >= 6, faulted
+
 # ---------------------------------------------------------------- coverage closure
 @cocotb.test(timeout_time=20, timeout_unit="ms")
 async def test_corners_full_width(dut):
