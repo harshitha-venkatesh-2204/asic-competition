@@ -1,0 +1,65 @@
+{
+ "targeted": 37,
+ "killed": 0,
+ "new_kills": {},
+ "per_program": {
+  "uart_tx": {
+   "targeted": 5,
+   "killed": 0,
+   "proposed": 20,
+   "proved": 8,
+   "secs": 115.2,
+   "new_kills": []
+  },
+  "uart_rx": {
+   "targeted": 4,
+   "killed": 0,
+   "proposed": 16,
+   "proved": 4,
+   "secs": 89.7,
+   "new_kills": []
+  },
+  "chk_uart": {
+   "targeted": 6,
+   "killed": 0,
+   "proposed": 24,
+   "proved": 5,
+   "secs": 256.6,
+   "new_kills": []
+  },
+  "i2c_master": {
+   "targeted": 6,
+   "killed": 0,
+   "proposed": 24,
+   "proved": 12,
+   "secs": 536.6,
+   "new_kills": []
+  },
+  "chk_i2c": {
+   "targeted": 6,
+   "killed": 0,
+   "proposed": 24,
+   "proved": 12,
+   "secs": 157.3,
+   "new_kills": []
+  },
+  "spi_mode0": {
+   "targeted": 4,
+   "killed": 0,
+   "proposed": 16,
+   "proved": 5,
+   "secs": 83.6,
+   "new_kills": []
+  },
+  "chk_spi_mode0": {
+   "targeted": 6,
+   "killed": 0,
+   "proposed": 24,
+   "proved": 2,
+   "secs": 156.7,
+   "new_kills": []
+  }
+ },
+ "baseline_hybrid_kills": "32/137",
+ "hybrid_after": "32/137"
+}

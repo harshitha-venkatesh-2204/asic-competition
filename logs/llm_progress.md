@@ -17,3 +17,5 @@
 - 12:08 CST: private remote live; PR #1 (mutant gap report) merged at f8475fb. Next queued: survivor-mutant feedback experiment (logs/llm_exp1.sh).
 - 12:07 CST exp1 START
 - 12:07 CST: exp1 script committed on exp/llm-survivor-feedback; smoke OK (~45 s/mutant); full run launched (42 mutants, ~35 min)
+- 12:31 CST exp1 END (exit 0) -> formal/pc_llm/exp1/summary.json
+- 12:32 CST: exp1 done: 37 survivors targeted, 148 props, 48 proved, 0 kills (hybrid stays 32/137). Next: survivor equivalence triage.
