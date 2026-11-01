@@ -14,7 +14,19 @@
 //  op4 SET  arg[8:7]=dest: 0 PIN(out[pin]=arg[3]) 1 OE(oe[pin]=arg[3]) 2 X=arg[6:0] 3 Y=arg[6:0]
 //  op5 MISC arg[8:6]: 0 PULL (OSR<=TXFIFO, stalls) 1 PUSH (RXFIFO<=ISR, stalls)
 //                     2 FLAG<=arg[0]  3 NOP  4 X<=OSR  5 Y<=OSR  6 ISR<=0  7 OSR<=ISR
-//  op6 NOP  op7 HALT (stops until restarted by host)
+//  op6 CHK  arg[8:7] sub, arg[6]=level, arg[5:3]=code (0 = test only, never a violation), arg[2:0]=pin
+//        sub0 NOP
+//        sub1 EXPECT  lb<=pin; violation(code) if pin != level
+//        sub2 WITHIN  wait for pin==level with a Y-tick budget: each stalled tick Y--; if Y==0 and
+//                     pin != level -> violation(code) and continue (lb<=pin)
+//        sub3 arg[6]=0: VIOL  unconditional violation, code = arg[5:0]
+//             arg[6]=1: FUZZ  fault probability P = arg[3:0]/16 for every following OUT
+//                       (arg[5:4] mode, 0 = bit flip; others reserved, assembler rejects)
+//  op7 HALT (stops until restarted by host)
+// Violations: the first one latches {code, pc, timestamp} (timestamp = ticks since soft reset);
+// every one bumps a saturating 8-bit counter. Cleared by viol_clr or soft reset.
+// Fuzzer: a 16-bit Galois LFSR (reloaded from `seed` on soft reset) advances once per OUT while
+// P != 0; the OUT bit is inverted when lfsr[3:0] < P. fz_cnt counts inverted bits (wraps at 2^16).
 // The core advances only on prescaler ticks: tick every (clkdiv+1) clocks.
 module pe_core #(parameter AW = 6) (
   input  wire        clk, rst_n,
@@ -29,6 +41,9 @@ module pe_core #(parameter AW = 6) (
   output reg  [7:0]  pins_out, output reg [7:0] pins_oe,
   output reg         flag, output reg halted,
   output reg  [AW-1:0] pc,
+  input  wire        viol_clr, input wire [15:0] seed,
+  output reg         viol_valid, output reg [5:0] viol_code, output reg [AW-1:0] viol_pc,
+  output reg  [15:0] viol_ts, output reg [7:0] viol_cnt, output reg [15:0] fz_cnt,
   output wire        wait_stall    // stalled on a WAIT (pin level not reached): for the watchdog
 `ifdef FORMAL
   // formal-only observation ports (not present in the synthesized design)
@@ -65,6 +80,8 @@ module pe_core #(parameter AW = 6) (
   pe_fifo rxf(.clk(clk), .rst_n(rst_n), .clr(soft_rst), .we(rx_we_core), .wdata(isr),
               .re(rx_re), .rdata(rx_rdata), .empty(rx_empty), .full(rx_full));
 
+  wire chk = op == 3'd6; wire [1:0] csub = arg[8:7]; wire [2:0] ccode = arg[5:3];
+  wire within_wait = chk && csub == 2'd2 && pinv != arg[6] && y != 0;
   reg take; reg stall;
   always @(*) begin
     take = 1'b0;
@@ -82,8 +99,41 @@ module pe_core #(parameter AW = 6) (
     if (op == 3'd1 && pinv != arg[8]) stall = 1'b1;
     if (op == 3'd5 && arg[8:6] == 3'd0 && tx_empty) stall = 1'b1;
     if (op == 3'd5 && arg[8:6] == 3'd1 && rx_full) stall = 1'b1;
+    if (within_wait) stall = 1'b1;
   end
-  wire obit = arg[3] ? osr[7] : osr[0];
+  // ---- checker / fuzzer decode
+  wire exec = tick && dly == 0 && !stall;
+  wire viol_ev = exec && chk && (
+      (csub == 2'd1 && ccode != 0 && pinv != arg[6]) ||
+      (csub == 2'd2 && ccode != 0 && pinv != arg[6]) ||   // stall cleared => y==0 timeout
+      (csub == 2'd3 && !arg[6]));
+  wire [5:0] vcode = csub == 2'd3 ? arg[5:0] : {3'b000, ccode};
+  reg [3:0] fz_p; reg [15:0] lfsr, ts;
+  wire [15:0] seed_nz = seed == 0 ? 16'h0001 : seed;
+  wire fz_hit = fz_p != 0 && lfsr[3:0] < fz_p;
+  wire obit_n = arg[3] ? osr[7] : osr[0];
+  wire obit = obit_n ^ fz_hit;
+  wire out_ex = exec && op == 3'd3;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin
+      viol_valid <= 0; viol_code <= 0; viol_pc <= 0; viol_ts <= 0; viol_cnt <= 0;
+      fz_p <= 0; lfsr <= 16'hACE1; fz_cnt <= 0; ts <= 0;
+    end else if (soft_rst) begin
+      viol_valid <= 0; viol_code <= 0; viol_pc <= 0; viol_ts <= 0; viol_cnt <= 0;
+      fz_p <= 0; lfsr <= seed_nz; fz_cnt <= 0; ts <= 0;
+    end else begin
+      if (tick) ts <= ts + 1'b1;
+      if (viol_clr) begin viol_valid <= 0; viol_cnt <= 0; end
+      else if (viol_ev) begin
+        if (!viol_valid) begin viol_valid <= 1; viol_code <= vcode; viol_pc <= pc; viol_ts <= ts; end
+        if (viol_cnt != 8'hff) viol_cnt <= viol_cnt + 1'b1;
+      end
+      if (exec && chk && csub == 2'd3 && arg[6]) fz_p <= arg[3:0];
+      if (out_ex && fz_p != 0) begin
+        lfsr <= {1'b0, lfsr[15:1]} ^ (lfsr[0] ? 16'hB400 : 16'h0000);
+        if (fz_hit) fz_cnt <= fz_cnt + 1'b1;
+      end
+    end
   assign wait_stall = run && !halted && op == 3'd1 && pinv != arg[8];
 
   always @(posedge clk or negedge rst_n)
@@ -95,6 +145,7 @@ module pe_core #(parameter AW = 6) (
       pins_out <= 0; pins_oe <= 0; flag <= 0; halted <= 0;
     end else if (tick) begin
       if (dly != 0) dly <= dly - 1'b1;
+      else if (within_wait) y <= y - 1'b1;
       else if (!stall) begin
         dly <= idly;
         pc  <= pc + 1'b1;
@@ -129,6 +180,7 @@ module pe_core #(parameter AW = 6) (
             3'd7: osr <= isr;
             default: ;
           endcase
+          3'd6: if (csub == 2'd1 || csub == 2'd2) lb <= pinv;
           3'd7: begin halted <= 1'b1; pc <= pc; end
           default: ;
         endcase
@@ -170,9 +222,10 @@ module pe_core #(parameter AW = 6) (
     end
     // R5 a stall is only ever caused by the outside world (WAIT pin, empty TX, full RX)
     if ($past(tick) && $past(dly) == 0 && $stable(pc) && !$past(soft_rst) && !halted && $past(op) != 3'd0)
-      assert (($past(op) == 3'd1 && $past(pinv) != $past(arg[8])) ||
+      assert ($past(within_wait) || ($past(op) == 3'd1 && $past(pinv) != $past(arg[8])) ||
               ($past(op) == 3'd5 && $past(arg[8:6]) == 3'd0 && $past(tx_empty)) ||
               ($past(op) == 3'd5 && $past(arg[8:6]) == 3'd1 && $past(rx_full)));
+    // ( WITHIN's stall is bounded: Y strictly decreases each stalled tick, see C3 )
   end
   // L1 bounded liveness (no deadlock in the engine itself): while running and not
   // halted, a tick happens at least every clkdiv+1 clocks, even if the host changes

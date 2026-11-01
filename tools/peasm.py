@@ -7,6 +7,12 @@ Syntax, one instruction per line, '#' comments, 'label:' lines, optional '[n]' d
   wait 0|1 PIN          in PIN [msb]        out PIN [msb] [od]
   set pin|oe PIN 0|1    set x|y IMM(0..127)
   pull push nop halt clrisr movx movy movosr   flag 0|1
+Checker/fuzzer (op6):
+  expect PIN 0|1 CODE   violation CODE (1..7) if PIN != level; lb <= PIN
+  tst PIN               lb <= PIN (an expect with code 0: never a violation)
+  within PIN 0|1 CODE   wait for PIN==level, at most Y stalled ticks, else violation CODE (0 = silent)
+  viol CODE             unconditional violation, CODE 1..63
+  fuzz P                every following OUT bit is inverted with probability P/16 (P 0..15)
 PIN is 0..7 or a name given with '.pin NAME N'.
 """
 import re, sys
@@ -89,6 +95,17 @@ def assemble(src, depth=64, labels_out=None):
             if o == 'flag':
                 arg |= num(a[0], n, 0, 1)
             op = 5
+        elif o in ('expect', 'within'):
+            if len(a) != 3:
+                raise AsmError(f'line {n}: {o} PIN LEVEL CODE')
+            c = num(a[2], n, 1 if o == 'expect' else 0, 7)
+            op, arg = 6, ((1 if o == 'expect' else 2) << 7) | (num(a[1], n, 0, 1) << 6) | (c << 3) | pin(a[0], n)
+        elif o == 'tst':
+            op, arg = 6, (1 << 7) | pin(a[0], n)
+        elif o == 'viol':
+            op, arg = 6, (3 << 7) | num(a[0], n, 1, 63)
+        elif o == 'fuzz':
+            op, arg = 6, (3 << 7) | (1 << 6) | num(a[0], n, 0, 15)
         elif o == 'nop':
             op, arg = 6, 0
         elif o == 'halt':

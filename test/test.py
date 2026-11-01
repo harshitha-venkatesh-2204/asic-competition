@@ -679,6 +679,7 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     s = dict(s)
     if not tick:
         return s
+    s['ts'] = (s['ts'] + 1) & 0xFFFF
     if s['dly']:
         s['dly'] -= 1
         return s
@@ -688,6 +689,24 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     pinv = (pins_in >> pin) & 1
     if op == 1 and pinv != (arg >> 8):
         return s                                            # WAIT stalls
+    sub, lvl, code = (arg >> 7) & 3, (arg >> 6) & 1, (arg >> 3) & 7
+    if op == 6 and sub == 2 and pinv != lvl and s['y']:
+        s['y'] -= 1                                         # WITHIN: stall, spend budget
+        return s
+    if op == 6:
+        v = None
+        if sub in (1, 2):
+            s['lb'] = pinv
+            if code and pinv != lvl:
+                v = code
+        elif sub == 3 and not lvl:
+            v = arg & 63
+        elif sub == 3:
+            s['fz_p'] = arg & 15
+        if v is not None:
+            if not s['viol_valid']:
+                s.update(viol_valid=1, viol_code=v, viol_pc=s['pc'], viol_ts=(s['ts'] - 1) & 0xFFFF)
+            s['viol_cnt'] = min(255, s['viol_cnt'] + 1)
     s['dly'] = dly
     npc = (s['pc'] + 1) % (1 << aw)
     if op == 0:
@@ -707,6 +726,11 @@ def isa_step(s, imem, tick, pins_in, aw=6):
     elif op == 3:
         msb = arg & 8
         bit = (s['osr'] >> 7) & 1 if msb else s['osr'] & 1
+        if s['fz_p']:                                       # fuzzer: P/16 bit flips, LFSR per OUT
+            hit = (s['lfsr'] & 15) < s['fz_p']
+            bit ^= hit
+            s['fz_cnt'] = (s['fz_cnt'] + hit) & 0xFFFF
+            s['lfsr'] = (s['lfsr'] >> 1) ^ (0xB400 if s['lfsr'] & 1 else 0)
         s['osr'] = (s['osr'] << 1) & 0xFF if msb else s['osr'] >> 1
         m = 1 << pin
         if arg & 16:
@@ -761,7 +785,8 @@ def rand_ins(rnd):
     return (op << 13) | (dly << 9) | arg
 
 
-REGS = ('pc', 'dly', 'x', 'y', 'osr', 'isr', 'lb', 'flag', 'halted')
+REGS = ('pc', 'dly', 'x', 'y', 'osr', 'isr', 'lb', 'flag', 'halted', 'ts', 'fz_p', 'lfsr', 'fz_cnt',
+        'viol_valid', 'viol_code', 'viol_pc', 'viol_ts', 'viol_cnt')
 
 
 def snap(core):
