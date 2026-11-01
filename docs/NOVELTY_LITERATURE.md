@@ -1,7 +1,7 @@
 # Novelty literature review: unconventional chip-design ideas for ProtoEmu
 
 Prepared 2026-10-31. Every paper below was found in a search this session, and its URL or DOI resolved in the search results.
-"MIT" marks MIT CSAIL/MTL work. Author lists are given only where the source page showed them.
+"MIT" marks MIT CSAIL/MTL work. Authors for #1, 6, 16, 24 and 25 were confirmed on the source pages. The other author names are from memory: **check them before citing in the write-up**. Titles, venues and URLs all came from search results.
 
 ## 1. Papers (25)
 
