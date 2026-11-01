@@ -54,6 +54,10 @@ module pe_core #(parameter AW = 6) (
   // formal-only observation ports (not present in the synthesized design)
   , output wire [3:0] f_dly, output wire [7:0] f_x, output wire [7:0] f_y, output wire f_lb
 `endif
+`ifdef MITER
+  // P=0 equivalence miter only: instruction word supplied by the miter (one shared program)
+  , input wire [15:0] m_ins
+`endif
 );
   reg [15:0] imem [0:(1<<AW)-1];
 `ifndef FW_HEX
@@ -71,7 +75,11 @@ module pe_core #(parameter AW = 6) (
     else pcnt <= pcnt + 1'b1;
 
   reg [3:0] dly; reg [7:0] x, y, osr, isr; reg lb;
+`ifdef MITER
+  wire [15:0] ins = m_ins;
+`else
   wire [15:0] ins = imem[pc];
+`endif
   wire [2:0] op = ins[15:13];
   wire [3:0] idly = ins[12:9];
   wire [8:0] arg = ins[8:0];
@@ -116,7 +124,11 @@ module pe_core #(parameter AW = 6) (
   reg [3:0] fz_p; reg [1:0] fz_k; reg [15:0] lfsr, ts;
   reg gl_pend, gl_out, gl_oe; reg [2:0] gl_pin;
   wire [15:0] seed_nz = seed == 0 ? 16'h0001 : seed;
+`ifdef NOFUZZ
+  wire fz_hit = 1'b0;     // reference copy for the P=0 equivalence miter (formal/fuzz_p0.sby)
+`else
   wire fz_hit = fz_p != 0 && lfsr[3:0] < fz_p;
+`endif
   wire obit_n = arg[3] ? osr[7] : osr[0];
   wire out_ex = exec && op == 3'd3;
   wire set_ex = exec && op == 3'd4 && arg[8:7] == 2'd0;

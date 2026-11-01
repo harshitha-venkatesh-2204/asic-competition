@@ -449,3 +449,154 @@ async def test_fuzz_closed_loop_monitor_catches_all(dut):
     assert caught == set(corrupted), 'false alarm on an uncorrupted frame'
     dut._log.info(f'closed loop: {injected} injected bit faults in {len(corrupted)} frames, '
                   f'{len(caught)} frames caught')
+
+
+# ------------------------------------------------------------------ FUZZ fault kinds, closed loop
+# Each program sends one 8N1 frame per pulled byte at 8 ticks/bit (same timing as TX_FUZZ).
+# STARTSTOP: fuzzing is switched on only around the start/stop-bit SETs, so the injected faults are
+# exactly start/stop-bit corruptions (FLIPX). The delays are trimmed so the bit timing is unchanged
+# apart from bit 7 (9 ticks, well inside the receiver's window).
+TX_STARTSTOP = '''
+.pin TX 0
+        set pin TX 1
+        set oe TX 1
+top:    pull
+        fuzz {p} {k}
+        set pin TX 0 [5]
+        fuzz 0
+        set x 7
+bit:    out TX [6]
+        jmp x-- bit
+        fuzz {p} {k}
+        set pin TX 1 [5]
+        fuzz 0
+        jmp top
+'''
+TX_ALL = '''
+.pin TX 0
+        fuzz {p} {k}
+        set pin TX 1
+        set oe TX 1
+top:    pull
+        set pin TX 0 [6]
+        set x 7
+bit:    out TX [6]
+        jmp x-- bit
+        set pin TX 1 [6]
+        jmp top
+'''
+
+
+async def tx_traces(dut, src, data, seed):
+    """Run a TX program, one byte at a time; return per-frame (line trace, injected faults)."""
+    h = await setup(dut, None, 0)
+    await h.xfer([0x0E, seed >> 8, seed & 0xFF])
+    await h.load(assemble(src))
+    await h.clkdiv(TDIV)
+    await h.ctrl(run=1, rst=1)
+    await h.ctrl(run=1)
+    rec = []
+
+    async def recorder():
+        while True:
+            await RisingEdge(dut.clk)
+            await ReadOnly()
+            oe, out = int(dut.uio_oe.value) & 1, int(dut.uio_out.value) & 1
+            rec.append(out if oe else 1)            # released line = pulled up
+    task = cocotb.start_soon(recorder())
+    await ClockCycles(dut.clk, 4 * TBIT)
+    res, last = [], await fzcnt(h)
+    for b in data:
+        i0 = len(rec)
+        await h.push([b])
+        await ClockCycles(dut.clk, 13 * TBIT)
+        n = await fzcnt(h)
+        res.append((rec[i0:], (n - last) & 0xFFFF))
+        last = n
+    task.kill()
+    return res
+
+
+async def replay(dut, h, trace):
+    for v in trace:
+        set_ext(dut, 1, v)
+        await RisingEdge(dut.clk)
+    set_ext(dut, 1, 1)
+    await ClockCycles(dut.clk, 3 * TBIT)
+
+
+async def closed_loop(dut, src, p, kind, data, seed):
+    """Returns list of per-frame dicts: injected, wire_changed, code, sniffed."""
+    golden = await tx_traces(dut, src.format(p=0, k=kind), data, seed)
+    fuzzed = await tx_traces(dut, src.format(p=p, k=kind), data, seed)
+    h, st, _ = await start_mon(dut, 'chk_uart.pe', TDIV)
+    await ClockCycles(dut.clk, 3 * TBIT)
+    out = []
+    for i, ((gt, gn), (ft, fn)) in enumerate(zip(golden, fuzzed)):
+        assert gn == 0
+        r = {}
+        for name, tr in (('g', gt), ('f', ft)):
+            await clear(h)
+            await drain(h)
+            await replay(dut, h, tr)
+            v = await viol(h)
+            r[name] = (v['code'] if v['valid'] else 0, await drain(h))
+        L = min(len(gt), len(ft))
+        out.append(dict(byte=data[i], injected=fn, changed=gt[:L] != ft[:L],
+                        g_code=r['g'][0], g_sniff=r['g'][1], code=r['f'][0], sniff=r['f'][1]))
+    st['on'] = False
+    return out
+
+
+def summarize(dut, name, res):
+    inj = [r for r in res if r['injected']]
+    chg = [r for r in res if r['changed']]
+    by_code = [r for r in chg if r['code']]
+    by_any = [r for r in chg if r['code'] or r['sniff'] != [r['byte']]]
+    dut._log.info(f'{name}: frames={len(res)} faulted={len(inj)} wire-changed={len(chg)} '
+                  f'flagged-by-violation-code={len(by_code)} flagged-by-code-or-sniff={len(by_any)} '
+                  f'codes={sorted(set(r["code"] for r in by_code))}')
+    # zero false alarms: golden (P=0) frames are clean, and frames whose wire is unchanged are clean
+    for i, r in enumerate(res):
+        assert r['g_code'] == 0 and r['g_sniff'] == [r['byte']], ('golden false alarm', r)
+        if not r['changed']:
+            assert r['code'] == 0 and r['sniff'] == [r['byte']], ('false alarm', r)
+        if not r['injected']:
+            # a corrupted stop bit leaves the line low (a break) until the next frame's start bit
+            assert not r['changed'] or (i and res[i - 1]['injected']), ('wire changed without a fault', r)
+    return inj, chg, by_code, by_any
+
+
+@cocotb.test(timeout_time=2000, timeout_unit="ms")
+async def test_fuzz_kinds_closed_loop_violation_codes(dut):
+    """Closed loop on the monitor's own violation codes. For each fault kind, the fuzzed TX line
+    of every frame is replayed clock-for-clock into chk_uart (MONITOR mode, same tick rate) next to
+    the P=0 trace of the same frame. Ground truth = fz_cnt delta per frame and the wire diff."""
+    data = [random.choice([0x00, 0x7F, 0x55, 0xA5, 0xFF, 0x3C, 0x80, 0x01]) for _ in range(24)]
+    # 1) start/stop-bit corruption (FLIPX on SET only)
+    res = await closed_loop(dut, TX_STARTSTOP, 8, 'flipx', data, 0x2B1D)
+    inj, chg, by_code, by_any = summarize(dut, 'FLIPX start/stop', res)
+    assert len(inj) >= 6
+    for r in chg:
+        assert r['code'] or r['sniff'] != [r['byte']], ('missed start/stop corruption', r)
+    # a corrupted stop bit (low for the whole stop bit) must give a framing code
+    # (frames whose start bit was also corrupted are excluded: no frame is seen at all)
+    stop_only = [r for r in chg if r['sniff'] and r['sniff'][0] == r['byte']]
+    for r in stop_only:
+        assert r['code'] in (2, 3), ('stop-bit corruption without a framing code', r)
+    # 2) GLITCH (1-tick inverted drive at a bit boundary = 1-tick edge shift or pulse): a
+    #    mid-bit-sampling UART is designed to tolerate these; the monitor must not false-alarm
+    res = await closed_loop(dut, TX_ALL, 8, 'glitch', data, 0x51A7)
+    inj, chg, by_code, by_any = summarize(dut, 'GLITCH', res)
+    assert len(chg) >= 6
+    for r in chg:
+        assert r['sniff'] == [r['byte']], ('a 1-tick glitch changed a sampled bit', r)
+    # 3) DROP (OUT releases the line; pulled up): 0-bits become 1, protocol-legal -> sniff only
+    res = await closed_loop(dut, TX_ALL, 8, 'drop', data, 0x0D0F)
+    inj, chg, by_code, by_any = summarize(dut, 'DROP', res)
+    for r in chg:
+        assert r['sniff'] != [r['byte']], ('missed dropped bit', r)
+    # 4) FLIPX everywhere: every wire change is flagged by code or sniff
+    res = await closed_loop(dut, TX_ALL, 6, 'flipx', data, 0x7E57)
+    inj, chg, by_code, by_any = summarize(dut, 'FLIPX all', res)
+    assert len(by_any) == len(chg)
