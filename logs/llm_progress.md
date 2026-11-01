@@ -19,3 +19,6 @@
 - 12:07 CST: exp1 script committed on exp/llm-survivor-feedback; smoke OK (~45 s/mutant); full run launched (42 mutants, ~35 min)
 - 12:31 CST exp1 END (exit 0) -> formal/pc_llm/exp1/summary.json
 - 12:32 CST: exp1 done: 37 survivors targeted, 148 props, 48 proved, 0 kills (hybrid stays 32/137). Next: survivor equivalence triage.
+- 12:37 CST exp2 (mutant equivalence) START
+
+- 13:27 CST: exp2 interim 38/106 lines; interim PR with docs/MUTANT_EQUIV.md; final PR after COUNTS.

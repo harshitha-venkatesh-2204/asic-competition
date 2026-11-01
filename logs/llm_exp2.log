@@ -1,0 +1,38 @@
+uart_tx _sanity_golden_vs_golden EQUIV-BOUNDED  379.7
+uart_tx pc6_jmp+1 DISTINGUISHABLE M_pins 15.7
+uart_tx pc5_dly+1 DISTINGUISHABLE M_pins 16.2
+uart_rx pc2_dly+1 EQUIV-PROVED  103.4
+uart_rx pc6_jmp+1 EQUIV-PROVED  98.5
+uart_rx pc3_jmp+1 EQUIV-PROVED  101.2
+uart_rx pc10_jmp+1 EQUIV-PROVED  108.8
+chk_uart pc8_jmp+1 DISTINGUISHABLE M_viol 5.1
+uart_tx pc8_jmp+1 EQUIV-BOUNDED  484.2
+uart_tx pc7_dly+1 EQUIV-BOUNDED  489.0
+uart_tx pc4_const+1 EQUIV-BOUNDED  506.1
+chk_uart pc11_jmp+1 DISTINGUISHABLE M_viol 163.7
+chk_uart pc3_code EQUIV-BOUNDED  749.3
+chk_uart pc2_code EQUIV-BOUNDED  761.7
+chk_uart pc10_dly+1 EQUIV-BOUNDED  1177.6
+chk_uart pc12_dly+1 EQUIV-BOUNDED  1100.0
+i2c_master pc4_jmp+1 DISTINGUISHABLE M_oe 1.6
+chk_uart pc14_jmp+1 EQUIV-BOUNDED  1098.0
+i2c_master pc5_oe_pin+1 DISTINGUISHABLE M_oe 28.9
+i2c_master pc8_oe_pin+1 DISTINGUISHABLE M_oe 4.0
+i2c_master pc8_dly+1 DISTINGUISHABLE M_oe 7.7
+i2c_master pc9_oe_pin+1 DISTINGUISHABLE M_oe 7.3
+i2c_master pc6_oe_pin+1 DISTINGUISHABLE M_oe 48.9
+i2c_master pc15_dly+1 DISTINGUISHABLE M_oe 7.8
+i2c_master pc10_jmp+1 DISTINGUISHABLE M_oe 24.5
+i2c_master pc16_oe_pin+1 DISTINGUISHABLE M_oe 7.5
+chk_uart pc15_code EQUIV-BOUNDED  1056.6
+i2c_master pc17_jmp+1 DISTINGUISHABLE M_oe 38.9
+i2c_master pc18_jmp+1 DISTINGUISHABLE M_oe 3.3
+i2c_master pc23_oe_pin+1 DISTINGUISHABLE M_oe 5.9
+i2c_master pc16_dly+1 DISTINGUISHABLE M_oe 51.0
+i2c_master pc24_dly+1 DISTINGUISHABLE M_oe 12.9
+i2c_master pc25_oe_pin+1 DISTINGUISHABLE M_oe 12.8
+i2c_master pc26_jmp+1 DISTINGUISHABLE M_oe 73.6
+chk_uart pc16_jmp+1 EQUIV-BOUNDED  1471.2
+chk_uart pc18_jmp+1 EQUIV-BOUNDED  1557.6
+chk_uart pc21_jmp+1 EQUIV-BOUNDED  1170.1
+i2c_master pc35_jmp+1 DISTINGUISHABLE M_oe 2.6
