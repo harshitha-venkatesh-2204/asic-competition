@@ -26,3 +26,9 @@ formal/usbp/
 formal/*/status.sqlite*
 formal/pc/*_mut/
 formal/pc/*/*/*/
+
+# local LLM/proof work dirs, scratch
+formal/pc/*_llm*/
+agent-tools/
+.env
+*.pem
