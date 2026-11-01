@@ -14,3 +14,6 @@
 - queued targeted run v2_7b_tgt (2 samples, 1 repair round) after v2_7b -> logs/llm_v2_7b_tgt.log
 - 10:57 CST: resumed after interrupt; tgt run status check
 - 11:05 CST: v2 + targeted measured & committed; docs updated. v2 16/137, hybrid 32/137; repair +0, targeted 1/137. No new long run started. Chunk end.
+- 12:08 CST: private remote live; PR #1 (mutant gap report) merged at f8475fb. Next queued: survivor-mutant feedback experiment (logs/llm_exp1.sh).
+- 12:07 CST exp1 START
+- 12:07 CST: exp1 script committed on exp/llm-survivor-feedback; smoke OK (~45 s/mutant); full run launched (42 mutants, ~35 min)
