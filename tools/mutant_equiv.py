@@ -23,6 +23,7 @@ from peasm import assemble
 R = Path(__file__).resolve().parents[1]
 PROGS = "uart_tx uart_rx chk_uart i2c_master chk_i2c spi_mode0 chk_spi_mode0".split()
 OUT = R / 'formal' / 'equiv_mut'
+RETRY = os.environ.get('EQ_RETRY')  # rerun only UNKNOWN from results.json into formal/equiv_mut_retry/
 
 MITER = '''`default_nettype none
 module miter (input wire clk, rst_n, soft_rst, input wire tx_we, input wire [7:0] tx_wdata, input wire rx_re,
@@ -131,13 +132,17 @@ def main():
             pc, w2 = muts[mid]; mw = list(words); mw[pc] = w2 & 0xFFFF
             jobs.append((name, mid, desc, words, mw, depth, k, to))
     if only: jobs = jobs[:only]
+    global OUT
+    if RETRY:
+        unk = {(r['program'], r['mutant']) for r in json.load(open(OUT / 'results.json'))['results'] if r['cls'] == 'UNKNOWN'}
+        jobs = [j for j in jobs if (j[0], j[1]) in unk]; OUT = R / 'formal' / 'equiv_mut_retry'
     with ThreadPoolExecutor(int(os.environ.get('EQ_JOBS', 6))) as ex:
         recs = list(ex.map(run, jobs))
     cnt = {}
     for r in recs: cnt[r['cls']] = cnt.get(r['cls'], 0) + 1
     res = dict(depth=depth, k=k, timeout=to, counts=cnt, results=recs)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / ('results.json' if not only else 'smoke.json')).write_text(json.dumps(res, indent=1)); print('COUNTS', cnt, flush=True)
+    (OUT / ('results.json' if not (only or RETRY) else ('retry.json' if RETRY else 'smoke.json'))).write_text(json.dumps(res, indent=1)); print('COUNTS', cnt, flush=True)
 
 if __name__ == '__main__':
     main()
