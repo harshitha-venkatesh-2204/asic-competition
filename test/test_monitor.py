@@ -546,7 +546,7 @@ async def closed_loop(dut, src, p, kind, data, seed):
             r[name] = (v['code'] if v['valid'] else 0, await drain(h))
         L = min(len(gt), len(ft))
         out.append(dict(byte=data[i], injected=fn, changed=gt[:L] != ft[:L],
-                        g_code=r['g'][0], g_sniff=r['g'][1], code=r['f'][0], sniff=r['f'][1], gt=''.join(map(str,gt)), ft=''.join(map(str,ft))))
+                        g_code=r['g'][0], g_sniff=r['g'][1], code=r['f'][0], sniff=r['f'][1], ft=ft))
     st['on'] = False
     return out
 
