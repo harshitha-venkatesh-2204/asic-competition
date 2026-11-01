@@ -138,7 +138,48 @@ async def test_mon_uart_baud_tolerance(dut):
     assert all(ok[b] for b in range(lo, hi + 1)), ok
     dut._log.info(f'violation-free band: {100.0*(lo-UBIT)/UBIT:+.1f}% .. {100.0*(hi-UBIT)/UBIT:+.1f}%')
     assert lo <= UBIT - 1 and hi >= UBIT + 1, (lo, hi)      # at least +-1.5 % accepted
+    assert lo >= UBIT - 2 and hi <= UBIT + 2, (lo, hi)      # and at most +-3.1 % (both windows active)
     assert not ok[UBIT - 8] and not ok[UBIT + 8]             # +-12.5 % flagged
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_mon_uart_late_stop_fall(dut):
+    """Stop bit high at the early window (t74) but low at mid-stop (t76): framing (2)."""
+    h, st, _ = await start_mon(dut, 'chk_uart.pe', UDIV)
+    await ClockCycles(dut.clk, 3 * UBIT)
+    b = 0x5A
+    for v in [0] + [(b >> i) & 1 for i in range(8)]:
+        set_ext(dut, 1, v); await ClockCycles(dut.clk, UBIT)
+    set_ext(dut, 1, 1); await ClockCycles(dut.clk, 3 * UBIT // 8)
+    set_ext(dut, 1, 0); await ClockCycles(dut.clk, 3 * UBIT // 8)
+    set_ext(dut, 1, 1); await ClockCycles(dut.clk, 3 * UBIT)
+    v = await viol(h)
+    assert v['valid'] and v['code'] == 2, v
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_mon_within_and_no_drive(dut):
+    """WITHIN stalls up to Y ticks; a driving program in MONITOR mode never drives a pin."""
+    prog = assemble('''
+.pin P 5
+.pin TX 0
+        set pin TX 0
+        set oe TX 1
+top:    wait 0 P
+        set y 10
+        within P 1 3
+        push
+        jmp top
+''')
+    h, st, _ = await start_mon(dut, prog, 0)
+    set_ext(dut, 5, 1); await ClockCycles(dut.clk, 20)
+    for delay, bad in ((5, False), (40, True), (8, False)):
+        await clear(h); await drain(h)
+        set_ext(dut, 5, 0); await ClockCycles(dut.clk, delay)
+        set_ext(dut, 5, 1); await ClockCycles(dut.clk, 40)
+        v = await viol(h)
+        assert v['valid'] == bad and (not bad or v['code'] == 3), (delay, v)
+    assert int(dut.uio_oe.value) == 0 and st['clocks'] > 100
 
 
 # ------------------------------------------------------------------ I2C
@@ -215,6 +256,13 @@ async def test_mon_i2c_valid_and_faults(dut):
     v = await viol(h); await drain(h)
     assert v['valid'] and v['code'] == 2, v
     await clear(h)
+    # SDA falls while SCL high mid-byte (a '1' bit, i.e. a START in the middle of a byte) -> 2
+    for gat in (2,):                            # bit 0 is excluded: a START there is a legal repeated START
+        await bus.start(); await bus.byte(0xA0, glitch_at=gat); await bus.stop()
+        await bus.q(4)
+        v = await viol(h); await drain(h)
+        assert v['valid'] and v['code'] == 2, (gat, v)
+        await clear(h)
     # SDA falls while SCL low on an idle bus -> 1
     bus.scl(0); await bus.q(); bus.sda(0); await bus.q(); bus.sda(1); await bus.q(); bus.scl(1); await bus.q(2)
     v = await viol(h)
@@ -280,7 +328,7 @@ async def test_mon_spi_modes_valid_and_faults(dut):
         v = await viol(h)
         assert v['valid'] == 0, (mode, v)
         for kw, code in ((dict(bad_cpol=True), 1), (dict(nbits=7), 2), (dict(nbits=9), 2),
-                         (dict(hold_violation_at=5), 3)):
+                         (dict(hold_violation_at=5), 3), (dict(hold_violation_at=1), 3)):
             await clear(h)
             await spi_frame(dut, mode, [0xA5, 0x3C], **kw)
             v = await viol(h)
