@@ -1,0 +1,691 @@
+{
+ "program": "chk_i2c",
+ "summary": {
+  "distinguishable": 15,
+  "candidates": 92,
+  "proved": 54,
+  "killed12": 1,
+  "killed_deep": 1,
+  "secs": 2078.3
+ },
+ "golden": [
+  {
+   "id": "tr_pc0_oe0",
+   "expr": "!(c_pc == 0) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "tr_pc0_v0",
+   "expr": "!(c_pc == 0) || viol_valid == 0",
+   "status": "REFUTED",
+   "secs": 1.6
+  },
+  {
+   "id": "tr_pc0_po0",
+   "expr": "!(c_pc == 0) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc1_oe0",
+   "expr": "!(c_pc == 1) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc1_v0",
+   "expr": "!(c_pc == 1) || viol_valid == 0",
+   "status": "REFUTED",
+   "secs": 2.0
+  },
+  {
+   "id": "tr_pc1_po0",
+   "expr": "!(c_pc == 1) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc2_oe0",
+   "expr": "!(c_pc == 2) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc2_v0",
+   "expr": "!(c_pc == 2) || viol_valid == 0",
+   "status": "REFUTED",
+   "secs": 2.2
+  },
+  {
+   "id": "tr_pc2_po0",
+   "expr": "!(c_pc == 2) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "tr_pc3_oe0",
+   "expr": "!(c_pc == 3) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "tr_pc3_v1",
+   "expr": "!(c_pc == 3) || viol_valid == 1",
+   "status": "REFUTED",
+   "secs": 1.1
+  },
+  {
+   "id": "tr_pc3_vc1",
+   "expr": "!(c_pc == 3) || !viol_valid || viol_code == 1",
+   "status": "BOUNDED",
+   "secs": 4.4
+  },
+  {
+   "id": "tr_pc3_po0",
+   "expr": "!(c_pc == 3) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.0
+  },
+  {
+   "id": "tr_vpc2_code1",
+   "expr": "!(viol_valid && viol_pc == 2) || viol_code == 1",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_vpc24_code2",
+   "expr": "!(viol_valid && viol_pc == 24) || viol_code == 2",
+   "status": "PROVED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_vpc27_code2",
+   "expr": "!(viol_valid && viol_pc == 27) || viol_code == 2",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "tr_vpc33_code5",
+   "expr": "!(viol_valid && viol_pc == 33) || viol_code == 5",
+   "status": "PROVED",
+   "secs": 4.4
+  },
+  {
+   "id": "tr_pc16_oe0",
+   "expr": "!(c_pc == 16) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc16_v0",
+   "expr": "!(c_pc == 16) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.4
+  },
+  {
+   "id": "tr_pc16_po0",
+   "expr": "!(c_pc == 16) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc26_oe0",
+   "expr": "!(c_pc == 26) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc26_v0",
+   "expr": "!(c_pc == 26) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc26_po0",
+   "expr": "!(c_pc == 26) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc27_oe0",
+   "expr": "!(c_pc == 27) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc27_v0",
+   "expr": "!(c_pc == 27) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc27_po0",
+   "expr": "!(c_pc == 27) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.3
+  },
+  {
+   "id": "tr_pc28_oe0",
+   "expr": "!(c_pc == 28) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc28_v0",
+   "expr": "!(c_pc == 28) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc28_po0",
+   "expr": "!(c_pc == 28) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "tr_pc21_oe0",
+   "expr": "!(c_pc == 21) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc21_v0",
+   "expr": "!(c_pc == 21) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.3
+  },
+  {
+   "id": "tr_pc21_po0",
+   "expr": "!(c_pc == 21) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc22_oe0",
+   "expr": "!(c_pc == 22) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc22_v0",
+   "expr": "!(c_pc == 22) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.2
+  },
+  {
+   "id": "tr_pc22_po0",
+   "expr": "!(c_pc == 22) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc23_oe0",
+   "expr": "!(c_pc == 23) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "tr_pc23_v0",
+   "expr": "!(c_pc == 23) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.0
+  },
+  {
+   "id": "tr_pc23_po0",
+   "expr": "!(c_pc == 23) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc24_oe0",
+   "expr": "!(c_pc == 24) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc24_v0",
+   "expr": "!(c_pc == 24) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc24_po0",
+   "expr": "!(c_pc == 24) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "tr_pc18_oe0",
+   "expr": "!(c_pc == 18) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc18_v0",
+   "expr": "!(c_pc == 18) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.0
+  },
+  {
+   "id": "tr_pc18_po0",
+   "expr": "!(c_pc == 18) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "tr_pc25_oe0",
+   "expr": "!(c_pc == 25) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "tr_pc25_v0",
+   "expr": "!(c_pc == 25) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.0
+  },
+  {
+   "id": "tr_pc25_po0",
+   "expr": "!(c_pc == 25) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc19_oe0",
+   "expr": "!(c_pc == 19) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc19_v0",
+   "expr": "!(c_pc == 19) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc19_po0",
+   "expr": "!(c_pc == 19) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc3_v0",
+   "expr": "!(c_pc == 3) || viol_valid == 0",
+   "status": "REFUTED",
+   "secs": 1.1
+  },
+  {
+   "id": "tr_pc9_oe0",
+   "expr": "!(c_pc == 9) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "tr_pc9_v0",
+   "expr": "!(c_pc == 9) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.4
+  },
+  {
+   "id": "tr_pc9_po0",
+   "expr": "!(c_pc == 9) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "tr_pc10_oe0",
+   "expr": "!(c_pc == 10) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.6
+  },
+  {
+   "id": "tr_pc10_v0",
+   "expr": "!(c_pc == 10) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 4.3
+  },
+  {
+   "id": "tr_pc10_po0",
+   "expr": "!(c_pc == 10) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "tr_pc11_oe0",
+   "expr": "!(c_pc == 11) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.6
+  },
+  {
+   "id": "tr_pc11_v0",
+   "expr": "!(c_pc == 11) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 5.2
+  },
+  {
+   "id": "tr_pc11_po0",
+   "expr": "!(c_pc == 11) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.9
+  },
+  {
+   "id": "tr_pc28_v1",
+   "expr": "!(c_pc == 28) || viol_valid == 1",
+   "status": "BOUNDED",
+   "secs": 4.9
+  },
+  {
+   "id": "tr_pc28_vc2",
+   "expr": "!(c_pc == 28) || !viol_valid || viol_code == 2",
+   "status": "BOUNDED",
+   "secs": 5.0
+  },
+  {
+   "id": "tr_pc12_oe0",
+   "expr": "!(c_pc == 12) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 4.7
+  },
+  {
+   "id": "tr_pc12_v1",
+   "expr": "!(c_pc == 12) || viol_valid == 1",
+   "status": "BOUNDED",
+   "secs": 4.9
+  },
+  {
+   "id": "tr_pc12_vc2",
+   "expr": "!(c_pc == 12) || !viol_valid || viol_code == 2",
+   "status": "BOUNDED",
+   "secs": 4.9
+  },
+  {
+   "id": "tr_pc12_po0",
+   "expr": "!(c_pc == 12) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 4.4
+  },
+  {
+   "id": "tr_pc15_oe0",
+   "expr": "!(c_pc == 15) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "tr_pc15_v0",
+   "expr": "!(c_pc == 15) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc15_po0",
+   "expr": "!(c_pc == 15) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "tr_pc19_v1",
+   "expr": "!(c_pc == 19) || viol_valid == 1",
+   "status": "BOUNDED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc19_vc1",
+   "expr": "!(c_pc == 19) || !viol_valid || viol_code == 1",
+   "status": "BOUNDED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc25_v1",
+   "expr": "!(c_pc == 25) || viol_valid == 1",
+   "status": "BOUNDED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc25_vc2",
+   "expr": "!(c_pc == 25) || !viol_valid || viol_code == 2",
+   "status": "BOUNDED",
+   "secs": 3.2
+  },
+  {
+   "id": "tr_pc18_v1",
+   "expr": "!(c_pc == 18) || viol_valid == 1",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc18_vc2",
+   "expr": "!(c_pc == 18) || !viol_valid || viol_code == 2",
+   "status": "BOUNDED",
+   "secs": 4.0
+  },
+  {
+   "id": "tr_pc2_v1",
+   "expr": "!(c_pc == 2) || viol_valid == 1",
+   "status": "REFUTED",
+   "secs": 1.2
+  },
+  {
+   "id": "tr_pc2_vc2",
+   "expr": "!(c_pc == 2) || !viol_valid || viol_code == 2",
+   "status": "REFUTED",
+   "secs": 1.9
+  },
+  {
+   "id": "tr_pc20_oe0",
+   "expr": "!(c_pc == 20) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "tr_pc20_v0",
+   "expr": "!(c_pc == 20) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc20_po0",
+   "expr": "!(c_pc == 20) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "tr_pc29_oe0",
+   "expr": "!(c_pc == 29) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "tr_pc29_v0",
+   "expr": "!(c_pc == 29) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.8
+  },
+  {
+   "id": "tr_pc29_po0",
+   "expr": "!(c_pc == 29) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "tr_pc30_oe0",
+   "expr": "!(c_pc == 30) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "tr_pc30_v0",
+   "expr": "!(c_pc == 30) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc30_po0",
+   "expr": "!(c_pc == 30) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "tr_pc13_oe0",
+   "expr": "!(c_pc == 13) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "tr_pc13_v0",
+   "expr": "!(c_pc == 13) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.9
+  },
+  {
+   "id": "tr_pc13_po0",
+   "expr": "!(c_pc == 13) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "tr_pc17_oe0",
+   "expr": "!(c_pc == 17) || c_oe == 8'd0",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "tr_pc17_v0",
+   "expr": "!(c_pc == 17) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 3.5
+  },
+  {
+   "id": "tr_pc17_po0",
+   "expr": "!(c_pc == 17) || (c_out & c_oe) == 8'd0",
+   "status": "PROVED",
+   "secs": 3.2
+  }
+ ],
+ "records": [
+  {
+   "mutant": "pc2_code",
+   "T": 8,
+   "proposed": 17,
+   "proved": 12,
+   "kill12": [
+    "tr_vpc2_code1"
+   ],
+   "kill_deep": [
+    "tr_vpc2_code1"
+   ]
+  },
+  {
+   "mutant": "pc7_const+1",
+   "T": 36,
+   "proposed": 22,
+   "proved": 16,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc11_jmp+1",
+   "T": 50,
+   "proposed": 25,
+   "proved": 18,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc13_jmp+1",
+   "T": 38,
+   "proposed": 19,
+   "proved": 14,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc14_jmp+1",
+   "T": 52,
+   "proposed": 30,
+   "proved": 20,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc16_jmp+1",
+   "T": 34,
+   "proposed": 22,
+   "proved": 16,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc17_jmp+1",
+   "T": 50,
+   "proposed": 30,
+   "proved": 20,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc19_jmp+1",
+   "T": 52,
+   "proposed": 25,
+   "proved": 16,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc20_jmp+1",
+   "T": 52,
+   "proposed": 27,
+   "proved": 18,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc22_jmp+1",
+   "T": 58,
+   "proposed": 28,
+   "proved": 20,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc23_jmp+1",
+   "T": 62,
+   "proposed": 25,
+   "proved": 18,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc25_jmp+1",
+   "T": 58,
+   "proposed": 20,
+   "proved": 14,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc26_jmp+1",
+   "T": 38,
+   "proposed": 19,
+   "proved": 14,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc28_jmp+1",
+   "T": 58,
+   "proposed": 20,
+   "proved": 14,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc30_jmp+1",
+   "T": 50,
+   "proposed": 25,
+   "proved": 18,
+   "kill12": [],
+   "kill_deep": []
+  }
+ ]
+}

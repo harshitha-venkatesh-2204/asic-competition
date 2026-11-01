@@ -1,0 +1,80 @@
+chk_i2c 92 candidates 54 proved
+chk_i2c pc2_code T=8 prop=17 proved=12 K12
+chk_i2c pc7_const+1 T=36 prop=22 proved=16 survived
+chk_i2c pc11_jmp+1 T=50 prop=25 proved=18 survived
+chk_i2c pc13_jmp+1 T=38 prop=19 proved=14 survived
+chk_i2c pc14_jmp+1 T=52 prop=30 proved=20 survived
+chk_i2c pc16_jmp+1 T=34 prop=22 proved=16 survived
+chk_i2c pc17_jmp+1 T=50 prop=30 proved=20 survived
+chk_i2c pc19_jmp+1 T=52 prop=25 proved=16 survived
+chk_i2c pc20_jmp+1 T=52 prop=27 proved=18 survived
+chk_i2c pc22_jmp+1 T=58 prop=28 proved=20 survived
+chk_i2c pc23_jmp+1 T=62 prop=25 proved=18 survived
+chk_i2c pc25_jmp+1 T=58 prop=20 proved=14 survived
+chk_i2c pc26_jmp+1 T=38 prop=19 proved=14 survived
+chk_i2c pc28_jmp+1 T=58 prop=20 proved=14 survived
+chk_i2c pc30_jmp+1 T=50 prop=25 proved=18 survived
+chk_i2c {'distinguishable': 15, 'candidates': 92, 'proved': 54, 'killed12': 1, 'killed_deep': 1, 'secs': 2078.3}
+chk_spi_mode0 153 candidates 83 proved
+chk_spi_mode0 pc3_const+1 T=20 prop=24 proved=18 survived
+chk_spi_mode0 pc5_jmp+1 T=16 prop=24 proved=16 survived
+chk_spi_mode0 pc7_jmp+1 T=22 prop=24 proved=18 survived
+chk_spi_mode0 pc9_jmp+1 T=24 prop=24 proved=16 survived
+chk_spi_mode0 pc11_jmp+1 T=34 prop=24 proved=18 survived
+chk_spi_mode0 pc12_jmp+1 T=34 prop=29 proved=20 survived
+chk_spi_mode0 pc14_jmp+1 T=34 prop=21 proved=16 survived
+chk_spi_mode0 pc16_jmp+1 T=36 prop=25 proved=16 survived
+chk_spi_mode0 pc17_jmp+1 T=76 prop=24 proved=18 survived
+chk_spi_mode0 pc18_code T=36 prop=19 proved=14 KDEEP
+chk_spi_mode0 pc20_jmp+1 T=44 prop=28 proved=19 KDEEP
+chk_spi_mode0 pc21_jmp+1 T=48 prop=29 proved=20 survived
+chk_spi_mode0 pc23_jmp+1 T=36 prop=25 proved=16 survived
+chk_spi_mode0 pc24_jmp+1 T=76 prop=24 proved=18 survived
+chk_spi_mode0 pc25_code T=36 prop=19 proved=14 KDEEP
+chk_spi_mode0 pc27_jmp+1 T=44 prop=28 proved=19 KDEEP
+chk_spi_mode0 pc28_jmp+1 T=48 prop=29 proved=20 survived
+chk_spi_mode0 pc29_jmp+1 T=46 prop=24 proved=18 survived
+chk_spi_mode0 pc30_jmp+1 T=78 prop=27 proved=18 survived
+chk_spi_mode0 pc32_jmp+1 T=48 prop=28 proved=18 survived
+chk_spi_mode0 pc33_jmp+1 T=44 prop=24 proved=16 survived
+chk_spi_mode0 pc34_jmp+1 T=78 prop=25 proved=16 survived
+chk_spi_mode0 pc40_jmp+1 T=58 prop=21 proved=16 survived
+chk_spi_mode0 {'distinguishable': 23, 'candidates': 153, 'proved': 83, 'killed12': 0, 'killed_deep': 4, 'secs': 1847.6}
+chk_uart 41 candidates 29 proved
+chk_uart pc8_jmp+1 T=26 prop=23 proved=17 survived
+chk_uart pc11_jmp+1 T=76 prop=23 proved=17 survived
+chk_uart {'distinguishable': 2, 'candidates': 41, 'proved': 29, 'killed12': 0, 'killed_deep': 0, 'secs': 346.0}
+i2c_master 121 candidates 47 proved
+i2c_master pc4_jmp+1 T=14 prop=18 proved=6 survived
+i2c_master pc5_oe_pin+1 T=38 prop=12 proved=4 survived
+i2c_master pc6_oe_pin+1 T=42 prop=9 proved=4 KDEEP
+i2c_master pc8_oe_pin+1 T=24 prop=9 proved=6 KDEEP
+i2c_master pc8_dly+1 T=28 prop=10 proved=6 survived
+i2c_master pc9_oe_pin+1 T=28 prop=9 proved=6 KDEEP
+i2c_master pc10_jmp+1 T=36 prop=15 proved=5 survived
+i2c_master pc15_dly+1 T=28 prop=10 proved=6 survived
+i2c_master pc16_oe_pin+1 T=28 prop=9 proved=6 KDEEP
+i2c_master pc16_dly+1 T=42 prop=16 proved=5 survived
+i2c_master pc17_jmp+1 T=40 prop=18 proved=6 survived
+i2c_master pc18_jmp+1 T=22 prop=15 proved=5 survived
+i2c_master pc23_oe_pin+1 T=26 prop=12 proved=4 survived
+i2c_master pc24_dly+1 T=32 prop=10 proved=3 survived
+i2c_master pc25_oe_pin+1 T=32 prop=9 proved=3 survived
+i2c_master pc26_jmp+1 T=36 prop=15 proved=5 survived
+i2c_master pc35_jmp+1 T=20 prop=15 proved=5 survived
+i2c_master pc40_oe_pin+1 T=48 prop=12 proved=5 KDEEP
+i2c_master pc42_oe_pin+1 T=28 prop=12 proved=7 KDEEP
+i2c_master pc43_dly+1 T=36 prop=10 proved=6 survived
+i2c_master pc45_oe_pin+1 T=36 prop=9 proved=6 KDEEP
+i2c_master pc45_dly+1 T=42 prop=10 proved=6 survived
+i2c_master pc46_jmp+1 T=42 prop=13 proved=8 KDEEP
+i2c_master {'distinguishable': 23, 'candidates': 121, 'proved': 47, 'killed12': 0, 'killed_deep': 8, 'secs': 1143.0}
+spi_mode0 17 candidates 5 proved
+spi_mode0 pc9_dly+1 T=32 prop=10 proved=3 survived
+spi_mode0 pc12_jmp+1 T=36 prop=15 proved=5 survived
+spi_mode0 {'distinguishable': 2, 'candidates': 17, 'proved': 5, 'killed12': 0, 'killed_deep': 0, 'secs': 58.1}
+uart_tx 8 candidates 2 proved
+uart_tx pc5_dly+1 T=42 prop=8 proved=2 survived
+uart_tx pc6_jmp+1 T=42 prop=7 proved=2 survived
+uart_tx {'distinguishable': 2, 'candidates': 8, 'proved': 2, 'killed12': 0, 'killed_deep': 0, 'secs': 45.5}
+SUMMARY {'distinguishable': 67, 'candidates': 432, 'proved': 220, 'killed12': 1, 'killed_deep': 13, 'per_program': {'chk_i2c': {'distinguishable': 15, 'candidates': 92, 'proved': 54, 'killed12': 1, 'killed_deep': 1, 'secs': 2078.3}, 'chk_spi_mode0': {'distinguishable': 23, 'candidates': 153, 'proved': 83, 'killed12': 0, 'killed_deep': 4, 'secs': 1847.6}, 'chk_uart': {'distinguishable': 2, 'candidates': 41, 'proved': 29, 'killed12': 0, 'killed_deep': 0, 'secs': 346.0}, 'i2c_master': {'distinguishable': 23, 'candidates': 121, 'proved': 47, 'killed12': 0, 'killed_deep': 8, 'secs': 1143.0}, 'spi_mode0': {'distinguishable': 2, 'candidates': 17, 'proved': 5, 'killed12': 0, 'killed_deep': 0, 'secs': 58.1}, 'uart_tx': {'distinguishable': 2, 'candidates': 8, 'proved': 2, 'killed12': 0, 'killed_deep': 0, 'secs': 45.5}}}

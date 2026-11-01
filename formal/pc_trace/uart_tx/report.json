@@ -1,0 +1,79 @@
+{
+ "program": "uart_tx",
+ "summary": {
+  "distinguishable": 2,
+  "candidates": 8,
+  "proved": 2,
+  "killed12": 0,
+  "killed_deep": 0,
+  "secs": 45.5
+ },
+ "golden": [
+  {
+   "id": "tr_pc6_oe1",
+   "expr": "!(c_pc == 6) || c_oe == 8'd1",
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc6_v0",
+   "expr": "!(c_pc == 6) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.7
+  },
+  {
+   "id": "tr_pc6_po0",
+   "expr": "!(c_pc == 6) || (c_out & c_oe) == 8'd0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc5_oe1",
+   "expr": "!(c_pc == 5) || c_oe == 8'd1",
+   "status": "PROVED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc5_v0",
+   "expr": "!(c_pc == 5) || viol_valid == 0",
+   "status": "BOUNDED",
+   "secs": 2.8
+  },
+  {
+   "id": "tr_pc5_po0",
+   "expr": "!(c_pc == 5) || (c_out & c_oe) == 8'd0",
+   "status": "BOUNDED",
+   "secs": 2.6
+  },
+  {
+   "id": "tr_pc5_po1",
+   "expr": "!(c_pc == 5) || (c_out & c_oe) == 8'd1",
+   "status": "BOUNDED",
+   "secs": 2.8
+  },
+  {
+   "id": "tr_pc6_po1",
+   "expr": "!(c_pc == 6) || (c_out & c_oe) == 8'd1",
+   "status": "BOUNDED",
+   "secs": 2.6
+  }
+ ],
+ "records": [
+  {
+   "mutant": "pc5_dly+1",
+   "T": 42,
+   "proposed": 8,
+   "proved": 2,
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc6_jmp+1",
+   "T": 42,
+   "proposed": 7,
+   "proved": 2,
+   "kill12": [],
+   "kill_deep": []
+  }
+ ]
+}

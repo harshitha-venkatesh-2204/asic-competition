@@ -144,3 +144,7 @@ Only the sound row should be quoted. The DISTINGUISHABLE mutants are the real ta
 | uart_tx | `pc4_const+1` | EQUIV-BOUNDED |  | 506.1 |
 | uart_tx | `pc7_dly+1` | EQUIV-BOUNDED |  | 489.0 |
 | uart_tx | `pc8_jmp+1` | EQUIV-BOUNDED |  | 484.2 |
+
+## Trace-guided follow-up
+
+See [TRACE_PROPS.md](TRACE_PROPS.md). Scripted trace-guided facts kill 1 of the 67 distinguishable mutants at depth 12, and 13 counting deeper BMC.
