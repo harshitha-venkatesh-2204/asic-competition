@@ -1,0 +1,124 @@
+{
+ "program": "uart_tx",
+ "proposer": "local LLM qwen2.5-coder-3b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 111.8,
+ "prove_secs": 2.6,
+ "proposed": 20,
+ "duplicates": 14,
+ "valid": 6,
+ "invalid": [],
+ "proved": 5,
+ "refuted": 0,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 1,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L0_pc_top",
+  "L1_pin_tx_oe",
+  "L3_pin_tx_oe_bit",
+  "L4_pin_tx_oe_set",
+  "L5_pin_tx_oe_bit_set"
+ ],
+ "results": [
+  {
+   "id": "L0_pc_top",
+   "expr": "!c_halted && !(c_pc == 2) || (c_pc == 2 && c_out[0] == 1)",
+   "why": "PC should not be at top unless halted or TX is set.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_pin_tx_oe",
+   "expr": "(c_pc != 3) || (c_pc == 3 && c_oe[0] == 1)",
+   "why": "TX pin should only be enabled when PC is not top.",
+   "status": "PROVED",
+   "secs": 2.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_bit_out",
+   "expr": "!c_halted && !(c_pc == 5) || (c_pc == 5 && c_out[0] == 1)",
+   "why": "TX pin should only be set to high at bit output unless halted.",
+   "status": "BOUNDED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_pin_tx_oe_bit",
+   "expr": "(c_pc != 6) || (c_pc == 6 && c_oe[0] == 1)",
+   "why": "TX pin should only be enabled when PC is not bit or top.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_pin_tx_oe_set",
+   "expr": "(c_pc != 7) || (c_pc == 7 && c_oe[0] == 1)",
+   "why": "TX pin should only be enabled when PC is not set or top.",
+   "status": "PROVED",
+   "secs": 2.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_pin_tx_oe_bit_set",
+   "expr": "(c_pc != 8) || (c_pc == 8 && c_oe[0] == 1)",
+   "why": "TX pin should only be enabled when PC is not bit, set or top.",
+   "status": "PROVED",
+   "secs": 2.5,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "L1_pin_tx_oe"
+   ]
+  },
+  {
+   "id": "pc3_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc4_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 15.5,
+ "mutants_killed": "1/7"
+}

@@ -1,0 +1,59 @@
+You are a hardware verification engineer. Below is firmware for a small protocol engine core
+("pe_core": one instruction per tick, optional [n] delay suffix, 8 pins, X/Y counters).
+Propose up to 20 SAFETY INVARIANTS that should hold in EVERY reachable state of this program.
+They will be checked by a formal prover (SymbiYosys k-induction); false ones will be rejected, so be specific
+and useful: relate the PC to pin levels / output enables / counter ranges / violation codes, bound counters,
+say which pins are never driven, which codes can be latched, etc. Prefer properties that would catch
+bugs like a wrong jump target, a wrong loop constant, a wrong delay, a wrong pin or a wrong violation code.
+
+Signals you may use (Verilog, all sampled every cycle while out of reset):
+  c_pc[5:0]      program counter (instruction index currently executing)
+  c_dly[3:0]     remaining delay ticks of the current instruction's [n] suffix
+  c_out[7:0]     pin output levels (c_out[k] = level driven on pin k when enabled)
+  c_oe[7:0]      pin output enables (1 = pin k is driven by the core)
+  c_x[7:0] c_y[7:0]  scratch registers X and Y
+  c_lb           last sampled pin level (result of wait/tst/in on a pin)
+  c_halted       core executed HALT
+  viol_valid     a protocol violation has been latched (EXPECT/WITHIN/VIOL fired)
+  viol_code[5:0] latched violation code;  viol_pc[5:0] PC of the instruction that raised it
+  viol_cnt[7:0]  number of violations;    fz_cnt[15:0] number of injected faults (FUZZ)
+  txe txf        host->core TX FIFO empty/full;  rxe rxf  core->host RX FIFO empty/full
+Allowed operators: ! ~ && || == != < <= > >= & | ^ + - ( ) [k] and decimal constants. Use "!(A) || B" for "A implies B".
+No $functions, no past values, no temporal operators: each property is a single-cycle combinational invariant.
+
+Firmware source (uart_rx.pe):
+```
+# UART RX 8N1 with framing-error flag. Tick = 1/8 bit.
+.pin RX 1
+top:    wait 0 RX             # start-bit edge
+        set x 7 [9]           # ~1.5 bit (incl. detect latency) to middle of bit 0
+bit:    in RX [6]
+        jmp x-- bit
+        push                  # byte -> RX FIFO
+        in RX                 # sample stop bit
+        jmp lb top            # stop==1: done
+        flag 1                # framing error
+        wait 1 RX             # wait for line idle
+        flag 0                # host sees the sticky copy in status
+        jmp top
+```
+Assembled listing (pc: source line). The program has exactly 11 instructions, so c_pc is always 0..10;
+never write a property about a pc >= 11. Pin names: RX = pin 1.
+  0: top:    wait 0 RX
+  1: set x 7 [9]
+  2: bit:    in RX [6]
+  3: jmp x-- bit
+  4: push
+  5: in RX
+  6: jmp lb top
+  7: flag 1
+  8: wait 1 RX
+  9: flag 0
+  10: jmp top
+
+Rules: at most 20 properties, each about something DIFFERENT (do not enumerate the same template over many pcs);
+use only pins the program actually touches unless you are claiming a pin is never driven; remember the [n] delay means
+an instruction occupies its pc for n+1 ticks, and a `set pin` takes effect at the end of its instruction.
+
+Answer with ONLY a JSON array, no prose, like:
+[{"id": "short_snake_name", "expr": "!(c_pc == 3) || c_out[0] == 1", "why": "one sentence"}, ...]

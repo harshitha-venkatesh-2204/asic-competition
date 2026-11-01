@@ -1,0 +1,173 @@
+{
+ "program": "uart_rx",
+ "proposer": "local LLM qwen2.5-coder-3b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 93.2,
+ "prove_secs": 2.3,
+ "proposed": 19,
+ "duplicates": 4,
+ "valid": 9,
+ "invalid": [
+  {
+   "id": "L3_in_rx_not_in_bit",
+   "expr": "(c_dly == 6) || !(c_lb == RX)",
+   "why": "In the bit instruction, pin RX should not be sampled if it is already in the bit state",
+   "error": "unknown identifier RX"
+  },
+  {
+   "id": "L5_in_rx_not_in_stop_bit",
+   "expr": "(c_dly == 6) || !(c_lb == RX)",
+   "why": "In the stop bit instruction, pin RX should not be sampled if it is already in the stop state",
+   "error": "unknown identifier RX"
+  },
+  {
+   "id": "L7_in_rx_not_in_line_idle",
+   "expr": "(c_dly == 6) || !(c_lb == RX)",
+   "why": "In the line idle instruction, pin RX should not be sampled if it is already in the line idle state",
+   "error": "unknown identifier RX"
+  },
+  {
+   "id": "L11_in_rx_not_in_stop_bit_in_push",
+   "expr": "(c_dly == 5) || !(c_lb == RX)",
+   "why": "In the stop bit instruction in push, pin RX should not be sampled if it is already in the stop state",
+   "error": "unknown identifier RX"
+  },
+  {
+   "id": "L12_in_rx_not_in_line_idle_in_push",
+   "expr": "(c_dly == 5) || !(c_lb == RX)",
+   "why": "In the line idle instruction in push, pin RX should not be sampled if it is already in the line idle state",
+   "error": "unknown identifier RX"
+  },
+  {
+   "id": "L14_in_rx_not_in_line_idle_in_flag1",
+   "expr": "(c_dly == 8) || !(c_lb == RX)",
+   "why": "In the line idle instruction in flag1, pin RX should not be sampled if it is already in the line idle state",
+   "error": "unknown identifier RX"
+  }
+ ],
+ "proved": 1,
+ "refuted": 7,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 1,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L2_out_0_not_set_after_flag1"
+ ],
+ "results": [
+  {
+   "id": "L0_pc_not_3_out_0",
+   "expr": "!((c_pc == 3) && (c_out[0] != 1))",
+   "why": "PC should not be 3 unless pin 0 is set to high",
+   "status": "BOUNDED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_x_not_7_in_bit",
+   "expr": "(c_x[7] == 7) || !(c_dly == 6)",
+   "why": "X should not be 7 if the instruction in bit is not executing",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_out_0_not_set_after_flag1",
+   "expr": "!((c_out[0] == 1) && (viol_code != 1))",
+   "why": "Pin 0 should not be set after flagging a framing error",
+   "status": "PROVED",
+   "secs": 2.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_out_0_set_after_push",
+   "expr": "!((c_out[0] != 1) && (viol_code != 2))",
+   "why": "Pin 0 should be set after pushing a byte into the RX FIFO unless there was no framing error",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_out_0_set_after_flag0",
+   "expr": "!((c_out[0] != 1) && (viol_code != 3))",
+   "why": "Pin 0 should be set after flagging a host error unless there was no framing error",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_out_0_set_after_top",
+   "expr": "!((c_out[0] != 1) && (viol_code != 4))",
+   "why": "Pin 0 should be set after returning to top unless there was no framing error",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_x_not_7_in_push",
+   "expr": "(c_x[7] == 7) || !(c_dly == 5)",
+   "why": "X should not be 7 if the instruction in push is not executing",
+   "status": "REFUTED",
+   "secs": 1.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_out_0_set_after_flag1_in_top",
+   "expr": "!((c_out[0] != 1) && (viol_code != 1))",
+   "why": "Pin 0 should be set after flagging a framing error in the top instruction",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_x_not_7_in_flag1",
+   "expr": "(c_x[7] == 7) || !(c_dly == 8)",
+   "why": "X should not be 7 if the instruction in flag1 is not executing",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc1_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc2_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 12.8,
+ "mutants_killed": "0/6"
+}

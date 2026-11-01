@@ -1,0 +1,487 @@
+{
+ "program": "uart_tx",
+ "proposer": "local LLM qwen2.5-coder-7b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 3,
+ "temperature": 0.7,
+ "gen_secs": 1058.1,
+ "prove_secs": 6.7,
+ "proposed": 56,
+ "duplicates": 1,
+ "valid": 39,
+ "invalid": [
+  {
+   "id": "L7_violation_code_valid",
+   "expr": "!((viol_valid == 0 && c_pc >= 3) != (viol_code[5:0] == 0))",
+   "why": "Violation codes should only be valid during execution.",
+   "error": "bad token at ':0] == 0'"
+  },
+  {
+   "id": "L8_fuzz_count_non_negative",
+   "expr": "!((c_pc >= 2 && c_pc < 8 && fz_cnt[15:0] == 0) != (c_lb == 1))",
+   "why": "Fuzz count must not decrease when a violation is detected.",
+   "error": "bad token at ':0] == 0'"
+  },
+  {
+   "id": "L9_tx_fifo_not_full_when_transmitting",
+   "expr": "!((c_txo == 0 && c_pc >= 3 && c_pc <= 7) != (c_lb == 1))",
+   "why": "TX FIFO should not be full during data transmission.",
+   "error": "unknown identifier c_txo"
+  },
+  {
+   "id": "L10_rx_fifo_not_empty_when_receiving",
+   "expr": "!((c_rxempty == 0 && c_pc < 2) != (c_lb == 1))",
+   "why": "RX FIFO should not be empty when starting to receive a bit.",
+   "error": "unknown identifier c_rxempty"
+  },
+  {
+   "id": "L15_violation_code_latched_on_violation",
+   "expr": "!((viol_valid == 1 && viol_code[5:0] == 0) != (c_pc >= 3))",
+   "why": "Violation code must be latched when a violation is detected.",
+   "error": "bad token at ':0] == 0'"
+  },
+  {
+   "id": "L25_violation_code_latched",
+   "expr": "!(!viol_valid || viol_code[5:0] >= 64)",
+   "why": "Violation code should be latched if a violation occurs.",
+   "error": "bad token at ':0] >= 6'"
+  },
+  {
+   "id": "L31_y_counter_never_used",
+   "expr": "!((c_y[7] > 0) != false)",
+   "why": "Y counter should never be used in this program.",
+   "error": "unknown identifier false"
+  },
+  {
+   "id": "L33_fz_cnt_non_negative",
+   "expr": "!((fz_cnt < 0) != false)",
+   "why": "Fault count should always be non-negative.",
+   "error": "unknown identifier false"
+  },
+  {
+   "id": "L36_violation_code_not_latched_without_valid",
+   "expr": "!((viol_valid && viol_code[5:0] < 64) != true)",
+   "why": "Violation code should only be latched if a valid violation occurs.",
+   "error": "bad token at ':0] < 64'"
+  },
+  {
+   "id": "L42_fuzz_count_non_negative",
+   "expr": "(fz_cnt[15:0] >= 0)",
+   "why": "Fuzz count should always be non-negative.",
+   "error": "bad token at ':0] >= 0'"
+  },
+  {
+   "id": "L43_x_counter_valid_range",
+   "expr": "(c_x[7:0] >= 0) && (c_x[7:0] <= 7)",
+   "why": "X counter value should be within the valid range [0, 7].",
+   "error": "bad token at ':0] >= 0'"
+  },
+  {
+   "id": "L44_y_counter_unused",
+   "expr": "!c_y[7:0]",
+   "why": "Y register is unused and should always be zero.",
+   "error": "bad token at ':0]'"
+  },
+  {
+   "id": "L49_jmp_instruction_correct_jump",
+   "expr": "(c_pc == 6) && (c_dly == 1) && ((c_x[7:0] >= 0) && (c_x[7:0] <= 7))",
+   "why": "The 'jmp' instruction at pc=6 should correctly jump to the target address.",
+   "error": "bad token at ':0] >= 0'"
+  },
+  {
+   "id": "L52_violation_code_valid_range",
+   "expr": "!viol_valid || (viol_code[5:0] >= 0) && (viol_code[5:0] <= 31)",
+   "why": "Violation code should be within the valid range [0, 31] when a violation is latched.",
+   "error": "bad token at ':0] >= 0'"
+  },
+  {
+   "id": "L53_counter_values_non_negative",
+   "expr": "(c_x[7:0] >= 0) && (c_y[7:0] >= 0)",
+   "why": "Counter values X and Y should always be non-negative.",
+   "error": "bad token at ':0] >= 0'"
+  },
+  {
+   "id": "L54_fuzzy_counter_valid_range",
+   "expr": "(fz_cnt[15:0] >= 0) && (fz_cnt[15:0] <= 65535)",
+   "why": "Fuzzy counter value should be within the valid range [0, 65535].",
+   "error": "bad token at ':0] >= 0'"
+  }
+ ],
+ "proved": 11,
+ "refuted": 25,
+ "vacuous": 0,
+ "tautology": 1,
+ "bounded": 2,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [
+  "L6_halt_condition",
+  "L11_pc_within_range",
+  "L13_delay_ticks_non_negative",
+  "L16_counter_not_negative_after_jump",
+  "L24_halt_condition_met",
+  "L26_fault_count_non_negative",
+  "L30_x_counter_non_negative",
+  "L45_tx_fifo_full_when_full",
+  "L46_rx_fifo_empty_when_empty"
+ ],
+ "results": [
+  {
+   "id": "L0_start_bit_high",
+   "expr": "!((c_pc == 3 && c_dly == 6) != (c_out[0] == 1))",
+   "why": "The start bit must be high for exactly 7 ticks.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_stop_bit_high",
+   "expr": "!((c_pc == 7 && c_dly == 6) != (c_out[0] == 1))",
+   "why": "The stop bit must be high for exactly 7 ticks.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_tx_output_enabled",
+   "expr": "!((c_pc >= 3 && c_pc <= 7) != (c_oe[0] == 1))",
+   "why": "TX pin output enable must be set during the transmission of a bit.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_bit_out_low",
+   "expr": "!((c_pc == 5) != (c_out[0] == 0))",
+   "why": "The TX pin should be low for exactly 7 ticks when not transmitting data.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_jump_within_range",
+   "expr": "!((c_pc >= 2 && c_pc < 8 && c_dly == 0) != (c_pc != 6 || c_x[7] >= 0))",
+   "why": "The jump instruction should only target valid instructions and counters.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_counter_not_negative",
+   "expr": "!((c_pc >= 4 && c_pc <= 5) != (c_x[7] >= 0))",
+   "why": "Counter X must not go negative during bit transmission.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_halt_condition",
+   "expr": "!((c_halted == 1) != (c_lb == 1))",
+   "why": "The core should halt if the last sampled pin level is high.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_pc_within_range",
+   "expr": "!((c_pc >= 9) != (c_halted == 1))",
+   "why": "PC must be within range during execution or halted.",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_out_pin_not_driven_when_disabled",
+   "expr": "!((c_oe[0] == 0 && c_pc >= 3 && c_pc <= 7) != (c_out[0] == 0))",
+   "why": "TX pin should not be driven when output is disabled.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_delay_ticks_non_negative",
+   "expr": "!((c_dly < 0) != (c_lb == 1))",
+   "why": "Delay ticks must not go negative.",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_counter_not_exceed_max_value",
+   "expr": "!((c_pc >= 4 && c_pc <= 5) != (c_x[7] <= 7))",
+   "why": "Counter X should not exceed its maximum value during bit transmission.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L16_counter_not_negative_after_jump",
+   "expr": "!((c_pc >= 6 && c_x[7] < 0) != (c_lb == 1))",
+   "why": "Counter X should not go negative after jumping to a new instruction.",
+   "status": "PROVED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_stop_bit_low_after_transmission",
+   "expr": "!((c_pc == 8 && c_lb != 1) != (c_out[0] == 0))",
+   "why": "The stop bit should be low after transmission completes.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L18_tx_start_bit_set",
+   "expr": "!((c_pc >= 2 && c_pc <= 7) != (c_out[0] == 1))",
+   "why": "TX start bit should be set during the 'start' instructions.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L19_tx_stop_bit_set",
+   "expr": "!((c_pc >= 6 && c_pc <= 8) != (c_out[0] == 1))",
+   "why": "TX stop bit should be set during the 'stop' instructions.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L20_oe_enabled",
+   "expr": "!((c_pc >= 2 && c_pc <= 7) != (c_oe[0] == 1))",
+   "why": "TX output enable should be enabled during the 'start' and 'bit' instructions.",
+   "status": "BOUNDED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L21_tx_output_correct",
+   "expr": "!((c_pc < 3 || c_pc >= 5) != ((c_out[0] == (c_x[7] & 1)) && (c_oe[0] == 1)))",
+   "why": "TX output should be correct during the 'bit' instructions.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L22_x_counter_valid",
+   "expr": "!((c_pc >= 4 && c_pc <= 6) != (c_x[7] >= 0 && c_x[7] < 8))",
+   "why": "X counter should be within valid range during the 'bit' instructions.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L23_jump_target_valid",
+   "expr": "!((c_pc == 6) != ((c_x[7] >= 4 && c_x[7] <= 5) || (c_x[7] == 8)))",
+   "why": "Jump target should be valid during the 'bit' instruction.",
+   "status": "BOUNDED",
+   "secs": 2.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L24_halt_condition_met",
+   "expr": "!((c_pc == 9) != (c_halted))",
+   "why": "Core should halt at the end of the program.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L26_fault_count_non_negative",
+   "expr": "!((fz_cnt > 16383) != (c_pc == 9))",
+   "why": "Fault count should not exceed maximum limit before halting.",
+   "status": "PROVED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L27_tx_fifo_not_full_when_empty",
+   "expr": "!(!txe || !rxf)",
+   "why": "TX FIFO should not be full when it is empty.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L28_rx_fifo_not_empty_when_full",
+   "expr": "!((c_pc == 9) != (!rxe || !txf))",
+   "why": "RX FIFO should not be empty when it is full at the end of the program.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L29_pin_0_never_driven_without_enable",
+   "expr": "!((c_out[0] == 1) && !(c_oe[0] == 1))",
+   "why": "TX pin should never be driven without an output enable.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L30_x_counter_non_negative",
+   "expr": "!((c_x[7] < 0) != (c_pc == 9))",
+   "why": "X counter should not go negative before halting.",
+   "status": "PROVED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L32_lb_pin_never_sampled_without_wait_tst_in",
+   "expr": "!((c_lb != c_out[0]) && (!(c_pc == 2) || !(c_oe[0] == 1)))",
+   "why": "Last pin level should only be sampled during a 'wait', 'tst', or 'in' instruction.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L34_x_counter_not_overwritten_in_bit",
+   "expr": "!((c_x[7] == 4) && (c_pc == 6))",
+   "why": "X counter should not be overwritten during the 'bit' instruction when it is equal to 4.",
+   "status": "TAUTOLOGY",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L35_tx_output_never_high_when_low",
+   "expr": "!((c_out[0] == 1) != (c_lb == 0 && c_oe[0] == 1))",
+   "why": "TX output should never be high when the last sampled pin level is low.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L37_start_bit_set",
+   "expr": "(c_pc == 3) && (c_dly == 6)",
+   "why": "The start bit should be set at pc=3, delay=6 ticks.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L38_stop_bit_set",
+   "expr": "(c_pc == 7) && (c_dly == 6)",
+   "why": "The stop bit should be set at pc=7, delay=6 ticks.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L39_output_pin_driven",
+   "expr": "!(c_oe[0] & !c_out[0]) || c_lb == 1",
+   "why": "TX pin should be driven when output enable is set and level is high.",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L40_halt_impossible",
+   "expr": "!c_halted",
+   "why": "The core should never halt.",
+   "status": "PROVED",
+   "secs": 2.2,
+   "in_scripted": true
+  },
+  {
+   "id": "L41_no_violation_latch",
+   "expr": "!viol_valid",
+   "why": "No violation should be latched.",
+   "status": "PROVED",
+   "secs": 2.1,
+   "in_scripted": true
+  },
+  {
+   "id": "L45_tx_fifo_full_when_full",
+   "expr": "(txf && !txe) || (!txf)",
+   "why": "TX FIFO full flag should indicate when the TX FIFO is full.",
+   "status": "PROVED",
+   "secs": 2.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L46_rx_fifo_empty_when_empty",
+   "expr": "(rxf && !rxe) || (!rxf)",
+   "why": "RX FIFO empty flag should indicate when the RX FIFO is empty.",
+   "status": "PROVED",
+   "secs": 2.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L47_pin_0_always_driven",
+   "expr": "!c_oe[0] || c_out[0]",
+   "why": "Pin 0 (TX) should always be driven when output enable is set.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L48_out_instruction_correctly_outputs",
+   "expr": "(c_pc == 5) && (c_dly == 6) && (c_out[0] != c_lb)",
+   "why": "The 'out' instruction at pc=5 should correctly output the next bit and change the pin level.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L50_bit_counter_correct_range",
+   "expr": "(c_pc == 5) && ((c_dly >= 0) && (c_dly < 8))",
+   "why": "The bit counter value should be within the valid range [0, 7].",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L51_pull_instruction_pulls_pin",
+   "expr": "(c_pc == 2) && !txe && rxf && ((rxe || txf) != c_lb)",
+   "why": "The 'pull' instruction at pc=2 should correctly pull the pin and change its level.",
+   "status": "REFUTED",
+   "secs": 0.5,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc3_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc4_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 31.5,
+ "mutants_killed": "0/7"
+}

@@ -1,0 +1,107 @@
+{
+ "program": "spi_mode0",
+ "proposer": "local LLM qwen2.5-coder-3b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 60.9,
+ "prove_secs": 2.4,
+ "proposed": 16,
+ "duplicates": 5,
+ "valid": 9,
+ "invalid": [
+  {
+   "id": "L4_pin_miso_0_on_bit",
+   "expr": "!c_pc == 9 || !c_lb[4]",
+   "why": "MISO should be low on bit",
+   "error": "bit index out of range c_lb[4]"
+  },
+  {
+   "id": "L10_pin_miso_0_on_bit",
+   "expr": "!c_pc == 9 || !c_lb[4]",
+   "why": "MISO should be low on bit",
+   "error": "bit index out of range c_lb[4]"
+  }
+ ],
+ "proved": 0,
+ "refuted": 6,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 3,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [],
+ "results": [
+  {
+   "id": "L0_pin_cs_1_on_top",
+   "expr": "!c_pc == 5 || !c_oe[5]",
+   "why": "CS should be low on top",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_pin_sck_0_on_top",
+   "expr": "!c_pc == 5 || c_out[2] == 0",
+   "why": "SCK should be low on top",
+   "status": "BOUNDED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_pin_mosi_1_on_bit",
+   "expr": "!c_pc == 8 || !c_oe[3]",
+   "why": "MOSI should be high on bit",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_pin_sck_1_on_bit",
+   "expr": "!c_pc == 8 || c_out[2] == 1",
+   "why": "SCK should be high on bit",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_pin_sck_0_on_bit",
+   "expr": "!c_pc == 10 || c_out[2] == 0",
+   "why": "SCK should be low on bit",
+   "status": "BOUNDED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_pin_cs_1_on_push",
+   "expr": "!c_pc == 13 || !c_oe[5]",
+   "why": "CS should be high on push",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_pin_sck_0_on_push",
+   "expr": "!c_pc == 13 || c_out[2] == 0",
+   "why": "SCK should be low on push",
+   "status": "BOUNDED",
+   "secs": 2.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_pin_mosi_1_on_push",
+   "expr": "!c_pc == 14 || !c_oe[3]",
+   "why": "MOSI should be high on push",
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_pin_sck_1_on_push",
+   "expr": "!c_pc == 14 || c_out[2] == 1",
+   "why": "SCK should be high on push",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  }
+ ]
+}

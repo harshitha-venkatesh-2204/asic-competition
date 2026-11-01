@@ -1,0 +1,15 @@
+[
+ {
+  "seed": 1234,
+  "secs": 60.9,
+  "usage": {
+   "completion_tokens": 696,
+   "prompt_tokens": 1141,
+   "total_tokens": 1837,
+   "prompt_tokens_details": {
+    "cached_tokens": 520
+   }
+  },
+  "text": "```json\n[\n    {\"id\": \"pin_cs_1_on_top\", \"expr\": \"!c_pc == 5 || !c_oe[5]\", \"why\": \"CS should be low on top\"},\n    {\"id\": \"pin_sck_0_on_top\", \"expr\": \"!c_pc == 5 || c_out[2] == 0\", \"why\": \"SCK should be low on top\"},\n    {\"id\": \"pin_mosi_1_on_bit\", \"expr\": \"!c_pc == 8 || !c_oe[3]\", \"why\": \"MOSI should be high on bit\"},\n    {\"id\": \"pin_sck_1_on_bit\", \"expr\": \"!c_pc == 8 || c_out[2] == 1\", \"why\": \"SCK should be high on bit\"},\n    {\"id\": \"pin_miso_0_on_bit\", \"expr\": \"!c_pc == 9 || !c_lb[4]\", \"why\": \"MISO should be low on bit\"},\n    {\"id\": \"pin_sck_0_on_bit\", \"expr\": \"!c_pc == 10 || c_out[2] == 0\", \"why\": \"SCK should be low on bit\"},\n    {\"id\": \"pin_cs_1_on_push\", \"expr\": \"!c_pc == 13 || !c_oe[5]\", \"why\": \"CS should be high on push\"},\n    {\"id\": \"pin_sck_0_on_push\", \"expr\": \"!c_pc == 13 || c_out[2] == 0\", \"why\": \"SCK should be low on push\"},\n    {\"id\": \"pin_mosi_1_on_push\", \"expr\": \"!c_pc == 14 || !c_oe[3]\", \"why\": \"MOSI should be high on push\"},\n    {\"id\": \"pin_sck_1_on_push\", \"expr\": \"!c_pc == 14 || c_out[2] == 1\", \"why\": \"SCK should be high on push\"},\n    {\"id\": \"pin_cs_0_on_top\", \"expr\": \"!c_pc == 5 || !c_oe[5]\", \"why\": \"CS should be low on top\"},\n    {\"id\": \"pin_sck_0_on_top\", \"expr\": \"!c_pc == 5 || c_out[2] == 0\", \"why\": \"SCK should be low on top\"},\n    {\"id\": \"pin_mosi_1_on_bit\", \"expr\": \"!c_pc == 8 || !c_oe[3]\", \"why\": \"MOSI should be high on bit\"},\n    {\"id\": \"pin_sck_1_on_bit\", \"expr\": \"!c_pc == 8 || c_out[2] == 1\", \"why\": \"SCK should be high on bit\"},\n    {\"id\": \"pin_miso_0_on_bit\", \"expr\": \"!c_pc == 9 || !c_lb[4]\", \"why\": \"MISO should be low on bit\"},\n    {\"id\": \"pin_sck_0_on_bit\", \"expr\": \"!c_pc == 10 || c_out[2] == 0\", \"why\": \"SCK should be low on bit\"}\n]\n```"
+ }
+]

@@ -1,0 +1,9 @@
+uart_tx proposed=56 dup=1 valid=39 proved=11 refuted=25 vacuous=0 taut=1 bounded=2 err=0 gen=1058s prove=7s
+   pc1_oe_pin+1 survived []
+   pc3_dly+1 survived []
+   pc4_const+1 survived []
+   pc5_dly+1 survived []
+   pc6_jmp+1 survived []
+   pc7_dly+1 survived []
+   pc8_jmp+1 survived []
+  mutants killed 0/7

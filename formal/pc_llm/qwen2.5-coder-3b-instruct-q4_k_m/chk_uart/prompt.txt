@@ -1,0 +1,86 @@
+You are a hardware verification engineer. Below is firmware for a small protocol engine core
+("pe_core": one instruction per tick, optional [n] delay suffix, 8 pins, X/Y counters).
+Propose up to 20 SAFETY INVARIANTS that should hold in EVERY reachable state of this program.
+They will be checked by a formal prover (SymbiYosys k-induction); false ones will be rejected, so be specific
+and useful: relate the PC to pin levels / output enables / counter ranges / violation codes, bound counters,
+say which pins are never driven, which codes can be latched, etc. Prefer properties that would catch
+bugs like a wrong jump target, a wrong loop constant, a wrong delay, a wrong pin or a wrong violation code.
+
+Signals you may use (Verilog, all sampled every cycle while out of reset):
+  c_pc[5:0]      program counter (instruction index currently executing)
+  c_dly[3:0]     remaining delay ticks of the current instruction's [n] suffix
+  c_out[7:0]     pin output levels (c_out[k] = level driven on pin k when enabled)
+  c_oe[7:0]      pin output enables (1 = pin k is driven by the core)
+  c_x[7:0] c_y[7:0]  scratch registers X and Y
+  c_lb           last sampled pin level (result of wait/tst/in on a pin)
+  c_halted       core executed HALT
+  viol_valid     a protocol violation has been latched (EXPECT/WITHIN/VIOL fired)
+  viol_code[5:0] latched violation code;  viol_pc[5:0] PC of the instruction that raised it
+  viol_cnt[7:0]  number of violations;    fz_cnt[15:0] number of injected faults (FUZZ)
+  txe txf        host->core TX FIFO empty/full;  rxe rxf  core->host RX FIFO empty/full
+Allowed operators: ! ~ && || == != < <= > >= & | ^ + - ( ) [k] and decimal constants. Use "!(A) || B" for "A implies B".
+No $functions, no past values, no temporal operators: each property is a single-cycle combinational invariant.
+
+Firmware source (chk_uart.pe):
+```
+# MONITOR firmware: UART 8N1 checker + sniffer (listen-only). Tick = 1/8 bit (clkdiv = bit_clocks/8 - 1).
+# Codes: 1 false start (line not low at mid start bit, glitch)
+#        2 framing error (stop bit low at its middle)
+#        3 baud window: stop bit high in the middle but low at its early (t=74) or late (t=77)
+#          window -> the sender's bit time is off; measured violation-free band in test_monitor.py
+# Every received byte is pushed to the RX FIFO (host must drain it: PUSH stalls when full).
+.pin RX 1
+top:    wait 1 RX             # idle (also re-syncs after a break)
+        jmp start
+eok:    expect RX 1 2         # t=76 mid stop: framing
+        expect RX 1 3         # t=77 late stop window: sender too fast (next start early)
+        push                  # t=78, falls through so back-to-back frames are not missed
+start:  wait 0 RX             # start edge, t=0
+        nop [1]
+        expect RX 0 1         # t=3 mid start bit
+        jmp lb top            # glitch: resync
+        set x 6 [5]           # t=5
+bit:    in RX [6]             # bits 0..6 at t=11,19..59
+        jmp x-- bit
+        in RX [6]             # bit 7 at t=67
+        tst RX                # t=74 early stop window
+        jmp lb eok            # t=75
+        expect RX 1 2         # t=76 mid stop: framing error (stop low everywhere)
+        jmp lb e3             # t=77 low early, high in the middle -> sender too slow
+        push
+        jmp top
+e3:     viol 3
+        push
+        jmp top
+```
+Assembled listing (pc: source line). The program has exactly 22 instructions, so c_pc is always 0..21;
+never write a property about a pc >= 22. Pin names: RX = pin 1.
+  0: top:    wait 1 RX
+  1: jmp start
+  2: eok:    expect RX 1 2
+  3: expect RX 1 3
+  4: push
+  5: start:  wait 0 RX
+  6: nop [1]
+  7: expect RX 0 1
+  8: jmp lb top
+  9: set x 6 [5]
+  10: bit:    in RX [6]
+  11: jmp x-- bit
+  12: in RX [6]
+  13: tst RX
+  14: jmp lb eok
+  15: expect RX 1 2
+  16: jmp lb e3
+  17: push
+  18: jmp top
+  19: e3:     viol 3
+  20: push
+  21: jmp top
+
+Rules: at most 20 properties, each about something DIFFERENT (do not enumerate the same template over many pcs);
+use only pins the program actually touches unless you are claiming a pin is never driven; remember the [n] delay means
+an instruction occupies its pc for n+1 ticks, and a `set pin` takes effect at the end of its instruction.
+
+Answer with ONLY a JSON array, no prose, like:
+[{"id": "short_snake_name", "expr": "!(c_pc == 3) || c_out[0] == 1", "why": "one sentence"}, ...]

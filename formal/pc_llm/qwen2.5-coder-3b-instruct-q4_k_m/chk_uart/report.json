@@ -1,0 +1,118 @@
+{
+ "program": "chk_uart",
+ "proposer": "local LLM qwen2.5-coder-3b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 102.7,
+ "prove_secs": 0.0,
+ "proposed": 16,
+ "duplicates": 0,
+ "valid": 0,
+ "invalid": [
+  {
+   "id": "L0_pc_0_top_wait_rx",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 0 at top and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L1_pc_2_eok_expect_rx1_2",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 2 at eok and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L2_pc_2_eok_expect_rx1_3",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 2 at eok and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L3_pc_4_push",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 4 at push and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L4_pc_5_start_wait_rx",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 5 at start and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L5_pc_6_start_nop",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 6 at start and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L6_pc_7_start_expect_rx0_1",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 7 at start and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L7_pc_8_start_jmp_lb_top",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 8 at start and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L8_pc_9_start_set_x_6_5",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 9 at start and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L9_pc_10_bit_in_rx_6",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 10 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L10_pc_12_bit_in_rx_6",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 12 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L11_pc_14_bit_tst_rx",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 14 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L12_pc_16_bit_expect_rx1_2",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 16 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L13_pc_18_bit_expect_rx1_2",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 18 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L14_pc_20_bit_push",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 20 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  },
+  {
+   "id": "L15_pc_21_bit_jmp_top",
+   "expr": "!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)",
+   "why": "PC should be 21 at bit and RX should not glitch",
+   "error": "bad token at ':0] || !'"
+  }
+ ],
+ "proved": 0,
+ "refuted": 0,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 0,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [],
+ "results": []
+}

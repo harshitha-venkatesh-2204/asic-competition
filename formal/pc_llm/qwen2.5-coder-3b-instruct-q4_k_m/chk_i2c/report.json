@@ -1,0 +1,203 @@
+{
+ "program": "chk_i2c",
+ "proposer": "local LLM qwen2.5-coder-3b-instruct-q4_k_m.gguf via llama.cpp (127.0.0.1, CPU)",
+ "samples": 1,
+ "temperature": 0.2,
+ "gen_secs": 133.6,
+ "prove_secs": 1.4,
+ "proposed": 27,
+ "duplicates": 0,
+ "valid": 9,
+ "invalid": [
+  {
+   "id": "L9_idle_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 2) || (c_lb != SDA)",
+   "why": "In idle state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L10_start_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 5) || (c_lb != SDA)",
+   "why": "In start state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L11_byte_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 6) || (c_lb != SDA)",
+   "why": "In byte state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L12_bit_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 9) || (c_lb != SDA)",
+   "why": "In bit state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L13_h0_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 12) || (c_lb != SDA)",
+   "why": "In h0 state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L14_h0b_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 15) || (c_lb != SDA)",
+   "why": "In h0b state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L15_h1_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 18) || (c_lb != SDA)",
+   "why": "In h1 state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L16_h1b_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 21) || (c_lb != SDA)",
+   "why": "In h1b state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L17_next_no_sda_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 30) || (c_lb != SDA)",
+   "why": "In next state, SDA should not change.",
+   "error": "unknown identifier SDA"
+  },
+  {
+   "id": "L18_idle_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 2) || (c_lb != SCL)",
+   "why": "In idle state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L19_start_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 5) || (c_lb != SCL)",
+   "why": "In start state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L20_byte_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 6) || (c_lb != SCL)",
+   "why": "In byte state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L21_bit_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 9) || (c_lb != SCL)",
+   "why": "In bit state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L22_h0_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 12) || (c_lb != SCL)",
+   "why": "In h0 state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L23_h0b_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 15) || (c_lb != SCL)",
+   "why": "In h0b state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L24_h1_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 18) || (c_lb != SCL)",
+   "why": "In h1 state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L25_h1b_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 21) || (c_lb != SCL)",
+   "why": "In h1b state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  },
+  {
+   "id": "L26_next_no_scl_change",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 30) || (c_lb != SCL)",
+   "why": "In next state, SCL should not change.",
+   "error": "unknown identifier SCL"
+  }
+ ],
+ "proved": 0,
+ "refuted": 9,
+ "vacuous": 0,
+ "tautology": 0,
+ "bounded": 0,
+ "inv_fail": 0,
+ "error": 0,
+ "novel_proved": [],
+ "results": [
+  {
+   "id": "L0_idle_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 0) || c_out[0] == 1",
+   "why": "In idle state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_start_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 5) || c_out[0] == 1",
+   "why": "In start state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_byte_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 6) || c_out[0] == 1",
+   "why": "In byte state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_bit_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 9) || c_out[0] == 1",
+   "why": "In bit state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_h0_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 12) || c_out[0] == 1",
+   "why": "In h0 state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_h0b_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 15) || c_out[0] == 1",
+   "why": "In h0b state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_h1_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 18) || c_out[0] == 1",
+   "why": "In h1 state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_h1b_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 21) || c_out[0] == 1",
+   "why": "In h1b state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_next_no_output",
+   "expr": "!c_halted && !viol_valid && !(c_pc == 30) || c_out[0] == 1",
+   "why": "In next state, no output should be driven.",
+   "status": "REFUTED",
+   "secs": 0.7,
+   "in_scripted": false
+  }
+ ]
+}

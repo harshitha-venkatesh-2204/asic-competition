@@ -1,0 +1,158 @@
+You are a hardware verification engineer. Below is firmware for a small protocol engine core
+("pe_core": one instruction per tick, optional [n] delay suffix, 8 pins, X/Y counters).
+Propose up to 20 SAFETY INVARIANTS that should hold in EVERY reachable state of this program.
+They will be checked by a formal prover (SymbiYosys k-induction); false ones will be rejected, so be specific
+and useful: relate the PC to pin levels / output enables / counter ranges / violation codes, bound counters,
+say which pins are never driven, which codes can be latched, etc. Prefer properties that would catch
+bugs like a wrong jump target, a wrong loop constant, a wrong delay, a wrong pin or a wrong violation code.
+
+Signals you may use (Verilog, all sampled every cycle while out of reset):
+  c_pc[5:0]      program counter (instruction index currently executing)
+  c_dly[3:0]     remaining delay ticks of the current instruction's [n] suffix
+  c_out[7:0]     pin output levels (c_out[k] = level driven on pin k when enabled)
+  c_oe[7:0]      pin output enables (1 = pin k is driven by the core)
+  c_x[7:0] c_y[7:0]  scratch registers X and Y
+  c_lb           last sampled pin level (result of wait/tst/in on a pin)
+  c_halted       core executed HALT
+  viol_valid     a protocol violation has been latched (EXPECT/WITHIN/VIOL fired)
+  viol_code[5:0] latched violation code;  viol_pc[5:0] PC of the instruction that raised it
+  viol_cnt[7:0]  number of violations;    fz_cnt[15:0] number of injected faults (FUZZ)
+  txe txf        host->core TX FIFO empty/full;  rxe rxf  core->host RX FIFO empty/full
+Allowed operators: ! ~ && || == != < <= > >= & | ^ + - ( ) [k] and decimal constants. Use "!(A) || B" for "A implies B".
+No $functions, no past values, no temporal operators: each property is a single-cycle combinational invariant.
+
+Firmware source (i2c_master.pe):
+```
+# Hardened after formal proof fw_i2c found SDA could move with SCL released when the
+# host issued WRITE/READ/STOP from idle (spurious START on the bus).
+# General I2C master: a byte-code interpreter. The host pushes commands into the TX FIFO:
+#   0x00 START (also a repeated START)   0x01 STOP
+#   0x02 WRITE <byte>  -> pushes status 0x00 ACK / 0x80 NACK
+#   0x03 READ, master ACKs   -> pushes data byte
+#   0x04 READ, master NACKs  -> pushes data byte
+# Open drain (out=0, oe toggles), clock stretching via 'wait 1 SCL'. Tick = 1/4 SCL.
+# Dispatch uses a jmp x-- chain because the ISA has no compare instruction.
+.pin SCL 6
+.pin SDA 7
+        set pin SCL 0
+        set pin SDA 0
+top:    pull
+        movx
+        jmp x-- n1
+start:  set oe SDA 0 [1]      # release SDA (needed for a repeated START)
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SDA 1 [1]      # SDA falls while SCL is high
+        set oe SCL 1
+        jmp top
+n1:     jmp x-- n2
+stop:   set oe SCL 1          # hold SCL first: a STOP from idle must not look like a START
+        set oe SDA 1 [1]
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SDA 0 [1]      # SDA rises while SCL is high
+        jmp top
+n2:     jmp x-- n3
+write:  pull
+        set oe SCL 1          # hold SCL before touching SDA (WRITE without START is safe)
+        set x 7
+wbit:   out SDA msb od
+        set oe SCL 0
+        wait 1 SCL [1]
+        set oe SCL 1
+        jmp x-- wbit
+        set oe SDA 0          # release SDA for the slave ACK
+        set oe SCL 0
+        wait 1 SCL
+        clrisr
+        in SDA                # ACK bit -> ISR[7]
+        set oe SCL 1
+        push
+        jmp top
+n3:     jmp x-- n4
+        set y 1               # READ with ACK
+        jmp read
+n4:     set y 0               # READ with NACK
+read:   set oe SCL 1          # same hardening for READ
+        set oe SDA 0
+        set x 7
+rbit:   set oe SCL 0
+        wait 1 SCL [1]
+        in SDA msb
+        set oe SCL 1 [1]
+        jmp x-- rbit
+        push
+        jmp y-- ack
+        jmp aclk              # NACK: leave SDA released
+ack:    set oe SDA 1          # ACK: pull SDA low
+aclk:   set oe SCL 0
+        wait 1 SCL [1]
+        set oe SCL 1
+        set oe SDA 0
+        jmp top
+```
+Assembled listing (pc: source line). The program has exactly 56 instructions, so c_pc is always 0..55;
+never write a property about a pc >= 56. Pin names: SCL = pin 6, SDA = pin 7.
+  0: set pin SCL 0
+  1: set pin SDA 0
+  2: top:    pull
+  3: movx
+  4: jmp x-- n1
+  5: start:  set oe SDA 0 [1]
+  6: set oe SCL 0
+  7: wait 1 SCL [1]
+  8: set oe SDA 1 [1]
+  9: set oe SCL 1
+  10: jmp top
+  11: n1:     jmp x-- n2
+  12: stop:   set oe SCL 1
+  13: set oe SDA 1 [1]
+  14: set oe SCL 0
+  15: wait 1 SCL [1]
+  16: set oe SDA 0 [1]
+  17: jmp top
+  18: n2:     jmp x-- n3
+  19: write:  pull
+  20: set oe SCL 1
+  21: set x 7
+  22: wbit:   out SDA msb od
+  23: set oe SCL 0
+  24: wait 1 SCL [1]
+  25: set oe SCL 1
+  26: jmp x-- wbit
+  27: set oe SDA 0
+  28: set oe SCL 0
+  29: wait 1 SCL
+  30: clrisr
+  31: in SDA
+  32: set oe SCL 1
+  33: push
+  34: jmp top
+  35: n3:     jmp x-- n4
+  36: set y 1
+  37: jmp read
+  38: n4:     set y 0
+  39: read:   set oe SCL 1
+  40: set oe SDA 0
+  41: set x 7
+  42: rbit:   set oe SCL 0
+  43: wait 1 SCL [1]
+  44: in SDA msb
+  45: set oe SCL 1 [1]
+  46: jmp x-- rbit
+  47: push
+  48: jmp y-- ack
+  49: jmp aclk
+  50: ack:    set oe SDA 1
+  51: aclk:   set oe SCL 0
+  52: wait 1 SCL [1]
+  53: set oe SCL 1
+  54: set oe SDA 0
+  55: jmp top
+
+Rules: at most 20 properties, each about something DIFFERENT (do not enumerate the same template over many pcs);
+use only pins the program actually touches unless you are claiming a pin is never driven; remember the [n] delay means
+an instruction occupies its pc for n+1 ticks, and a `set pin` takes effect at the end of its instruction.
+
+Answer with ONLY a JSON array, no prose, like:
+[{"id": "short_snake_name", "expr": "!(c_pc == 3) || c_out[0] == 1", "why": "one sentence"}, ...]

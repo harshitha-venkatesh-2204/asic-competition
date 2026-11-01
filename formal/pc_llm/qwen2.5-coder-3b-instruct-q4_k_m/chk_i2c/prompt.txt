@@ -1,0 +1,114 @@
+You are a hardware verification engineer. Below is firmware for a small protocol engine core
+("pe_core": one instruction per tick, optional [n] delay suffix, 8 pins, X/Y counters).
+Propose up to 20 SAFETY INVARIANTS that should hold in EVERY reachable state of this program.
+They will be checked by a formal prover (SymbiYosys k-induction); false ones will be rejected, so be specific
+and useful: relate the PC to pin levels / output enables / counter ranges / violation codes, bound counters,
+say which pins are never driven, which codes can be latched, etc. Prefer properties that would catch
+bugs like a wrong jump target, a wrong loop constant, a wrong delay, a wrong pin or a wrong violation code.
+
+Signals you may use (Verilog, all sampled every cycle while out of reset):
+  c_pc[5:0]      program counter (instruction index currently executing)
+  c_dly[3:0]     remaining delay ticks of the current instruction's [n] suffix
+  c_out[7:0]     pin output levels (c_out[k] = level driven on pin k when enabled)
+  c_oe[7:0]      pin output enables (1 = pin k is driven by the core)
+  c_x[7:0] c_y[7:0]  scratch registers X and Y
+  c_lb           last sampled pin level (result of wait/tst/in on a pin)
+  c_halted       core executed HALT
+  viol_valid     a protocol violation has been latched (EXPECT/WITHIN/VIOL fired)
+  viol_code[5:0] latched violation code;  viol_pc[5:0] PC of the instruction that raised it
+  viol_cnt[7:0]  number of violations;    fz_cnt[15:0] number of injected faults (FUZZ)
+  txe txf        host->core TX FIFO empty/full;  rxe rxf  core->host RX FIFO empty/full
+Allowed operators: ! ~ && || == != < <= > >= & | ^ + - ( ) [k] and decimal constants. Use "!(A) || B" for "A implies B".
+No $functions, no past values, no temporal operators: each property is a single-cycle combinational invariant.
+
+Firmware source (chk_i2c.pe):
+```
+# MONITOR firmware: I2C bus checker + sniffer (listen-only). Tick >= 16x SCL rate.
+# Codes: 1 SDA fell while SCL low on an idle bus (activity without a START)
+#        2 SDA changed while SCL high inside a byte (only legal as START/STOP on a byte's first clock)
+#        5 NACK on the 9th clock (missing/dropped ACK, or a master ending a read)
+# Each data/address byte is pushed to the RX FIFO (host must drain it).
+.pin SCL 6
+.pin SDA 7
+idle:   wait 1 SDA
+        wait 0 SDA
+        expect SCL 1 1        # START: SDA falls while SCL high
+        jmp lb start
+        jmp idle
+start:  wait 0 SCL
+byte:   set x 7
+        set y 0               # y=0: first clock of the byte (START/STOP allowed)
+        clrisr
+bit:    wait 1 SCL
+        in SDA msb
+        jmp lb h1
+h0:     tst SCL               # SDA=0 while SCL high
+        jmp lb h0b
+        jmp next
+h0b:    tst SDA
+        jmp lb rise
+        jmp h0
+h1:     tst SCL               # SDA=1 while SCL high
+        jmp lb h1b
+        jmp next
+h1b:    tst SDA
+        jmp lb h1
+        jmp !y start          # repeated START on a first clock
+        viol 2
+        jmp idle
+rise:   jmp !y idle           # STOP on a first clock
+        viol 2
+        jmp idle
+next:   set y 1
+        jmp x-- bit
+        push
+        wait 1 SCL            # 9th clock
+        expect SDA 0 5
+        wait 0 SCL
+        jmp byte
+```
+Assembled listing (pc: source line). The program has exactly 36 instructions, so c_pc is always 0..35;
+never write a property about a pc >= 36. Pin names: SCL = pin 6, SDA = pin 7.
+  0: idle:   wait 1 SDA
+  1: wait 0 SDA
+  2: expect SCL 1 1
+  3: jmp lb start
+  4: jmp idle
+  5: start:  wait 0 SCL
+  6: byte:   set x 7
+  7: set y 0
+  8: clrisr
+  9: bit:    wait 1 SCL
+  10: in SDA msb
+  11: jmp lb h1
+  12: h0:     tst SCL
+  13: jmp lb h0b
+  14: jmp next
+  15: h0b:    tst SDA
+  16: jmp lb rise
+  17: jmp h0
+  18: h1:     tst SCL
+  19: jmp lb h1b
+  20: jmp next
+  21: h1b:    tst SDA
+  22: jmp lb h1
+  23: jmp !y start
+  24: viol 2
+  25: jmp idle
+  26: rise:   jmp !y idle
+  27: viol 2
+  28: jmp idle
+  29: next:   set y 1
+  30: jmp x-- bit
+  31: push
+  32: wait 1 SCL
+  33: expect SDA 0 5
+  34: wait 0 SCL
+  35: jmp byte
+
+Rules: at most 20 properties, each about something DIFFERENT (do not enumerate the same template over many pcs);
+use only pins the program actually touches unless you are claiming a pin is never driven; remember the [n] delay means
+an instruction occupies its pc for n+1 ticks, and a `set pin` takes effect at the end of its instruction.
+
+Answer with ONLY a JSON array, no prose, like:
+[{"id": "short_snake_name", "expr": "!(c_pc == 3) || c_out[0] == 1", "why": "one sentence"}, ...]

@@ -1,0 +1,15 @@
+[
+ {
+  "seed": 1234,
+  "secs": 102.7,
+  "usage": {
+   "completion_tokens": 1144,
+   "prompt_tokens": 1372,
+   "total_tokens": 2516,
+   "prompt_tokens_details": {
+    "cached_tokens": 520
+   }
+  },
+  "text": "```json\n[\n    {\"id\": \"pc_0_top_wait_rx\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 0 at top and RX should not glitch\"},\n    {\"id\": \"pc_2_eok_expect_rx1_2\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 2 at eok and RX should not glitch\"},\n    {\"id\": \"pc_2_eok_expect_rx1_3\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 2 at eok and RX should not glitch\"},\n    {\"id\": \"pc_4_push\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 4 at push and RX should not glitch\"},\n    {\"id\": \"pc_5_start_wait_rx\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 5 at start and RX should not glitch\"},\n    {\"id\": \"pc_6_start_nop\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 6 at start and RX should not glitch\"},\n    {\"id\": \"pc_7_start_expect_rx0_1\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 7 at start and RX should not glitch\"},\n    {\"id\": \"pc_8_start_jmp_lb_top\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 8 at start and RX should not glitch\"},\n    {\"id\": \"pc_9_start_set_x_6_5\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 9 at start and RX should not glitch\"},\n    {\"id\": \"pc_10_bit_in_rx_6\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 10 at bit and RX should not glitch\"},\n    {\"id\": \"pc_12_bit_in_rx_6\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 12 at bit and RX should not glitch\"},\n    {\"id\": \"pc_14_bit_tst_rx\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 14 at bit and RX should not glitch\"},\n    {\"id\": \"pc_16_bit_expect_rx1_2\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 16 at bit and RX should not glitch\"},\n    {\"id\": \"pc_18_bit_expect_rx1_2\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 18 at bit and RX should not glitch\"},\n    {\"id\": \"pc_20_bit_push\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 20 at bit and RX should not glitch\"},\n    {\"id\": \"pc_21_bit_jmp_top\", \"expr\": \"!c_pc[5:0] || !(c_lb == 1 && c_out[0] == 1 && c_dly[3:0] == 7)\", \"why\": \"PC should be 21 at bit and RX should not glitch\"}\n]\n```"
+ }
+]
