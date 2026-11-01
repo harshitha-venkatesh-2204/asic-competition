@@ -52,7 +52,7 @@ module pe_core #(parameter AW = 6) (
   output wire        wait_stall    // stalled on a WAIT (pin level not reached): for the watchdog
 `ifdef FORMAL
   // formal-only observation ports (not present in the synthesized design)
-  , output wire [3:0] f_dly, output wire [7:0] f_x, output wire [7:0] f_y, output wire f_lb
+  , output wire [3:0] f_dly, output wire [7:0] f_x, output wire [7:0] f_y, output wire f_lb, output wire f_fz
 `endif
 `ifdef MITER
   // P=0 equivalence miter only: instruction word supplied by the miter (one shared program)
@@ -227,7 +227,7 @@ module pe_core #(parameter AW = 6) (
     end
 
 `ifdef FORMAL
-  assign f_dly = dly; assign f_x = x; assign f_y = y; assign f_lb = lb;
+  assign f_dly = dly; assign f_x = x; assign f_y = y; assign f_lb = lb; assign f_fz = fz_p != 0 || gl_pend;
   // ---- formal properties (SymbiYosys, see formal/core.sby and formal/fw_*.sby)
   reg f_past_valid = 1'b0;
   always @(posedge clk) f_past_valid <= 1'b1;
@@ -289,6 +289,8 @@ module pe_core #(parameter AW = 6) (
   end
   // F1 FUZZ P=0 is transparent
   always @(*) if (fz_p == 0) assert (obit == obit_n && sbit == arg[3] && !fz_drop && !fz_gl && !fz_ev);
+  // F3 a pending GLITCH restore implies the fuzzer is armed (inductive strengthening)
+  always @(*) if (rst_n && fz_p == 0) assert (!gl_pend);
   wire f_exec = tick && dly == 0 && !stall;
   wire f_fail = f_exec && ins[15:13] == 3'd6 && (
       (ins[8:7] == 2'd1 && ins[5:3] != 0 && pins_in[ins[2:0]] != ins[6]) ||
