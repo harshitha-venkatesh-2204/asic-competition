@@ -18,4 +18,5 @@ Z01–Z07 come from the full run; Z08 survived that run and was killed after
 History: before this session's extra tests, Z01, Z06 and Z08 survived (5/8). The kind-biased
 golden-model test killed Z01 and Z06; the open-drain glitch/drop test killed Z08.
 Formal: these mutants only act when P≠0, so the P=0 miter (`formal/fuzz_p0.sby`) is not expected
-to catch them. F1/F2 in `core.sby` catch Z03-style counting bugs only.
+to catch them. `core.sby` was also run on Z02 and Z04: both PASS, so no core property covers the
+kind semantics at P≠0 (simulation is the only net here). Z03 gave an sby ERROR (not analysed).
