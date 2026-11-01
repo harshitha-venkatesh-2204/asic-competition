@@ -26,3 +26,6 @@
 - 14:30 CST exp2 END -> formal/equiv_mut/results.json
 - 14:30 CST: exp2 DONE; MUTANT_EQUIV.md regenerated (finisher)
 - 14:31 CST: exp2 final COUNTS 67 dist / 4 proved / 14 bounded / 20 unknown; final PR.
+- 14:34 CST: PR #6 merged. NEXT: distinguishable-targeted property gen from trace.vcd hints (not started).
+- 14:36 CST: exp3 START (tools/trace_props.py)
+- 14:41 CST: exp3 START (tools/trace_props.py)

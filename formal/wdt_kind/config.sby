@@ -1,5 +1,6 @@
 # Watchdog properties W1-W4 (in src/project.v), unbounded. pe_core/usb_dev replaced by free-output
 # stubs (formal/wdt_stubs.sv), host SPI pins free.
+# Unbounded result: task kind (k-induction, depth 4, PASS). Task prove (abc pdr) was stopped unconverged after a few minutes.
 [options]
 mode prove
 depth 4

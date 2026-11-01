@@ -2,27 +2,27 @@
 ; yosys-smt2-module usb_dev
 (declare-sort |usb_dev_s| 0)
 (declare-fun |usb_dev_is| (|usb_dev_s|) Bool)
-; yosys-smt2-anyseq usb_dev#0 7 wdt_stubs.sv:28.54-28.57 a_a
+; yosys-smt2-anyseq usb_dev#0 7 wdt_stubs.sv:33.54-33.57 a_a
 ; yosys-smt2-witness {"offset": 0, "path": ["\\addr"], "smtname": 0, "smtoffset": 0, "type": "seq", "width": 7}
 (declare-fun |usb_dev#0| (|usb_dev_s|) (_ BitVec 7)) ; \addr
 ; yosys-smt2-wire a_a 7
 (define-fun |usb_dev_n a_a| ((state |usb_dev_s|)) (_ BitVec 7) (|usb_dev#0| state))
-; yosys-smt2-anyseq usb_dev#1 1 wdt_stubs.sv:28.76-28.79 a_c
+; yosys-smt2-anyseq usb_dev#1 1 wdt_stubs.sv:33.76-33.79 a_c
 ; yosys-smt2-witness {"offset": 0, "path": ["\\configured"], "smtname": 1, "smtoffset": 0, "type": "seq", "width": 1}
 (declare-fun |usb_dev#1| (|usb_dev_s|) (_ BitVec 1)) ; \configured
 ; yosys-smt2-wire a_c 1
 (define-fun |usb_dev_n a_c| ((state |usb_dev_s|)) Bool (= ((_ extract 0 0) (|usb_dev#1| state)) #b1))
-; yosys-smt2-anyseq usb_dev#2 4 wdt_stubs.sv:28.26-28.29 a_l
+; yosys-smt2-anyseq usb_dev#2 4 wdt_stubs.sv:33.26-33.29 a_l
 ; yosys-smt2-witness {"offset": 0, "path": ["\\a_l"], "smtname": 2, "smtoffset": 0, "type": "seq", "width": 4}
 (declare-fun |usb_dev#2| (|usb_dev_s|) (_ BitVec 4)) ; \a_l
 ; yosys-smt2-wire a_l 4
 (define-fun |usb_dev_n a_l| ((state |usb_dev_s|)) (_ BitVec 4) (|usb_dev#2| state))
-; yosys-smt2-anyseq usb_dev#3 8 wdt_stubs.sv:28.109-28.112 a_p
+; yosys-smt2-anyseq usb_dev#3 8 wdt_stubs.sv:33.109-33.112 a_p
 ; yosys-smt2-witness {"offset": 0, "path": ["\\pkts"], "smtname": 3, "smtoffset": 0, "type": "seq", "width": 8}
 (declare-fun |usb_dev#3| (|usb_dev_s|) (_ BitVec 8)) ; \pkts
 ; yosys-smt2-wire a_p 8
 (define-fun |usb_dev_n a_p| ((state |usb_dev_s|)) (_ BitVec 8) (|usb_dev#3| state))
-; yosys-smt2-anyseq usb_dev#4 8 wdt_stubs.sv:28.104-28.107 a_r
+; yosys-smt2-anyseq usb_dev#4 8 wdt_stubs.sv:33.104-33.107 a_r
 ; yosys-smt2-witness {"offset": 0, "path": ["\\last_req"], "smtname": 4, "smtoffset": 0, "type": "seq", "width": 8}
 (declare-fun |usb_dev#4| (|usb_dev_s|) (_ BitVec 8)) ; \last_req
 ; yosys-smt2-wire a_r 8
@@ -89,99 +89,107 @@
 ; yosys-smt2-module $paramod/pe_core/AW=s32'00000000000000000000000000000110
 (declare-sort |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s| 0)
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_is| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool)
-; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#0 7 wdt_stubs.sv:18.26-18.29 a_b
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#0 7 wdt_stubs.sv:23.26-23.29 a_b
 ; yosys-smt2-witness {"offset": 0, "path": ["\\a_b"], "smtname": 0, "smtoffset": 0, "type": "seq", "width": 7}
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 7)) ; \a_b
 ; yosys-smt2-wire a_b 7
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_b| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 7) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state))
-; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#1 6 wdt_stubs.sv:17.101-17.105 a_pc
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#1 6 wdt_stubs.sv:22.101-22.105 a_pc
 ; yosys-smt2-witness {"offset": 0, "path": ["\\pc"], "smtname": 1, "smtoffset": 0, "type": "seq", "width": 6}
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#1| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 6)) ; \pc
 ; yosys-smt2-wire a_pc 6
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_pc| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#1| state))
-; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#2 8 wdt_stubs.sv:17.62-17.66 a_po
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#2 8 wdt_stubs.sv:22.62-22.66 a_po
 ; yosys-smt2-witness {"offset": 0, "path": ["\\pins_out"], "smtname": 2, "smtoffset": 0, "type": "seq", "width": 8}
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#2| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \pins_out
 ; yosys-smt2-wire a_po 8
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_po| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#2| state))
-; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#3 8 wdt_stubs.sv:17.68-17.73 a_poe
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#3 8 wdt_stubs.sv:22.68-22.73 a_poe
 ; yosys-smt2-witness {"offset": 0, "path": ["\\pins_oe"], "smtname": 3, "smtoffset": 0, "type": "seq", "width": 8}
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#3| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \pins_oe
 ; yosys-smt2-wire a_poe 8
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_poe| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#3| state))
-; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#4 16 wdt_stubs.sv:17.27-17.31 a_rd
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#4 16 wdt_stubs.sv:22.27-22.31 a_rd
 ; yosys-smt2-witness {"offset": 0, "path": ["\\imem_rdata"], "smtname": 4, "smtoffset": 0, "type": "seq", "width": 16}
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#4| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 16)) ; \imem_rdata
 ; yosys-smt2-wire a_rd 16
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_rd| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#4| state))
-; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#5 8 wdt_stubs.sv:17.56-17.60 a_rx
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#5 8 wdt_stubs.sv:22.56-22.60 a_rx
 ; yosys-smt2-witness {"offset": 0, "path": ["\\rx_rdata"], "smtname": 5, "smtoffset": 0, "type": "seq", "width": 8}
 (declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#5| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \rx_rdata
 ; yosys-smt2-wire a_rx 8
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_rx| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#5| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \clk
+; yosys-smt2-anyseq $paramod/pe_core/AW=s32'00000000000000000000000000000110#6 53 wdt_stubs.sv:20.27-20.30 a_v
+; yosys-smt2-witness {"offset": 0, "path": ["\\a_v"], "smtname": 6, "smtoffset": 0, "type": "seq", "width": 53}
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 53)) ; \a_v
+; yosys-smt2-wire a_v 53
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n a_v| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 53) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#7| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \clk
 ; yosys-smt2-input clk 1
 ; yosys-smt2-wire clk 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\clk"], "smtname": "clk", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clk| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#7| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 16)) ; \clkdiv
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clk| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#7| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#8| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 16)) ; \clkdiv
 ; yosys-smt2-input clkdiv 16
 ; yosys-smt2-wire clkdiv 16
 ; yosys-smt2-witness {"offset": 0, "path": ["\\clkdiv"], "smtname": "clkdiv", "smtoffset": 0, "type": "input", "width": 16}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clkdiv| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#7| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clkdiv| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#8| state))
 ; yosys-smt2-output flag 1
 ; yosys-smt2-wire flag 1
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n flag| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 2 2) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state)) #b1))
+; yosys-smt2-output fz_cnt 16
+; yosys-smt2-wire fz_cnt 16
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n fz_cnt| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) ((_ extract 15 0) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state)))
 ; yosys-smt2-output halted 1
 ; yosys-smt2-wire halted 1
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n halted| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 1 1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state)) #b1))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#8| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 6)) ; \imem_raddr
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#9| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 6)) ; \imem_raddr
 ; yosys-smt2-input imem_raddr 6
 ; yosys-smt2-wire imem_raddr 6
 ; yosys-smt2-witness {"offset": 0, "path": ["\\imem_raddr"], "smtname": "imem_raddr", "smtoffset": 0, "type": "input", "width": 6}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_raddr| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#8| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_raddr| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#9| state))
 ; yosys-smt2-output imem_rdata 16
 ; yosys-smt2-wire imem_rdata 16
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_rdata| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#4| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#9| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 6)) ; \imem_waddr
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#10| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 6)) ; \imem_waddr
 ; yosys-smt2-input imem_waddr 6
 ; yosys-smt2-wire imem_waddr 6
 ; yosys-smt2-witness {"offset": 0, "path": ["\\imem_waddr"], "smtname": "imem_waddr", "smtoffset": 0, "type": "input", "width": 6}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_waddr| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#9| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#10| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 16)) ; \imem_wdata
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_waddr| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#10| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#11| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 16)) ; \imem_wdata
 ; yosys-smt2-input imem_wdata 16
 ; yosys-smt2-wire imem_wdata 16
 ; yosys-smt2-witness {"offset": 0, "path": ["\\imem_wdata"], "smtname": "imem_wdata", "smtoffset": 0, "type": "input", "width": 16}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_wdata| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#10| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#11| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \imem_we
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_wdata| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#11| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#12| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \imem_we
 ; yosys-smt2-input imem_we 1
 ; yosys-smt2-wire imem_we 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\imem_we"], "smtname": "imem_we", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_we| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#11| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_we| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#12| state))
 ; yosys-smt2-output pc 6
 ; yosys-smt2-wire pc 6
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pc| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#1| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#12| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \pins_in
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#13| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \pins_in
 ; yosys-smt2-input pins_in 8
 ; yosys-smt2-wire pins_in 8
 ; yosys-smt2-witness {"offset": 0, "path": ["\\pins_in"], "smtname": "pins_in", "smtoffset": 0, "type": "input", "width": 8}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_in| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#12| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_in| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#13| state))
 ; yosys-smt2-output pins_oe 8
 ; yosys-smt2-wire pins_oe 8
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_oe| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#3| state))
 ; yosys-smt2-output pins_out 8
 ; yosys-smt2-wire pins_out 8
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_out| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#2| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#13| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \rst_n
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#14| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \rst_n
 ; yosys-smt2-input rst_n 1
 ; yosys-smt2-wire rst_n 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\rst_n"], "smtname": "rst_n", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rst_n| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#13| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#14| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \run
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rst_n| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#14| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#15| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \run
 ; yosys-smt2-input run 1
 ; yosys-smt2-wire run 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\run"], "smtname": "run", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n run| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#14| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n run| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#15| state))
 ; yosys-smt2-output rx_empty 1
 ; yosys-smt2-wire rx_empty 1
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_empty| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 4 4) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state)) #b1))
@@ -191,32 +199,57 @@
 ; yosys-smt2-output rx_rdata 8
 ; yosys-smt2-wire rx_rdata 8
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_rdata| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#5| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#15| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \rx_re
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#16| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \rx_re
 ; yosys-smt2-input rx_re 1
 ; yosys-smt2-wire rx_re 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\rx_re"], "smtname": "rx_re", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_re| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#15| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#16| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \soft_rst
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_re| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#16| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#17| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 16)) ; \seed
+; yosys-smt2-input seed 16
+; yosys-smt2-wire seed 16
+; yosys-smt2-witness {"offset": 0, "path": ["\\seed"], "smtname": "seed", "smtoffset": 0, "type": "input", "width": 16}
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n seed| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#17| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#18| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \soft_rst
 ; yosys-smt2-input soft_rst 1
 ; yosys-smt2-wire soft_rst 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\soft_rst"], "smtname": "soft_rst", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n soft_rst| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#16| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n soft_rst| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#18| state))
 ; yosys-smt2-output tx_empty 1
 ; yosys-smt2-wire tx_empty 1
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_empty| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 5 5) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state)) #b1))
 ; yosys-smt2-output tx_full 1
 ; yosys-smt2-wire tx_full 1
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_full| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 6 6) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state)) #b1))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#17| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \tx_wdata
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#19| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) (_ BitVec 8)) ; \tx_wdata
 ; yosys-smt2-input tx_wdata 8
 ; yosys-smt2-wire tx_wdata 8
 ; yosys-smt2-witness {"offset": 0, "path": ["\\tx_wdata"], "smtname": "tx_wdata", "smtoffset": 0, "type": "input", "width": 8}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_wdata| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#17| state))
-(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#18| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \tx_we
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_wdata| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#19| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#20| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \tx_we
 ; yosys-smt2-input tx_we 1
 ; yosys-smt2-wire tx_we 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\tx_we"], "smtname": "tx_we", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_we| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#18| state))
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_we| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#20| state))
+(declare-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110#21| (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|) Bool) ; \viol_clr
+; yosys-smt2-input viol_clr 1
+; yosys-smt2-wire viol_clr 1
+; yosys-smt2-witness {"offset": 0, "path": ["\\viol_clr"], "smtname": "viol_clr", "smtoffset": 0, "type": "input", "width": 1}
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_clr| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#21| state))
+; yosys-smt2-output viol_cnt 8
+; yosys-smt2-wire viol_cnt 8
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_cnt| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 8) ((_ extract 23 16) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state)))
+; yosys-smt2-output viol_code 6
+; yosys-smt2-wire viol_code 6
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_code| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) ((_ extract 51 46) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state)))
+; yosys-smt2-output viol_pc 6
+; yosys-smt2-wire viol_pc 6
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_pc| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 6) ((_ extract 45 40) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state)))
+; yosys-smt2-output viol_ts 16
+; yosys-smt2-wire viol_ts 16
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_ts| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) (_ BitVec 16) ((_ extract 39 24) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state)))
+; yosys-smt2-output viol_valid 1
+; yosys-smt2-wire viol_valid 1
+(define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_valid| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 52 52) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#6| state)) #b1))
 ; yosys-smt2-output wait_stall 1
 ; yosys-smt2-wire wait_stall 1
 (define-fun |$paramod/pe_core/AW=s32'00000000000000000000000000000110_n wait_stall| ((state |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)) Bool (= ((_ extract 0 0) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110#0| state)) #b1))
@@ -228,769 +261,868 @@
 ; yosys-smt2-module tt_um_hvenkatesh_protoemu
 (declare-sort |tt_um_hvenkatesh_protoemu_s| 0)
 (declare-fun |tt_um_hvenkatesh_protoemu_is| (|tt_um_hvenkatesh_protoemu_s|) Bool)
-; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:116:execute$788"], "smtname": 0, "smtoffset": 0, "type": "reg", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#0| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; $auto$async2sync.cc:116:execute$788
-; yosys-smt2-register $auto$async2sync.cc:116:execute$788 1
-(define-fun |tt_um_hvenkatesh_protoemu_n $auto$async2sync.cc:116:execute$788| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#0| state)) #b1))
-; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:107:execute$784"], "smtname": 1, "smtoffset": 0, "type": "reg", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#1| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; $auto$async2sync.cc:107:execute$784
-; yosys-smt2-register $auto$async2sync.cc:107:execute$784 1
-(define-fun |tt_um_hvenkatesh_protoemu_n $auto$async2sync.cc:107:execute$784| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#1| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#2 17 project.v:147.3-153.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_538"], "smtname": 2, "smtoffset": 0, "type": "init", "width": 17}
-(declare-fun |tt_um_hvenkatesh_protoemu#2| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 17)) ; \_witness_.anyinit_procdff_538
-; yosys-smt2-register _witness_.anyinit_procdff_538 17
-; yosys-smt2-wire _witness_.anyinit_procdff_538 17
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_538| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#2| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#3 8 project.v:147.3-153.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_543"], "smtname": 3, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#3| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_543
-; yosys-smt2-register _witness_.anyinit_procdff_543 8
-; yosys-smt2-wire _witness_.anyinit_procdff_543 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_543| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#3| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#4 1 project.v:147.3-153.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_548"], "smtname": 4, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#4| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_548
-; yosys-smt2-register _witness_.anyinit_procdff_548 1
-; yosys-smt2-wire _witness_.anyinit_procdff_548 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_548| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#4| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#5 1 project.v:117.3-124.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_554"], "smtname": 5, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#5| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_554
-; yosys-smt2-register _witness_.anyinit_procdff_554 1
-; yosys-smt2-wire _witness_.anyinit_procdff_554 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_554| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#5| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#6 16 project.v:117.3-124.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_559"], "smtname": 6, "smtoffset": 0, "type": "init", "width": 16}
-(declare-fun |tt_um_hvenkatesh_protoemu#6| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_559
-; yosys-smt2-register _witness_.anyinit_procdff_559 16
-; yosys-smt2-wire _witness_.anyinit_procdff_559 16
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_559| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#6| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#7 6 project.v:117.3-124.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_564"], "smtname": 7, "smtoffset": 0, "type": "init", "width": 6}
-(declare-fun |tt_um_hvenkatesh_protoemu#7| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \_witness_.anyinit_procdff_564
-; yosys-smt2-register _witness_.anyinit_procdff_564 6
-; yosys-smt2-wire _witness_.anyinit_procdff_564 6
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_564| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#7| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#8 1 project.v:108.3-109.106
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_569"], "smtname": 8, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#8| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_569
-; yosys-smt2-register _witness_.anyinit_procdff_569 1
-; yosys-smt2-wire _witness_.anyinit_procdff_569 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_569| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#8| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#9 3 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_574"], "smtname": 9, "smtoffset": 0, "type": "init", "width": 3}
-(declare-fun |tt_um_hvenkatesh_protoemu#9| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 3)) ; \_witness_.anyinit_procdff_574
-; yosys-smt2-register _witness_.anyinit_procdff_574 3
-; yosys-smt2-wire _witness_.anyinit_procdff_574 3
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_574| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#9| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#10 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_579"], "smtname": 10, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#10| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_579
-; yosys-smt2-register _witness_.anyinit_procdff_579 8
-; yosys-smt2-wire _witness_.anyinit_procdff_579 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_579| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#10| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#11 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_584"], "smtname": 11, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#11| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_584
-; yosys-smt2-register _witness_.anyinit_procdff_584 8
-; yosys-smt2-wire _witness_.anyinit_procdff_584 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_584| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#11| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#12 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_589"], "smtname": 12, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#12| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_589
-; yosys-smt2-register _witness_.anyinit_procdff_589 8
-; yosys-smt2-wire _witness_.anyinit_procdff_589 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_589| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#12| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#13 2 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_594"], "smtname": 13, "smtoffset": 0, "type": "init", "width": 2}
-(declare-fun |tt_um_hvenkatesh_protoemu#13| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_594
-; yosys-smt2-register _witness_.anyinit_procdff_594 2
-; yosys-smt2-wire _witness_.anyinit_procdff_594 2
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_594| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#13| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#14 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_599"], "smtname": 14, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#14| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_599
-; yosys-smt2-register _witness_.anyinit_procdff_599 8
-; yosys-smt2-wire _witness_.anyinit_procdff_599 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_599| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#14| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#15 16 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_604"], "smtname": 15, "smtoffset": 0, "type": "init", "width": 16}
-(declare-fun |tt_um_hvenkatesh_protoemu#15| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_604
-; yosys-smt2-register _witness_.anyinit_procdff_604 16
-; yosys-smt2-wire _witness_.anyinit_procdff_604 16
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_604| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#15| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#16 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_609"], "smtname": 16, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#16| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_609
-; yosys-smt2-register _witness_.anyinit_procdff_609 1
-; yosys-smt2-wire _witness_.anyinit_procdff_609 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_609| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#16| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#17 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_614"], "smtname": 17, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#17| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_614
-; yosys-smt2-register _witness_.anyinit_procdff_614 1
-; yosys-smt2-wire _witness_.anyinit_procdff_614 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_614| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#17| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#18 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_619"], "smtname": 18, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#18| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_619
-; yosys-smt2-register _witness_.anyinit_procdff_619 1
-; yosys-smt2-wire _witness_.anyinit_procdff_619 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_619| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#18| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#19 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_624"], "smtname": 19, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#19| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_624
-; yosys-smt2-register _witness_.anyinit_procdff_624 1
-; yosys-smt2-wire _witness_.anyinit_procdff_624 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_624| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#19| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#20 6 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_629"], "smtname": 20, "smtoffset": 0, "type": "init", "width": 6}
-(declare-fun |tt_um_hvenkatesh_protoemu#20| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \_witness_.anyinit_procdff_629
-; yosys-smt2-register _witness_.anyinit_procdff_629 6
-; yosys-smt2-wire _witness_.anyinit_procdff_629 6
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_629| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#20| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#21 6 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_634"], "smtname": 21, "smtoffset": 0, "type": "init", "width": 6}
-(declare-fun |tt_um_hvenkatesh_protoemu#21| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \_witness_.anyinit_procdff_634
-; yosys-smt2-register _witness_.anyinit_procdff_634 6
-; yosys-smt2-wire _witness_.anyinit_procdff_634 6
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_634| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#21| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#22 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_639"], "smtname": 22, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#22| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_639
-; yosys-smt2-register _witness_.anyinit_procdff_639 8
-; yosys-smt2-wire _witness_.anyinit_procdff_639 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_639| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#22| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#23 16 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_644"], "smtname": 23, "smtoffset": 0, "type": "init", "width": 16}
-(declare-fun |tt_um_hvenkatesh_protoemu#23| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_644
-; yosys-smt2-register _witness_.anyinit_procdff_644 16
-; yosys-smt2-wire _witness_.anyinit_procdff_644 16
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_644| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#23| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#24 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_649"], "smtname": 24, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#24| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_649
-; yosys-smt2-register _witness_.anyinit_procdff_649 1
-; yosys-smt2-wire _witness_.anyinit_procdff_649 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_649| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#24| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#25 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_654"], "smtname": 25, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#25| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_654
-; yosys-smt2-register _witness_.anyinit_procdff_654 8
-; yosys-smt2-wire _witness_.anyinit_procdff_654 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_654| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#25| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#26 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_659"], "smtname": 26, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#26| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_659
-; yosys-smt2-register _witness_.anyinit_procdff_659 1
-; yosys-smt2-wire _witness_.anyinit_procdff_659 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_659| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#26| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#27 8 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_664"], "smtname": 27, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#27| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_664
-; yosys-smt2-register _witness_.anyinit_procdff_664 8
-; yosys-smt2-wire _witness_.anyinit_procdff_664 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_664| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#27| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#28 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_669"], "smtname": 28, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#28| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_669
-; yosys-smt2-register _witness_.anyinit_procdff_669 1
-; yosys-smt2-wire _witness_.anyinit_procdff_669 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_669| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#28| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#29 1 project.v:56.3-95.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_674"], "smtname": 29, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#29| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_674
-; yosys-smt2-register _witness_.anyinit_procdff_674 1
-; yosys-smt2-wire _witness_.anyinit_procdff_674 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_674| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#29| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#30 3 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_679"], "smtname": 30, "smtoffset": 0, "type": "init", "width": 3}
-(declare-fun |tt_um_hvenkatesh_protoemu#30| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 3)) ; \_witness_.anyinit_procdff_679
-; yosys-smt2-register _witness_.anyinit_procdff_679 3
-; yosys-smt2-wire _witness_.anyinit_procdff_679 3
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_679| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#30| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#31 2 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_684"], "smtname": 31, "smtoffset": 0, "type": "init", "width": 2}
-(declare-fun |tt_um_hvenkatesh_protoemu#31| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_684
-; yosys-smt2-register _witness_.anyinit_procdff_684 2
-; yosys-smt2-wire _witness_.anyinit_procdff_684 2
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_684| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#31| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#32 2 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_689"], "smtname": 32, "smtoffset": 0, "type": "init", "width": 2}
-(declare-fun |tt_um_hvenkatesh_protoemu#32| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_689
-; yosys-smt2-register _witness_.anyinit_procdff_689 2
-; yosys-smt2-wire _witness_.anyinit_procdff_689 2
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_689| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#32| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#33 8 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_694"], "smtname": 33, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#33| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_694
-; yosys-smt2-register _witness_.anyinit_procdff_694 8
-; yosys-smt2-wire _witness_.anyinit_procdff_694 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_694| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#33| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#34 8 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_699"], "smtname": 34, "smtoffset": 0, "type": "init", "width": 8}
-(declare-fun |tt_um_hvenkatesh_protoemu#34| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_699
-; yosys-smt2-register _witness_.anyinit_procdff_699 8
-; yosys-smt2-wire _witness_.anyinit_procdff_699 8
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_699| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#34| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#35 2 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_704"], "smtname": 35, "smtoffset": 0, "type": "init", "width": 2}
-(declare-fun |tt_um_hvenkatesh_protoemu#35| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_704
-; yosys-smt2-register _witness_.anyinit_procdff_704 2
-; yosys-smt2-wire _witness_.anyinit_procdff_704 2
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_704| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#35| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#36 2 project.v:33.3-39.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_709"], "smtname": 36, "smtoffset": 0, "type": "init", "width": 2}
-(declare-fun |tt_um_hvenkatesh_protoemu#36| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_709
-; yosys-smt2-register _witness_.anyinit_procdff_709 2
-; yosys-smt2-wire _witness_.anyinit_procdff_709 2
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_709| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#36| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#37 17 project.v:147.3-153.8
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_533"], "smtname": 37, "smtoffset": 0, "type": "init", "width": 17}
-(declare-fun |tt_um_hvenkatesh_protoemu#37| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 17)) ; \_witness_.anyinit_procdff_533
-; yosys-smt2-register _witness_.anyinit_procdff_533 17
-; yosys-smt2-wire _witness_.anyinit_procdff_533 17
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_533| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#37| state))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#38 1 project.v:161.3-162.77
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_526"], "smtname": 38, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#38| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_526
-; yosys-smt2-register _witness_.anyinit_procdff_526 1
-; yosys-smt2-wire _witness_.anyinit_procdff_526 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_526| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#38| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#39 1 project.v:161.3-162.77
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_527"], "smtname": 39, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#39| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_527
-; yosys-smt2-register _witness_.anyinit_procdff_527 1
-; yosys-smt2-wire _witness_.anyinit_procdff_527 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_527| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#39| state)) #b1))
-; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#40 1 project.v:161.3-162.77
-; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_528"], "smtname": 40, "smtoffset": 0, "type": "init", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#40| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_528
-; yosys-smt2-register _witness_.anyinit_procdff_528 1
-; yosys-smt2-wire _witness_.anyinit_procdff_528 1
-(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_528| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#40| state)) #b1))
-(declare-fun |tt_um_hvenkatesh_protoemu#41| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \rst_n
-; yosys-smt2-witness {"offset": 0, "path": ["\\f_init"], "smtname": 42, "smtoffset": 0, "type": "reg", "width": 1}
-(declare-fun |tt_um_hvenkatesh_protoemu#42| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \f_init
-(define-fun |tt_um_hvenkatesh_protoemu#43| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#42| state)) #b1) false))) ; $project.v:154$logic_not$82_Y
-(define-fun |tt_um_hvenkatesh_protoemu#44| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#41| state) false) (or  (|tt_um_hvenkatesh_protoemu#43| state) false))) ; $procmux$125_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#45| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#44| state) #b1 #b0)) ; \H_cnt_ge_lim_EN
+; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:116:execute$949"], "smtname": 0, "smtoffset": 0, "type": "reg", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#0| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; $auto$async2sync.cc:116:execute$949
+; yosys-smt2-register $auto$async2sync.cc:116:execute$949 1
+(define-fun |tt_um_hvenkatesh_protoemu_n $auto$async2sync.cc:116:execute$949| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#0| state)) #b1))
+; yosys-smt2-witness {"offset": 0, "path": ["$auto$async2sync.cc:107:execute$945"], "smtname": 1, "smtoffset": 0, "type": "reg", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#1| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; $auto$async2sync.cc:107:execute$945
+; yosys-smt2-register $auto$async2sync.cc:107:execute$945 1
+(define-fun |tt_um_hvenkatesh_protoemu_n $auto$async2sync.cc:107:execute$945| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#1| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#2 17 project.v:162.3-168.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_683"], "smtname": 2, "smtoffset": 0, "type": "init", "width": 17}
+(declare-fun |tt_um_hvenkatesh_protoemu#2| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 17)) ; \_witness_.anyinit_procdff_683
+; yosys-smt2-register _witness_.anyinit_procdff_683 17
+; yosys-smt2-wire _witness_.anyinit_procdff_683 17
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_683| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#2| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#3 8 project.v:162.3-168.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_688"], "smtname": 3, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#3| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_688
+; yosys-smt2-register _witness_.anyinit_procdff_688 8
+; yosys-smt2-wire _witness_.anyinit_procdff_688 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_688| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#3| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#4 1 project.v:162.3-168.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_693"], "smtname": 4, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#4| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_693
+; yosys-smt2-register _witness_.anyinit_procdff_693 1
+; yosys-smt2-wire _witness_.anyinit_procdff_693 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_693| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#4| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#5 1 project.v:131.3-138.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_699"], "smtname": 5, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#5| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_699
+; yosys-smt2-register _witness_.anyinit_procdff_699 1
+; yosys-smt2-wire _witness_.anyinit_procdff_699 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_699| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#5| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#6 16 project.v:131.3-138.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_704"], "smtname": 6, "smtoffset": 0, "type": "init", "width": 16}
+(declare-fun |tt_um_hvenkatesh_protoemu#6| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_704
+; yosys-smt2-register _witness_.anyinit_procdff_704 16
+; yosys-smt2-wire _witness_.anyinit_procdff_704 16
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_704| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#6| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#7 6 project.v:131.3-138.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_709"], "smtname": 7, "smtoffset": 0, "type": "init", "width": 6}
+(declare-fun |tt_um_hvenkatesh_protoemu#7| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \_witness_.anyinit_procdff_709
+; yosys-smt2-register _witness_.anyinit_procdff_709 6
+; yosys-smt2-wire _witness_.anyinit_procdff_709 6
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_709| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#7| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#8 1 project.v:122.3-123.106
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_714"], "smtname": 8, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#8| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_714
+; yosys-smt2-register _witness_.anyinit_procdff_714 1
+; yosys-smt2-wire _witness_.anyinit_procdff_714 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_714| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#8| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#9 3 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_719"], "smtname": 9, "smtoffset": 0, "type": "init", "width": 3}
+(declare-fun |tt_um_hvenkatesh_protoemu#9| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 3)) ; \_witness_.anyinit_procdff_719
+; yosys-smt2-register _witness_.anyinit_procdff_719 3
+; yosys-smt2-wire _witness_.anyinit_procdff_719 3
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_719| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#9| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#10 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_724"], "smtname": 10, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#10| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_724
+; yosys-smt2-register _witness_.anyinit_procdff_724 8
+; yosys-smt2-wire _witness_.anyinit_procdff_724 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_724| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#10| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#11 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_729"], "smtname": 11, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#11| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_729
+; yosys-smt2-register _witness_.anyinit_procdff_729 8
+; yosys-smt2-wire _witness_.anyinit_procdff_729 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_729| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#11| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#12 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_734"], "smtname": 12, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#12| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_734
+; yosys-smt2-register _witness_.anyinit_procdff_734 8
+; yosys-smt2-wire _witness_.anyinit_procdff_734 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_734| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#12| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#13 2 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_739"], "smtname": 13, "smtoffset": 0, "type": "init", "width": 2}
+(declare-fun |tt_um_hvenkatesh_protoemu#13| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_739
+; yosys-smt2-register _witness_.anyinit_procdff_739 2
+; yosys-smt2-wire _witness_.anyinit_procdff_739 2
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_739| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#13| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#14 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_744"], "smtname": 14, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#14| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_744
+; yosys-smt2-register _witness_.anyinit_procdff_744 8
+; yosys-smt2-wire _witness_.anyinit_procdff_744 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_744| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#14| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#15 16 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_749"], "smtname": 15, "smtoffset": 0, "type": "init", "width": 16}
+(declare-fun |tt_um_hvenkatesh_protoemu#15| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_749
+; yosys-smt2-register _witness_.anyinit_procdff_749 16
+; yosys-smt2-wire _witness_.anyinit_procdff_749 16
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_749| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#15| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#16 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_754"], "smtname": 16, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#16| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_754
+; yosys-smt2-register _witness_.anyinit_procdff_754 1
+; yosys-smt2-wire _witness_.anyinit_procdff_754 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_754| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#16| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#17 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_759"], "smtname": 17, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#17| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_759
+; yosys-smt2-register _witness_.anyinit_procdff_759 1
+; yosys-smt2-wire _witness_.anyinit_procdff_759 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_759| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#17| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#18 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_764"], "smtname": 18, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#18| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_764
+; yosys-smt2-register _witness_.anyinit_procdff_764 1
+; yosys-smt2-wire _witness_.anyinit_procdff_764 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_764| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#18| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#19 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_769"], "smtname": 19, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#19| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_769
+; yosys-smt2-register _witness_.anyinit_procdff_769 1
+; yosys-smt2-wire _witness_.anyinit_procdff_769 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_769| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#19| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#20 6 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_774"], "smtname": 20, "smtoffset": 0, "type": "init", "width": 6}
+(declare-fun |tt_um_hvenkatesh_protoemu#20| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \_witness_.anyinit_procdff_774
+; yosys-smt2-register _witness_.anyinit_procdff_774 6
+; yosys-smt2-wire _witness_.anyinit_procdff_774 6
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_774| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#20| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#21 6 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_779"], "smtname": 21, "smtoffset": 0, "type": "init", "width": 6}
+(declare-fun |tt_um_hvenkatesh_protoemu#21| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \_witness_.anyinit_procdff_779
+; yosys-smt2-register _witness_.anyinit_procdff_779 6
+; yosys-smt2-wire _witness_.anyinit_procdff_779 6
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_779| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#21| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#22 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_784"], "smtname": 22, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#22| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_784
+; yosys-smt2-register _witness_.anyinit_procdff_784 8
+; yosys-smt2-wire _witness_.anyinit_procdff_784 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_784| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#22| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#23 16 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_789"], "smtname": 23, "smtoffset": 0, "type": "init", "width": 16}
+(declare-fun |tt_um_hvenkatesh_protoemu#23| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_789
+; yosys-smt2-register _witness_.anyinit_procdff_789 16
+; yosys-smt2-wire _witness_.anyinit_procdff_789 16
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_789| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#23| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#24 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_794"], "smtname": 24, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#24| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_794
+; yosys-smt2-register _witness_.anyinit_procdff_794 1
+; yosys-smt2-wire _witness_.anyinit_procdff_794 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_794| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#24| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#25 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_799"], "smtname": 25, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#25| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_799
+; yosys-smt2-register _witness_.anyinit_procdff_799 8
+; yosys-smt2-wire _witness_.anyinit_procdff_799 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_799| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#25| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#26 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_804"], "smtname": 26, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#26| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_804
+; yosys-smt2-register _witness_.anyinit_procdff_804 1
+; yosys-smt2-wire _witness_.anyinit_procdff_804 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_804| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#26| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#27 8 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_809"], "smtname": 27, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#27| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_809
+; yosys-smt2-register _witness_.anyinit_procdff_809 8
+; yosys-smt2-wire _witness_.anyinit_procdff_809 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_809| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#27| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#28 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_814"], "smtname": 28, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#28| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_814
+; yosys-smt2-register _witness_.anyinit_procdff_814 1
+; yosys-smt2-wire _witness_.anyinit_procdff_814 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_814| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#28| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#29 16 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_819"], "smtname": 29, "smtoffset": 0, "type": "init", "width": 16}
+(declare-fun |tt_um_hvenkatesh_protoemu#29| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \_witness_.anyinit_procdff_819
+; yosys-smt2-register _witness_.anyinit_procdff_819 16
+; yosys-smt2-wire _witness_.anyinit_procdff_819 16
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_819| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#29| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#30 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_824"], "smtname": 30, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#30| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_824
+; yosys-smt2-register _witness_.anyinit_procdff_824 1
+; yosys-smt2-wire _witness_.anyinit_procdff_824 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_824| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#30| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#31 1 project.v:63.3-107.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_829"], "smtname": 31, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#31| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_829
+; yosys-smt2-register _witness_.anyinit_procdff_829 1
+; yosys-smt2-wire _witness_.anyinit_procdff_829 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_829| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#31| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#32 3 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_834"], "smtname": 32, "smtoffset": 0, "type": "init", "width": 3}
+(declare-fun |tt_um_hvenkatesh_protoemu#32| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 3)) ; \_witness_.anyinit_procdff_834
+; yosys-smt2-register _witness_.anyinit_procdff_834 3
+; yosys-smt2-wire _witness_.anyinit_procdff_834 3
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_834| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#32| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#33 2 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_839"], "smtname": 33, "smtoffset": 0, "type": "init", "width": 2}
+(declare-fun |tt_um_hvenkatesh_protoemu#33| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_839
+; yosys-smt2-register _witness_.anyinit_procdff_839 2
+; yosys-smt2-wire _witness_.anyinit_procdff_839 2
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_839| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#33| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#34 2 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_844"], "smtname": 34, "smtoffset": 0, "type": "init", "width": 2}
+(declare-fun |tt_um_hvenkatesh_protoemu#34| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_844
+; yosys-smt2-register _witness_.anyinit_procdff_844 2
+; yosys-smt2-wire _witness_.anyinit_procdff_844 2
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_844| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#34| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#35 8 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_849"], "smtname": 35, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#35| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_849
+; yosys-smt2-register _witness_.anyinit_procdff_849 8
+; yosys-smt2-wire _witness_.anyinit_procdff_849 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_849| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#35| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#36 8 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_854"], "smtname": 36, "smtoffset": 0, "type": "init", "width": 8}
+(declare-fun |tt_um_hvenkatesh_protoemu#36| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \_witness_.anyinit_procdff_854
+; yosys-smt2-register _witness_.anyinit_procdff_854 8
+; yosys-smt2-wire _witness_.anyinit_procdff_854 8
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_854| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#36| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#37 2 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_859"], "smtname": 37, "smtoffset": 0, "type": "init", "width": 2}
+(declare-fun |tt_um_hvenkatesh_protoemu#37| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_859
+; yosys-smt2-register _witness_.anyinit_procdff_859 2
+; yosys-smt2-wire _witness_.anyinit_procdff_859 2
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_859| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#37| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#38 2 project.v:39.3-45.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_864"], "smtname": 38, "smtoffset": 0, "type": "init", "width": 2}
+(declare-fun |tt_um_hvenkatesh_protoemu#38| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 2)) ; \_witness_.anyinit_procdff_864
+; yosys-smt2-register _witness_.anyinit_procdff_864 2
+; yosys-smt2-wire _witness_.anyinit_procdff_864 2
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_864| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#38| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#39 17 project.v:162.3-168.8
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_678"], "smtname": 39, "smtoffset": 0, "type": "init", "width": 17}
+(declare-fun |tt_um_hvenkatesh_protoemu#39| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 17)) ; \_witness_.anyinit_procdff_678
+; yosys-smt2-register _witness_.anyinit_procdff_678 17
+; yosys-smt2-wire _witness_.anyinit_procdff_678 17
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_678| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#39| state))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#40 1 project.v:178.3-179.77
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_671"], "smtname": 40, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#40| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_671
+; yosys-smt2-register _witness_.anyinit_procdff_671 1
+; yosys-smt2-wire _witness_.anyinit_procdff_671 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_671| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#40| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#41 1 project.v:178.3-179.77
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_672"], "smtname": 41, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#41| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_672
+; yosys-smt2-register _witness_.anyinit_procdff_672 1
+; yosys-smt2-wire _witness_.anyinit_procdff_672 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_672| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#41| state)) #b1))
+; yosys-smt2-anyinit tt_um_hvenkatesh_protoemu#42 1 project.v:178.3-179.77
+; yosys-smt2-witness {"offset": 0, "path": ["\\_witness_", "\\anyinit_procdff_673"], "smtname": 42, "smtoffset": 0, "type": "init", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#42| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \_witness_.anyinit_procdff_673
+; yosys-smt2-register _witness_.anyinit_procdff_673 1
+; yosys-smt2-wire _witness_.anyinit_procdff_673 1
+(define-fun |tt_um_hvenkatesh_protoemu_n _witness_.anyinit_procdff_673| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#42| state)) #b1))
+(declare-fun |tt_um_hvenkatesh_protoemu#43| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \rst_n
+; yosys-smt2-witness {"offset": 0, "path": ["\\f_init"], "smtname": 44, "smtoffset": 0, "type": "reg", "width": 1}
+(declare-fun |tt_um_hvenkatesh_protoemu#44| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 1)) ; \f_init
+(define-fun |tt_um_hvenkatesh_protoemu#45| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#44| state)) #b1) false))) ; $project.v:171$logic_not$97_Y
+(define-fun |tt_um_hvenkatesh_protoemu#46| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#43| state) false) (or  (|tt_um_hvenkatesh_protoemu#45| state) false))) ; $procmux$141_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#47| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#46| state) #b1 #b0)) ; \H_cnt_ge_lim_EN
 ; yosys-smt2-wire H_cnt_ge_lim_EN 1
-(define-fun |tt_um_hvenkatesh_protoemu_n H_cnt_ge_lim_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n H_cnt_ge_lim_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1))
 ; yosys-smt2-wire H_cnt_le_any_EN 1
-(define-fun |tt_um_hvenkatesh_protoemu_n H_cnt_le_any_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n H_cnt_le_any_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#48| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#28| state) #b0)) ; \mon
+(define-fun |tt_um_hvenkatesh_protoemu#49| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#48| state)) #b1) #b1 #b0)) ; \M1_monitor_never_drives_EN
+; yosys-smt2-wire M1_monitor_never_drives_EN 1
+(define-fun |tt_um_hvenkatesh_protoemu_n M1_monitor_never_drives_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#49| state)) #b1))
 ; yosys-smt2-wire W1_no_early_fire_EN 1
-(define-fun |tt_um_hvenkatesh_protoemu_n W1_no_early_fire_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n W1_no_early_fire_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1))
 ; yosys-smt2-wire W2_no_missed_fire_EN 1
-(define-fun |tt_um_hvenkatesh_protoemu_n W2_no_missed_fire_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n W2_no_missed_fire_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1))
 ; yosys-smt2-wire W3_disabled_never_fires_EN 1
-(define-fun |tt_um_hvenkatesh_protoemu_n W3_disabled_never_fires_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#46| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#38| state)) #b1) false))) ; $project.v:161$logic_not$103_Y
-(define-fun |tt_um_hvenkatesh_protoemu#47| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#44| state) false) (or  (|tt_um_hvenkatesh_protoemu#46| state) false))) ; $project.v:161$logic_and$104_Y
-(define-fun |tt_um_hvenkatesh_protoemu#48| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#47| state) false) (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#39| state)) #b1) false))) ; $procmux$123_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#49| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#48| state) #b1 #b0)) ; \W4_sticky_only_by_fire_EN
+(define-fun |tt_um_hvenkatesh_protoemu_n W3_disabled_never_fires_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#50| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#40| state)) #b1) false))) ; $project.v:178$logic_not$118_Y
+(define-fun |tt_um_hvenkatesh_protoemu#51| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#46| state) false) (or  (|tt_um_hvenkatesh_protoemu#50| state) false))) ; $project.v:178$logic_and$119_Y
+(define-fun |tt_um_hvenkatesh_protoemu#52| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#51| state) false) (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#41| state)) #b1) false))) ; $procmux$139_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#53| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#52| state) #b1 #b0)) ; \W4_sticky_only_by_fire_EN
 ; yosys-smt2-wire W4_sticky_only_by_fire_EN 1
-(define-fun |tt_um_hvenkatesh_protoemu_n W4_sticky_only_by_fire_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#49| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n W4_sticky_only_by_fire_EN| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#53| state)) #b1))
 ; yosys-smt2-wire _unused 1
 (define-fun |tt_um_hvenkatesh_protoemu_n _unused| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool false)
-(define-fun |tt_um_hvenkatesh_protoemu#50| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#9| state) #b000)) ; \bitc
+(define-fun |tt_um_hvenkatesh_protoemu#54| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#9| state) #b000)) ; \bitc
 ; yosys-smt2-wire bitc 3
-(define-fun |tt_um_hvenkatesh_protoemu_n bitc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#50| state))
-(define-fun |tt_um_hvenkatesh_protoemu#51| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#32| state) #b00)) ; \s_mosi
-(define-fun |tt_um_hvenkatesh_protoemu#52| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#10| state) #b00000000)) ; \sh_in
+(define-fun |tt_um_hvenkatesh_protoemu_n bitc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#54| state))
+(define-fun |tt_um_hvenkatesh_protoemu#55| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#34| state) #b00)) ; \s_mosi
+(define-fun |tt_um_hvenkatesh_protoemu#56| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#10| state) #b00000000)) ; \sh_in
 ; yosys-smt2-wire byte_in 8
-(define-fun |tt_um_hvenkatesh_protoemu_n byte_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))))
-(define-fun |tt_um_hvenkatesh_protoemu#53| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#13| state) #b00)) ; \bytec
+(define-fun |tt_um_hvenkatesh_protoemu_n byte_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))))
+(define-fun |tt_um_hvenkatesh_protoemu#57| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#13| state) #b00)) ; \bytec
 ; yosys-smt2-wire bytec 2
-(define-fun |tt_um_hvenkatesh_protoemu_n bytec| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#53| state))
-(declare-fun |tt_um_hvenkatesh_protoemu#54| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \clk
+(define-fun |tt_um_hvenkatesh_protoemu_n bytec| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#57| state))
+(declare-fun |tt_um_hvenkatesh_protoemu#58| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \clk
 ; yosys-smt2-input clk 1
 ; yosys-smt2-wire clk 1
 ; yosys-smt2-clock clk posedge
 ; yosys-smt2-witness {"offset": 0, "path": ["\\clk"], "smtname": "clk", "smtoffset": 0, "type": "posedge", "width": 1}
 ; yosys-smt2-witness {"offset": 0, "path": ["\\clk"], "smtname": "clk", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |tt_um_hvenkatesh_protoemu_n clk| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#54| state))
-(define-fun |tt_um_hvenkatesh_protoemu#55| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#15| state) #b0000000000000000)) ; \clkdiv
+(define-fun |tt_um_hvenkatesh_protoemu_n clk| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#58| state))
+(define-fun |tt_um_hvenkatesh_protoemu#59| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#15| state) #b0000000000000000)) ; \clkdiv
 ; yosys-smt2-wire clkdiv 16
-(define-fun |tt_um_hvenkatesh_protoemu_n clkdiv| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#55| state))
-(define-fun |tt_um_hvenkatesh_protoemu#56| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#12| state) #b00000000)) ; \cmd
+(define-fun |tt_um_hvenkatesh_protoemu_n clkdiv| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#59| state))
+(define-fun |tt_um_hvenkatesh_protoemu#60| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#12| state) #b00000000)) ; \cmd
 ; yosys-smt2-wire cmd 8
-(define-fun |tt_um_hvenkatesh_protoemu_n cmd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#56| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n cmd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#60| state))
 ; yosys-smt2-cell $paramod/pe_core/AW=s32'00000000000000000000000000000110 core
 ; yosys-smt2-witness {"path": ["\\core"], "smtname": "core", "type": "cell"}
-(declare-fun |tt_um_hvenkatesh_protoemu#57| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \core_flag
-(declare-fun |tt_um_hvenkatesh_protoemu#58| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \halted
-(declare-fun |tt_um_hvenkatesh_protoemu#59| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \imem_rd
-(declare-fun |tt_um_hvenkatesh_protoemu#60| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \pc
-(declare-fun |tt_um_hvenkatesh_protoemu#61| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \poe
-(declare-fun |tt_um_hvenkatesh_protoemu#62| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \pout
-(declare-fun |tt_um_hvenkatesh_protoemu#63| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \rx_empty
-(declare-fun |tt_um_hvenkatesh_protoemu#64| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \rx_full
-(declare-fun |tt_um_hvenkatesh_protoemu#65| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \rx_rd
-(declare-fun |tt_um_hvenkatesh_protoemu#66| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \tx_empty
-(declare-fun |tt_um_hvenkatesh_protoemu#67| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \tx_full
-(declare-fun |tt_um_hvenkatesh_protoemu#68| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \wstall
+(declare-fun |tt_um_hvenkatesh_protoemu#61| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \core_flag
+(declare-fun |tt_um_hvenkatesh_protoemu#62| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \fz_cnt
+(declare-fun |tt_um_hvenkatesh_protoemu#63| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \halted
+(declare-fun |tt_um_hvenkatesh_protoemu#64| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \imem_rd
+(declare-fun |tt_um_hvenkatesh_protoemu#65| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \pc
+(declare-fun |tt_um_hvenkatesh_protoemu#66| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \poe
+(declare-fun |tt_um_hvenkatesh_protoemu#67| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \pout
+(declare-fun |tt_um_hvenkatesh_protoemu#68| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \rx_empty
+(declare-fun |tt_um_hvenkatesh_protoemu#69| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \rx_full
+(declare-fun |tt_um_hvenkatesh_protoemu#70| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \rx_rd
+(declare-fun |tt_um_hvenkatesh_protoemu#71| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \tx_empty
+(declare-fun |tt_um_hvenkatesh_protoemu#72| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \tx_full
+(declare-fun |tt_um_hvenkatesh_protoemu#73| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \v_cnt
+(declare-fun |tt_um_hvenkatesh_protoemu#74| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \v_code
+(declare-fun |tt_um_hvenkatesh_protoemu#75| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 6)) ; \v_pc
+(declare-fun |tt_um_hvenkatesh_protoemu#76| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 16)) ; \v_ts
+(declare-fun |tt_um_hvenkatesh_protoemu#77| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \v_valid
+(declare-fun |tt_um_hvenkatesh_protoemu#78| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \wstall
 (declare-fun |tt_um_hvenkatesh_protoemu_h core| (|tt_um_hvenkatesh_protoemu_s|) |$paramod/pe_core/AW=s32'00000000000000000000000000000110_s|)
 ; yosys-smt2-wire core_flag 1
-(define-fun |tt_um_hvenkatesh_protoemu_n core_flag| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#57| state))
-(declare-fun |tt_um_hvenkatesh_protoemu#69| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \ena
+(define-fun |tt_um_hvenkatesh_protoemu_n core_flag| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#61| state))
+(declare-fun |tt_um_hvenkatesh_protoemu#79| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \ena
 ; yosys-smt2-input ena 1
 ; yosys-smt2-wire ena 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\ena"], "smtname": "ena", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |tt_um_hvenkatesh_protoemu_n ena| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#69| state))
-(define-fun |tt_um_hvenkatesh_protoemu#70| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#37| state) #b00000000000000000)) ; \f_any
+(define-fun |tt_um_hvenkatesh_protoemu_n ena| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#79| state))
+(define-fun |tt_um_hvenkatesh_protoemu#80| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#39| state) #b00000000000000000)) ; \f_any
 ; yosys-smt2-wire f_any 17
-(define-fun |tt_um_hvenkatesh_protoemu_n f_any| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#70| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n f_any| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#80| state))
 ; yosys-smt2-register f_init 1
 ; yosys-smt2-wire f_init 1
-(define-fun |tt_um_hvenkatesh_protoemu_n f_init| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#42| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#71| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#2| state) #b00000000000000000)) ; \f_lim
+(define-fun |tt_um_hvenkatesh_protoemu_n f_init| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#44| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#81| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#2| state) #b00000000000000000)) ; \f_lim
 ; yosys-smt2-wire f_lim 17
-(define-fun |tt_um_hvenkatesh_protoemu_n f_lim| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#71| state))
-(define-fun |tt_um_hvenkatesh_protoemu#72| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#3| state) #b00000000)) ; \f_plim
+(define-fun |tt_um_hvenkatesh_protoemu_n f_lim| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (|tt_um_hvenkatesh_protoemu#81| state))
+(define-fun |tt_um_hvenkatesh_protoemu#82| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#3| state) #b00000000)) ; \f_plim
 ; yosys-smt2-wire f_plim 8
-(define-fun |tt_um_hvenkatesh_protoemu_n f_plim| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#72| state))
-(define-fun |tt_um_hvenkatesh_protoemu#73| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#4| state) #b0)) ; \f_pwdt
+(define-fun |tt_um_hvenkatesh_protoemu_n f_plim| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#82| state))
+(define-fun |tt_um_hvenkatesh_protoemu#83| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#4| state) #b0)) ; \f_pwdt
 ; yosys-smt2-wire f_pwdt 1
-(define-fun |tt_um_hvenkatesh_protoemu_n f_pwdt| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#73| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#74| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#7| state) #b000000)) ; \wdt_pc
-(define-fun |tt_um_hvenkatesh_protoemu#75| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) (|tt_um_hvenkatesh_protoemu#74| state))) ; $project.v:146$eq$60_Y
-(define-fun |tt_um_hvenkatesh_protoemu#76| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#68| state) false) (or  (|tt_um_hvenkatesh_protoemu#75| state) false))) ; $project.v:146$logic_and$61_Y
-(define-fun |tt_um_hvenkatesh_protoemu#77| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#27| state) #b00000000)) ; \wdt_lim
-(define-fun |tt_um_hvenkatesh_protoemu#78| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#77| state) #b00000000)) ; $project.v:116$ne$39_Y
-(define-fun |tt_um_hvenkatesh_protoemu#79| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#76| state) false) (or  (|tt_um_hvenkatesh_protoemu#78| state) false))) ; $project.v:146$logic_and$63_Y
-(define-fun |tt_um_hvenkatesh_protoemu#80| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#18| state) #b0)) ; \soft_rst
-(define-fun |tt_um_hvenkatesh_protoemu#81| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#80| state)) #b1) false))) ; $project.v:146$logic_not$64_Y
-(define-fun |tt_um_hvenkatesh_protoemu#82| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#79| state) false) (or  (|tt_um_hvenkatesh_protoemu#81| state) false))) ; \f_stall
+(define-fun |tt_um_hvenkatesh_protoemu_n f_pwdt| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#83| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#84| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#7| state) #b000000)) ; \wdt_pc
+(define-fun |tt_um_hvenkatesh_protoemu#85| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#65| state) (|tt_um_hvenkatesh_protoemu#84| state))) ; $project.v:161$eq$73_Y
+(define-fun |tt_um_hvenkatesh_protoemu#86| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#78| state) false) (or  (|tt_um_hvenkatesh_protoemu#85| state) false))) ; $project.v:161$logic_and$74_Y
+(define-fun |tt_um_hvenkatesh_protoemu#87| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#27| state) #b00000000)) ; \wdt_lim
+(define-fun |tt_um_hvenkatesh_protoemu#88| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#87| state) #b00000000)) ; $project.v:130$ne$51_Y
+(define-fun |tt_um_hvenkatesh_protoemu#89| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#86| state) false) (or  (|tt_um_hvenkatesh_protoemu#88| state) false))) ; $project.v:161$logic_and$76_Y
+(define-fun |tt_um_hvenkatesh_protoemu#90| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#18| state) #b0)) ; \soft_rst
+(define-fun |tt_um_hvenkatesh_protoemu#91| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#90| state)) #b1) false))) ; $project.v:161$logic_not$77_Y
+(define-fun |tt_um_hvenkatesh_protoemu#92| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#89| state) false) (or  (|tt_um_hvenkatesh_protoemu#91| state) false))) ; \f_stall
 ; yosys-smt2-wire f_stall 1
-(define-fun |tt_um_hvenkatesh_protoemu_n f_stall| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#82| state))
-(define-fun |tt_um_hvenkatesh_protoemu#83| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#8| state) #b0)) ; \flag_r
+(define-fun |tt_um_hvenkatesh_protoemu_n f_stall| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#92| state))
+(define-fun |tt_um_hvenkatesh_protoemu#93| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#8| state) #b0)) ; \flag_r
 ; yosys-smt2-wire flag 1
-(define-fun |tt_um_hvenkatesh_protoemu_n flag| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#83| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#84| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#17| state) #b0)) ; \flag_clr
+(define-fun |tt_um_hvenkatesh_protoemu_n flag| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#93| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#94| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#17| state) #b0)) ; \flag_clr
 ; yosys-smt2-wire flag_clr 1
-(define-fun |tt_um_hvenkatesh_protoemu_n flag_clr| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#84| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n flag_clr| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#94| state)) #b1))
 ; yosys-smt2-wire flag_r 1
-(define-fun |tt_um_hvenkatesh_protoemu_n flag_r| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#83| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n flag_r| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#93| state)) #b1))
+; yosys-smt2-wire fz_cnt 16
+(define-fun |tt_um_hvenkatesh_protoemu_n fz_cnt| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#62| state))
 ; yosys-smt2-wire halted 1
-(define-fun |tt_um_hvenkatesh_protoemu_n halted| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#58| state))
-(define-fun |tt_um_hvenkatesh_protoemu#85| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#14| state) #b00000000)) ; \hi
+(define-fun |tt_um_hvenkatesh_protoemu_n halted| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#63| state))
+(define-fun |tt_um_hvenkatesh_protoemu#95| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#14| state) #b00000000)) ; \hi
 ; yosys-smt2-wire hi 8
-(define-fun |tt_um_hvenkatesh_protoemu_n hi| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#85| state))
-(define-fun |tt_um_hvenkatesh_protoemu#86| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#21| state) #b000000)) ; \imem_ra
+(define-fun |tt_um_hvenkatesh_protoemu_n hi| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#95| state))
+(define-fun |tt_um_hvenkatesh_protoemu#96| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#21| state) #b000000)) ; \imem_ra
 ; yosys-smt2-wire imem_ra 6
-(define-fun |tt_um_hvenkatesh_protoemu_n imem_ra| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#86| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n imem_ra| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#96| state))
 ; yosys-smt2-wire imem_rd 16
-(define-fun |tt_um_hvenkatesh_protoemu_n imem_rd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#59| state))
-(define-fun |tt_um_hvenkatesh_protoemu#87| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#20| state) #b000000)) ; \imem_wa
+(define-fun |tt_um_hvenkatesh_protoemu_n imem_rd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#64| state))
+(define-fun |tt_um_hvenkatesh_protoemu#97| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#20| state) #b000000)) ; \imem_wa
 ; yosys-smt2-wire imem_wa 6
-(define-fun |tt_um_hvenkatesh_protoemu_n imem_wa| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#87| state))
-(define-fun |tt_um_hvenkatesh_protoemu#88| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#23| state) #b0000000000000000)) ; \imem_wd
+(define-fun |tt_um_hvenkatesh_protoemu_n imem_wa| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#97| state))
+(define-fun |tt_um_hvenkatesh_protoemu#98| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#23| state) #b0000000000000000)) ; \imem_wd
 ; yosys-smt2-wire imem_wd 16
-(define-fun |tt_um_hvenkatesh_protoemu_n imem_wd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#88| state))
-(define-fun |tt_um_hvenkatesh_protoemu#89| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#19| state) #b0)) ; \imem_we
+(define-fun |tt_um_hvenkatesh_protoemu_n imem_wd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#98| state))
+(define-fun |tt_um_hvenkatesh_protoemu#99| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#19| state) #b0)) ; \imem_we
 ; yosys-smt2-wire imem_we 1
-(define-fun |tt_um_hvenkatesh_protoemu_n imem_we| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#89| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#90| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#22| state) #b00000000)) ; \lo_hold
+(define-fun |tt_um_hvenkatesh_protoemu_n imem_we| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#99| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#100| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#22| state) #b00000000)) ; \lo_hold
 ; yosys-smt2-wire lo_hold 8
-(define-fun |tt_um_hvenkatesh_protoemu_n lo_hold| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#90| state))
-(define-fun |tt_um_hvenkatesh_protoemu#91| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#28| state) #b0)) ; \miso
+(define-fun |tt_um_hvenkatesh_protoemu_n lo_hold| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#100| state))
+(define-fun |tt_um_hvenkatesh_protoemu#101| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#30| state) #b0)) ; \miso
 ; yosys-smt2-wire miso 1
-(define-fun |tt_um_hvenkatesh_protoemu_n miso| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#91| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#92| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#33| state) #b00000000)) ; \p0
+(define-fun |tt_um_hvenkatesh_protoemu_n miso| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#101| state)) #b1))
+; yosys-smt2-wire mon 1
+(define-fun |tt_um_hvenkatesh_protoemu_n mon| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#48| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#102| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#35| state) #b00000000)) ; \p0
 ; yosys-smt2-wire p0 8
-(define-fun |tt_um_hvenkatesh_protoemu_n p0| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#92| state))
-(define-fun |tt_um_hvenkatesh_protoemu#93| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#34| state) #b00000000)) ; \p1
+(define-fun |tt_um_hvenkatesh_protoemu_n p0| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#102| state))
+(define-fun |tt_um_hvenkatesh_protoemu#103| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#36| state) #b00000000)) ; \p1
 ; yosys-smt2-wire p1 8
-(define-fun |tt_um_hvenkatesh_protoemu_n p1| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#93| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n p1| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#103| state))
 ; yosys-smt2-wire pc 6
-(define-fun |tt_um_hvenkatesh_protoemu_n pc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#60| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n pc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#65| state))
 ; yosys-smt2-wire poe 8
-(define-fun |tt_um_hvenkatesh_protoemu_n poe| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#61| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n poe| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#66| state))
 ; yosys-smt2-wire pout 8
-(define-fun |tt_um_hvenkatesh_protoemu_n pout| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#62| state))
-(define-fun |tt_um_hvenkatesh_protoemu#94| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#29| state) #b0)) ; \rb_pend
+(define-fun |tt_um_hvenkatesh_protoemu_n pout| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#67| state))
+(define-fun |tt_um_hvenkatesh_protoemu#104| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#31| state) #b0)) ; \rb_pend
 ; yosys-smt2-wire rb_pend 1
-(define-fun |tt_um_hvenkatesh_protoemu_n rb_pend| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#94| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n rb_pend| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1))
 ; yosys-smt2-input rst_n 1
 ; yosys-smt2-wire rst_n 1
 ; yosys-smt2-witness {"offset": 0, "path": ["\\rst_n"], "smtname": "rst_n", "smtoffset": 0, "type": "input", "width": 1}
-(define-fun |tt_um_hvenkatesh_protoemu_n rst_n| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#41| state))
-(define-fun |tt_um_hvenkatesh_protoemu#95| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#16| state) #b0)) ; \run
+(define-fun |tt_um_hvenkatesh_protoemu_n rst_n| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#43| state))
+(define-fun |tt_um_hvenkatesh_protoemu#105| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#16| state) #b0)) ; \run
 ; yosys-smt2-wire run 1
-(define-fun |tt_um_hvenkatesh_protoemu_n run| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#95| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n run| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#105| state)) #b1))
 ; yosys-smt2-wire rx_empty 1
-(define-fun |tt_um_hvenkatesh_protoemu_n rx_empty| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#63| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n rx_empty| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#68| state))
 ; yosys-smt2-wire rx_full 1
-(define-fun |tt_um_hvenkatesh_protoemu_n rx_full| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#64| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n rx_full| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#69| state))
 ; yosys-smt2-wire rx_rd 8
-(define-fun |tt_um_hvenkatesh_protoemu_n rx_rd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#65| state))
-(define-fun |tt_um_hvenkatesh_protoemu#96| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#26| state) #b0)) ; \rx_re
+(define-fun |tt_um_hvenkatesh_protoemu_n rx_rd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#70| state))
+(define-fun |tt_um_hvenkatesh_protoemu#106| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#26| state) #b0)) ; \rx_re
 ; yosys-smt2-wire rx_re 1
-(define-fun |tt_um_hvenkatesh_protoemu_n rx_re| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#96| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#97| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#31| state) #b11)) ; \s_cs
+(define-fun |tt_um_hvenkatesh_protoemu_n rx_re| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#106| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#107| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#33| state) #b11)) ; \s_cs
 ; yosys-smt2-wire s_cs 2
-(define-fun |tt_um_hvenkatesh_protoemu_n s_cs| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#97| state))
-(define-fun |tt_um_hvenkatesh_protoemu#98| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#36| state) #b00)) ; \s_ls
+(define-fun |tt_um_hvenkatesh_protoemu_n s_cs| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#107| state))
+(define-fun |tt_um_hvenkatesh_protoemu#108| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#38| state) #b00)) ; \s_ls
 ; yosys-smt2-wire s_ls 2
-(define-fun |tt_um_hvenkatesh_protoemu_n s_ls| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#98| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n s_ls| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#108| state))
 ; yosys-smt2-wire s_mosi 2
-(define-fun |tt_um_hvenkatesh_protoemu_n s_mosi| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#51| state))
-(define-fun |tt_um_hvenkatesh_protoemu#99| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#30| state) #b000)) ; \s_sck
+(define-fun |tt_um_hvenkatesh_protoemu_n s_mosi| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#55| state))
+(define-fun |tt_um_hvenkatesh_protoemu#109| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#32| state) #b000)) ; \s_sck
 ; yosys-smt2-wire s_sck 3
-(define-fun |tt_um_hvenkatesh_protoemu_n s_sck| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#99| state))
-(define-fun |tt_um_hvenkatesh_protoemu#100| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#35| state) #b00)) ; \s_usb
+(define-fun |tt_um_hvenkatesh_protoemu_n s_sck| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (|tt_um_hvenkatesh_protoemu#109| state))
+(define-fun |tt_um_hvenkatesh_protoemu#110| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#37| state) #b00)) ; \s_usb
 ; yosys-smt2-wire s_usb 2
-(define-fun |tt_um_hvenkatesh_protoemu_n s_usb| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#100| state))
-(define-fun |tt_um_hvenkatesh_protoemu#101| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#99| state)) #b1) false))) ; $project.v:42$logic_not$9_Y
-(define-fun |tt_um_hvenkatesh_protoemu#102| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (bvand (ite (|tt_um_hvenkatesh_protoemu#101| state) #b1 #b0) ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#99| state)))) ; \sck_fall
+(define-fun |tt_um_hvenkatesh_protoemu_n s_usb| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (|tt_um_hvenkatesh_protoemu#110| state))
+(define-fun |tt_um_hvenkatesh_protoemu#111| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#109| state)) #b1) false))) ; $project.v:48$logic_not$9_Y
+(define-fun |tt_um_hvenkatesh_protoemu#112| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (bvand (ite (|tt_um_hvenkatesh_protoemu#111| state) #b1 #b0) ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#109| state)))) ; \sck_fall
 ; yosys-smt2-wire sck_fall 1
-(define-fun |tt_um_hvenkatesh_protoemu_n sck_fall| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#102| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#103| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#99| state)) #b1) false))) ; $project.v:41$logic_not$7_Y
-(define-fun |tt_um_hvenkatesh_protoemu#104| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (bvand ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#99| state)) (ite (|tt_um_hvenkatesh_protoemu#103| state) #b1 #b0))) ; \sck_rise
+(define-fun |tt_um_hvenkatesh_protoemu_n sck_fall| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#112| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#113| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#109| state)) #b1) false))) ; $project.v:47$logic_not$7_Y
+(define-fun |tt_um_hvenkatesh_protoemu#114| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (bvand ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#109| state)) (ite (|tt_um_hvenkatesh_protoemu#113| state) #b1 #b0))) ; \sck_rise
 ; yosys-smt2-wire sck_rise 1
-(define-fun |tt_um_hvenkatesh_protoemu_n sck_rise| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n sck_rise| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#115| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#29| state) #b1010110011100001)) ; \seed
+; yosys-smt2-wire seed 16
+(define-fun |tt_um_hvenkatesh_protoemu_n seed| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#115| state))
 ; yosys-smt2-wire sh_in 8
-(define-fun |tt_um_hvenkatesh_protoemu_n sh_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#52| state))
-(define-fun |tt_um_hvenkatesh_protoemu#105| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#11| state) #b00000000)) ; \sh_out
+(define-fun |tt_um_hvenkatesh_protoemu_n sh_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#56| state))
+(define-fun |tt_um_hvenkatesh_protoemu#116| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#11| state) #b00000000)) ; \sh_out
 ; yosys-smt2-wire sh_out 8
-(define-fun |tt_um_hvenkatesh_protoemu_n sh_out| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#105| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n sh_out| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#116| state))
 ; yosys-smt2-wire soft_rst 1
-(define-fun |tt_um_hvenkatesh_protoemu_n soft_rst| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#80| state)) #b1))
-(define-fun |tt_um_hvenkatesh_protoemu#106| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#5| state) #b0)) ; \wdt_r
+(define-fun |tt_um_hvenkatesh_protoemu_n soft_rst| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#90| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu#117| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#5| state) #b0)) ; \wdt_r
 ; yosys-smt2-wire status 8
-(define-fun |tt_um_hvenkatesh_protoemu_n status| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat (|tt_um_hvenkatesh_protoemu#83| state) (concat (ite (|tt_um_hvenkatesh_protoemu#58| state) #b1 #b0) (concat (|tt_um_hvenkatesh_protoemu#95| state) (concat (ite (|tt_um_hvenkatesh_protoemu#67| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#66| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#64| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#63| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#106| state)))))))))
+(define-fun |tt_um_hvenkatesh_protoemu_n status| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat (|tt_um_hvenkatesh_protoemu#93| state) (concat (ite (|tt_um_hvenkatesh_protoemu#63| state) #b1 #b0) (concat (|tt_um_hvenkatesh_protoemu#105| state) (concat (ite (|tt_um_hvenkatesh_protoemu#72| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#71| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#69| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#68| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#117| state)))))))))
 ; yosys-smt2-wire tx_empty 1
-(define-fun |tt_um_hvenkatesh_protoemu_n tx_empty| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#66| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n tx_empty| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#71| state))
 ; yosys-smt2-wire tx_full 1
-(define-fun |tt_um_hvenkatesh_protoemu_n tx_full| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#67| state))
-(define-fun |tt_um_hvenkatesh_protoemu#107| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#25| state) #b00000000)) ; \tx_wd
+(define-fun |tt_um_hvenkatesh_protoemu_n tx_full| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#72| state))
+(define-fun |tt_um_hvenkatesh_protoemu#118| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#25| state) #b00000000)) ; \tx_wd
 ; yosys-smt2-wire tx_wd 8
-(define-fun |tt_um_hvenkatesh_protoemu_n tx_wd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#107| state))
-(define-fun |tt_um_hvenkatesh_protoemu#108| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#24| state) #b0)) ; \tx_we
+(define-fun |tt_um_hvenkatesh_protoemu_n tx_wd| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#118| state))
+(define-fun |tt_um_hvenkatesh_protoemu#119| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#24| state) #b0)) ; \tx_we
 ; yosys-smt2-wire tx_we 1
-(define-fun |tt_um_hvenkatesh_protoemu_n tx_we| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#108| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n tx_we| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#119| state)) #b1))
 ; yosys-smt2-cell usb_dev usb
 ; yosys-smt2-witness {"path": ["\\usb"], "smtname": "usb", "type": "cell"}
-(declare-fun |tt_um_hvenkatesh_protoemu#109| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 7)) ; \usb_addr
-(declare-fun |tt_um_hvenkatesh_protoemu#110| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \usb_cfg
-(declare-fun |tt_um_hvenkatesh_protoemu#111| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \uoe
-(declare-fun |tt_um_hvenkatesh_protoemu#112| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \udm
-(declare-fun |tt_um_hvenkatesh_protoemu#113| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \udp
-(declare-fun |tt_um_hvenkatesh_protoemu#114| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \usb_req
-(declare-fun |tt_um_hvenkatesh_protoemu#115| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \usb_pkts
-(declare-fun |tt_um_hvenkatesh_protoemu#116| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \upu
+(declare-fun |tt_um_hvenkatesh_protoemu#120| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 7)) ; \usb_addr
+(declare-fun |tt_um_hvenkatesh_protoemu#121| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \usb_cfg
+(declare-fun |tt_um_hvenkatesh_protoemu#122| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \uoe
+(declare-fun |tt_um_hvenkatesh_protoemu#123| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \udm
+(declare-fun |tt_um_hvenkatesh_protoemu#124| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \udp
+(declare-fun |tt_um_hvenkatesh_protoemu#125| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \usb_req
+(declare-fun |tt_um_hvenkatesh_protoemu#126| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \usb_pkts
+(declare-fun |tt_um_hvenkatesh_protoemu#127| (|tt_um_hvenkatesh_protoemu_s|) Bool) ; \upu
 (declare-fun |tt_um_hvenkatesh_protoemu_h usb| (|tt_um_hvenkatesh_protoemu_s|) |usb_dev_s|)
 ; yosys-smt2-wire udm 1
-(define-fun |tt_um_hvenkatesh_protoemu_n udm| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#112| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n udm| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#123| state))
 ; yosys-smt2-wire udp 1
-(define-fun |tt_um_hvenkatesh_protoemu_n udp| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#113| state))
-(declare-fun |tt_um_hvenkatesh_protoemu#117| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \ui_in
+(define-fun |tt_um_hvenkatesh_protoemu_n udp| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#124| state))
+(declare-fun |tt_um_hvenkatesh_protoemu#128| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \ui_in
 ; yosys-smt2-input ui_in 8
 ; yosys-smt2-wire ui_in 8
 ; yosys-smt2-witness {"offset": 0, "path": ["\\ui_in"], "smtname": "ui_in", "smtoffset": 0, "type": "input", "width": 8}
-(define-fun |tt_um_hvenkatesh_protoemu_n ui_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#117| state))
-(declare-fun |tt_um_hvenkatesh_protoemu#118| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \uio_in
+(define-fun |tt_um_hvenkatesh_protoemu_n ui_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#128| state))
+(declare-fun |tt_um_hvenkatesh_protoemu#129| (|tt_um_hvenkatesh_protoemu_s|) (_ BitVec 8)) ; \uio_in
 ; yosys-smt2-input uio_in 8
 ; yosys-smt2-wire uio_in 8
 ; yosys-smt2-witness {"offset": 0, "path": ["\\uio_in"], "smtname": "uio_in", "smtoffset": 0, "type": "input", "width": 8}
-(define-fun |tt_um_hvenkatesh_protoemu_n uio_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#118| state))
-(define-fun |tt_um_hvenkatesh_protoemu#119| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#100| state)) #b1) (concat #b1 (concat (ite (|tt_um_hvenkatesh_protoemu#111| state) #b1 #b0) (ite (|tt_um_hvenkatesh_protoemu#111| state) #b1 #b0))) ((_ extract 2 0) (|tt_um_hvenkatesh_protoemu#61| state)))) ; \uio_oe [2:0]
+(define-fun |tt_um_hvenkatesh_protoemu_n uio_in| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#129| state))
+(define-fun |tt_um_hvenkatesh_protoemu#130| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#110| state)) #b1) (concat #b1 (concat (ite (|tt_um_hvenkatesh_protoemu#122| state) #b1 #b0) (ite (|tt_um_hvenkatesh_protoemu#122| state) #b1 #b0))) ((_ extract 2 0) (|tt_um_hvenkatesh_protoemu#66| state)))) ; $project.v:148$ternary$65_Y [2:0]
+(define-fun |tt_um_hvenkatesh_protoemu#131| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#48| state)) #b1) #b00000000 (concat ((_ extract 7 3) (|tt_um_hvenkatesh_protoemu#66| state)) (|tt_um_hvenkatesh_protoemu#130| state)))) ; \uio_oe
 ; yosys-smt2-output uio_oe 8
 ; yosys-smt2-wire uio_oe 8
-(define-fun |tt_um_hvenkatesh_protoemu_n uio_oe| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 7 3) (|tt_um_hvenkatesh_protoemu#61| state)) (|tt_um_hvenkatesh_protoemu#119| state)))
-(define-fun |tt_um_hvenkatesh_protoemu#120| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#100| state)) #b1) (concat (ite (|tt_um_hvenkatesh_protoemu#116| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#112| state) #b1 #b0) (ite (|tt_um_hvenkatesh_protoemu#113| state) #b1 #b0))) ((_ extract 2 0) (|tt_um_hvenkatesh_protoemu#62| state)))) ; \uio_out [2:0]
+(define-fun |tt_um_hvenkatesh_protoemu_n uio_oe| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#131| state))
+(define-fun |tt_um_hvenkatesh_protoemu#132| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#110| state)) #b1) (concat (ite (|tt_um_hvenkatesh_protoemu#127| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#123| state) #b1 #b0) (ite (|tt_um_hvenkatesh_protoemu#124| state) #b1 #b0))) ((_ extract 2 0) (|tt_um_hvenkatesh_protoemu#67| state)))) ; \uio_out [2:0]
 ; yosys-smt2-output uio_out 8
 ; yosys-smt2-wire uio_out 8
-(define-fun |tt_um_hvenkatesh_protoemu_n uio_out| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 7 3) (|tt_um_hvenkatesh_protoemu#62| state)) (|tt_um_hvenkatesh_protoemu#120| state)))
-(define-fun |tt_um_hvenkatesh_protoemu#121| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#63| state) false))) ; \uo_out [1]
+(define-fun |tt_um_hvenkatesh_protoemu_n uio_out| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 7 3) (|tt_um_hvenkatesh_protoemu#67| state)) (|tt_um_hvenkatesh_protoemu#132| state)))
+(define-fun |tt_um_hvenkatesh_protoemu#133| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#68| state) false))) ; \uo_out [1]
 ; yosys-smt2-output uo_out 8
 ; yosys-smt2-wire uo_out 8
-(define-fun |tt_um_hvenkatesh_protoemu_n uo_out| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 2 0) (|tt_um_hvenkatesh_protoemu#60| state)) (concat (ite (|tt_um_hvenkatesh_protoemu#58| state) #b1 #b0) (concat (|tt_um_hvenkatesh_protoemu#83| state) (concat (ite (|tt_um_hvenkatesh_protoemu#67| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#121| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#91| state)))))))
+(define-fun |tt_um_hvenkatesh_protoemu_n uo_out| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (concat ((_ extract 2 0) (|tt_um_hvenkatesh_protoemu#65| state)) (concat (ite (|tt_um_hvenkatesh_protoemu#63| state) #b1 #b0) (concat (|tt_um_hvenkatesh_protoemu#93| state) (concat (ite (|tt_um_hvenkatesh_protoemu#72| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#133| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#101| state)))))))
 ; yosys-smt2-wire uoe 1
-(define-fun |tt_um_hvenkatesh_protoemu_n uoe| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#111| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n uoe| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#122| state))
 ; yosys-smt2-wire upu 1
-(define-fun |tt_um_hvenkatesh_protoemu_n upu| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#116| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n upu| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#127| state))
 ; yosys-smt2-wire usb_addr 7
-(define-fun |tt_um_hvenkatesh_protoemu_n usb_addr| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 7) (|tt_um_hvenkatesh_protoemu#109| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n usb_addr| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 7) (|tt_um_hvenkatesh_protoemu#120| state))
 ; yosys-smt2-wire usb_cfg 1
-(define-fun |tt_um_hvenkatesh_protoemu_n usb_cfg| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#110| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n usb_cfg| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#121| state))
 ; yosys-smt2-wire usb_en 1
-(define-fun |tt_um_hvenkatesh_protoemu_n usb_en| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#100| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n usb_en| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#110| state)) #b1))
 ; yosys-smt2-wire usb_pkts 8
-(define-fun |tt_um_hvenkatesh_protoemu_n usb_pkts| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#115| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n usb_pkts| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#126| state))
 ; yosys-smt2-wire usb_req 8
-(define-fun |tt_um_hvenkatesh_protoemu_n usb_req| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#114| state))
-(define-fun |tt_um_hvenkatesh_protoemu#122| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#6| state) #b0000000000000000)) ; \wdt_cnt
+(define-fun |tt_um_hvenkatesh_protoemu_n usb_req| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#125| state))
+; yosys-smt2-wire v_cnt 8
+(define-fun |tt_um_hvenkatesh_protoemu_n v_cnt| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#73| state))
+; yosys-smt2-wire v_code 6
+(define-fun |tt_um_hvenkatesh_protoemu_n v_code| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#74| state))
+; yosys-smt2-wire v_pc 6
+(define-fun |tt_um_hvenkatesh_protoemu_n v_pc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#75| state))
+; yosys-smt2-wire v_ts 16
+(define-fun |tt_um_hvenkatesh_protoemu_n v_ts| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#76| state))
+; yosys-smt2-wire v_valid 1
+(define-fun |tt_um_hvenkatesh_protoemu_n v_valid| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#77| state))
+(define-fun |tt_um_hvenkatesh_protoemu#134| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#6| state) #b0000000000000000)) ; \wdt_cnt
 ; yosys-smt2-wire wdt_cnt 16
-(define-fun |tt_um_hvenkatesh_protoemu_n wdt_cnt| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#122| state))
-(define-fun |tt_um_hvenkatesh_protoemu#123| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvuge (|tt_um_hvenkatesh_protoemu#122| state) (concat (|tt_um_hvenkatesh_protoemu#77| state) #b11111111))) ; $project.v:116$ge$38_Y
-(define-fun |tt_um_hvenkatesh_protoemu#124| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#123| state) false) (or  (|tt_um_hvenkatesh_protoemu#78| state) false))) ; \wdt_fire
+(define-fun |tt_um_hvenkatesh_protoemu_n wdt_cnt| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (|tt_um_hvenkatesh_protoemu#134| state))
+(define-fun |tt_um_hvenkatesh_protoemu#135| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvuge (|tt_um_hvenkatesh_protoemu#134| state) (concat (|tt_um_hvenkatesh_protoemu#87| state) #b11111111))) ; $project.v:130$ge$50_Y
+(define-fun |tt_um_hvenkatesh_protoemu#136| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (|tt_um_hvenkatesh_protoemu#135| state) false) (or  (|tt_um_hvenkatesh_protoemu#88| state) false))) ; \wdt_fire
 ; yosys-smt2-wire wdt_fire 1
-(define-fun |tt_um_hvenkatesh_protoemu_n wdt_fire| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#124| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n wdt_fire| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#136| state))
 ; yosys-smt2-wire wdt_lim 8
-(define-fun |tt_um_hvenkatesh_protoemu_n wdt_lim| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#77| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n wdt_lim| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (|tt_um_hvenkatesh_protoemu#87| state))
 ; yosys-smt2-wire wdt_pc 6
-(define-fun |tt_um_hvenkatesh_protoemu_n wdt_pc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#74| state))
+(define-fun |tt_um_hvenkatesh_protoemu_n wdt_pc| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (|tt_um_hvenkatesh_protoemu#84| state))
 ; yosys-smt2-wire wdt_r 1
-(define-fun |tt_um_hvenkatesh_protoemu_n wdt_r| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#106| state)) #b1))
+(define-fun |tt_um_hvenkatesh_protoemu_n wdt_r| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#117| state)) #b1))
 ; yosys-smt2-wire wstall 1
-(define-fun |tt_um_hvenkatesh_protoemu_n wstall| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#68| state))
-(define-fun |tt_um_hvenkatesh_protoemu#125| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (bvnot (ite (|tt_um_hvenkatesh_protoemu#54| state) #b1 #b0))) ; $auto$rtlil.cc:3207:Not$900
-; yosys-smt2-assume 0 $auto$formalff.cc:987:execute$901
-(define-fun |tt_um_hvenkatesh_protoemu_u 0| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#125| state)) #b1) (not true))) ; $auto$formalff.cc:987:execute$901
-(define-fun |tt_um_hvenkatesh_protoemu#126| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvuge (concat #b0 (|tt_um_hvenkatesh_protoemu#122| state)) (|tt_um_hvenkatesh_protoemu#71| state))) ; $project.v:159$ge$96_Y
+(define-fun |tt_um_hvenkatesh_protoemu_n wstall| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (|tt_um_hvenkatesh_protoemu#78| state))
+(define-fun |tt_um_hvenkatesh_protoemu#137| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (bvnot (ite (|tt_um_hvenkatesh_protoemu#58| state) #b1 #b0))) ; $auto$rtlil.cc:3207:Not$1070
+; yosys-smt2-assume 0 $auto$formalff.cc:987:execute$1071
+(define-fun |tt_um_hvenkatesh_protoemu_u 0| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#137| state)) #b1) (not true))) ; $auto$formalff.cc:987:execute$1071
+(define-fun |tt_um_hvenkatesh_protoemu#138| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvuge (concat #b0 (|tt_um_hvenkatesh_protoemu#134| state)) (|tt_um_hvenkatesh_protoemu#81| state))) ; $project.v:176$ge$111_Y
 ; yosys-smt2-assert 0 H_cnt_ge_lim
-(define-fun |tt_um_hvenkatesh_protoemu_a 0| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#126| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1)))) ; H_cnt_ge_lim
-(define-fun |tt_um_hvenkatesh_protoemu#127| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvule (concat #b0 (|tt_um_hvenkatesh_protoemu#122| state)) (|tt_um_hvenkatesh_protoemu#70| state))) ; $project.v:158$le$95_Y
+(define-fun |tt_um_hvenkatesh_protoemu_a 0| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#138| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1)))) ; H_cnt_ge_lim
+(define-fun |tt_um_hvenkatesh_protoemu#139| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvule (concat #b0 (|tt_um_hvenkatesh_protoemu#134| state)) (|tt_um_hvenkatesh_protoemu#80| state))) ; $project.v:175$le$110_Y
 ; yosys-smt2-assert 1 H_cnt_le_any
-(define-fun |tt_um_hvenkatesh_protoemu_a 1| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#127| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1)))) ; H_cnt_le_any
-(define-fun |tt_um_hvenkatesh_protoemu#128| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#124| state) false))) ; $project.v:155$logic_not$84_Y
-(define-fun |tt_um_hvenkatesh_protoemu#129| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvuge (|tt_um_hvenkatesh_protoemu#70| state) (concat #b0 (concat (|tt_um_hvenkatesh_protoemu#77| state) #b11111111)))) ; $project.v:155$ge$85_Y
-(define-fun |tt_um_hvenkatesh_protoemu#130| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#128| state) false  (|tt_um_hvenkatesh_protoemu#129| state) false)) ; $project.v:155$logic_or$86_Y
-; yosys-smt2-assert 2 W1_no_early_fire
-(define-fun |tt_um_hvenkatesh_protoemu_a 2| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#130| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1)))) ; W1_no_early_fire
-(define-fun |tt_um_hvenkatesh_protoemu#131| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvule (|tt_um_hvenkatesh_protoemu#71| state) (concat #b0 (concat (|tt_um_hvenkatesh_protoemu#77| state) #b11111111)))) ; $project.v:156$le$87_Y
-(define-fun |tt_um_hvenkatesh_protoemu#132| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 3 3) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 4 4) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 5 5) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 6 6) (|tt_um_hvenkatesh_protoemu#77| state)) #b1) (= ((_ extract 7 7) (|tt_um_hvenkatesh_protoemu#77| state)) #b1)))) ; $project.v:121$eq$44_Y
-(define-fun |tt_um_hvenkatesh_protoemu#133| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#131| state) false  (|tt_um_hvenkatesh_protoemu#132| state) false)) ; $project.v:156$logic_or$89_Y
-(define-fun |tt_um_hvenkatesh_protoemu#134| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#77| state) (|tt_um_hvenkatesh_protoemu#72| state))) ; $project.v:152$ne$75_Y
-(define-fun |tt_um_hvenkatesh_protoemu#135| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#133| state) false  (|tt_um_hvenkatesh_protoemu#134| state) false)) ; $project.v:156$logic_or$91_Y
-; yosys-smt2-assert 3 W2_no_missed_fire
-(define-fun |tt_um_hvenkatesh_protoemu_a 3| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#135| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1)))) ; W2_no_missed_fire
-(define-fun |tt_um_hvenkatesh_protoemu#136| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#78| state) false  (|tt_um_hvenkatesh_protoemu#128| state) false)) ; $project.v:157$logic_or$94_Y
-; yosys-smt2-assert 4 W3_disabled_never_fires
-(define-fun |tt_um_hvenkatesh_protoemu_a 4| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#136| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#45| state)) #b1)))) ; W3_disabled_never_fires
-; yosys-smt2-assert 5 W4_sticky_only_by_fire
-(define-fun |tt_um_hvenkatesh_protoemu_a 5| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#0| state)) #b1) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#1| state)) #b1)))) ; W4_sticky_only_by_fire
-(define-fun |tt_um_hvenkatesh_protoemu#137| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#41| state) false))) ; $project.v:144$logic_not$59_Y
-(define-fun |tt_um_hvenkatesh_protoemu#138| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#42| state)) #b1) #b1 #b0)) ; $procmux$134_Y
-; yosys-smt2-assume 1 _witness_.check_project_v_144_assume_58 project.v:144.27-144.42
-(define-fun |tt_um_hvenkatesh_protoemu_u 1| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#137| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#138| state)) #b1)))) ; _witness_.check_project_v_144_assume_58
-(define-fun |tt_um_hvenkatesh_protoemu#139| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#80| state)) #b1) false  (|tt_um_hvenkatesh_protoemu#124| state) false)) ; $project.v:99$logic_or$34_Y
-(define-fun |tt_um_hvenkatesh_protoemu#140| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (bvadd (|tt_um_hvenkatesh_protoemu#70| state) #b00000000000000001)) ; $project.v:151$add$70_Y
-(define-fun |tt_um_hvenkatesh_protoemu#141| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#70| state) #b11111111111111111)) ; $project.v:151$eq$69_Y
-(define-fun |tt_um_hvenkatesh_protoemu#142| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#141| state) (|tt_um_hvenkatesh_protoemu#70| state) (|tt_um_hvenkatesh_protoemu#140| state))) ; $project.v:151$ternary$71_Y
-(define-fun |tt_um_hvenkatesh_protoemu#143| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#82| state) (|tt_um_hvenkatesh_protoemu#142| state) #b00000000000000000)) ; $0\f_any[16:0]
-(define-fun |tt_um_hvenkatesh_protoemu#144| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#143| state) #b00000000000000000)) ; $auto$rtlil.cc:3343:Mux$896
-(define-fun |tt_um_hvenkatesh_protoemu#145| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#98| state)) ((_ extract 4 4) (|tt_um_hvenkatesh_protoemu#117| state))) #b00)) ; $auto$rtlil.cc:3343:Mux$826
-(define-fun |tt_um_hvenkatesh_protoemu#146| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#100| state)) ((_ extract 3 3) (|tt_um_hvenkatesh_protoemu#117| state))) #b00)) ; $auto$rtlil.cc:3343:Mux$828
-(define-fun |tt_um_hvenkatesh_protoemu#147| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#92| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$830
-(define-fun |tt_um_hvenkatesh_protoemu#148| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#118| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$832
-(define-fun |tt_um_hvenkatesh_protoemu#149| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#51| state)) ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#117| state))) #b00)) ; $auto$rtlil.cc:3343:Mux$834
-(define-fun |tt_um_hvenkatesh_protoemu#150| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#97| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#117| state))) #b11)) ; $auto$rtlil.cc:3343:Mux$836
-(define-fun |tt_um_hvenkatesh_protoemu#151| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#41| state) (concat ((_ extract 1 0) (|tt_um_hvenkatesh_protoemu#99| state)) ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#117| state))) #b000)) ; $auto$rtlil.cc:3343:Mux$838
-(define-fun |tt_um_hvenkatesh_protoemu#152| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 6 5) (|tt_um_hvenkatesh_protoemu#52| state)) #b01)) ; $procmux$248_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#153| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#152| state) #b1 #b0)) ; $procmux$247_Y
-(define-fun |tt_um_hvenkatesh_protoemu#154| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) #b00001000)) ; $procmux$251_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#155| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#154| state) #b0 (|tt_um_hvenkatesh_protoemu#153| state))) ; $procmux$250_Y
-(define-fun |tt_um_hvenkatesh_protoemu#156| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) #b00000111)) ; $procmux$254_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#157| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#156| state) #b0 (|tt_um_hvenkatesh_protoemu#155| state))) ; $procmux$253_Y
-(define-fun |tt_um_hvenkatesh_protoemu#158| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) #b00000110)) ; $procmux$257_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#159| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#158| state) #b0 (|tt_um_hvenkatesh_protoemu#157| state))) ; $procmux$256_Y
-(define-fun |tt_um_hvenkatesh_protoemu#160| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) #b00000101)) ; $procmux$260_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#161| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#160| state) #b0 (|tt_um_hvenkatesh_protoemu#159| state))) ; $procmux$259_Y
-(define-fun |tt_um_hvenkatesh_protoemu#162| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) #b00000100)) ; $procmux$174_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#163| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#162| state) #b0 (|tt_um_hvenkatesh_protoemu#161| state))) ; $procmux$262_Y
-(define-fun |tt_um_hvenkatesh_protoemu#164| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#53| state)) #b1) (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#53| state)) #b1)))) ; $procmux$163_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#165| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#163| state) #b0)) ; $procmux$264_Y
-(define-fun |tt_um_hvenkatesh_protoemu#166| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#50| state) #b111)) ; $procmux$165_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#167| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#165| state) #b0)) ; $procmux$266_Y
-(define-fun |tt_um_hvenkatesh_protoemu#168| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#167| state) #b0)) ; $procmux$268_Y
-(define-fun |tt_um_hvenkatesh_protoemu#169| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#168| state))) ; $0\rb_pend[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#170| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#169| state) #b0)) ; $auto$rtlil.cc:3343:Mux$840
-(define-fun |tt_um_hvenkatesh_protoemu#171| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#102| state)) #b1) ((_ extract 7 7) (|tt_um_hvenkatesh_protoemu#105| state)) (|tt_um_hvenkatesh_protoemu#91| state))) ; $procmux$273_Y
-(define-fun |tt_um_hvenkatesh_protoemu#172| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#171| state))) ; $0\miso[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#173| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#172| state) #b0)) ; $auto$rtlil.cc:3343:Mux$842
-(define-fun |tt_um_hvenkatesh_protoemu#174| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#53| state) #b01)) ; $procmux$152_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#175| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#174| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) (|tt_um_hvenkatesh_protoemu#77| state))) ; $procmux$278_Y
-(define-fun |tt_um_hvenkatesh_protoemu#176| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#56| state) #b00001001)) ; $procmux$281_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#177| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#176| state) (|tt_um_hvenkatesh_protoemu#175| state) (|tt_um_hvenkatesh_protoemu#77| state))) ; $procmux$280_Y
-(define-fun |tt_um_hvenkatesh_protoemu#178| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 7 6) (|tt_um_hvenkatesh_protoemu#56| state)) #b10)) ; $procmux$157_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#179| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#77| state) (|tt_um_hvenkatesh_protoemu#177| state))) ; $procmux$283_Y
-(define-fun |tt_um_hvenkatesh_protoemu#180| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 7 6) (|tt_um_hvenkatesh_protoemu#56| state)) #b01)) ; $procmux$160_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#181| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#77| state) (|tt_um_hvenkatesh_protoemu#179| state))) ; $procmux$286_Y
-(define-fun |tt_um_hvenkatesh_protoemu#182| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#77| state) (|tt_um_hvenkatesh_protoemu#181| state))) ; $procmux$289_Y
-(define-fun |tt_um_hvenkatesh_protoemu#183| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#182| state) (|tt_um_hvenkatesh_protoemu#77| state))) ; $procmux$291_Y
-(define-fun |tt_um_hvenkatesh_protoemu#184| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#183| state) (|tt_um_hvenkatesh_protoemu#77| state))) ; $procmux$293_Y
-(define-fun |tt_um_hvenkatesh_protoemu#185| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#77| state) (|tt_um_hvenkatesh_protoemu#184| state))) ; $0\wdt_lim[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#186| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#185| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$844
-(define-fun |tt_um_hvenkatesh_protoemu#187| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#162| state) #b1 #b0)) ; $procmux$173_Y
-(define-fun |tt_um_hvenkatesh_protoemu#188| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#187| state) #b0)) ; $procmux$175_Y
-(define-fun |tt_um_hvenkatesh_protoemu#189| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#188| state) #b0)) ; $procmux$177_Y
-(define-fun |tt_um_hvenkatesh_protoemu#190| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#189| state) #b0)) ; $procmux$179_Y
-(define-fun |tt_um_hvenkatesh_protoemu#191| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#190| state))) ; $0\rx_re[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#192| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#191| state) #b0)) ; $auto$rtlil.cc:3343:Mux$846
-(define-fun |tt_um_hvenkatesh_protoemu#193| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#56| state) #b00000011)) ; $procmux$186_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#194| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#193| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) (|tt_um_hvenkatesh_protoemu#107| state))) ; $procmux$299_Y
-(define-fun |tt_um_hvenkatesh_protoemu#195| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#107| state) (|tt_um_hvenkatesh_protoemu#194| state))) ; $procmux$302_Y
-(define-fun |tt_um_hvenkatesh_protoemu#196| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#107| state) (|tt_um_hvenkatesh_protoemu#195| state))) ; $procmux$305_Y
-(define-fun |tt_um_hvenkatesh_protoemu#197| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#107| state) (|tt_um_hvenkatesh_protoemu#196| state))) ; $procmux$308_Y
-(define-fun |tt_um_hvenkatesh_protoemu#198| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#197| state) (|tt_um_hvenkatesh_protoemu#107| state))) ; $procmux$310_Y
-(define-fun |tt_um_hvenkatesh_protoemu#199| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#198| state) (|tt_um_hvenkatesh_protoemu#107| state))) ; $procmux$312_Y
-(define-fun |tt_um_hvenkatesh_protoemu#200| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#107| state) (|tt_um_hvenkatesh_protoemu#199| state))) ; $0\tx_wd[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#201| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#200| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$848
-(define-fun |tt_um_hvenkatesh_protoemu#202| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#193| state) #b1 #b0)) ; $procmux$185_Y
-(define-fun |tt_um_hvenkatesh_protoemu#203| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#178| state) #b0 (|tt_um_hvenkatesh_protoemu#202| state))) ; $procmux$188_Y
-(define-fun |tt_um_hvenkatesh_protoemu#204| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#180| state) #b0 (|tt_um_hvenkatesh_protoemu#203| state))) ; $procmux$191_Y
-(define-fun |tt_um_hvenkatesh_protoemu#205| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) #b0 (|tt_um_hvenkatesh_protoemu#204| state))) ; $procmux$194_Y
-(define-fun |tt_um_hvenkatesh_protoemu#206| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#205| state) #b0)) ; $procmux$196_Y
-(define-fun |tt_um_hvenkatesh_protoemu#207| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#206| state) #b0)) ; $procmux$198_Y
-(define-fun |tt_um_hvenkatesh_protoemu#208| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#207| state))) ; $0\tx_we[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#209| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#208| state) #b0)) ; $auto$rtlil.cc:3343:Mux$850
-(define-fun |tt_um_hvenkatesh_protoemu#210| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#53| state) #b10)) ; $procmux$205_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#211| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#210| state) (concat (|tt_um_hvenkatesh_protoemu#85| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state)))) (|tt_um_hvenkatesh_protoemu#88| state))) ; $procmux$318_Y
-(define-fun |tt_um_hvenkatesh_protoemu#212| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#174| state) (|tt_um_hvenkatesh_protoemu#88| state) (|tt_um_hvenkatesh_protoemu#211| state))) ; $procmux$321_Y
-(define-fun |tt_um_hvenkatesh_protoemu#213| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#212| state) (|tt_um_hvenkatesh_protoemu#88| state))) ; $procmux$323_Y
-(define-fun |tt_um_hvenkatesh_protoemu#214| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#88| state) (|tt_um_hvenkatesh_protoemu#213| state))) ; $procmux$326_Y
-(define-fun |tt_um_hvenkatesh_protoemu#215| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#88| state) (|tt_um_hvenkatesh_protoemu#214| state))) ; $procmux$329_Y
-(define-fun |tt_um_hvenkatesh_protoemu#216| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#215| state) (|tt_um_hvenkatesh_protoemu#88| state))) ; $procmux$331_Y
-(define-fun |tt_um_hvenkatesh_protoemu#217| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#216| state) (|tt_um_hvenkatesh_protoemu#88| state))) ; $procmux$333_Y
-(define-fun |tt_um_hvenkatesh_protoemu#218| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#88| state) (|tt_um_hvenkatesh_protoemu#217| state))) ; $0\imem_wd[15:0]
-(define-fun |tt_um_hvenkatesh_protoemu#219| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#218| state) #b0000000000000000)) ; $auto$rtlil.cc:3343:Mux$852
-(define-fun |tt_um_hvenkatesh_protoemu#220| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#94| state)) #b1) ((_ extract 7 0) (|tt_um_hvenkatesh_protoemu#59| state)) (|tt_um_hvenkatesh_protoemu#90| state))) ; $0\lo_hold[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#221| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#220| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$854
-(define-fun |tt_um_hvenkatesh_protoemu#222| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#152| state) (concat ((_ extract 4 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) (|tt_um_hvenkatesh_protoemu#86| state))) ; $procmux$341_Y
-(define-fun |tt_um_hvenkatesh_protoemu#223| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#154| state) (|tt_um_hvenkatesh_protoemu#86| state) (|tt_um_hvenkatesh_protoemu#222| state))) ; $procmux$344_Y
-(define-fun |tt_um_hvenkatesh_protoemu#224| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#156| state) (|tt_um_hvenkatesh_protoemu#86| state) (|tt_um_hvenkatesh_protoemu#223| state))) ; $procmux$347_Y
-(define-fun |tt_um_hvenkatesh_protoemu#225| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#158| state) (|tt_um_hvenkatesh_protoemu#86| state) (|tt_um_hvenkatesh_protoemu#224| state))) ; $procmux$350_Y
-(define-fun |tt_um_hvenkatesh_protoemu#226| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#160| state) (|tt_um_hvenkatesh_protoemu#86| state) (|tt_um_hvenkatesh_protoemu#225| state))) ; $procmux$353_Y
-(define-fun |tt_um_hvenkatesh_protoemu#227| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#162| state) (|tt_um_hvenkatesh_protoemu#86| state) (|tt_um_hvenkatesh_protoemu#226| state))) ; $procmux$356_Y
-(define-fun |tt_um_hvenkatesh_protoemu#228| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#227| state) (|tt_um_hvenkatesh_protoemu#86| state))) ; $procmux$358_Y
-(define-fun |tt_um_hvenkatesh_protoemu#229| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#228| state) (|tt_um_hvenkatesh_protoemu#86| state))) ; $procmux$360_Y
-(define-fun |tt_um_hvenkatesh_protoemu#230| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#229| state) (|tt_um_hvenkatesh_protoemu#86| state))) ; $procmux$362_Y
-(define-fun |tt_um_hvenkatesh_protoemu#231| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#86| state) (|tt_um_hvenkatesh_protoemu#230| state))) ; $0\imem_ra[5:0]
-(define-fun |tt_um_hvenkatesh_protoemu#232| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#231| state) #b000000)) ; $auto$rtlil.cc:3343:Mux$856
-(define-fun |tt_um_hvenkatesh_protoemu#233| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#210| state) ((_ extract 5 0) (|tt_um_hvenkatesh_protoemu#56| state)) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$368_Y
-(define-fun |tt_um_hvenkatesh_protoemu#234| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#174| state) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#233| state))) ; $procmux$371_Y
-(define-fun |tt_um_hvenkatesh_protoemu#235| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#234| state) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$373_Y
-(define-fun |tt_um_hvenkatesh_protoemu#236| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#235| state))) ; $procmux$376_Y
-(define-fun |tt_um_hvenkatesh_protoemu#237| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#236| state))) ; $procmux$379_Y
-(define-fun |tt_um_hvenkatesh_protoemu#238| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#237| state) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$381_Y
-(define-fun |tt_um_hvenkatesh_protoemu#239| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#238| state) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$383_Y
-(define-fun |tt_um_hvenkatesh_protoemu#240| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#239| state))) ; $0\imem_wa[5:0]
-(define-fun |tt_um_hvenkatesh_protoemu#241| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#240| state) #b000000)) ; $auto$rtlil.cc:3343:Mux$858
-(define-fun |tt_um_hvenkatesh_protoemu#242| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#210| state) #b1 #b0)) ; $procmux$204_Y
-(define-fun |tt_um_hvenkatesh_protoemu#243| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#174| state) #b0 (|tt_um_hvenkatesh_protoemu#242| state))) ; $procmux$207_Y
-(define-fun |tt_um_hvenkatesh_protoemu#244| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#243| state) #b0)) ; $procmux$209_Y
-(define-fun |tt_um_hvenkatesh_protoemu#245| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#180| state) #b0 (|tt_um_hvenkatesh_protoemu#244| state))) ; $procmux$212_Y
-(define-fun |tt_um_hvenkatesh_protoemu#246| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) #b0 (|tt_um_hvenkatesh_protoemu#245| state))) ; $procmux$215_Y
-(define-fun |tt_um_hvenkatesh_protoemu#247| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#246| state) #b0)) ; $procmux$217_Y
-(define-fun |tt_um_hvenkatesh_protoemu#248| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#247| state) #b0)) ; $procmux$219_Y
-(define-fun |tt_um_hvenkatesh_protoemu#249| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#248| state))) ; $0\imem_we[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#250| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#249| state) #b0)) ; $auto$rtlil.cc:3343:Mux$860
-(define-fun |tt_um_hvenkatesh_protoemu#251| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#174| state) ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#52| state)) #b0)) ; $procmux$226_Y
-(define-fun |tt_um_hvenkatesh_protoemu#252| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#56| state) #b00000010)) ; $procmux$154_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#253| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#252| state) (|tt_um_hvenkatesh_protoemu#251| state) #b0)) ; $procmux$228_Y
-(define-fun |tt_um_hvenkatesh_protoemu#254| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#178| state) #b0 (|tt_um_hvenkatesh_protoemu#253| state))) ; $procmux$231_Y
-(define-fun |tt_um_hvenkatesh_protoemu#255| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#180| state) #b0 (|tt_um_hvenkatesh_protoemu#254| state))) ; $procmux$234_Y
-(define-fun |tt_um_hvenkatesh_protoemu#256| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) #b0 (|tt_um_hvenkatesh_protoemu#255| state))) ; $procmux$237_Y
-(define-fun |tt_um_hvenkatesh_protoemu#257| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#256| state) #b0)) ; $procmux$239_Y
-(define-fun |tt_um_hvenkatesh_protoemu#258| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#257| state) #b0)) ; $procmux$241_Y
-(define-fun |tt_um_hvenkatesh_protoemu#259| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#258| state))) ; $0\soft_rst[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#260| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#259| state) #b0)) ; $auto$rtlil.cc:3343:Mux$862
-(define-fun |tt_um_hvenkatesh_protoemu#261| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#174| state) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#52| state)) #b0)) ; $procmux$151_Y
-(define-fun |tt_um_hvenkatesh_protoemu#262| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#252| state) (|tt_um_hvenkatesh_protoemu#261| state) #b0)) ; $procmux$153_Y
-(define-fun |tt_um_hvenkatesh_protoemu#263| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#178| state) #b0 (|tt_um_hvenkatesh_protoemu#262| state))) ; $procmux$156_Y
-(define-fun |tt_um_hvenkatesh_protoemu#264| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#180| state) #b0 (|tt_um_hvenkatesh_protoemu#263| state))) ; $procmux$159_Y
-(define-fun |tt_um_hvenkatesh_protoemu#265| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) #b0 (|tt_um_hvenkatesh_protoemu#264| state))) ; $procmux$162_Y
-(define-fun |tt_um_hvenkatesh_protoemu#266| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#265| state) #b0)) ; $procmux$164_Y
-(define-fun |tt_um_hvenkatesh_protoemu#267| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#266| state) #b0)) ; $procmux$166_Y
-(define-fun |tt_um_hvenkatesh_protoemu#268| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#267| state))) ; $0\flag_clr[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#269| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#268| state) #b0)) ; $auto$rtlil.cc:3343:Mux$864
-(define-fun |tt_um_hvenkatesh_protoemu#270| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#174| state) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state)) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$390_Y
-(define-fun |tt_um_hvenkatesh_protoemu#271| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#252| state) (|tt_um_hvenkatesh_protoemu#270| state) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$392_Y
-(define-fun |tt_um_hvenkatesh_protoemu#272| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#271| state))) ; $procmux$395_Y
-(define-fun |tt_um_hvenkatesh_protoemu#273| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#272| state))) ; $procmux$398_Y
-(define-fun |tt_um_hvenkatesh_protoemu#274| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#273| state))) ; $procmux$401_Y
-(define-fun |tt_um_hvenkatesh_protoemu#275| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#274| state) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$403_Y
-(define-fun |tt_um_hvenkatesh_protoemu#276| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#275| state) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$405_Y
-(define-fun |tt_um_hvenkatesh_protoemu#277| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#276| state))) ; $0\run[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#278| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#277| state) #b0)) ; $auto$rtlil.cc:3343:Mux$866
-(define-fun |tt_um_hvenkatesh_protoemu#279| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#210| state) (concat (|tt_um_hvenkatesh_protoemu#85| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state)))) (|tt_um_hvenkatesh_protoemu#55| state))) ; $procmux$413_Y
-(define-fun |tt_um_hvenkatesh_protoemu#280| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#174| state) (|tt_um_hvenkatesh_protoemu#55| state) (|tt_um_hvenkatesh_protoemu#279| state))) ; $procmux$416_Y
-(define-fun |tt_um_hvenkatesh_protoemu#281| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#56| state) #b00000001)) ; $procmux$419_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#282| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#281| state) (|tt_um_hvenkatesh_protoemu#280| state) (|tt_um_hvenkatesh_protoemu#55| state))) ; $procmux$418_Y
-(define-fun |tt_um_hvenkatesh_protoemu#283| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#55| state) (|tt_um_hvenkatesh_protoemu#282| state))) ; $procmux$421_Y
-(define-fun |tt_um_hvenkatesh_protoemu#284| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#55| state) (|tt_um_hvenkatesh_protoemu#283| state))) ; $procmux$424_Y
-(define-fun |tt_um_hvenkatesh_protoemu#285| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#55| state) (|tt_um_hvenkatesh_protoemu#284| state))) ; $procmux$427_Y
-(define-fun |tt_um_hvenkatesh_protoemu#286| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#285| state) (|tt_um_hvenkatesh_protoemu#55| state))) ; $procmux$429_Y
-(define-fun |tt_um_hvenkatesh_protoemu#287| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#286| state) (|tt_um_hvenkatesh_protoemu#55| state))) ; $procmux$431_Y
-(define-fun |tt_um_hvenkatesh_protoemu#288| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#55| state) (|tt_um_hvenkatesh_protoemu#287| state))) ; $0\clkdiv[15:0]
-(define-fun |tt_um_hvenkatesh_protoemu#289| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#288| state) #b0000000000000000)) ; $auto$rtlil.cc:3343:Mux$868
-(define-fun |tt_um_hvenkatesh_protoemu#290| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#174| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) (|tt_um_hvenkatesh_protoemu#85| state))) ; $procmux$440_Y
-(define-fun |tt_um_hvenkatesh_protoemu#291| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#281| state) (|tt_um_hvenkatesh_protoemu#290| state) (|tt_um_hvenkatesh_protoemu#85| state))) ; $procmux$442_Y
-(define-fun |tt_um_hvenkatesh_protoemu#292| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#178| state) (|tt_um_hvenkatesh_protoemu#290| state) (|tt_um_hvenkatesh_protoemu#291| state))) ; $procmux$448_Y
-(define-fun |tt_um_hvenkatesh_protoemu#293| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#85| state) (|tt_um_hvenkatesh_protoemu#292| state))) ; $procmux$451_Y
-(define-fun |tt_um_hvenkatesh_protoemu#294| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#85| state) (|tt_um_hvenkatesh_protoemu#293| state))) ; $procmux$454_Y
-(define-fun |tt_um_hvenkatesh_protoemu#295| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#294| state) (|tt_um_hvenkatesh_protoemu#85| state))) ; $procmux$456_Y
-(define-fun |tt_um_hvenkatesh_protoemu#296| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#295| state) (|tt_um_hvenkatesh_protoemu#85| state))) ; $procmux$458_Y
-(define-fun |tt_um_hvenkatesh_protoemu#297| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#85| state) (|tt_um_hvenkatesh_protoemu#296| state))) ; $0\hi[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#298| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#297| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$870
-(define-fun |tt_um_hvenkatesh_protoemu#299| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (bvadd (|tt_um_hvenkatesh_protoemu#53| state) #b01)) ; $project.v:71$add$17_Y
-(define-fun |tt_um_hvenkatesh_protoemu#300| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#53| state) #b11)) ; $procmux$464_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#301| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#300| state) (|tt_um_hvenkatesh_protoemu#299| state) (|tt_um_hvenkatesh_protoemu#53| state))) ; $procmux$463_Y
-(define-fun |tt_um_hvenkatesh_protoemu#302| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#301| state) (|tt_um_hvenkatesh_protoemu#53| state))) ; $procmux$465_Y
-(define-fun |tt_um_hvenkatesh_protoemu#303| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#302| state) (|tt_um_hvenkatesh_protoemu#53| state))) ; $procmux$467_Y
-(define-fun |tt_um_hvenkatesh_protoemu#304| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b00 (|tt_um_hvenkatesh_protoemu#303| state))) ; $0\bytec[1:0]
-(define-fun |tt_um_hvenkatesh_protoemu#305| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#304| state) #b00)) ; $auto$rtlil.cc:3343:Mux$872
-(define-fun |tt_um_hvenkatesh_protoemu#306| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#164| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) (|tt_um_hvenkatesh_protoemu#56| state))) ; $procmux$473_Y
-(define-fun |tt_um_hvenkatesh_protoemu#307| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#306| state) (|tt_um_hvenkatesh_protoemu#56| state))) ; $procmux$475_Y
-(define-fun |tt_um_hvenkatesh_protoemu#308| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#307| state) (|tt_um_hvenkatesh_protoemu#56| state))) ; $procmux$477_Y
-(define-fun |tt_um_hvenkatesh_protoemu#309| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#56| state) (|tt_um_hvenkatesh_protoemu#308| state))) ; $0\cmd[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#310| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#309| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$874
-(define-fun |tt_um_hvenkatesh_protoemu#311| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#94| state)) #b1) ((_ extract 15 8) (|tt_um_hvenkatesh_protoemu#59| state)) (|tt_um_hvenkatesh_protoemu#105| state))) ; $procmux$482_Y
-(define-fun |tt_um_hvenkatesh_protoemu#312| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#102| state)) #b1) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#105| state)) #b0) (|tt_um_hvenkatesh_protoemu#311| state))) ; $procmux$484_Y
-(define-fun |tt_um_hvenkatesh_protoemu#313| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#174| state) (|tt_um_hvenkatesh_protoemu#90| state) (|tt_um_hvenkatesh_protoemu#312| state))) ; $procmux$487_Y
-(define-fun |tt_um_hvenkatesh_protoemu#314| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#180| state) (|tt_um_hvenkatesh_protoemu#313| state) (|tt_um_hvenkatesh_protoemu#312| state))) ; $procmux$489_Y
-(define-fun |tt_um_hvenkatesh_protoemu#315| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#154| state) (|tt_um_hvenkatesh_protoemu#115| state) (|tt_um_hvenkatesh_protoemu#312| state))) ; $procmux$493_Y
-(define-fun |tt_um_hvenkatesh_protoemu#316| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#156| state) (|tt_um_hvenkatesh_protoemu#114| state) (|tt_um_hvenkatesh_protoemu#315| state))) ; $procmux$496_Y
-(define-fun |tt_um_hvenkatesh_protoemu#317| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#158| state) (concat (ite (|tt_um_hvenkatesh_protoemu#110| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#109| state)) (|tt_um_hvenkatesh_protoemu#316| state))) ; $procmux$499_Y
-(define-fun |tt_um_hvenkatesh_protoemu#318| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#160| state) (concat (|tt_um_hvenkatesh_protoemu#83| state) (concat (ite (|tt_um_hvenkatesh_protoemu#58| state) #b1 #b0) (concat (|tt_um_hvenkatesh_protoemu#95| state) (concat (ite (|tt_um_hvenkatesh_protoemu#67| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#66| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#64| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#63| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#106| state)))))))) (|tt_um_hvenkatesh_protoemu#317| state))) ; $procmux$502_Y
-(define-fun |tt_um_hvenkatesh_protoemu#319| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#162| state) (|tt_um_hvenkatesh_protoemu#65| state) (|tt_um_hvenkatesh_protoemu#318| state))) ; $procmux$505_Y
-(define-fun |tt_um_hvenkatesh_protoemu#320| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#319| state) (|tt_um_hvenkatesh_protoemu#314| state))) ; $procmux$507_Y
-(define-fun |tt_um_hvenkatesh_protoemu#321| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#166| state) (|tt_um_hvenkatesh_protoemu#320| state) (|tt_um_hvenkatesh_protoemu#312| state))) ; $procmux$509_Y
-(define-fun |tt_um_hvenkatesh_protoemu#322| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#321| state) (|tt_um_hvenkatesh_protoemu#312| state))) ; $procmux$511_Y
-(define-fun |tt_um_hvenkatesh_protoemu#323| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b00000000 (|tt_um_hvenkatesh_protoemu#322| state))) ; $0\sh_out[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#324| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#323| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$876
-(define-fun |tt_um_hvenkatesh_protoemu#325| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#52| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#51| state))) (|tt_um_hvenkatesh_protoemu#52| state))) ; $procmux$516_Y
-(define-fun |tt_um_hvenkatesh_protoemu#326| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) (|tt_um_hvenkatesh_protoemu#52| state) (|tt_um_hvenkatesh_protoemu#325| state))) ; $0\sh_in[7:0]
-(define-fun |tt_um_hvenkatesh_protoemu#327| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#326| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$878
-(define-fun |tt_um_hvenkatesh_protoemu#328| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (bvadd (|tt_um_hvenkatesh_protoemu#50| state) #b001)) ; $project.v:69$add$14_Y
-(define-fun |tt_um_hvenkatesh_protoemu#329| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) (|tt_um_hvenkatesh_protoemu#328| state) (|tt_um_hvenkatesh_protoemu#50| state))) ; $procmux$521_Y
-(define-fun |tt_um_hvenkatesh_protoemu#330| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#97| state)) #b1) #b000 (|tt_um_hvenkatesh_protoemu#329| state))) ; $0\bitc[2:0]
-(define-fun |tt_um_hvenkatesh_protoemu#331| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#330| state) #b000)) ; $auto$rtlil.cc:3343:Mux$880
-(define-fun |tt_um_hvenkatesh_protoemu#332| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#57| state) #b1 (|tt_um_hvenkatesh_protoemu#83| state))) ; $procmux$144_Y
-(define-fun |tt_um_hvenkatesh_protoemu#333| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#84| state)) #b1) false  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#80| state)) #b1) false)) ; $procmux$143_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#334| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#333| state) #b0 (|tt_um_hvenkatesh_protoemu#332| state))) ; $0\flag_r[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#335| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#334| state) #b0)) ; $auto$rtlil.cc:3343:Mux$882
-(define-fun |tt_um_hvenkatesh_protoemu#336| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#60| state) #b000000)) ; $auto$rtlil.cc:3343:Mux$884
-(define-fun |tt_um_hvenkatesh_protoemu#337| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (bvadd (|tt_um_hvenkatesh_protoemu#122| state) #b0000000000000001)) ; $project.v:122$add$50_Y
-(define-fun |tt_um_hvenkatesh_protoemu#338| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#68| state) false))) ; $project.v:121$logic_not$43_Y
-(define-fun |tt_um_hvenkatesh_protoemu#339| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#338| state) false  (|tt_um_hvenkatesh_protoemu#132| state) false)) ; $project.v:121$logic_or$45_Y
-(define-fun |tt_um_hvenkatesh_protoemu#340| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#60| state) (|tt_um_hvenkatesh_protoemu#74| state))) ; $project.v:121$ne$46_Y
-(define-fun |tt_um_hvenkatesh_protoemu#341| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#339| state) false  (|tt_um_hvenkatesh_protoemu#340| state) false)) ; $project.v:121$logic_or$47_Y
-(define-fun |tt_um_hvenkatesh_protoemu#342| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#341| state) false  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#80| state)) #b1) false)) ; $project.v:121$logic_or$48_Y
-(define-fun |tt_um_hvenkatesh_protoemu#343| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#342| state) false  (|tt_um_hvenkatesh_protoemu#124| state) false)) ; $procmux$138_CMP
-(define-fun |tt_um_hvenkatesh_protoemu#344| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#343| state) #b0000000000000000 (|tt_um_hvenkatesh_protoemu#337| state))) ; $0\wdt_cnt[15:0]
-(define-fun |tt_um_hvenkatesh_protoemu#345| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#344| state) #b0000000000000000)) ; $auto$rtlil.cc:3343:Mux$886
-(define-fun |tt_um_hvenkatesh_protoemu#346| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#124| state) #b1 (|tt_um_hvenkatesh_protoemu#106| state))) ; $procmux$139_Y
-(define-fun |tt_um_hvenkatesh_protoemu#347| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#333| state) #b0 (|tt_um_hvenkatesh_protoemu#346| state))) ; $0\wdt_r[0:0]
-(define-fun |tt_um_hvenkatesh_protoemu#348| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#347| state) #b0)) ; $auto$rtlil.cc:3343:Mux$888
-(define-fun |tt_um_hvenkatesh_protoemu#349| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#106| state) #b0)) ; $auto$rtlil.cc:3343:Mux$890
-(define-fun |tt_um_hvenkatesh_protoemu#350| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#77| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$892
-(define-fun |tt_um_hvenkatesh_protoemu#351| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (bvadd (|tt_um_hvenkatesh_protoemu#71| state) #b00000000000000001)) ; $project.v:152$add$78_Y
-(define-fun |tt_um_hvenkatesh_protoemu#352| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#71| state) #b11111111111111111)) ; $project.v:152$eq$77_Y
-(define-fun |tt_um_hvenkatesh_protoemu#353| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#352| state) (|tt_um_hvenkatesh_protoemu#71| state) (|tt_um_hvenkatesh_protoemu#351| state))) ; $project.v:152$ternary$79_Y
-(define-fun |tt_um_hvenkatesh_protoemu#354| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#82| state) false))) ; $project.v:152$logic_not$73_Y
-(define-fun |tt_um_hvenkatesh_protoemu#355| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#354| state) false  (|tt_um_hvenkatesh_protoemu#124| state) false)) ; $project.v:152$logic_or$74_Y
-(define-fun |tt_um_hvenkatesh_protoemu#356| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#355| state) false  (|tt_um_hvenkatesh_protoemu#134| state) false)) ; $project.v:152$logic_or$76_Y
-(define-fun |tt_um_hvenkatesh_protoemu#357| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#356| state) #b00000000000000000 (|tt_um_hvenkatesh_protoemu#353| state))) ; $0\f_lim[16:0]
-(define-fun |tt_um_hvenkatesh_protoemu#358| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#41| state) (|tt_um_hvenkatesh_protoemu#357| state) #b00000000000000000)) ; $auto$rtlil.cc:3343:Mux$894
-(define-fun |tt_um_hvenkatesh_protoemu#359| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#73| state)) #b1) false))) ; $project.v:162$logic_not$106_Y
-(define-fun |tt_um_hvenkatesh_protoemu#360| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#106| state)) #b1) false) (or  (|tt_um_hvenkatesh_protoemu#359| state) false))) ; $project.v:162$logic_and$107_Y
-(define-fun |tt_um_hvenkatesh_protoemu#361| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#360| state) false))) ; $project.v:162$logic_not$108_Y
-(define-fun |tt_um_hvenkatesh_protoemu#362| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#361| state) false  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#40| state)) #b1) false)) ; $project.v:162$logic_or$109_Y
+(define-fun |tt_um_hvenkatesh_protoemu_a 1| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#139| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1)))) ; H_cnt_le_any
+(define-fun |tt_um_hvenkatesh_protoemu#140| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 3 3) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 4 4) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 5 5) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 6 6) (|tt_um_hvenkatesh_protoemu#131| state)) #b1) (= ((_ extract 7 7) (|tt_um_hvenkatesh_protoemu#131| state)) #b1)))) ; $project.v:170$eq$95_Y
+; yosys-smt2-assert 2 M1_monitor_never_drives
+(define-fun |tt_um_hvenkatesh_protoemu_a 2| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#140| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#49| state)) #b1)))) ; M1_monitor_never_drives
+(define-fun |tt_um_hvenkatesh_protoemu#141| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#136| state) false))) ; $project.v:172$logic_not$99_Y
+(define-fun |tt_um_hvenkatesh_protoemu#142| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvuge (|tt_um_hvenkatesh_protoemu#80| state) (concat #b0 (concat (|tt_um_hvenkatesh_protoemu#87| state) #b11111111)))) ; $project.v:172$ge$100_Y
+(define-fun |tt_um_hvenkatesh_protoemu#143| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#141| state) false  (|tt_um_hvenkatesh_protoemu#142| state) false)) ; $project.v:172$logic_or$101_Y
+; yosys-smt2-assert 3 W1_no_early_fire
+(define-fun |tt_um_hvenkatesh_protoemu_a 3| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#143| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1)))) ; W1_no_early_fire
+(define-fun |tt_um_hvenkatesh_protoemu#144| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (bvule (|tt_um_hvenkatesh_protoemu#81| state) (concat #b0 (concat (|tt_um_hvenkatesh_protoemu#87| state) #b11111111)))) ; $project.v:173$le$102_Y
+(define-fun |tt_um_hvenkatesh_protoemu#145| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 3 3) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 4 4) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 5 5) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 6 6) (|tt_um_hvenkatesh_protoemu#87| state)) #b1) (= ((_ extract 7 7) (|tt_um_hvenkatesh_protoemu#87| state)) #b1)))) ; $project.v:135$eq$56_Y
+(define-fun |tt_um_hvenkatesh_protoemu#146| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#144| state) false  (|tt_um_hvenkatesh_protoemu#145| state) false)) ; $project.v:173$logic_or$104_Y
+(define-fun |tt_um_hvenkatesh_protoemu#147| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#82| state))) ; $project.v:167$ne$88_Y
+(define-fun |tt_um_hvenkatesh_protoemu#148| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#146| state) false  (|tt_um_hvenkatesh_protoemu#147| state) false)) ; $project.v:173$logic_or$106_Y
+; yosys-smt2-assert 4 W2_no_missed_fire
+(define-fun |tt_um_hvenkatesh_protoemu_a 4| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#148| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1)))) ; W2_no_missed_fire
+(define-fun |tt_um_hvenkatesh_protoemu#149| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#88| state) false  (|tt_um_hvenkatesh_protoemu#141| state) false)) ; $project.v:174$logic_or$109_Y
+; yosys-smt2-assert 5 W3_disabled_never_fires
+(define-fun |tt_um_hvenkatesh_protoemu_a 5| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#149| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#47| state)) #b1)))) ; W3_disabled_never_fires
+; yosys-smt2-assert 6 W4_sticky_only_by_fire
+(define-fun |tt_um_hvenkatesh_protoemu_a 6| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#0| state)) #b1) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#1| state)) #b1)))) ; W4_sticky_only_by_fire
+(define-fun |tt_um_hvenkatesh_protoemu#150| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#43| state) false))) ; $project.v:159$logic_not$72_Y
+(define-fun |tt_um_hvenkatesh_protoemu#151| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#44| state)) #b1) #b1 #b0)) ; $procmux$152_Y
+; yosys-smt2-assume 1 _witness_.check_project_v_159_assume_71 project.v:159.27-159.42
+(define-fun |tt_um_hvenkatesh_protoemu_u 1| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or (|tt_um_hvenkatesh_protoemu#150| state) (not (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#151| state)) #b1)))) ; _witness_.check_project_v_159_assume_71
+(define-fun |tt_um_hvenkatesh_protoemu#152| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#90| state)) #b1) false  (|tt_um_hvenkatesh_protoemu#136| state) false)) ; $project.v:111$logic_or$46_Y
+(define-fun |tt_um_hvenkatesh_protoemu#153| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (bvadd (|tt_um_hvenkatesh_protoemu#80| state) #b00000000000000001)) ; $project.v:166$add$83_Y
+(define-fun |tt_um_hvenkatesh_protoemu#154| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#80| state) #b11111111111111111)) ; $project.v:166$eq$82_Y
+(define-fun |tt_um_hvenkatesh_protoemu#155| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#154| state) (|tt_um_hvenkatesh_protoemu#80| state) (|tt_um_hvenkatesh_protoemu#153| state))) ; $project.v:166$ternary$84_Y
+(define-fun |tt_um_hvenkatesh_protoemu#156| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#92| state) (|tt_um_hvenkatesh_protoemu#155| state) #b00000000000000000)) ; $0\f_any[16:0]
+(define-fun |tt_um_hvenkatesh_protoemu#157| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#156| state) #b00000000000000000)) ; $auto$rtlil.cc:3343:Mux$1066
+(define-fun |tt_um_hvenkatesh_protoemu#158| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#108| state)) ((_ extract 4 4) (|tt_um_hvenkatesh_protoemu#128| state))) #b00)) ; $auto$rtlil.cc:3343:Mux$992
+(define-fun |tt_um_hvenkatesh_protoemu#159| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#110| state)) ((_ extract 3 3) (|tt_um_hvenkatesh_protoemu#128| state))) #b00)) ; $auto$rtlil.cc:3343:Mux$994
+(define-fun |tt_um_hvenkatesh_protoemu#160| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#102| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$996
+(define-fun |tt_um_hvenkatesh_protoemu#161| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#129| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$998
+(define-fun |tt_um_hvenkatesh_protoemu#162| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#55| state)) ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#128| state))) #b00)) ; $auto$rtlil.cc:3343:Mux$1000
+(define-fun |tt_um_hvenkatesh_protoemu#163| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (concat ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#107| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#128| state))) #b11)) ; $auto$rtlil.cc:3343:Mux$1002
+(define-fun |tt_um_hvenkatesh_protoemu#164| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#43| state) (concat ((_ extract 1 0) (|tt_um_hvenkatesh_protoemu#109| state)) ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#128| state))) #b000)) ; $auto$rtlil.cc:3343:Mux$1004
+(define-fun |tt_um_hvenkatesh_protoemu#165| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 6 5) (|tt_um_hvenkatesh_protoemu#56| state)) #b01)) ; $procmux$269_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#166| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#165| state) #b1 #b0)) ; $procmux$268_Y
+(define-fun |tt_um_hvenkatesh_protoemu#167| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00001101)) ; $procmux$272_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#168| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#167| state) #b0 (|tt_um_hvenkatesh_protoemu#166| state))) ; $procmux$271_Y
+(define-fun |tt_um_hvenkatesh_protoemu#169| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00001100)) ; $procmux$275_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#170| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#169| state) #b0 (|tt_um_hvenkatesh_protoemu#168| state))) ; $procmux$274_Y
+(define-fun |tt_um_hvenkatesh_protoemu#171| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00001011)) ; $procmux$278_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#172| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#171| state) #b0 (|tt_um_hvenkatesh_protoemu#170| state))) ; $procmux$277_Y
+(define-fun |tt_um_hvenkatesh_protoemu#173| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00001010)) ; $procmux$281_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#174| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#173| state) #b0 (|tt_um_hvenkatesh_protoemu#172| state))) ; $procmux$280_Y
+(define-fun |tt_um_hvenkatesh_protoemu#175| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00001000)) ; $procmux$284_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#176| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#175| state) #b0 (|tt_um_hvenkatesh_protoemu#174| state))) ; $procmux$283_Y
+(define-fun |tt_um_hvenkatesh_protoemu#177| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00000111)) ; $procmux$287_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#178| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#177| state) #b0 (|tt_um_hvenkatesh_protoemu#176| state))) ; $procmux$286_Y
+(define-fun |tt_um_hvenkatesh_protoemu#179| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00000110)) ; $procmux$290_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#180| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#179| state) #b0 (|tt_um_hvenkatesh_protoemu#178| state))) ; $procmux$289_Y
+(define-fun |tt_um_hvenkatesh_protoemu#181| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00000101)) ; $procmux$293_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#182| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#181| state) #b0 (|tt_um_hvenkatesh_protoemu#180| state))) ; $procmux$292_Y
+(define-fun |tt_um_hvenkatesh_protoemu#183| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) #b00000100)) ; $procmux$193_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#184| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#183| state) #b0 (|tt_um_hvenkatesh_protoemu#182| state))) ; $procmux$295_Y
+(define-fun |tt_um_hvenkatesh_protoemu#185| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#57| state)) #b1) (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#57| state)) #b1)))) ; $procmux$182_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#186| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#184| state) #b0)) ; $procmux$297_Y
+(define-fun |tt_um_hvenkatesh_protoemu#187| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#54| state) #b111)) ; $procmux$184_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#188| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#186| state) #b0)) ; $procmux$299_Y
+(define-fun |tt_um_hvenkatesh_protoemu#189| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#188| state) #b0)) ; $procmux$301_Y
+(define-fun |tt_um_hvenkatesh_protoemu#190| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#189| state))) ; $0\rb_pend[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#191| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#190| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1006
+(define-fun |tt_um_hvenkatesh_protoemu#192| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#112| state)) #b1) ((_ extract 7 7) (|tt_um_hvenkatesh_protoemu#116| state)) (|tt_um_hvenkatesh_protoemu#101| state))) ; $procmux$306_Y
+(define-fun |tt_um_hvenkatesh_protoemu#193| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#192| state))) ; $0\miso[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#194| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#193| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1008
+(define-fun |tt_um_hvenkatesh_protoemu#195| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#57| state) #b10)) ; $procmux$225_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#196| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#195| state) (concat (|tt_um_hvenkatesh_protoemu#95| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state)))) (|tt_um_hvenkatesh_protoemu#115| state))) ; $procmux$311_Y
+(define-fun |tt_um_hvenkatesh_protoemu#197| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#57| state) #b01)) ; $procmux$171_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#198| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#197| state) (|tt_um_hvenkatesh_protoemu#115| state) (|tt_um_hvenkatesh_protoemu#196| state))) ; $procmux$314_Y
+(define-fun |tt_um_hvenkatesh_protoemu#199| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00001110)) ; $procmux$317_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#200| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#199| state) (|tt_um_hvenkatesh_protoemu#198| state) (|tt_um_hvenkatesh_protoemu#115| state))) ; $procmux$316_Y
+(define-fun |tt_um_hvenkatesh_protoemu#201| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 7 6) (|tt_um_hvenkatesh_protoemu#60| state)) #b10)) ; $procmux$176_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#202| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#115| state) (|tt_um_hvenkatesh_protoemu#200| state))) ; $procmux$319_Y
+(define-fun |tt_um_hvenkatesh_protoemu#203| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= ((_ extract 7 6) (|tt_um_hvenkatesh_protoemu#60| state)) #b01)) ; $project.v:91$eq$29_Y
+(define-fun |tt_um_hvenkatesh_protoemu#204| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00001010)) ; $project.v:91$eq$30_Y
+(define-fun |tt_um_hvenkatesh_protoemu#205| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#203| state) false  (|tt_um_hvenkatesh_protoemu#204| state) false)) ; $project.v:91$logic_or$31_Y
+(define-fun |tt_um_hvenkatesh_protoemu#206| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00001011)) ; $project.v:91$eq$32_Y
+(define-fun |tt_um_hvenkatesh_protoemu#207| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#205| state) false  (|tt_um_hvenkatesh_protoemu#206| state) false)) ; $project.v:91$logic_or$33_Y
+(define-fun |tt_um_hvenkatesh_protoemu#208| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00001101)) ; $project.v:91$eq$34_Y
+(define-fun |tt_um_hvenkatesh_protoemu#209| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#207| state) false  (|tt_um_hvenkatesh_protoemu#208| state) false)) ; $procmux$179_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#210| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#115| state) (|tt_um_hvenkatesh_protoemu#202| state))) ; $procmux$322_Y
+(define-fun |tt_um_hvenkatesh_protoemu#211| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#115| state) (|tt_um_hvenkatesh_protoemu#210| state))) ; $procmux$325_Y
+(define-fun |tt_um_hvenkatesh_protoemu#212| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#211| state) (|tt_um_hvenkatesh_protoemu#115| state))) ; $procmux$327_Y
+(define-fun |tt_um_hvenkatesh_protoemu#213| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#212| state) (|tt_um_hvenkatesh_protoemu#115| state))) ; $procmux$329_Y
+(define-fun |tt_um_hvenkatesh_protoemu#214| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#115| state) (|tt_um_hvenkatesh_protoemu#213| state))) ; $0\seed[15:0]
+(define-fun |tt_um_hvenkatesh_protoemu#215| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#214| state) #b1010110011100001)) ; $auto$rtlil.cc:3343:Mux$1010
+(define-fun |tt_um_hvenkatesh_protoemu#216| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#197| state) ((_ extract 2 2) (|tt_um_hvenkatesh_protoemu#56| state)) (|tt_um_hvenkatesh_protoemu#48| state))) ; $procmux$337_Y
+(define-fun |tt_um_hvenkatesh_protoemu#217| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00000010)) ; $procmux$173_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#218| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#217| state) (|tt_um_hvenkatesh_protoemu#216| state) (|tt_um_hvenkatesh_protoemu#48| state))) ; $procmux$339_Y
+(define-fun |tt_um_hvenkatesh_protoemu#219| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#48| state) (|tt_um_hvenkatesh_protoemu#218| state))) ; $procmux$342_Y
+(define-fun |tt_um_hvenkatesh_protoemu#220| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#48| state) (|tt_um_hvenkatesh_protoemu#219| state))) ; $procmux$345_Y
+(define-fun |tt_um_hvenkatesh_protoemu#221| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#48| state) (|tt_um_hvenkatesh_protoemu#220| state))) ; $procmux$348_Y
+(define-fun |tt_um_hvenkatesh_protoemu#222| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#221| state) (|tt_um_hvenkatesh_protoemu#48| state))) ; $procmux$350_Y
+(define-fun |tt_um_hvenkatesh_protoemu#223| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#222| state) (|tt_um_hvenkatesh_protoemu#48| state))) ; $procmux$352_Y
+(define-fun |tt_um_hvenkatesh_protoemu#224| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#48| state) (|tt_um_hvenkatesh_protoemu#223| state))) ; $0\mon[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#225| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#224| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1012
+(define-fun |tt_um_hvenkatesh_protoemu#226| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#197| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$358_Y
+(define-fun |tt_um_hvenkatesh_protoemu#227| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00001001)) ; $procmux$361_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#228| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#227| state) (|tt_um_hvenkatesh_protoemu#226| state) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$360_Y
+(define-fun |tt_um_hvenkatesh_protoemu#229| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#228| state))) ; $procmux$363_Y
+(define-fun |tt_um_hvenkatesh_protoemu#230| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#229| state))) ; $procmux$366_Y
+(define-fun |tt_um_hvenkatesh_protoemu#231| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#230| state))) ; $procmux$369_Y
+(define-fun |tt_um_hvenkatesh_protoemu#232| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#231| state) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$371_Y
+(define-fun |tt_um_hvenkatesh_protoemu#233| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#232| state) (|tt_um_hvenkatesh_protoemu#87| state))) ; $procmux$373_Y
+(define-fun |tt_um_hvenkatesh_protoemu#234| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#87| state) (|tt_um_hvenkatesh_protoemu#233| state))) ; $0\wdt_lim[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#235| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#234| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1014
+(define-fun |tt_um_hvenkatesh_protoemu#236| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#183| state) #b1 #b0)) ; $procmux$192_Y
+(define-fun |tt_um_hvenkatesh_protoemu#237| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#236| state) #b0)) ; $procmux$194_Y
+(define-fun |tt_um_hvenkatesh_protoemu#238| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#237| state) #b0)) ; $procmux$196_Y
+(define-fun |tt_um_hvenkatesh_protoemu#239| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#238| state) #b0)) ; $procmux$198_Y
+(define-fun |tt_um_hvenkatesh_protoemu#240| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#239| state))) ; $0\rx_re[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#241| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#240| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1016
+(define-fun |tt_um_hvenkatesh_protoemu#242| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00000011)) ; $procmux$206_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#243| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#242| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) (|tt_um_hvenkatesh_protoemu#118| state))) ; $procmux$380_Y
+(define-fun |tt_um_hvenkatesh_protoemu#244| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#118| state) (|tt_um_hvenkatesh_protoemu#243| state))) ; $procmux$383_Y
+(define-fun |tt_um_hvenkatesh_protoemu#245| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#118| state) (|tt_um_hvenkatesh_protoemu#244| state))) ; $procmux$386_Y
+(define-fun |tt_um_hvenkatesh_protoemu#246| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#118| state) (|tt_um_hvenkatesh_protoemu#245| state))) ; $procmux$389_Y
+(define-fun |tt_um_hvenkatesh_protoemu#247| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#246| state) (|tt_um_hvenkatesh_protoemu#118| state))) ; $procmux$391_Y
+(define-fun |tt_um_hvenkatesh_protoemu#248| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#247| state) (|tt_um_hvenkatesh_protoemu#118| state))) ; $procmux$393_Y
+(define-fun |tt_um_hvenkatesh_protoemu#249| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#118| state) (|tt_um_hvenkatesh_protoemu#248| state))) ; $0\tx_wd[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#250| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#249| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1018
+(define-fun |tt_um_hvenkatesh_protoemu#251| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#242| state) #b1 #b0)) ; $procmux$205_Y
+(define-fun |tt_um_hvenkatesh_protoemu#252| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#201| state) #b0 (|tt_um_hvenkatesh_protoemu#251| state))) ; $procmux$208_Y
+(define-fun |tt_um_hvenkatesh_protoemu#253| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#209| state) #b0 (|tt_um_hvenkatesh_protoemu#252| state))) ; $procmux$211_Y
+(define-fun |tt_um_hvenkatesh_protoemu#254| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) #b0 (|tt_um_hvenkatesh_protoemu#253| state))) ; $procmux$214_Y
+(define-fun |tt_um_hvenkatesh_protoemu#255| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#254| state) #b0)) ; $procmux$216_Y
+(define-fun |tt_um_hvenkatesh_protoemu#256| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#255| state) #b0)) ; $procmux$218_Y
+(define-fun |tt_um_hvenkatesh_protoemu#257| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#256| state))) ; $0\tx_we[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#258| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#257| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1020
+(define-fun |tt_um_hvenkatesh_protoemu#259| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#195| state) (concat (|tt_um_hvenkatesh_protoemu#95| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state)))) (|tt_um_hvenkatesh_protoemu#98| state))) ; $procmux$399_Y
+(define-fun |tt_um_hvenkatesh_protoemu#260| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#197| state) (|tt_um_hvenkatesh_protoemu#98| state) (|tt_um_hvenkatesh_protoemu#259| state))) ; $procmux$402_Y
+(define-fun |tt_um_hvenkatesh_protoemu#261| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#260| state) (|tt_um_hvenkatesh_protoemu#98| state))) ; $procmux$404_Y
+(define-fun |tt_um_hvenkatesh_protoemu#262| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#98| state) (|tt_um_hvenkatesh_protoemu#261| state))) ; $procmux$407_Y
+(define-fun |tt_um_hvenkatesh_protoemu#263| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#98| state) (|tt_um_hvenkatesh_protoemu#262| state))) ; $procmux$410_Y
+(define-fun |tt_um_hvenkatesh_protoemu#264| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#263| state) (|tt_um_hvenkatesh_protoemu#98| state))) ; $procmux$412_Y
+(define-fun |tt_um_hvenkatesh_protoemu#265| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#264| state) (|tt_um_hvenkatesh_protoemu#98| state))) ; $procmux$414_Y
+(define-fun |tt_um_hvenkatesh_protoemu#266| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#98| state) (|tt_um_hvenkatesh_protoemu#265| state))) ; $0\imem_wd[15:0]
+(define-fun |tt_um_hvenkatesh_protoemu#267| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#266| state) #b0000000000000000)) ; $auto$rtlil.cc:3343:Mux$1022
+(define-fun |tt_um_hvenkatesh_protoemu#268| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) ((_ extract 7 0) (|tt_um_hvenkatesh_protoemu#64| state)) (|tt_um_hvenkatesh_protoemu#100| state))) ; $procmux$419_Y
+(define-fun |tt_um_hvenkatesh_protoemu#269| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#167| state) ((_ extract 7 0) (|tt_um_hvenkatesh_protoemu#62| state)) (|tt_um_hvenkatesh_protoemu#268| state))) ; $procmux$423_Y
+(define-fun |tt_um_hvenkatesh_protoemu#270| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#169| state) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#269| state))) ; $procmux$426_Y
+(define-fun |tt_um_hvenkatesh_protoemu#271| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#171| state) ((_ extract 7 0) (|tt_um_hvenkatesh_protoemu#76| state)) (|tt_um_hvenkatesh_protoemu#270| state))) ; $procmux$429_Y
+(define-fun |tt_um_hvenkatesh_protoemu#272| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#173| state) (concat #b00 (|tt_um_hvenkatesh_protoemu#75| state)) (|tt_um_hvenkatesh_protoemu#271| state))) ; $procmux$432_Y
+(define-fun |tt_um_hvenkatesh_protoemu#273| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#175| state) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#272| state))) ; $procmux$435_Y
+(define-fun |tt_um_hvenkatesh_protoemu#274| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#177| state) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#273| state))) ; $procmux$438_Y
+(define-fun |tt_um_hvenkatesh_protoemu#275| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#179| state) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#274| state))) ; $procmux$441_Y
+(define-fun |tt_um_hvenkatesh_protoemu#276| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#181| state) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#275| state))) ; $procmux$444_Y
+(define-fun |tt_um_hvenkatesh_protoemu#277| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#183| state) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#276| state))) ; $procmux$447_Y
+(define-fun |tt_um_hvenkatesh_protoemu#278| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#277| state) (|tt_um_hvenkatesh_protoemu#268| state))) ; $procmux$449_Y
+(define-fun |tt_um_hvenkatesh_protoemu#279| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#278| state) (|tt_um_hvenkatesh_protoemu#268| state))) ; $procmux$451_Y
+(define-fun |tt_um_hvenkatesh_protoemu#280| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#279| state) (|tt_um_hvenkatesh_protoemu#268| state))) ; $procmux$453_Y
+(define-fun |tt_um_hvenkatesh_protoemu#281| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#268| state) (|tt_um_hvenkatesh_protoemu#280| state))) ; $0\lo_hold[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#282| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#281| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1024
+(define-fun |tt_um_hvenkatesh_protoemu#283| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#165| state) (concat ((_ extract 4 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) (|tt_um_hvenkatesh_protoemu#96| state))) ; $procmux$459_Y
+(define-fun |tt_um_hvenkatesh_protoemu#284| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#167| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#283| state))) ; $procmux$462_Y
+(define-fun |tt_um_hvenkatesh_protoemu#285| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#169| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#284| state))) ; $procmux$465_Y
+(define-fun |tt_um_hvenkatesh_protoemu#286| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#171| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#285| state))) ; $procmux$468_Y
+(define-fun |tt_um_hvenkatesh_protoemu#287| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#173| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#286| state))) ; $procmux$471_Y
+(define-fun |tt_um_hvenkatesh_protoemu#288| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#175| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#287| state))) ; $procmux$474_Y
+(define-fun |tt_um_hvenkatesh_protoemu#289| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#177| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#288| state))) ; $procmux$477_Y
+(define-fun |tt_um_hvenkatesh_protoemu#290| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#179| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#289| state))) ; $procmux$480_Y
+(define-fun |tt_um_hvenkatesh_protoemu#291| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#181| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#290| state))) ; $procmux$483_Y
+(define-fun |tt_um_hvenkatesh_protoemu#292| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#183| state) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#291| state))) ; $procmux$486_Y
+(define-fun |tt_um_hvenkatesh_protoemu#293| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#292| state) (|tt_um_hvenkatesh_protoemu#96| state))) ; $procmux$488_Y
+(define-fun |tt_um_hvenkatesh_protoemu#294| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#293| state) (|tt_um_hvenkatesh_protoemu#96| state))) ; $procmux$490_Y
+(define-fun |tt_um_hvenkatesh_protoemu#295| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#294| state) (|tt_um_hvenkatesh_protoemu#96| state))) ; $procmux$492_Y
+(define-fun |tt_um_hvenkatesh_protoemu#296| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#96| state) (|tt_um_hvenkatesh_protoemu#295| state))) ; $0\imem_ra[5:0]
+(define-fun |tt_um_hvenkatesh_protoemu#297| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#296| state) #b000000)) ; $auto$rtlil.cc:3343:Mux$1026
+(define-fun |tt_um_hvenkatesh_protoemu#298| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#195| state) ((_ extract 5 0) (|tt_um_hvenkatesh_protoemu#60| state)) (|tt_um_hvenkatesh_protoemu#97| state))) ; $procmux$498_Y
+(define-fun |tt_um_hvenkatesh_protoemu#299| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#197| state) (|tt_um_hvenkatesh_protoemu#97| state) (|tt_um_hvenkatesh_protoemu#298| state))) ; $procmux$501_Y
+(define-fun |tt_um_hvenkatesh_protoemu#300| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#299| state) (|tt_um_hvenkatesh_protoemu#97| state))) ; $procmux$503_Y
+(define-fun |tt_um_hvenkatesh_protoemu#301| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#97| state) (|tt_um_hvenkatesh_protoemu#300| state))) ; $procmux$506_Y
+(define-fun |tt_um_hvenkatesh_protoemu#302| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#97| state) (|tt_um_hvenkatesh_protoemu#301| state))) ; $procmux$509_Y
+(define-fun |tt_um_hvenkatesh_protoemu#303| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#302| state) (|tt_um_hvenkatesh_protoemu#97| state))) ; $procmux$511_Y
+(define-fun |tt_um_hvenkatesh_protoemu#304| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#303| state) (|tt_um_hvenkatesh_protoemu#97| state))) ; $procmux$513_Y
+(define-fun |tt_um_hvenkatesh_protoemu#305| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#97| state) (|tt_um_hvenkatesh_protoemu#304| state))) ; $0\imem_wa[5:0]
+(define-fun |tt_um_hvenkatesh_protoemu#306| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#305| state) #b000000)) ; $auto$rtlil.cc:3343:Mux$1028
+(define-fun |tt_um_hvenkatesh_protoemu#307| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#195| state) #b1 #b0)) ; $procmux$224_Y
+(define-fun |tt_um_hvenkatesh_protoemu#308| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#197| state) #b0 (|tt_um_hvenkatesh_protoemu#307| state))) ; $procmux$227_Y
+(define-fun |tt_um_hvenkatesh_protoemu#309| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#308| state) #b0)) ; $procmux$229_Y
+(define-fun |tt_um_hvenkatesh_protoemu#310| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#209| state) #b0 (|tt_um_hvenkatesh_protoemu#309| state))) ; $procmux$232_Y
+(define-fun |tt_um_hvenkatesh_protoemu#311| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) #b0 (|tt_um_hvenkatesh_protoemu#310| state))) ; $procmux$235_Y
+(define-fun |tt_um_hvenkatesh_protoemu#312| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#311| state) #b0)) ; $procmux$237_Y
+(define-fun |tt_um_hvenkatesh_protoemu#313| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#312| state) #b0)) ; $procmux$239_Y
+(define-fun |tt_um_hvenkatesh_protoemu#314| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#313| state))) ; $0\imem_we[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#315| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#314| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1030
+(define-fun |tt_um_hvenkatesh_protoemu#316| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#197| state) ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#56| state)) #b0)) ; $procmux$247_Y
+(define-fun |tt_um_hvenkatesh_protoemu#317| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#217| state) (|tt_um_hvenkatesh_protoemu#316| state) #b0)) ; $procmux$249_Y
+(define-fun |tt_um_hvenkatesh_protoemu#318| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#201| state) #b0 (|tt_um_hvenkatesh_protoemu#317| state))) ; $procmux$252_Y
+(define-fun |tt_um_hvenkatesh_protoemu#319| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#209| state) #b0 (|tt_um_hvenkatesh_protoemu#318| state))) ; $procmux$255_Y
+(define-fun |tt_um_hvenkatesh_protoemu#320| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) #b0 (|tt_um_hvenkatesh_protoemu#319| state))) ; $procmux$258_Y
+(define-fun |tt_um_hvenkatesh_protoemu#321| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#320| state) #b0)) ; $procmux$260_Y
+(define-fun |tt_um_hvenkatesh_protoemu#322| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#321| state) #b0)) ; $procmux$262_Y
+(define-fun |tt_um_hvenkatesh_protoemu#323| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#322| state))) ; $0\soft_rst[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#324| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#323| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1032
+(define-fun |tt_um_hvenkatesh_protoemu#325| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#197| state) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#56| state)) #b0)) ; $procmux$170_Y
+(define-fun |tt_um_hvenkatesh_protoemu#326| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#217| state) (|tt_um_hvenkatesh_protoemu#325| state) #b0)) ; $procmux$172_Y
+(define-fun |tt_um_hvenkatesh_protoemu#327| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#201| state) #b0 (|tt_um_hvenkatesh_protoemu#326| state))) ; $procmux$175_Y
+(define-fun |tt_um_hvenkatesh_protoemu#328| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#209| state) #b0 (|tt_um_hvenkatesh_protoemu#327| state))) ; $procmux$178_Y
+(define-fun |tt_um_hvenkatesh_protoemu#329| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) #b0 (|tt_um_hvenkatesh_protoemu#328| state))) ; $procmux$181_Y
+(define-fun |tt_um_hvenkatesh_protoemu#330| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#329| state) #b0)) ; $procmux$183_Y
+(define-fun |tt_um_hvenkatesh_protoemu#331| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#330| state) #b0)) ; $procmux$185_Y
+(define-fun |tt_um_hvenkatesh_protoemu#332| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b0 (|tt_um_hvenkatesh_protoemu#331| state))) ; $0\flag_clr[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#333| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#332| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1034
+(define-fun |tt_um_hvenkatesh_protoemu#334| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#197| state) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state)) (|tt_um_hvenkatesh_protoemu#105| state))) ; $procmux$521_Y
+(define-fun |tt_um_hvenkatesh_protoemu#335| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#217| state) (|tt_um_hvenkatesh_protoemu#334| state) (|tt_um_hvenkatesh_protoemu#105| state))) ; $procmux$523_Y
+(define-fun |tt_um_hvenkatesh_protoemu#336| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#105| state) (|tt_um_hvenkatesh_protoemu#335| state))) ; $procmux$526_Y
+(define-fun |tt_um_hvenkatesh_protoemu#337| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#105| state) (|tt_um_hvenkatesh_protoemu#336| state))) ; $procmux$529_Y
+(define-fun |tt_um_hvenkatesh_protoemu#338| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#105| state) (|tt_um_hvenkatesh_protoemu#337| state))) ; $procmux$532_Y
+(define-fun |tt_um_hvenkatesh_protoemu#339| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#338| state) (|tt_um_hvenkatesh_protoemu#105| state))) ; $procmux$534_Y
+(define-fun |tt_um_hvenkatesh_protoemu#340| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#339| state) (|tt_um_hvenkatesh_protoemu#105| state))) ; $procmux$536_Y
+(define-fun |tt_um_hvenkatesh_protoemu#341| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#105| state) (|tt_um_hvenkatesh_protoemu#340| state))) ; $0\run[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#342| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#341| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1036
+(define-fun |tt_um_hvenkatesh_protoemu#343| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#195| state) (concat (|tt_um_hvenkatesh_protoemu#95| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state)))) (|tt_um_hvenkatesh_protoemu#59| state))) ; $procmux$545_Y
+(define-fun |tt_um_hvenkatesh_protoemu#344| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#197| state) (|tt_um_hvenkatesh_protoemu#59| state) (|tt_um_hvenkatesh_protoemu#343| state))) ; $procmux$548_Y
+(define-fun |tt_um_hvenkatesh_protoemu#345| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#60| state) #b00000001)) ; $procmux$551_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#346| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#345| state) (|tt_um_hvenkatesh_protoemu#344| state) (|tt_um_hvenkatesh_protoemu#59| state))) ; $procmux$550_Y
+(define-fun |tt_um_hvenkatesh_protoemu#347| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#59| state) (|tt_um_hvenkatesh_protoemu#346| state))) ; $procmux$553_Y
+(define-fun |tt_um_hvenkatesh_protoemu#348| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#59| state) (|tt_um_hvenkatesh_protoemu#347| state))) ; $procmux$556_Y
+(define-fun |tt_um_hvenkatesh_protoemu#349| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#59| state) (|tt_um_hvenkatesh_protoemu#348| state))) ; $procmux$559_Y
+(define-fun |tt_um_hvenkatesh_protoemu#350| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#349| state) (|tt_um_hvenkatesh_protoemu#59| state))) ; $procmux$561_Y
+(define-fun |tt_um_hvenkatesh_protoemu#351| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#350| state) (|tt_um_hvenkatesh_protoemu#59| state))) ; $procmux$563_Y
+(define-fun |tt_um_hvenkatesh_protoemu#352| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#59| state) (|tt_um_hvenkatesh_protoemu#351| state))) ; $0\clkdiv[15:0]
+(define-fun |tt_um_hvenkatesh_protoemu#353| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#352| state) #b0000000000000000)) ; $auto$rtlil.cc:3343:Mux$1038
+(define-fun |tt_um_hvenkatesh_protoemu#354| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#197| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$569_Y
+(define-fun |tt_um_hvenkatesh_protoemu#355| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#199| state) (|tt_um_hvenkatesh_protoemu#345| state))) ; $auto$opt_reduce.cc:137:opt_pmux$866
+(define-fun |tt_um_hvenkatesh_protoemu#356| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#355| state) (|tt_um_hvenkatesh_protoemu#354| state) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$571_Y
+(define-fun |tt_um_hvenkatesh_protoemu#357| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#354| state) (|tt_um_hvenkatesh_protoemu#356| state))) ; $procmux$581_Y
+(define-fun |tt_um_hvenkatesh_protoemu#358| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#357| state))) ; $procmux$584_Y
+(define-fun |tt_um_hvenkatesh_protoemu#359| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#358| state))) ; $procmux$587_Y
+(define-fun |tt_um_hvenkatesh_protoemu#360| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#359| state) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$589_Y
+(define-fun |tt_um_hvenkatesh_protoemu#361| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#360| state) (|tt_um_hvenkatesh_protoemu#95| state))) ; $procmux$591_Y
+(define-fun |tt_um_hvenkatesh_protoemu#362| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#95| state) (|tt_um_hvenkatesh_protoemu#361| state))) ; $0\hi[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#363| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#362| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1040
+(define-fun |tt_um_hvenkatesh_protoemu#364| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (bvadd (|tt_um_hvenkatesh_protoemu#57| state) #b01)) ; $project.v:78$add$17_Y
+(define-fun |tt_um_hvenkatesh_protoemu#365| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#57| state) #b11)) ; $procmux$597_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#366| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#365| state) (|tt_um_hvenkatesh_protoemu#364| state) (|tt_um_hvenkatesh_protoemu#57| state))) ; $procmux$596_Y
+(define-fun |tt_um_hvenkatesh_protoemu#367| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#366| state) (|tt_um_hvenkatesh_protoemu#57| state))) ; $procmux$598_Y
+(define-fun |tt_um_hvenkatesh_protoemu#368| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#367| state) (|tt_um_hvenkatesh_protoemu#57| state))) ; $procmux$600_Y
+(define-fun |tt_um_hvenkatesh_protoemu#369| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b00 (|tt_um_hvenkatesh_protoemu#368| state))) ; $0\bytec[1:0]
+(define-fun |tt_um_hvenkatesh_protoemu#370| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 2) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#369| state) #b00)) ; $auto$rtlil.cc:3343:Mux$1042
+(define-fun |tt_um_hvenkatesh_protoemu#371| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#185| state) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) (|tt_um_hvenkatesh_protoemu#60| state))) ; $procmux$606_Y
+(define-fun |tt_um_hvenkatesh_protoemu#372| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#371| state) (|tt_um_hvenkatesh_protoemu#60| state))) ; $procmux$608_Y
+(define-fun |tt_um_hvenkatesh_protoemu#373| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#372| state) (|tt_um_hvenkatesh_protoemu#60| state))) ; $procmux$610_Y
+(define-fun |tt_um_hvenkatesh_protoemu#374| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#60| state) (|tt_um_hvenkatesh_protoemu#373| state))) ; $0\cmd[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#375| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#374| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1044
+(define-fun |tt_um_hvenkatesh_protoemu#376| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#104| state)) #b1) ((_ extract 15 8) (|tt_um_hvenkatesh_protoemu#64| state)) (|tt_um_hvenkatesh_protoemu#116| state))) ; $procmux$615_Y
+(define-fun |tt_um_hvenkatesh_protoemu#377| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#112| state)) #b1) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#116| state)) #b0) (|tt_um_hvenkatesh_protoemu#376| state))) ; $procmux$617_Y
+(define-fun |tt_um_hvenkatesh_protoemu#378| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#197| state) (|tt_um_hvenkatesh_protoemu#100| state) (|tt_um_hvenkatesh_protoemu#377| state))) ; $procmux$620_Y
+(define-fun |tt_um_hvenkatesh_protoemu#379| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#378| state) (|tt_um_hvenkatesh_protoemu#377| state))) ; $procmux$622_Y
+(define-fun |tt_um_hvenkatesh_protoemu#380| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#167| state) ((_ extract 15 8) (|tt_um_hvenkatesh_protoemu#62| state)) (|tt_um_hvenkatesh_protoemu#377| state))) ; $procmux$626_Y
+(define-fun |tt_um_hvenkatesh_protoemu#381| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#169| state) (|tt_um_hvenkatesh_protoemu#73| state) (|tt_um_hvenkatesh_protoemu#380| state))) ; $procmux$629_Y
+(define-fun |tt_um_hvenkatesh_protoemu#382| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#171| state) ((_ extract 15 8) (|tt_um_hvenkatesh_protoemu#76| state)) (|tt_um_hvenkatesh_protoemu#381| state))) ; $procmux$632_Y
+(define-fun |tt_um_hvenkatesh_protoemu#383| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#173| state) (concat (ite (|tt_um_hvenkatesh_protoemu#77| state) #b1 #b0) (concat #b0 (|tt_um_hvenkatesh_protoemu#74| state))) (|tt_um_hvenkatesh_protoemu#382| state))) ; $procmux$635_Y
+(define-fun |tt_um_hvenkatesh_protoemu#384| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#175| state) (|tt_um_hvenkatesh_protoemu#126| state) (|tt_um_hvenkatesh_protoemu#383| state))) ; $procmux$638_Y
+(define-fun |tt_um_hvenkatesh_protoemu#385| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#177| state) (|tt_um_hvenkatesh_protoemu#125| state) (|tt_um_hvenkatesh_protoemu#384| state))) ; $procmux$641_Y
+(define-fun |tt_um_hvenkatesh_protoemu#386| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#179| state) (concat (ite (|tt_um_hvenkatesh_protoemu#121| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#120| state)) (|tt_um_hvenkatesh_protoemu#385| state))) ; $procmux$644_Y
+(define-fun |tt_um_hvenkatesh_protoemu#387| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#181| state) (concat (|tt_um_hvenkatesh_protoemu#93| state) (concat (ite (|tt_um_hvenkatesh_protoemu#63| state) #b1 #b0) (concat (|tt_um_hvenkatesh_protoemu#105| state) (concat (ite (|tt_um_hvenkatesh_protoemu#72| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#71| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#69| state) #b1 #b0) (concat (ite (|tt_um_hvenkatesh_protoemu#68| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#117| state)))))))) (|tt_um_hvenkatesh_protoemu#386| state))) ; $procmux$647_Y
+(define-fun |tt_um_hvenkatesh_protoemu#388| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#183| state) (|tt_um_hvenkatesh_protoemu#70| state) (|tt_um_hvenkatesh_protoemu#387| state))) ; $procmux$650_Y
+(define-fun |tt_um_hvenkatesh_protoemu#389| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#185| state) (|tt_um_hvenkatesh_protoemu#388| state) (|tt_um_hvenkatesh_protoemu#379| state))) ; $procmux$652_Y
+(define-fun |tt_um_hvenkatesh_protoemu#390| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#187| state) (|tt_um_hvenkatesh_protoemu#389| state) (|tt_um_hvenkatesh_protoemu#377| state))) ; $procmux$654_Y
+(define-fun |tt_um_hvenkatesh_protoemu#391| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#390| state) (|tt_um_hvenkatesh_protoemu#377| state))) ; $procmux$656_Y
+(define-fun |tt_um_hvenkatesh_protoemu#392| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b00000000 (|tt_um_hvenkatesh_protoemu#391| state))) ; $0\sh_out[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#393| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#392| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1046
+(define-fun |tt_um_hvenkatesh_protoemu#394| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (concat ((_ extract 6 0) (|tt_um_hvenkatesh_protoemu#56| state)) ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#55| state))) (|tt_um_hvenkatesh_protoemu#56| state))) ; $procmux$661_Y
+(define-fun |tt_um_hvenkatesh_protoemu#395| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) (|tt_um_hvenkatesh_protoemu#56| state) (|tt_um_hvenkatesh_protoemu#394| state))) ; $0\sh_in[7:0]
+(define-fun |tt_um_hvenkatesh_protoemu#396| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#395| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1048
+(define-fun |tt_um_hvenkatesh_protoemu#397| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (bvadd (|tt_um_hvenkatesh_protoemu#54| state) #b001)) ; $project.v:76$add$14_Y
+(define-fun |tt_um_hvenkatesh_protoemu#398| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#114| state)) #b1) (|tt_um_hvenkatesh_protoemu#397| state) (|tt_um_hvenkatesh_protoemu#54| state))) ; $procmux$666_Y
+(define-fun |tt_um_hvenkatesh_protoemu#399| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#107| state)) #b1) #b000 (|tt_um_hvenkatesh_protoemu#398| state))) ; $0\bitc[2:0]
+(define-fun |tt_um_hvenkatesh_protoemu#400| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 3) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#399| state) #b000)) ; $auto$rtlil.cc:3343:Mux$1050
+(define-fun |tt_um_hvenkatesh_protoemu#401| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#61| state) #b1 (|tt_um_hvenkatesh_protoemu#93| state))) ; $procmux$162_Y
+(define-fun |tt_um_hvenkatesh_protoemu#402| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#94| state)) #b1) false  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#90| state)) #b1) false)) ; $procmux$161_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#403| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#402| state) #b0 (|tt_um_hvenkatesh_protoemu#401| state))) ; $0\flag_r[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#404| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#403| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1052
+(define-fun |tt_um_hvenkatesh_protoemu#405| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 6) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#65| state) #b000000)) ; $auto$rtlil.cc:3343:Mux$1054
+(define-fun |tt_um_hvenkatesh_protoemu#406| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (bvadd (|tt_um_hvenkatesh_protoemu#134| state) #b0000000000000001)) ; $project.v:136$add$62_Y
+(define-fun |tt_um_hvenkatesh_protoemu#407| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#78| state) false))) ; $project.v:135$logic_not$55_Y
+(define-fun |tt_um_hvenkatesh_protoemu#408| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#407| state) false  (|tt_um_hvenkatesh_protoemu#145| state) false)) ; $project.v:135$logic_or$57_Y
+(define-fun |tt_um_hvenkatesh_protoemu#409| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (distinct (|tt_um_hvenkatesh_protoemu#65| state) (|tt_um_hvenkatesh_protoemu#84| state))) ; $project.v:135$ne$58_Y
+(define-fun |tt_um_hvenkatesh_protoemu#410| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#408| state) false  (|tt_um_hvenkatesh_protoemu#409| state) false)) ; $project.v:135$logic_or$59_Y
+(define-fun |tt_um_hvenkatesh_protoemu#411| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#410| state) false  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#90| state)) #b1) false)) ; $project.v:135$logic_or$60_Y
+(define-fun |tt_um_hvenkatesh_protoemu#412| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#411| state) false  (|tt_um_hvenkatesh_protoemu#136| state) false)) ; $procmux$156_CMP
+(define-fun |tt_um_hvenkatesh_protoemu#413| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#412| state) #b0000000000000000 (|tt_um_hvenkatesh_protoemu#406| state))) ; $0\wdt_cnt[15:0]
+(define-fun |tt_um_hvenkatesh_protoemu#414| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 16) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#413| state) #b0000000000000000)) ; $auto$rtlil.cc:3343:Mux$1056
+(define-fun |tt_um_hvenkatesh_protoemu#415| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#136| state) #b1 (|tt_um_hvenkatesh_protoemu#117| state))) ; $procmux$157_Y
+(define-fun |tt_um_hvenkatesh_protoemu#416| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#402| state) #b0 (|tt_um_hvenkatesh_protoemu#415| state))) ; $0\wdt_r[0:0]
+(define-fun |tt_um_hvenkatesh_protoemu#417| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#416| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1058
+(define-fun |tt_um_hvenkatesh_protoemu#418| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 1) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#117| state) #b0)) ; $auto$rtlil.cc:3343:Mux$1060
+(define-fun |tt_um_hvenkatesh_protoemu#419| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 8) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#87| state) #b00000000)) ; $auto$rtlil.cc:3343:Mux$1062
+(define-fun |tt_um_hvenkatesh_protoemu#420| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (bvadd (|tt_um_hvenkatesh_protoemu#81| state) #b00000000000000001)) ; $project.v:167$add$91_Y
+(define-fun |tt_um_hvenkatesh_protoemu#421| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (= (|tt_um_hvenkatesh_protoemu#81| state) #b11111111111111111)) ; $project.v:167$eq$90_Y
+(define-fun |tt_um_hvenkatesh_protoemu#422| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#421| state) (|tt_um_hvenkatesh_protoemu#81| state) (|tt_um_hvenkatesh_protoemu#420| state))) ; $project.v:167$ternary$92_Y
+(define-fun |tt_um_hvenkatesh_protoemu#423| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#92| state) false))) ; $project.v:167$logic_not$86_Y
+(define-fun |tt_um_hvenkatesh_protoemu#424| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#423| state) false  (|tt_um_hvenkatesh_protoemu#136| state) false)) ; $project.v:167$logic_or$87_Y
+(define-fun |tt_um_hvenkatesh_protoemu#425| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#424| state) false  (|tt_um_hvenkatesh_protoemu#147| state) false)) ; $project.v:167$logic_or$89_Y
+(define-fun |tt_um_hvenkatesh_protoemu#426| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#425| state) #b00000000000000000 (|tt_um_hvenkatesh_protoemu#422| state))) ; $0\f_lim[16:0]
+(define-fun |tt_um_hvenkatesh_protoemu#427| ((state |tt_um_hvenkatesh_protoemu_s|)) (_ BitVec 17) (ite (|tt_um_hvenkatesh_protoemu#43| state) (|tt_um_hvenkatesh_protoemu#426| state) #b00000000000000000)) ; $auto$rtlil.cc:3343:Mux$1064
+(define-fun |tt_um_hvenkatesh_protoemu#428| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#83| state)) #b1) false))) ; $project.v:179$logic_not$121_Y
+(define-fun |tt_um_hvenkatesh_protoemu#429| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and (or  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#117| state)) #b1) false) (or  (|tt_um_hvenkatesh_protoemu#428| state) false))) ; $project.v:179$logic_and$122_Y
+(define-fun |tt_um_hvenkatesh_protoemu#430| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (not (or  (|tt_um_hvenkatesh_protoemu#429| state) false))) ; $project.v:179$logic_not$123_Y
+(define-fun |tt_um_hvenkatesh_protoemu#431| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (or  (|tt_um_hvenkatesh_protoemu#430| state) false  (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#42| state)) #b1) false)) ; $project.v:179$logic_or$124_Y
 (define-fun |tt_um_hvenkatesh_protoemu_a| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and
   (|tt_um_hvenkatesh_protoemu_a 0| state)
   (|tt_um_hvenkatesh_protoemu_a 1| state)
@@ -998,6 +1130,7 @@
   (|tt_um_hvenkatesh_protoemu_a 3| state)
   (|tt_um_hvenkatesh_protoemu_a 4| state)
   (|tt_um_hvenkatesh_protoemu_a 5| state)
+  (|tt_um_hvenkatesh_protoemu_a 6| state)
   (|usb_dev_a| (|tt_um_hvenkatesh_protoemu_h usb| state))
   (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_a| (|tt_um_hvenkatesh_protoemu_h core| state))
 ))
@@ -1008,100 +1141,110 @@
   (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_u| (|tt_um_hvenkatesh_protoemu_h core| state))
 ))
 (define-fun |tt_um_hvenkatesh_protoemu_i| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#0| state)) #b1) true) ; $auto$async2sync.cc:116:execute$788
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#1| state)) #b1) false) ; $auto$async2sync.cc:107:execute$784
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#42| state)) #b1) true) ; f_init
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#0| state)) #b1) true) ; $auto$async2sync.cc:116:execute$949
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#1| state)) #b1) false) ; $auto$async2sync.cc:107:execute$945
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#44| state)) #b1) true) ; f_init
   (|usb_dev_i| (|tt_um_hvenkatesh_protoemu_h usb| state))
   (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_i| (|tt_um_hvenkatesh_protoemu_h core| state))
 ))
 (define-fun |tt_um_hvenkatesh_protoemu_h| ((state |tt_um_hvenkatesh_protoemu_s|)) Bool (and
   (= (|tt_um_hvenkatesh_protoemu_is| state) (|usb_dev_is| (|tt_um_hvenkatesh_protoemu_h usb| state)))
-  (= (|tt_um_hvenkatesh_protoemu#109| state) (|usb_dev_n addr| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.addr
-  (= (|tt_um_hvenkatesh_protoemu#54| state) (|usb_dev_n clk| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.clk
-  (= (|tt_um_hvenkatesh_protoemu#110| state) (|usb_dev_n configured| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.configured
-  (= (|tt_um_hvenkatesh_protoemu#111| state) (|usb_dev_n d_oe| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.d_oe
-  (= (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#93| state)) #b1) (|usb_dev_n dm_i| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dm_i
-  (= (|tt_um_hvenkatesh_protoemu#112| state) (|usb_dev_n dm_o| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dm_o
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#93| state)) #b1) (|usb_dev_n dp_i| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dp_i
-  (= (|tt_um_hvenkatesh_protoemu#113| state) (|usb_dev_n dp_o| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dp_o
-  (= (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#100| state)) #b1) (|usb_dev_n en| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.en
-  (= (|tt_um_hvenkatesh_protoemu#114| state) (|usb_dev_n last_req| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.last_req
-  (= (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#98| state)) #b1) (|usb_dev_n ls| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.ls
-  (= (|tt_um_hvenkatesh_protoemu#115| state) (|usb_dev_n pkts| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.pkts
-  (= (|tt_um_hvenkatesh_protoemu#116| state) (|usb_dev_n pu_o| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.pu_o
-  (= (|tt_um_hvenkatesh_protoemu#41| state) (|usb_dev_n rst_n| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.rst_n
+  (= (|tt_um_hvenkatesh_protoemu#120| state) (|usb_dev_n addr| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.addr
+  (= (|tt_um_hvenkatesh_protoemu#58| state) (|usb_dev_n clk| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.clk
+  (= (|tt_um_hvenkatesh_protoemu#121| state) (|usb_dev_n configured| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.configured
+  (= (|tt_um_hvenkatesh_protoemu#122| state) (|usb_dev_n d_oe| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.d_oe
+  (= (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#103| state)) #b1) (|usb_dev_n dm_i| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dm_i
+  (= (|tt_um_hvenkatesh_protoemu#123| state) (|usb_dev_n dm_o| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dm_o
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#103| state)) #b1) (|usb_dev_n dp_i| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dp_i
+  (= (|tt_um_hvenkatesh_protoemu#124| state) (|usb_dev_n dp_o| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.dp_o
+  (= (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#110| state)) #b1) (|usb_dev_n en| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.en
+  (= (|tt_um_hvenkatesh_protoemu#125| state) (|usb_dev_n last_req| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.last_req
+  (= (= ((_ extract 1 1) (|tt_um_hvenkatesh_protoemu#108| state)) #b1) (|usb_dev_n ls| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.ls
+  (= (|tt_um_hvenkatesh_protoemu#126| state) (|usb_dev_n pkts| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.pkts
+  (= (|tt_um_hvenkatesh_protoemu#127| state) (|usb_dev_n pu_o| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.pu_o
+  (= (|tt_um_hvenkatesh_protoemu#43| state) (|usb_dev_n rst_n| (|tt_um_hvenkatesh_protoemu_h usb| state))) ; usb_dev.rst_n
   (= (|tt_um_hvenkatesh_protoemu_is| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_is| (|tt_um_hvenkatesh_protoemu_h core| state)))
-  (= (|tt_um_hvenkatesh_protoemu#54| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clk| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.clk
-  (= (|tt_um_hvenkatesh_protoemu#55| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clkdiv| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.clkdiv
-  (= (|tt_um_hvenkatesh_protoemu#57| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n flag| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.flag
-  (= (|tt_um_hvenkatesh_protoemu#58| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n halted| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.halted
-  (= (|tt_um_hvenkatesh_protoemu#86| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_raddr| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_raddr
-  (= (|tt_um_hvenkatesh_protoemu#59| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_rdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_rdata
-  (= (|tt_um_hvenkatesh_protoemu#87| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_waddr| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_waddr
-  (= (|tt_um_hvenkatesh_protoemu#88| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_wdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_wdata
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#89| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_we| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_we
-  (= (|tt_um_hvenkatesh_protoemu#60| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pc| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pc
-  (= (|tt_um_hvenkatesh_protoemu#93| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_in| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pins_in
-  (= (|tt_um_hvenkatesh_protoemu#61| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_oe| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pins_oe
-  (= (|tt_um_hvenkatesh_protoemu#62| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_out| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pins_out
-  (= (|tt_um_hvenkatesh_protoemu#41| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rst_n| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rst_n
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#95| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n run| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.run
-  (= (|tt_um_hvenkatesh_protoemu#63| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_empty| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_empty
-  (= (|tt_um_hvenkatesh_protoemu#64| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_full| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_full
-  (= (|tt_um_hvenkatesh_protoemu#65| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_rdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_rdata
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#96| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_re| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_re
-  (= (|tt_um_hvenkatesh_protoemu#139| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n soft_rst| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.soft_rst
-  (= (|tt_um_hvenkatesh_protoemu#66| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_empty| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_empty
-  (= (|tt_um_hvenkatesh_protoemu#67| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_full| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_full
-  (= (|tt_um_hvenkatesh_protoemu#107| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_wdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_wdata
-  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#108| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_we| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_we
-  (= (|tt_um_hvenkatesh_protoemu#68| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n wait_stall| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.wait_stall
+  (= (|tt_um_hvenkatesh_protoemu#58| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clk| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.clk
+  (= (|tt_um_hvenkatesh_protoemu#59| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n clkdiv| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.clkdiv
+  (= (|tt_um_hvenkatesh_protoemu#61| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n flag| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.flag
+  (= (|tt_um_hvenkatesh_protoemu#62| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n fz_cnt| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.fz_cnt
+  (= (|tt_um_hvenkatesh_protoemu#63| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n halted| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.halted
+  (= (|tt_um_hvenkatesh_protoemu#96| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_raddr| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_raddr
+  (= (|tt_um_hvenkatesh_protoemu#64| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_rdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_rdata
+  (= (|tt_um_hvenkatesh_protoemu#97| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_waddr| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_waddr
+  (= (|tt_um_hvenkatesh_protoemu#98| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_wdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_wdata
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#99| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n imem_we| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.imem_we
+  (= (|tt_um_hvenkatesh_protoemu#65| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pc| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pc
+  (= (|tt_um_hvenkatesh_protoemu#103| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_in| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pins_in
+  (= (|tt_um_hvenkatesh_protoemu#66| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_oe| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pins_oe
+  (= (|tt_um_hvenkatesh_protoemu#67| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n pins_out| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.pins_out
+  (= (|tt_um_hvenkatesh_protoemu#43| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rst_n| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rst_n
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#105| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n run| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.run
+  (= (|tt_um_hvenkatesh_protoemu#68| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_empty| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_empty
+  (= (|tt_um_hvenkatesh_protoemu#69| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_full| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_full
+  (= (|tt_um_hvenkatesh_protoemu#70| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_rdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_rdata
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#106| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n rx_re| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.rx_re
+  (= (|tt_um_hvenkatesh_protoemu#115| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n seed| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.seed
+  (= (|tt_um_hvenkatesh_protoemu#152| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n soft_rst| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.soft_rst
+  (= (|tt_um_hvenkatesh_protoemu#71| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_empty| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_empty
+  (= (|tt_um_hvenkatesh_protoemu#72| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_full| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_full
+  (= (|tt_um_hvenkatesh_protoemu#118| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_wdata| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_wdata
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#119| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n tx_we| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.tx_we
+  (= (= ((_ extract 0 0) (|tt_um_hvenkatesh_protoemu#94| state)) #b1) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_clr| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.viol_clr
+  (= (|tt_um_hvenkatesh_protoemu#73| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_cnt| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.viol_cnt
+  (= (|tt_um_hvenkatesh_protoemu#74| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_code| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.viol_code
+  (= (|tt_um_hvenkatesh_protoemu#75| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_pc| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.viol_pc
+  (= (|tt_um_hvenkatesh_protoemu#76| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_ts| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.viol_ts
+  (= (|tt_um_hvenkatesh_protoemu#77| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n viol_valid| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.viol_valid
+  (= (|tt_um_hvenkatesh_protoemu#78| state) (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_n wait_stall| (|tt_um_hvenkatesh_protoemu_h core| state))) ; $paramod/pe_core/AW=s32'00000000000000000000000000000110.wait_stall
   (|usb_dev_h| (|tt_um_hvenkatesh_protoemu_h usb| state))
   (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_h| (|tt_um_hvenkatesh_protoemu_h core| state))
 ))
 (define-fun |tt_um_hvenkatesh_protoemu_t| ((state |tt_um_hvenkatesh_protoemu_s|) (next_state |tt_um_hvenkatesh_protoemu_s|)) Bool (and
-  (= #b0 (|tt_um_hvenkatesh_protoemu#42| next_state)) ; $procdff$549 \f_init
-  (= (ite (|tt_um_hvenkatesh_protoemu#124| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#40| next_state)) ; $procdff$528 \_witness_.anyinit_procdff_528
-  (= (ite (|tt_um_hvenkatesh_protoemu#41| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#39| next_state)) ; $procdff$527 \_witness_.anyinit_procdff_527
-  (= (|tt_um_hvenkatesh_protoemu#42| state) (|tt_um_hvenkatesh_protoemu#38| next_state)) ; $procdff$526 \_witness_.anyinit_procdff_526
-  (= (|tt_um_hvenkatesh_protoemu#144| state) (|tt_um_hvenkatesh_protoemu#37| next_state)) ; $procdff$533 \_witness_.anyinit_procdff_533
-  (= (|tt_um_hvenkatesh_protoemu#145| state) (|tt_um_hvenkatesh_protoemu#36| next_state)) ; $procdff$709 \_witness_.anyinit_procdff_709
-  (= (|tt_um_hvenkatesh_protoemu#146| state) (|tt_um_hvenkatesh_protoemu#35| next_state)) ; $procdff$704 \_witness_.anyinit_procdff_704
-  (= (|tt_um_hvenkatesh_protoemu#147| state) (|tt_um_hvenkatesh_protoemu#34| next_state)) ; $procdff$699 \_witness_.anyinit_procdff_699
-  (= (|tt_um_hvenkatesh_protoemu#148| state) (|tt_um_hvenkatesh_protoemu#33| next_state)) ; $procdff$694 \_witness_.anyinit_procdff_694
-  (= (|tt_um_hvenkatesh_protoemu#149| state) (|tt_um_hvenkatesh_protoemu#32| next_state)) ; $procdff$689 \_witness_.anyinit_procdff_689
-  (= (|tt_um_hvenkatesh_protoemu#150| state) (|tt_um_hvenkatesh_protoemu#31| next_state)) ; $procdff$684 \_witness_.anyinit_procdff_684
-  (= (|tt_um_hvenkatesh_protoemu#151| state) (|tt_um_hvenkatesh_protoemu#30| next_state)) ; $procdff$679 \_witness_.anyinit_procdff_679
-  (= (|tt_um_hvenkatesh_protoemu#170| state) (|tt_um_hvenkatesh_protoemu#29| next_state)) ; $procdff$674 \_witness_.anyinit_procdff_674
-  (= (|tt_um_hvenkatesh_protoemu#173| state) (|tt_um_hvenkatesh_protoemu#28| next_state)) ; $procdff$669 \_witness_.anyinit_procdff_669
-  (= (|tt_um_hvenkatesh_protoemu#186| state) (|tt_um_hvenkatesh_protoemu#27| next_state)) ; $procdff$664 \_witness_.anyinit_procdff_664
-  (= (|tt_um_hvenkatesh_protoemu#192| state) (|tt_um_hvenkatesh_protoemu#26| next_state)) ; $procdff$659 \_witness_.anyinit_procdff_659
-  (= (|tt_um_hvenkatesh_protoemu#201| state) (|tt_um_hvenkatesh_protoemu#25| next_state)) ; $procdff$654 \_witness_.anyinit_procdff_654
-  (= (|tt_um_hvenkatesh_protoemu#209| state) (|tt_um_hvenkatesh_protoemu#24| next_state)) ; $procdff$649 \_witness_.anyinit_procdff_649
-  (= (|tt_um_hvenkatesh_protoemu#219| state) (|tt_um_hvenkatesh_protoemu#23| next_state)) ; $procdff$644 \_witness_.anyinit_procdff_644
-  (= (|tt_um_hvenkatesh_protoemu#221| state) (|tt_um_hvenkatesh_protoemu#22| next_state)) ; $procdff$639 \_witness_.anyinit_procdff_639
-  (= (|tt_um_hvenkatesh_protoemu#232| state) (|tt_um_hvenkatesh_protoemu#21| next_state)) ; $procdff$634 \_witness_.anyinit_procdff_634
-  (= (|tt_um_hvenkatesh_protoemu#241| state) (|tt_um_hvenkatesh_protoemu#20| next_state)) ; $procdff$629 \_witness_.anyinit_procdff_629
-  (= (|tt_um_hvenkatesh_protoemu#250| state) (|tt_um_hvenkatesh_protoemu#19| next_state)) ; $procdff$624 \_witness_.anyinit_procdff_624
-  (= (|tt_um_hvenkatesh_protoemu#260| state) (|tt_um_hvenkatesh_protoemu#18| next_state)) ; $procdff$619 \_witness_.anyinit_procdff_619
-  (= (|tt_um_hvenkatesh_protoemu#269| state) (|tt_um_hvenkatesh_protoemu#17| next_state)) ; $procdff$614 \_witness_.anyinit_procdff_614
-  (= (|tt_um_hvenkatesh_protoemu#278| state) (|tt_um_hvenkatesh_protoemu#16| next_state)) ; $procdff$609 \_witness_.anyinit_procdff_609
-  (= (|tt_um_hvenkatesh_protoemu#289| state) (|tt_um_hvenkatesh_protoemu#15| next_state)) ; $procdff$604 \_witness_.anyinit_procdff_604
-  (= (|tt_um_hvenkatesh_protoemu#298| state) (|tt_um_hvenkatesh_protoemu#14| next_state)) ; $procdff$599 \_witness_.anyinit_procdff_599
-  (= (|tt_um_hvenkatesh_protoemu#305| state) (|tt_um_hvenkatesh_protoemu#13| next_state)) ; $procdff$594 \_witness_.anyinit_procdff_594
-  (= (|tt_um_hvenkatesh_protoemu#310| state) (|tt_um_hvenkatesh_protoemu#12| next_state)) ; $procdff$589 \_witness_.anyinit_procdff_589
-  (= (|tt_um_hvenkatesh_protoemu#324| state) (|tt_um_hvenkatesh_protoemu#11| next_state)) ; $procdff$584 \_witness_.anyinit_procdff_584
-  (= (|tt_um_hvenkatesh_protoemu#327| state) (|tt_um_hvenkatesh_protoemu#10| next_state)) ; $procdff$579 \_witness_.anyinit_procdff_579
-  (= (|tt_um_hvenkatesh_protoemu#331| state) (|tt_um_hvenkatesh_protoemu#9| next_state)) ; $procdff$574 \_witness_.anyinit_procdff_574
-  (= (|tt_um_hvenkatesh_protoemu#335| state) (|tt_um_hvenkatesh_protoemu#8| next_state)) ; $procdff$569 \_witness_.anyinit_procdff_569
-  (= (|tt_um_hvenkatesh_protoemu#336| state) (|tt_um_hvenkatesh_protoemu#7| next_state)) ; $procdff$564 \_witness_.anyinit_procdff_564
-  (= (|tt_um_hvenkatesh_protoemu#345| state) (|tt_um_hvenkatesh_protoemu#6| next_state)) ; $procdff$559 \_witness_.anyinit_procdff_559
-  (= (|tt_um_hvenkatesh_protoemu#348| state) (|tt_um_hvenkatesh_protoemu#5| next_state)) ; $procdff$554 \_witness_.anyinit_procdff_554
-  (= (|tt_um_hvenkatesh_protoemu#349| state) (|tt_um_hvenkatesh_protoemu#4| next_state)) ; $procdff$548 \_witness_.anyinit_procdff_548
-  (= (|tt_um_hvenkatesh_protoemu#350| state) (|tt_um_hvenkatesh_protoemu#3| next_state)) ; $procdff$543 \_witness_.anyinit_procdff_543
-  (= (|tt_um_hvenkatesh_protoemu#358| state) (|tt_um_hvenkatesh_protoemu#2| next_state)) ; $procdff$538 \_witness_.anyinit_procdff_538
-  (= (|tt_um_hvenkatesh_protoemu#49| state) (|tt_um_hvenkatesh_protoemu#1| next_state)) ; $auto$async2sync.cc:110:execute$786 $auto$async2sync.cc:107:execute$784
-  (= (ite (|tt_um_hvenkatesh_protoemu#362| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#0| next_state)) ; $auto$async2sync.cc:118:execute$789 $auto$async2sync.cc:116:execute$788
+  (= #b0 (|tt_um_hvenkatesh_protoemu#44| next_state)) ; $procdff$694 \f_init
+  (= (ite (|tt_um_hvenkatesh_protoemu#136| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#42| next_state)) ; $procdff$673 \_witness_.anyinit_procdff_673
+  (= (ite (|tt_um_hvenkatesh_protoemu#43| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#41| next_state)) ; $procdff$672 \_witness_.anyinit_procdff_672
+  (= (|tt_um_hvenkatesh_protoemu#44| state) (|tt_um_hvenkatesh_protoemu#40| next_state)) ; $procdff$671 \_witness_.anyinit_procdff_671
+  (= (|tt_um_hvenkatesh_protoemu#157| state) (|tt_um_hvenkatesh_protoemu#39| next_state)) ; $procdff$678 \_witness_.anyinit_procdff_678
+  (= (|tt_um_hvenkatesh_protoemu#158| state) (|tt_um_hvenkatesh_protoemu#38| next_state)) ; $procdff$864 \_witness_.anyinit_procdff_864
+  (= (|tt_um_hvenkatesh_protoemu#159| state) (|tt_um_hvenkatesh_protoemu#37| next_state)) ; $procdff$859 \_witness_.anyinit_procdff_859
+  (= (|tt_um_hvenkatesh_protoemu#160| state) (|tt_um_hvenkatesh_protoemu#36| next_state)) ; $procdff$854 \_witness_.anyinit_procdff_854
+  (= (|tt_um_hvenkatesh_protoemu#161| state) (|tt_um_hvenkatesh_protoemu#35| next_state)) ; $procdff$849 \_witness_.anyinit_procdff_849
+  (= (|tt_um_hvenkatesh_protoemu#162| state) (|tt_um_hvenkatesh_protoemu#34| next_state)) ; $procdff$844 \_witness_.anyinit_procdff_844
+  (= (|tt_um_hvenkatesh_protoemu#163| state) (|tt_um_hvenkatesh_protoemu#33| next_state)) ; $procdff$839 \_witness_.anyinit_procdff_839
+  (= (|tt_um_hvenkatesh_protoemu#164| state) (|tt_um_hvenkatesh_protoemu#32| next_state)) ; $procdff$834 \_witness_.anyinit_procdff_834
+  (= (|tt_um_hvenkatesh_protoemu#191| state) (|tt_um_hvenkatesh_protoemu#31| next_state)) ; $procdff$829 \_witness_.anyinit_procdff_829
+  (= (|tt_um_hvenkatesh_protoemu#194| state) (|tt_um_hvenkatesh_protoemu#30| next_state)) ; $procdff$824 \_witness_.anyinit_procdff_824
+  (= (|tt_um_hvenkatesh_protoemu#215| state) (|tt_um_hvenkatesh_protoemu#29| next_state)) ; $procdff$819 \_witness_.anyinit_procdff_819
+  (= (|tt_um_hvenkatesh_protoemu#225| state) (|tt_um_hvenkatesh_protoemu#28| next_state)) ; $procdff$814 \_witness_.anyinit_procdff_814
+  (= (|tt_um_hvenkatesh_protoemu#235| state) (|tt_um_hvenkatesh_protoemu#27| next_state)) ; $procdff$809 \_witness_.anyinit_procdff_809
+  (= (|tt_um_hvenkatesh_protoemu#241| state) (|tt_um_hvenkatesh_protoemu#26| next_state)) ; $procdff$804 \_witness_.anyinit_procdff_804
+  (= (|tt_um_hvenkatesh_protoemu#250| state) (|tt_um_hvenkatesh_protoemu#25| next_state)) ; $procdff$799 \_witness_.anyinit_procdff_799
+  (= (|tt_um_hvenkatesh_protoemu#258| state) (|tt_um_hvenkatesh_protoemu#24| next_state)) ; $procdff$794 \_witness_.anyinit_procdff_794
+  (= (|tt_um_hvenkatesh_protoemu#267| state) (|tt_um_hvenkatesh_protoemu#23| next_state)) ; $procdff$789 \_witness_.anyinit_procdff_789
+  (= (|tt_um_hvenkatesh_protoemu#282| state) (|tt_um_hvenkatesh_protoemu#22| next_state)) ; $procdff$784 \_witness_.anyinit_procdff_784
+  (= (|tt_um_hvenkatesh_protoemu#297| state) (|tt_um_hvenkatesh_protoemu#21| next_state)) ; $procdff$779 \_witness_.anyinit_procdff_779
+  (= (|tt_um_hvenkatesh_protoemu#306| state) (|tt_um_hvenkatesh_protoemu#20| next_state)) ; $procdff$774 \_witness_.anyinit_procdff_774
+  (= (|tt_um_hvenkatesh_protoemu#315| state) (|tt_um_hvenkatesh_protoemu#19| next_state)) ; $procdff$769 \_witness_.anyinit_procdff_769
+  (= (|tt_um_hvenkatesh_protoemu#324| state) (|tt_um_hvenkatesh_protoemu#18| next_state)) ; $procdff$764 \_witness_.anyinit_procdff_764
+  (= (|tt_um_hvenkatesh_protoemu#333| state) (|tt_um_hvenkatesh_protoemu#17| next_state)) ; $procdff$759 \_witness_.anyinit_procdff_759
+  (= (|tt_um_hvenkatesh_protoemu#342| state) (|tt_um_hvenkatesh_protoemu#16| next_state)) ; $procdff$754 \_witness_.anyinit_procdff_754
+  (= (|tt_um_hvenkatesh_protoemu#353| state) (|tt_um_hvenkatesh_protoemu#15| next_state)) ; $procdff$749 \_witness_.anyinit_procdff_749
+  (= (|tt_um_hvenkatesh_protoemu#363| state) (|tt_um_hvenkatesh_protoemu#14| next_state)) ; $procdff$744 \_witness_.anyinit_procdff_744
+  (= (|tt_um_hvenkatesh_protoemu#370| state) (|tt_um_hvenkatesh_protoemu#13| next_state)) ; $procdff$739 \_witness_.anyinit_procdff_739
+  (= (|tt_um_hvenkatesh_protoemu#375| state) (|tt_um_hvenkatesh_protoemu#12| next_state)) ; $procdff$734 \_witness_.anyinit_procdff_734
+  (= (|tt_um_hvenkatesh_protoemu#393| state) (|tt_um_hvenkatesh_protoemu#11| next_state)) ; $procdff$729 \_witness_.anyinit_procdff_729
+  (= (|tt_um_hvenkatesh_protoemu#396| state) (|tt_um_hvenkatesh_protoemu#10| next_state)) ; $procdff$724 \_witness_.anyinit_procdff_724
+  (= (|tt_um_hvenkatesh_protoemu#400| state) (|tt_um_hvenkatesh_protoemu#9| next_state)) ; $procdff$719 \_witness_.anyinit_procdff_719
+  (= (|tt_um_hvenkatesh_protoemu#404| state) (|tt_um_hvenkatesh_protoemu#8| next_state)) ; $procdff$714 \_witness_.anyinit_procdff_714
+  (= (|tt_um_hvenkatesh_protoemu#405| state) (|tt_um_hvenkatesh_protoemu#7| next_state)) ; $procdff$709 \_witness_.anyinit_procdff_709
+  (= (|tt_um_hvenkatesh_protoemu#414| state) (|tt_um_hvenkatesh_protoemu#6| next_state)) ; $procdff$704 \_witness_.anyinit_procdff_704
+  (= (|tt_um_hvenkatesh_protoemu#417| state) (|tt_um_hvenkatesh_protoemu#5| next_state)) ; $procdff$699 \_witness_.anyinit_procdff_699
+  (= (|tt_um_hvenkatesh_protoemu#418| state) (|tt_um_hvenkatesh_protoemu#4| next_state)) ; $procdff$693 \_witness_.anyinit_procdff_693
+  (= (|tt_um_hvenkatesh_protoemu#419| state) (|tt_um_hvenkatesh_protoemu#3| next_state)) ; $procdff$688 \_witness_.anyinit_procdff_688
+  (= (|tt_um_hvenkatesh_protoemu#427| state) (|tt_um_hvenkatesh_protoemu#2| next_state)) ; $procdff$683 \_witness_.anyinit_procdff_683
+  (= (|tt_um_hvenkatesh_protoemu#53| state) (|tt_um_hvenkatesh_protoemu#1| next_state)) ; $auto$async2sync.cc:110:execute$947 $auto$async2sync.cc:107:execute$945
+  (= (ite (|tt_um_hvenkatesh_protoemu#431| state) #b1 #b0) (|tt_um_hvenkatesh_protoemu#0| next_state)) ; $auto$async2sync.cc:118:execute$950 $auto$async2sync.cc:116:execute$949
   (|usb_dev_t| (|tt_um_hvenkatesh_protoemu_h usb| state) (|tt_um_hvenkatesh_protoemu_h usb| next_state))
   (|$paramod/pe_core/AW=s32'00000000000000000000000000000110_t| (|tt_um_hvenkatesh_protoemu_h core| state) (|tt_um_hvenkatesh_protoemu_h core| next_state))
 )) ; end of module tt_um_hvenkatesh_protoemu

@@ -4,7 +4,8 @@ For each mutant classified DISTINGUISHABLE by tools/mutant_equiv.py, read its mi
 (formal/equiv_mut/<prog>/<mut>/m_bmc/engine_0/trace.vcd), find the first cycle T where the golden (A)
 and mutant (B) observable outputs differ, and emit pc-conditioned output facts (oe, driven pins, viol_valid/viol_code) taken from the GOLDEN
 core over a window before T, at both A's and B's pc:  !(c_pc==P) || c_oe==V  /  (c_out&c_oe)==V.
-Candidates are proved on the real program (pcprove harness, depth 12, k=4); PROVED ones are re-checked
+Plus static latched-violation facts !(viol_valid && viol_pc==P) || viol_code==C per checking
+instruction. Candidates are proved on the real program (pcprove harness, depth 12, k=4); PROVED ones are re-checked
 on the mutant. A kill = BMC counterexample on the mutant at depth 12 (same as the certificate check), and,
 reported separately, at depth max(12, T+4) ("deep" kill). Both are sound (a concrete trace).
 Output: formal/pc_trace/<prog>/report.json, formal/pc_trace/summary.json. Resumable per program.
@@ -61,9 +62,15 @@ def main():
         src = (R / 'firmware' / f'{name}.pe').read_text(); words = pcprove.assemble(src)
         muts = {mid: (pc, w2) for mid, pc, w2, _ in pcprove.mutants(src)}
         per, allc, t0 = {}, {}, time.time()
+        # static companion facts: a latched violation's code matches the checking instruction at viol_pc
+        lat = {}
+        for i in pcprove.decode(words):
+            if i['op'] == 6 and i['arg'] >> 7 in (1, 2) and (i['arg'] >> 3) & 7: lat[i['pc']] = (i['arg'] >> 3) & 7
+            if i['op'] == 6 and i['arg'] >> 7 == 3 and not (i['arg'] >> 6) & 1: lat[i['pc']] = i['arg'] & 63
+        stat = [dict(id=f'tr_vpc{P}_code{C}', expr=f'!(viol_valid && viol_pc == {P}) || viol_code == {C}') for P, C in lat.items()]
         for m in D[name]:
             T, c = candidates(vcd(EQ / name / m / 'm_bmc/engine_0/trace.vcd'), win)
-            per[m] = dict(T=T, cands=[x['id'] for x in c]); allc.update({x['id']: x for x in c})
+            c += stat; per[m] = dict(T=T, cands=[x['id'] for x in c]); allc.update({x['id']: x for x in c})
         gold = pcprove.prove_all(name, src, words, list(allc.values()), pcprove.DEPTH, tag='_trgold')
         st = {g['id']: g['status'] for g in gold}
         print(name, len(allc), 'candidates', sum(s == 'PROVED' for s in st.values()), 'proved', flush=True)

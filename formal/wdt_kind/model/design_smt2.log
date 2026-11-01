@@ -36,42 +36,43 @@ Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properti
 
         +----------Local Count, excluding submodules.
         | 
-       31 wires
-      173 wire bits
-       31 public wires
-      173 public wire bits
-       25 ports
-      120 port bits
-        6 cells
-        6   $anyseq
+       40 wires
+      296 wire bits
+       40 public wires
+      296 public wire bits
+       33 ports
+      190 port bits
+        7 cells
+        7   $anyseq
 
 === tt_um_hvenkatesh_protoemu ===
 
         +----------Local Count, excluding submodules.
         | 
-      372 wires
-     1778 wire bits
-      119 public wires
-      571 public wire bits
+      441 wires
+     2220 wire bits
+      130 public wires
+      659 public wire bits
         8 ports
        43 port bits
-      346 cells
+      410 cells
         5   $add
         2   $and
-       39   $anyinit
-        6   $assert
+       41   $anyinit
+        7   $assert
         2   $assume
-       18   $eq
+       26   $eq
         3   $ff
         3   $ge
         2   $le
         8   $logic_and
-       14   $logic_not
-       13   $logic_or
-      226   $mux
+       15   $logic_not
+       16   $logic_or
+      274   $mux
         3   $ne
         1   $not
         1   $reduce_bool
+        1   $reduce_or
         2 submodules
         1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
         1   usb_dev
@@ -93,39 +94,40 @@ Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properti
 
         +----------Count including submodules.
         | 
-      357 tt_um_hvenkatesh_protoemu
-        6 $paramod\pe_core\AW=s32'00000000000000000000000000000110
+      422 tt_um_hvenkatesh_protoemu
+        7 $paramod\pe_core\AW=s32'00000000000000000000000000000110
         5 usb_dev
 
         +----------Count including submodules.
         | 
-      422 wires
-     2013 wire bits
-      169 public wires
-      806 public wire bits
-       47 ports
-      197 port bits
+      500 wires
+     2578 wire bits
+      189 public wires
+     1017 public wire bits
+       55 ports
+      267 port bits
         - memories
         - memory bits
         - processes
-      357 cells
+      422 cells
         5   $add
         2   $and
-       39   $anyinit
-       11   $anyseq
-        6   $assert
+       41   $anyinit
+       12   $anyseq
+        7   $assert
         2   $assume
-       18   $eq
+       26   $eq
         3   $ff
         3   $ge
         2   $le
         8   $logic_and
-       14   $logic_not
-       13   $logic_or
-      226   $mux
+       15   $logic_not
+       16   $logic_or
+      274   $mux
         3   $ne
         1   $not
         1   $reduce_bool
+        1   $reduce_or
         2 submodules
         1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
         1   usb_dev
@@ -139,6 +141,6 @@ Creating SMT-LIBv2 representation of module usb_dev.
 Creating SMT-LIBv2 representation of module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Creating SMT-LIBv2 representation of module tt_um_hvenkatesh_protoemu.
 
-End of script. Logfile hash: bfb2808a79, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 18.45 MB peak
+End of script. Logfile hash: 6155b984ee, time: 0.02s, user: 0.01s, system: 0.01s, MEM: 18.66 MB peak
 Yosys 0.70+277 (git sha1 77dddbd66, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 66% 2x write_smt2 (0 sec), 22% 2x read_rtlil (0 sec), ...
+Time spent: 71% 2x write_smt2 (0 sec), 19% 2x read_rtlil (0 sec), ...

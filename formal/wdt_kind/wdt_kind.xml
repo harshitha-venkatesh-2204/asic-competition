@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-<testsuite timestamp="2026-10-30T21:17:55" hostname="grok-bot-vm-478391347" package="wdt" id="0" name="kind" tests="6" errors="0" failures="0" time="0" skipped="0">
+<testsuite timestamp="2026-11-01T00:24:47" hostname="grok-bot-vm-478391347" package="wdt" id="0" name="kind" tests="7" errors="0" failures="0" time="0" skipped="0">
 <properties>
 <property name="os" value="Linux"/>
 <property name="expect" value="PASS"/>
@@ -8,57 +8,59 @@
 </properties>
 <testcase classname="kind" name="build execution" time="0">
 </testcase>
-<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:159.5-159.52" time="0" type="ASSERT" location="project.v:159.5-159.52" id="H_cnt_ge_lim">
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:176.5-176.52" time="0" type="ASSERT" location="project.v:176.5-176.52" id="H_cnt_ge_lim">
 </testcase>
-<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:158.5-158.52" time="0" type="ASSERT" location="project.v:158.5-158.52" id="H_cnt_le_any">
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:175.5-175.52" time="0" type="ASSERT" location="project.v:175.5-175.52" id="H_cnt_le_any">
 </testcase>
-<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:155.5-155.76" time="0" type="ASSERT" location="project.v:155.5-155.76" id="W1_no_early_fire">
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:170.24-170.73" time="0" type="ASSERT" location="project.v:170.24-170.73" id="M1_monitor_never_drives">
 </testcase>
-<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:156.5-156.101" time="0" type="ASSERT" location="project.v:156.5-156.101" id="W2_no_missed_fire">
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:172.5-172.76" time="0" type="ASSERT" location="project.v:172.5-172.76" id="W1_no_early_fire">
 </testcase>
-<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:157.5-157.64" time="0" type="ASSERT" location="project.v:157.5-157.64" id="W3_disabled_never_fires">
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:173.5-173.101" time="0" type="ASSERT" location="project.v:173.5-173.101" id="W2_no_missed_fire">
 </testcase>
-<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:162.5-162.76" time="0" type="ASSERT" location="project.v:162.5-162.76" id="W4_sticky_only_by_fire">
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:174.5-174.64" time="0" type="ASSERT" location="project.v:174.5-174.64" id="W3_disabled_never_fires">
 </testcase>
-<system-out>SBY 21:17:55 [wdt_kind] Removing directory '/workspace/asic-competition/formal/wdt_kind'.
-SBY 21:17:55 [wdt_kind] Copy '/workspace/asic-competition/formal/wdt_stubs.sv' to '/workspace/asic-competition/formal/wdt_kind/src/wdt_stubs.sv'.
-SBY 21:17:55 [wdt_kind] Copy '/workspace/asic-competition/formal/../src/project.v' to '/workspace/asic-competition/formal/wdt_kind/src/project.v'.
-SBY 21:17:55 [wdt_kind] engine_0: smtbmc yices
-SBY 21:17:55 [wdt_kind] base: starting process &quot;cd wdt_kind/src; yosys -ql ../model/design.log ../model/design.ys&quot;
-SBY 21:17:55 [wdt_kind] base: finished (returncode=0)
-SBY 21:17:55 [wdt_kind] prep: starting process &quot;cd wdt_kind/model; yosys -ql design_prep.log design_prep.ys&quot;
-SBY 21:17:55 [wdt_kind] prep: finished (returncode=0)
-SBY 21:17:55 [wdt_kind] smt2: starting process &quot;cd wdt_kind/model; yosys -ql design_smt2.log design_smt2.ys&quot;
-SBY 21:17:55 [wdt_kind] smt2: finished (returncode=0)
-SBY 21:17:55 [wdt_kind] engine_0.basecase: starting process &quot;cd wdt_kind; yosys-smtbmc -s yices --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
-SBY 21:17:55 [wdt_kind] engine_0.induction: starting process &quot;cd wdt_kind; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Solver: yices
-SBY 21:17:55 [wdt_kind] engine_0.induction: ##   0:00:00  Solver: yices
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
-SBY 21:17:55 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 4..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
-SBY 21:17:55 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 3..
-SBY 21:17:55 [wdt_kind] engine_0.basecase: ##   0:00:00  Status: passed
-SBY 21:17:55 [wdt_kind] engine_0.basecase: finished (returncode=0)
-SBY 21:17:55 [wdt_kind] engine_0.basecase: Status returned by engine for basecase: pass
-SBY 21:17:55 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 2..
-SBY 21:17:55 [wdt_kind] engine_0.induction: ##   0:00:00  Temporal induction successful.
-SBY 21:17:55 [wdt_kind] engine_0.induction: ##   0:00:00  Status: passed
-SBY 21:17:55 [wdt_kind] engine_0.induction: finished (returncode=0)
-SBY 21:17:55 [wdt_kind] engine_0.induction: Status returned by engine for induction: pass
-SBY 21:17:55 [wdt_kind] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 21:17:55 [wdt_kind] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 21:17:55 [wdt_kind] summary: engine_0 (smtbmc yices) returned pass for basecase
-SBY 21:17:55 [wdt_kind] summary: engine_0 (smtbmc yices) returned pass for induction
-SBY 21:17:55 [wdt_kind] summary: engine_0 did not produce any traces
-SBY 21:17:55 [wdt_kind] summary: successful proof by k-induction.
-SBY 21:17:55 [wdt_kind] DONE (PASS, rc=0)
+<testcase classname="kind" name="Property ASSERT in tt_um_hvenkatesh_protoemu at project.v:179.5-179.76" time="0" type="ASSERT" location="project.v:179.5-179.76" id="W4_sticky_only_by_fire">
+</testcase>
+<system-out>SBY  0:24:46 [wdt_kind] Removing directory '/workspace/asic-competition/formal/wdt_kind'.
+SBY  0:24:46 [wdt_kind] Copy '/workspace/asic-competition/formal/wdt_stubs.sv' to '/workspace/asic-competition/formal/wdt_kind/src/wdt_stubs.sv'.
+SBY  0:24:46 [wdt_kind] Copy '/workspace/asic-competition/formal/../src/project.v' to '/workspace/asic-competition/formal/wdt_kind/src/project.v'.
+SBY  0:24:46 [wdt_kind] engine_0: smtbmc yices
+SBY  0:24:46 [wdt_kind] base: starting process &quot;cd wdt_kind/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  0:24:46 [wdt_kind] base: finished (returncode=0)
+SBY  0:24:46 [wdt_kind] prep: starting process &quot;cd wdt_kind/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  0:24:46 [wdt_kind] prep: finished (returncode=0)
+SBY  0:24:46 [wdt_kind] smt2: starting process &quot;cd wdt_kind/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  0:24:46 [wdt_kind] smt2: finished (returncode=0)
+SBY  0:24:46 [wdt_kind] engine_0.basecase: starting process &quot;cd wdt_kind; yosys-smtbmc -s yices --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  0:24:46 [wdt_kind] engine_0.induction: starting process &quot;cd wdt_kind; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  0:24:46 [wdt_kind] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY  0:24:46 [wdt_kind] engine_0.induction: ##   0:00:00  Solver: yices
+SBY  0:24:46 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  0:24:46 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  0:24:47 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  0:24:47 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  0:24:47 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  0:24:47 [wdt_kind] engine_0.basecase: finished (returncode=0)
+SBY  0:24:47 [wdt_kind] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  0:24:47 [wdt_kind] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  0:24:47 [wdt_kind] engine_0.induction: ##   0:00:00  Status: passed
+SBY  0:24:47 [wdt_kind] engine_0.induction: finished (returncode=0)
+SBY  0:24:47 [wdt_kind] engine_0.induction: Status returned by engine for induction: pass
+SBY  0:24:47 [wdt_kind] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  0:24:47 [wdt_kind] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  0:24:47 [wdt_kind] summary: engine_0 (smtbmc yices) returned pass for basecase
+SBY  0:24:47 [wdt_kind] summary: engine_0 (smtbmc yices) returned pass for induction
+SBY  0:24:47 [wdt_kind] summary: engine_0 did not produce any traces
+SBY  0:24:47 [wdt_kind] summary: successful proof by k-induction.
+SBY  0:24:47 [wdt_kind] DONE (PASS, rc=0)
 </system-out>
 <system-err>
 </system-err>

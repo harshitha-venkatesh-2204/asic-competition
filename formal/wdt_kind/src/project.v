@@ -10,7 +10,13 @@
 //   0x80|a  hi lo     write instruction word a (0..63)
 //   0x40|a  (read 2)  read back instruction word a: hi then lo (load verification)
 //   0x01    hi lo     clock divider (tick every div+1 clocks)
-//   0x02    c         control: bit0 run, bit1 soft reset, bit2 clear flag
+//   0x02    c         control: bit0 run, bit1 soft reset, bit2 clear flag/WDT/violations,
+//                     bit3 MONITOR mode (listen-only: every uio pin is forced to input, uio_oe=0)
+//   0x0A    (read 2)  first violation: {valid,0,code[5:0]}, {00,pc[5:0]}
+//   0x0B    (read 2)  first-violation timestamp (ticks since soft reset): hi, lo
+//   0x0C    (read)    violation count (saturates at 255)
+//   0x0D    (read 2)  fuzzer injected-fault count: hi, lo
+//   0x0E    hi lo     fuzzer LFSR seed (takes effect at the next soft reset; 0 acts as 1)
 //   0x03    d0 d1 ..  push bytes into TX FIFO (dropped if full)
 //   0x04    (read)    pop one RX FIFO byte (0 if empty)
 //   0x05    (read)    status {flag,halted,run,tx_full,tx_empty,rx_full,rx_empty,wdt}
@@ -48,7 +54,8 @@ module tt_um_hvenkatesh_protoemu (
   reg soft_rst; reg imem_we; reg [5:0] imem_wa; reg [5:0] imem_ra; reg [7:0] lo_hold; reg [15:0] imem_wd;
   reg tx_we; reg [7:0] tx_wd; reg rx_re;
   wire [7:0] rx_rd; wire tx_full, tx_empty, rx_empty, rx_full, flag, halted; wire [5:0] pc; wire [15:0] imem_rd;
-  reg [7:0] wdt_lim; reg wdt_r; wire wdt_fire;
+  reg [7:0] wdt_lim; reg wdt_r; reg mon; reg [15:0] seed;
+  wire v_valid; wire [5:0] v_code, v_pc; wire [15:0] v_ts, fz_cnt; wire [7:0] v_cnt; wire wdt_fire;
   wire [7:0] status = {flag, halted, run, tx_full, tx_empty, rx_full, rx_empty, wdt_r};
   wire [7:0] byte_in = {sh_in[6:0], s_mosi[1]};
   reg miso; reg rb_pend;
@@ -57,7 +64,7 @@ module tt_um_hvenkatesh_protoemu (
     if (!rst_n) begin
       bitc <= 0; sh_in <= 0; sh_out <= 0; cmd <= 0; bytec <= 0; hi <= 0; clkdiv <= 0;
       run <= 0; flag_clr <= 0; soft_rst <= 0; imem_we <= 0; imem_wa <= 0; imem_wd <= 0; imem_ra <= 0; lo_hold <= 0;
-      tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0; rb_pend <= 0; wdt_lim <= 0;
+      tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0; rb_pend <= 0; wdt_lim <= 0; mon <= 0; seed <= 16'hACE1;
     end else begin
       rb_pend <= 0;
       if (rb_pend) begin sh_out <= imem_rd[15:8]; lo_hold <= imem_rd[7:0]; end
@@ -76,17 +83,22 @@ module tt_um_hvenkatesh_protoemu (
               else if (byte_in == 8'h06) sh_out <= {usb_cfg, usb_addr};
               else if (byte_in == 8'h07) sh_out <= usb_req;
               else if (byte_in == 8'h08) sh_out <= usb_pkts;
+              else if (byte_in == 8'h0A) begin sh_out <= {v_valid, 1'b0, v_code}; lo_hold <= {2'b00, v_pc}; end
+              else if (byte_in == 8'h0B) begin sh_out <= v_ts[15:8]; lo_hold <= v_ts[7:0]; end
+              else if (byte_in == 8'h0C) sh_out <= v_cnt;
+              else if (byte_in == 8'h0D) begin sh_out <= fz_cnt[15:8]; lo_hold <= fz_cnt[7:0]; end
               else if (byte_in[7:6] == 2'b01) begin imem_ra <= byte_in[5:0]; rb_pend <= 1; end
-            end else if (cmd[7:6] == 2'b01) begin
+            end else if (cmd[7:6] == 2'b01 || cmd == 8'h0A || cmd == 8'h0B || cmd == 8'h0D) begin
               if (bytec == 1) sh_out <= lo_hold;
             end else if (cmd[7:6] == 2'b10) begin
               if (bytec == 1) hi <= byte_in;
               else if (bytec == 2) begin imem_we <= 1; imem_wa <= cmd[5:0]; imem_wd <= {hi, byte_in}; end
             end else case (cmd)
               8'h01: if (bytec == 1) hi <= byte_in; else if (bytec == 2) clkdiv <= {hi, byte_in};
-              8'h02: if (bytec == 1) begin run <= byte_in[0]; soft_rst <= byte_in[1]; flag_clr <= byte_in[2]; end
+              8'h02: if (bytec == 1) begin run <= byte_in[0]; soft_rst <= byte_in[1]; flag_clr <= byte_in[2]; mon <= byte_in[3]; end
               8'h03: begin tx_we <= 1; tx_wd <= byte_in; end
               8'h09: if (bytec == 1) wdt_lim <= byte_in;
+              8'h0E: if (bytec == 1) hi <= byte_in; else if (bytec == 2) seed <= {hi, byte_in};
               default: ;
             endcase
           end
@@ -102,6 +114,8 @@ module tt_um_hvenkatesh_protoemu (
     .tx_we(tx_we), .tx_wdata(tx_wd), .tx_full(tx_full), .tx_empty(tx_empty),
     .rx_re(rx_re), .rx_rdata(rx_rd), .rx_empty(rx_empty), .rx_full(rx_full),
     .pins_in(p1), .pins_out(pout), .pins_oe(poe), .flag(core_flag), .halted(halted), .pc(pc),
+    .viol_clr(flag_clr), .seed(seed), .viol_valid(v_valid), .viol_code(v_code), .viol_pc(v_pc),
+    .viol_ts(v_ts), .viol_cnt(v_cnt), .fz_cnt(fz_cnt),
     .wait_stall(wstall));
   // sticky flag visible to host, clearable
   reg flag_r;
@@ -130,7 +144,8 @@ module tt_um_hvenkatesh_protoemu (
                .addr(usb_addr), .configured(usb_cfg), .last_req(usb_req), .pkts(usb_pkts));
 
   assign uio_out = usb_en ? {pout[7:3], upu, udm, udp} : pout;
-  assign uio_oe  = usb_en ? {poe[7:3], 1'b1, uoe, uoe} : poe;
+  // MONITOR mode: a hard gate after every driver (engine and USB), so no firmware can drive a pin
+  assign uio_oe  = mon ? 8'h00 : (usb_en ? {poe[7:3], 1'b1, uoe, uoe} : poe);
   assign uo_out  = {pc[2:0], halted, flag, tx_full, !rx_empty, miso};
   /* verilator coverage_off */
   wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:5], pc[5:3], rx_full, 1'b0};
@@ -151,6 +166,8 @@ module tt_um_hvenkatesh_protoemu (
       f_any <= !f_stall ? 17'd0 : (f_any == 17'h1ffff ? f_any : f_any + 17'd1);
       f_lim <= (!f_stall || wdt_fire || wdt_lim != f_plim) ? 17'd0 : (f_lim == 17'h1ffff ? f_lim : f_lim + 17'd1);
     end
+  // M1 listen-only: in MONITOR mode the chip drives no pin, whatever the core/USB/host do
+  always @(*) if (mon) M1_monitor_never_drives: assert (uio_oe == 8'h00);
   always @(*) if (rst_n && !f_init) begin
     W1_no_early_fire: assert (!wdt_fire || f_any >= {1'b0, wdt_lim, 8'hff});
     W2_no_missed_fire: assert (f_lim <= {1'b0, wdt_lim, 8'hff} || wdt_lim == 0 || wdt_lim != f_plim);
