@@ -1,0 +1,852 @@
+{
+ "program": "i2c_master",
+ "proposer": "local LLM v2 qwen2.5-coder-7b-instruct-q4_k_m.gguf (llama.cpp, 127.0.0.1)",
+ "tag": "v2_7b",
+ "flags": [
+  "--mutants"
+ ],
+ "samples": 3,
+ "temp0": 0.2,
+ "temp": 0.7,
+ "rounds": 2,
+ "grammar": true,
+ "gen_secs": 465.5,
+ "prove_secs": 150.1,
+ "proposed": 59,
+ "valid": 47,
+ "invalid": [
+  {
+   "id": "L15_i2c_master_0",
+   "expr": "!(c_pc == 2) || c_out[6] == 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L16_i2c_master_1",
+   "expr": "!(c_pc == 3) || c_out[7] == 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_45_0",
+   "expr": "!(c_pc == 8) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_46_1",
+   "expr": "!(c_pc == 11) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_47_2",
+   "expr": "!(c_pc == 16) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_48_3",
+   "expr": "!(c_pc == 22) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_49_4",
+   "expr": "!(c_pc == 27) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_50_5",
+   "expr": "!(c_pc == 33) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_51_6",
+   "expr": "!(c_pc == 39) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_52_7",
+   "expr": "!(c_pc == 4) || c_x == 7",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_53_8",
+   "expr": "c_x <= 7",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_54_9",
+   "expr": "!(c_pc == 24) || c_x != 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  }
+ ],
+ "duplicates": 12,
+ "proved": 25,
+ "refuted": 15,
+ "bounded": 7,
+ "vacuous": 0,
+ "tautology": 0,
+ "inv_fail": 0,
+ "error": 0,
+ "results": [
+  {
+   "id": "L0_e0",
+   "expr": "!(c_pc == 2) || c_out[6] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.0,
+   "in_scripted": true
+  },
+  {
+   "id": "L1_e1",
+   "expr": "!(c_pc == 3) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_e2",
+   "expr": "!(c_pc == 5) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_e3",
+   "expr": "!(c_pc == 8) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 2.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_e4",
+   "expr": "!(c_pc == 11) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L5_e5",
+   "expr": "!(c_pc == 13) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_e6",
+   "expr": "!(c_pc == 16) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_e7",
+   "expr": "!(c_pc == 19) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_e8",
+   "expr": "!(c_pc == 22) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_e9",
+   "expr": "!(c_pc == 24) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_e10",
+   "expr": "!(c_pc == 27) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_e11",
+   "expr": "!(c_pc == 30) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L12_e12",
+   "expr": "!(c_pc == 33) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 4.2,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_e13",
+   "expr": "!(c_pc == 36) || c_out[7] == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_e14",
+   "expr": "!(c_pc == 39) || c_out[7] == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 2.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_i2c_master_2",
+   "expr": "!viol_valid || viol_code == 1 || viol_code == 2",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L18_i2c_master_3",
+   "expr": "!(c_pc == 5) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L19_i2c_master_4",
+   "expr": "!(c_pc == 7) || c_dly == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L20_i2c_master_5",
+   "expr": "!(c_pc == 8) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L21_i2c_master_6",
+   "expr": "!(c_pc == 10) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L22_i2c_master_7",
+   "expr": "!(c_pc == 12) || c_dly == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L23_i2c_master_8",
+   "expr": "!(c_pc == 14) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L24_i2c_master_9",
+   "expr": "!(c_pc == 16) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L25_i2c_master_10",
+   "expr": "!(c_pc == 18) || c_dly == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L26_i2c_master_11",
+   "expr": "!(c_pc == 20) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L27_i2c_master_12",
+   "expr": "!(c_pc == 22) || c_dly == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L28_i2c_master_13",
+   "expr": "!(c_pc == 24) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L29_i2c_master_14",
+   "expr": "!(c_pc == 26) || c_dly <= 1",
+   "sample": 1,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L30_e0",
+   "expr": "c_pc < 56",
+   "sample": 2,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": true
+  },
+  {
+   "id": "L31_e1",
+   "expr": "!viol_valid || viol_code == 1 || viol_code == 2 || viol_code == 3",
+   "sample": 2,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L32_e2",
+   "expr": "!viol_valid || viol_pc == 5 || viol_pc == 7 || viol_pc == 8 || viol_pc == 12 || viol_pc == 13 || viol_pc == 19 || viol_pc == 24",
+   "sample": 2,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L33_e3",
+   "expr": "!(c_pc == 4) || c_x == 7",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L34_e4",
+   "expr": "c_x <= 7",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.3,
+   "in_scripted": false
+  },
+  {
+   "id": "L35_e5",
+   "expr": "!(c_pc == 19) || c_x == 0",
+   "sample": 2,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 4.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L36_e6",
+   "expr": "!(c_pc == 24) || c_x != 0",
+   "sample": 2,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 117.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L37_e7",
+   "expr": "c_dly == 0",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L38_e8",
+   "expr": "!(c_pc == 32) || c_lb == 0",
+   "sample": 2,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 117.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L39_e9",
+   "expr": "!(c_pc == 37) || c_lb == 0",
+   "sample": 2,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 117.7,
+   "in_scripted": false
+  },
+  {
+   "id": "L40_e10",
+   "expr": "c_y == 0",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 116.4,
+   "in_scripted": false
+  },
+  {
+   "id": "L41_e11",
+   "expr": "!(c_pc == 6) || c_oe[6]",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.6,
+   "in_scripted": false
+  },
+  {
+   "id": "L42_e12",
+   "expr": "!(c_pc == 11) || c_oe[6]",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L43_e13",
+   "expr": "!(c_pc == 15) || c_oe[6]",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 116.5,
+   "in_scripted": false
+  },
+  {
+   "id": "L44_e14",
+   "expr": "!(c_pc == 20) || c_oe[6]",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 115.7,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_55_10",
+   "expr": "!(c_pc == 13) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 1.6,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_56_11",
+   "expr": "!(c_pc == 30) || c_out[7] == 1",
+   "sample": null,
+   "round": 1,
+   "status": "BOUNDED",
+   "secs": 3.4,
+   "in_scripted": false
+  },
+  {
+   "id": "R2_57_i2c_master_13",
+   "expr": "(c_pc == 13) && (c_out[7] == 1)",
+   "sample": null,
+   "round": 2,
+   "status": "REFUTED",
+   "secs": 1.0,
+   "in_scripted": false
+  },
+  {
+   "id": "R2_58_i2c_master_30",
+   "expr": "(c_pc == 30) && (c_out[7] == 1)",
+   "sample": null,
+   "round": 2,
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc4_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc6_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "L20_i2c_master_5"
+   ]
+  },
+  {
+   "id": "pc8_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc8_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": true,
+   "by": [
+    "L35_e5"
+   ]
+  },
+  {
+   "id": "pc12_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc13_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc13_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "L23_i2c_master_8"
+   ]
+  },
+  {
+   "id": "pc14_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc15_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc20_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc21_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc23_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc24_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc25_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc27_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc28_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc32_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc36_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc37_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc38_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc39_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc40_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc41_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc42_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc43_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc45_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc45_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc46_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc48_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc49_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc50_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc51_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc52_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc53_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc54_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc55_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 1243.3,
+ "mutants_killed": "3/49"
+}

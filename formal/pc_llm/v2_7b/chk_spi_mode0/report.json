@@ -1,0 +1,657 @@
+{
+ "program": "chk_spi_mode0",
+ "proposer": "local LLM v2 qwen2.5-coder-7b-instruct-q4_k_m.gguf (llama.cpp, 127.0.0.1)",
+ "tag": "v2_7b",
+ "flags": [
+  "--mutants"
+ ],
+ "samples": 3,
+ "temp0": 0.2,
+ "temp": 0.7,
+ "rounds": 2,
+ "grammar": true,
+ "gen_secs": 238.0,
+ "prove_secs": 15.4,
+ "proposed": 53,
+ "valid": 26,
+ "invalid": [
+  {
+   "id": "L15_e0",
+   "expr": "c_pc < 41",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L16_e1",
+   "expr": "!viol_valid || viol_code == 1 || viol_code == 2 || viol_code == 3",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L19_e4",
+   "expr": "c_x <= 7",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L20_e5",
+   "expr": "!(c_pc == 36) || c_x == 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L21_e6",
+   "expr": "!(c_pc == 39) || c_x != 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L22_e7",
+   "expr": "c_dly == 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L25_e10",
+   "expr": "c_y == 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L29_e14",
+   "expr": "!(c_pc == 39) || c_x != 0",
+   "sample": 1,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L30_e0",
+   "expr": "c_oe == 0",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L31_e1",
+   "expr": "!viol_valid || viol_code == 1 || viol_code == 2 || viol_code == 3",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L32_e2",
+   "expr": "!viol_valid || viol_pc == 2 || viol_pc == 18 || viol_pc == 25 || viol_pc == 36 || viol_pc == 37 || viol_pc == 39",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L34_e4",
+   "expr": "c_x <= 7",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L36_e6",
+   "expr": "c_y == 0",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L37_e7",
+   "expr": "c_dly == 0",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L38_e8",
+   "expr": "!(c_pc == 14) || c_lb == 0",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L39_e9",
+   "expr": "!(c_pc == 9) || c_lb == 0",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L40_e10",
+   "expr": "c_pc < 41",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "L41_e11",
+   "expr": "!(c_pc == 1) || c_lb == 1",
+   "sample": 2,
+   "round": 0,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_42_chk_spi_mode0_1",
+   "expr": "!(c_pc == 30) || c_x == 7",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_43_chk_spi_mode0_2",
+   "expr": "!(c_pc == 13) || c_lb == 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_44_chk_spi_mode0_3",
+   "expr": "!(c_pc == 23) || c_lb == 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_46_chk_spi_mode0_5",
+   "expr": "!(c_pc == 31) || c_x == 7",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_47_chk_spi_mode0_6",
+   "expr": "!(c_pc == 14) || c_lb == 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_48_chk_spi_mode0_7",
+   "expr": "!(c_pc == 9) || c_lb == 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_49_chk_spi_mode0_8",
+   "expr": "!(c_pc == 40) || c_x == 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_50_chk_spi_mode0_9",
+   "expr": "!(c_pc == 37) || c_x == 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  },
+  {
+   "id": "R1_51_chk_spi_mode0_10",
+   "expr": "!(c_pc == 36) || c_x != 0",
+   "sample": null,
+   "round": 1,
+   "dup": true,
+   "error": "duplicate"
+  }
+ ],
+ "duplicates": 27,
+ "proved": 12,
+ "refuted": 4,
+ "bounded": 10,
+ "vacuous": 0,
+ "tautology": 0,
+ "inv_fail": 0,
+ "error": 0,
+ "results": [
+  {
+   "id": "L0_e0",
+   "expr": "c_oe == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L1_e1",
+   "expr": "!viol_valid || viol_code == 1 || viol_code == 2 || viol_code == 3",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L2_e2",
+   "expr": "!viol_valid || viol_pc == 2 || viol_pc == 18 || viol_pc == 25 || viol_pc == 36 || viol_pc == 37 || viol_pc == 39",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L3_e3",
+   "expr": "!(c_pc == 30) || c_x == 7",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L4_e4",
+   "expr": "c_x <= 7",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.7,
+   "in_scripted": true
+  },
+  {
+   "id": "L5_e5",
+   "expr": "!(c_pc == 36) || c_x == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L6_e6",
+   "expr": "!(c_pc == 39) || c_x != 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L7_e7",
+   "expr": "c_dly == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L8_e8",
+   "expr": "!(c_pc == 13) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L9_e9",
+   "expr": "!(c_pc == 8) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L10_e10",
+   "expr": "c_y == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L11_e11",
+   "expr": "c_pc < 41",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.8,
+   "in_scripted": true
+  },
+  {
+   "id": "L12_e12",
+   "expr": "!(c_pc == 1) || c_lb == 1",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 3.0,
+   "in_scripted": false
+  },
+  {
+   "id": "L13_e13",
+   "expr": "!(c_pc == 17) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "PROVED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L14_e14",
+   "expr": "!(c_pc == 23) || c_lb == 0",
+   "sample": 0,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 3.1,
+   "in_scripted": false
+  },
+  {
+   "id": "L17_e2",
+   "expr": "!viol_valid || viol_pc == 2 || viol_pc == 18 || viol_pc == 25 || viol_pc == 36 || viol_pc == 37",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L18_e3",
+   "expr": "!(c_pc == 31) || c_x == 7",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L23_e8",
+   "expr": "!(c_pc == 14) || c_lb == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L24_e9",
+   "expr": "!(c_pc == 9) || c_lb == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L26_e11",
+   "expr": "!(c_pc == 40) || c_x == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L27_e12",
+   "expr": "!(c_pc == 37) || c_x == 0",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L28_e13",
+   "expr": "!(c_pc == 36) || c_x != 0",
+   "sample": 1,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.9,
+   "in_scripted": false
+  },
+  {
+   "id": "L33_e3",
+   "expr": "!(c_pc == 34) || c_x == 0",
+   "sample": 2,
+   "round": 0,
+   "status": "BOUNDED",
+   "secs": 2.8,
+   "in_scripted": false
+  },
+  {
+   "id": "L35_e5",
+   "expr": "!(c_pc == 38) || c_x != 0",
+   "sample": 2,
+   "round": 0,
+   "status": "REFUTED",
+   "secs": 1.4,
+   "in_scripted": false
+  },
+  {
+   "id": "R1_45_chk_spi_mode0_4",
+   "expr": "!(viol_valid && (viol_pc == 2 || viol_pc == 18 || viol_pc == 25 || viol_pc == 36 || viol_pc == 37))",
+   "sample": null,
+   "round": 1,
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  },
+  {
+   "id": "R2_52_chk_spi_mode0",
+   "expr": "!viol_valid || (viol_pc != 2 && viol_pc != 18 && viol_pc != 25 && viol_pc != 36 && viol_pc != 37)",
+   "sample": null,
+   "round": 2,
+   "status": "REFUTED",
+   "secs": 0.9,
+   "in_scripted": false
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "killed": true,
+   "by": [
+    "L1_e1"
+   ]
+  },
+  {
+   "id": "pc3_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc5_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc7_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc9_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc18_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc24_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc25_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc27_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc29_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc31_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc32_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc33_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  },
+  {
+   "id": "pc37_code",
+   "desc": "wrong violation code",
+   "killed": true,
+   "by": [
+    "L1_e1"
+   ]
+  },
+  {
+   "id": "pc38_jmp+1",
+   "desc": "jump target off by one",
+   "killed": true,
+   "by": [
+    "L12_e12"
+   ]
+  },
+  {
+   "id": "pc40_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": []
+  }
+ ],
+ "mut_secs": 500.8,
+ "mutants_killed": "3/28"
+}
