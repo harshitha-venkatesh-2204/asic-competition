@@ -25,6 +25,9 @@ class UsbHost:
         # fractional bit times so edges wander across the device's sampling phase.
         self.skew, self.drift, self.rnd = skew, drift, random.Random(seed)
         self.cur, self.pend, self.glitches = (1, 1), None, 0
+        # inter-packet delay bookkeeping, sampled on falling edges by _drive: clock count of the host's
+        # last SE0-to-J pin transition and of the device's last output-enable rise (start of its SYNC)
+        self.clk_n, self.t_j, self.t_oe, self.oe_prev, self.ipd = 0, None, None, 0, []
         h.ui |= (1 << 3) | ((1 << 4) if ls else 0)
         dut.ui_in.value = h.ui
         self.task = cocotb.start_soon(self._drive())
@@ -38,7 +41,12 @@ class UsbHost:
     async def _drive(self):
         while True:
             await FallingEdge(self.dut.clk)
-            if int(self.dut.uio_oe.value) & 1:
+            self.clk_n += 1
+            oe = int(self.dut.uio_oe.value) & 1
+            if oe and not self.oe_prev:
+                self.t_oe = self.clk_n
+            self.oe_prev = oe
+            if oe:
                 dp, dm = 1, 1                                  # release while the device talks
                 self.pend = None
             elif self.pend is not None:                        # second half of a skewed edge
@@ -48,6 +56,8 @@ class UsbHost:
                 if self.skew and dp != self.cur[0] and dm != self.cur[1]:
                     self.pend = (dp, dm); self.glitches += 1
                     dp, dm = (dp, self.cur[1]) if self.rnd.random() < 0.5 else (self.cur[0], dm)
+            if self.cur == (0, 0) and (dp, dm) == self._pins('J'):
+                self.t_j = self.clk_n
             self.cur = (dp, dm)
             v = (self.dut._ext_shadow & ~3) | dp | (dm << 1)
             self.dut._ext_shadow = v
@@ -66,28 +76,41 @@ class UsbHost:
         self.lvl = 'J'
         await ClockCycles(self.dut.clk, 20 * self.P)
 
-    async def send(self, pkt, corrupt_bit=None, drop_sync=0):
+    async def send(self, pkt, corrupt_bit=None, drop_sync=0, eop_se0=2.0):
         syms = U.encode(pkt)[drop_sync:]          # hubs may eat leading SYNC bits
         if corrupt_bit is not None:
             i = 8 + corrupt_bit
             syms[i] = 'K' if syms[i] == 'J' else 'J'
+        # eop_se0: SE0 part of the EOP in bit times (sources: FS 1.92..2.1, LS 1.875..2.25,
+        # USB 2.0 tables 7-9/7-10; receivers must accept down to ~1 bit time)
+        width = [1.0] * (len(syms) - 3) + [eop_se0 / 2, eop_se0 / 2, 1.0]
         t = 0.0; done = 0
-        for s in syms:
+        for s, wd in zip(syms, width):
             self.lvl = s
-            t += self.P * (1.0 + self.drift)
+            t += wd * self.P * (1.0 + self.drift)
             n = int(round(t)) - done; done += n
             await ClockCycles(self.dut.clk, n)
         await ClockCycles(self.dut.clk, self.P)
 
     async def recv(self, timeout_bits=24):
         dut = self.dut
-        for _ in range(timeout_bits * self.P):
+        t_j = self.t_j
+        for w in range(timeout_bits * self.P):
             await RisingEdge(dut.clk)
             await ReadOnly()
             if (int(dut.uio_oe.value) & 1) and self.line() == 'K':
                 break
         else:
             return None
+        if t_j is not None and self.t_oe is not None and self.t_oe > t_j:
+            # USB 2.0 7.1.18.1: a responding device leaves >= 2 and <= 6.5 bit times between the
+            # SE0-to-J transition of the host's EOP and the J-to-K edge that starts its reply
+            # (measured at the pins with half-clock resolution; a reply that began while the host was
+            # still finishing its own bit is caught here as a too-short gap)
+            ipd = (self.t_oe - t_j) / self.P
+            self.ipd.append(ipd)
+            if not self.drift:
+                assert 2.0 <= ipd <= 6.5, ('inter-packet delay out of spec (bit times)', ipd)
         await ClockCycles(dut.clk, self.P // 2)
         syms = []
         for _ in range(200):
@@ -103,6 +126,7 @@ class UsbHost:
             await ReadOnly()
             eop.append(self.line())
         assert eop == ['0', 'J'], ('bad EOP after first SE0', eop)
+        assert int(dut.uio_oe.value) & 1, 'EOP J bit must be driven by the device, not left to the pull-up'
         await ClockCycles(dut.clk, 4 * self.P)
         pkt, err = U.decode(syms)
         assert not err, 'device sent a bit-stuffing violation'
@@ -167,7 +191,8 @@ async def enumerate_(dut, ls, clock=True, **imp):
     st = await h.xfer([0x06, 0]); req = await h.xfer([0x07, 0]); pk = await h.xfer([0x08, 0])
     assert st[1] == 0x80 | 42, hex(st[1])
     assert req[1] == 9
-    dut._log.info(f'enumerated ({"LS" if ls else "FS"}), device counted {pk[1]} good packets')
+    dut._log.info(f'enumerated ({"LS" if ls else "FS"}), device counted {pk[1]} good packets; '
+                  f'reply inter-packet delay {min(u.ipd):.2f}..{max(u.ipd):.2f} bit times')
     return u, h
 
 
@@ -346,3 +371,92 @@ async def test_usb_line_impairments(dut):
         u.task.cancel()
         assert u.glitches > 500, u.glitches
         dut._log.info(f'{"LS" if ls else "FS"} drift {d:+.2%}: enumerated through {u.glitches} skewed edges')
+
+
+def stuff_violation(pkt):
+    """Line symbols for `pkt` with its first stuffed 0 sent as a 1 (no transition): the data bits and
+    CRC stay intact and byte-aligned, so only the receiver's bit-stuffing check can reject it."""
+    bits = U.lsb_bits([0x80] + list(pkt))
+    out, ones, level, hit = [], 0, 'J', False
+    def emit(b):
+        nonlocal level
+        if b == 0:
+            level = 'K' if level == 'J' else 'J'
+        out.append(level)
+    for b in bits:
+        emit(b)
+        ones = ones + 1 if b else 0
+        if ones == 6:
+            emit(1 if not hit else 0); hit = True; ones = 0
+    assert hit
+    return out + ['0', '0', 'J']
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_usb_mutation_gaps(dut):
+    """Checks added for survivors of the automated USB mutation campaign (tools/mutate_usb_auto.py,
+    docs/usb_mutants_auto.md). Each line names the mutant(s) it kills. Expected values come from the
+    USB 2.0 spec (ch. 9 / 7.1), not from the RTL. The UsbHost now also checks, on every reply, the
+    reply inter-packet delay (2..6.5 bit times, 7.1.18.1; A431) and that the EOP's J bit is driven (A130)."""
+    for ls in (False, True):
+        h = await setup(dut, None, 0, clock=not ls)
+        u = UsbHost(dut, h, ls)
+        await u.bus_reset()
+        # A030: a DATA0 whose stuffed bit is missing (7 ones on the line) but whose bits and CRC are
+        # otherwise intact must be dropped (7.1.9: a stuffing violation is an error) -> no ACK
+        await u.send(U.token('OUT', 0))
+        syms = stuff_violation(U.data('DATA0', [0xFF, 0x00]))
+        for sym in syms:
+            u.lvl = sym; await ClockCycles(dut.clk, u.P)
+        await ClockCycles(dut.clk, u.P)
+        assert await u.recv() is None, 'accepted a packet with a bit-stuffing violation'
+        await ClockCycles(dut.clk, 1)
+        # A176: the receiver must not decode the device's own transmissions: one IN -> NAK
+        # exchange is exactly one good received packet
+        p0 = (await h.xfer([0x08, 0]))[1]
+        await u.send(U.token('IN', 0))
+        assert await u.recv() == [U.pid_byte('NAK')]
+        await ClockCycles(dut.clk, 10 * u.P)
+        p1 = (await h.xfer([0x08, 0]))[1]
+        assert (p1 - p0) & 0xFF == 1, ('own NAK counted as a received packet?', p0, p1)
+        # A267: a duplicate ACK must not advance the descriptor pointer a second time
+        await u.setup_req(0, get_desc(1, 18))
+        await u.send(U.token('IN', 0)); d = u.check_data(await u.recv(), 'DATA1')
+        assert d == DEV_DESC[:8]
+        await u.handshake('ACK'); await ClockCycles(dut.clk, 4 * u.P)
+        await u.handshake('ACK'); await ClockCycles(dut.clk, 4 * u.P)       # duplicate
+        await u.send(U.token('IN', 0)); d = u.check_data(await u.recv(), 'DATA0')
+        assert d == DEV_DESC[8:16], ('duplicate ACK skipped a chunk', d)
+        # A269: data lost on the way to the host (no ACK), an SOF, then the retried IN gets the
+        # same chunk with the same toggle (8.6.4); the SOF is not an ACK
+        await u.send(U.token('SOF', 0x15, 0)); assert await u.recv() is None
+        await u.send(U.token('IN', 0)); d2 = u.check_data(await u.recv(), 'DATA0')
+        assert d2 == DEV_DESC[8:16], ('SOF taken as ACK', d2)
+        await u.handshake('ACK')
+        await u.send(U.token('IN', 0)); d3 = u.check_data(await u.recv(), 'DATA1')
+        assert d3 == DEV_DESC[16:18]
+        await u.handshake('ACK')
+        await u.send(U.token('OUT', 0)); assert await u.xact(U.data('DATA1', [])) == [U.pid_byte('ACK')]
+        # A406: wLength between the descriptor size and size+32 -> exactly the descriptor (9.4.3)
+        for wl in (19, 20, 50):
+            assert await u.control_read(0, get_desc(1, wl)) == DEV_DESC, wl
+        # A382: wLength >= 256 (high byte set) -> whole descriptor, not a zero-length reply
+        assert await u.control_read(0, get_desc(2, 0x100)) == CFG_DESC
+        assert await u.control_read(0, get_desc(1, 0x1FF)) == DEV_DESC
+        # A408/A409/A411: GET_STATUS with wLength > 2 returns exactly 2 bytes (9.4.5)
+        assert await u.control_read(0, [0x80, 0, 0, 0, 0, 0, 8, 0]) == [0, 0]
+        # A412/A413/A415: GET_CONFIGURATION with wLength > 1 returns exactly 1 byte (9.4.2)
+        assert await u.control_read(0, [0x80, 8, 0, 0, 0, 0, 8, 0]) == [0]
+        # A482: GET_STATUS while configured is still (0, 0): bus powered, no remote wakeup
+        await u.control_nodata(0, [0, 9, 1, 0, 0, 0, 0, 0])
+        assert await u.control_read(0, [0x80, 0, 0, 0, 0, 0, 2, 0]) == [0, 0]
+        assert await u.control_read(0, [0x80, 8, 0, 0, 0, 0, 8, 0]) == [1]
+        # EOP width corners (A431-style timing, found while writing these checks): the reply gap is
+        # measured from the host's SE0-to-J, so it must hold for the shortest and longest legal host
+        # EOP, and a receiver-minimum 1-bit SE0 must still end the packet
+        for se0 in ((1.92, 2.1, 1.0) if not ls else (1.875, 2.25, 1.0)):
+            await u.send(U.token('IN', 0), eop_se0=se0)
+            assert await u.recv() == [U.pid_byte('NAK')], ('EOP SE0 width', se0)
+        dut._log.info(f'{"LS" if ls else "FS"}: reply inter-packet delay '
+                      f'{min(u.ipd):.2f}..{max(u.ipd):.2f} bit times over {len(u.ipd)} replies')
+        u.task.cancel()

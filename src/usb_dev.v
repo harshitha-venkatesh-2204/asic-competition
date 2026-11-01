@@ -29,8 +29,10 @@ module usb_dev (
 
   // ---------------- bit layer
   wire byte_v, pkt_start, pkt_end, pkt_ok, crc5_ok, crc16_ok; wire [7:0] byte_d;
-  wire tx_busy;
-  usb_rx rx (.clk(clk), .rst_n(rst_n), .en(en && !tx_busy), .last(last), .dj(dj), .dk(dk),
+  wire tx_busy; reg resp;
+  // receiver held idle while we transmit and during our bus turnaround (a host never transmits then;
+  // this keeps line noise during the turnaround from completing a second packet, see D7/D8)
+  usb_rx rx (.clk(clk), .rst_n(rst_n), .en(en && !tx_busy && !resp), .last(last), .dj(dj), .dk(dk),
              .byte_v(byte_v), .byte_d(byte_d), .pkt_start(pkt_start), .pkt_end(pkt_end), .pkt_ok(pkt_ok),
              .crc5_ok(crc5_ok), .crc16_ok(crc16_ok));
   reg tx_start; reg [3:0] tx_pid, tx_len; reg tx_crc; wire [2:0] tx_idx; wire [7:0] tx_data;
@@ -78,7 +80,7 @@ module usb_dev (
   localparam M_IDLE = 2'd0, M_IN = 2'd1, M_STAT_IN = 2'd2, M_STALL = 2'd3;
   localparam T_NONE = 2'd0, T_SETUP = 2'd1, T_OUT = 2'd2;
   reg [1:0] mode; reg [1:0] tok; reg tog; reg await_ack; reg [3:0] sent; reg [6:0] new_addr; reg set_addr;
-  reg resp; reg [3:0] rpid, rlen; reg rcrc; reg [6:0] ta; reg [7:0] se0c;
+  reg [3:0] rpid, rlen; reg rcrc; reg [6:0] ta; reg [7:0] se0c;
   // bytes the host may get: min(wLength, size of the reply)
   /* verilator coverage_off */ // bits 2,3 of size are 0 in every reply size (2, 1, 18)
   reg [4:0] size;
@@ -100,9 +102,13 @@ module usb_dev (
       if (!en || se0c == 8'hff) begin
         addr <= 0; configured <= 0; mode <= M_IDLE; tok <= T_NONE; await_ack <= 0; set_addr <= 0; resp <= 0;
       end else begin
-        // response after a 3-bit-time bus turnaround
+        // response after a ~3-bit-time bus turnaround, counted from the last SE0 clock (USB 2.0
+        // 7.1.18.1: >= 2 bit times after the host's SE0-to-J; formal D14). Review R7 (2026-10-31,
+        // iteration 4): the count used to start at the first SE0 sample, so an LS reply began 1.6 bit
+        // times after the host's SE0-to-J; found by the inter-packet-delay check added for mutant A431.
         if (resp) begin
-          if (ta == {last, 1'b0} + {2'b0, last}) begin
+          if (se0) ta <= 0;
+          else if (ta == {last, 1'b0} + {2'b0, last}) begin
             resp <= 0; tx_start <= 1; tx_pid <= rpid; tx_len <= rlen; tx_crc <= rcrc;
           end else ta <= ta + 7'd1;
         end
@@ -177,7 +183,12 @@ module usb_dev (
     // D12/D13 justify the Verilator coverage exclusions (VERIFICATION §3): these bits never toggle
     assert (last[1:0] == 2'b11);                                 // D12 bit time is 4 or 32 clocks
     assert (size[3:2] == 2'b00);                                 // D13 reply sizes 2, 1, 18 only
+    // D14 bus turnaround (USB 2.0 7.1.18.1, review R7): a reply starts only after >= 3*(P-1) clocks
+    // with no SE0 on the line, i.e. >= 2 bit times after the host's SE0-to-J at either speed
+    assert (!tx_start || f_quiet >= {1'b0, last, 1'b0} + {3'b0, last});
   end
+  reg [7:0] f_quiet = 8'd0;                                      // clocks since the last SE0 (saturating)
+  always @(posedge clk) f_quiet <= se0 ? 8'd0 : (f_quiet == 8'hff ? f_quiet : f_quiet + 8'd1);
   always @(posedge clk) if (f_past && $past(f_past) && $past(rst_n)) begin
     // D9 the address only changes by bus reset/disable (to 0) or in the status stage of SET_ADDRESS
     if (addr != $past(addr)) assert (addr == 0 || ($past(f_ack_stat) && $past(set_addr) && addr == $past(new_addr)));
