@@ -1,0 +1,835 @@
+{
+ "depth": 60,
+ "k": 20,
+ "timeout": 900,
+ "counts": {
+  "EQUIV-BOUNDED": 14,
+  "DISTINGUISHABLE": 67,
+  "EQUIV-PROVED": 4,
+  "UNKNOWN": 20
+ },
+ "results": [
+  {
+   "program": "uart_tx",
+   "mutant": "pc4_const+1",
+   "desc": "loop constant +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 506.1
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc5_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 16.2
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 15.7
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc7_dly+1",
+   "desc": "delay +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 489.0
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 484.2
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc2_dly+1",
+   "desc": "delay +1",
+   "cls": "EQUIV-PROVED",
+   "secs": 103.4
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc3_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-PROVED",
+   "secs": 101.2
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-PROVED",
+   "secs": 98.5
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-PROVED",
+   "secs": 108.8
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc2_code",
+   "desc": "wrong violation code",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 761.7
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc3_code",
+   "desc": "wrong violation code",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 749.3
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 5.1
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc10_dly+1",
+   "desc": "delay +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1177.6
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 163.7
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc12_dly+1",
+   "desc": "delay +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1100.0
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1098.0
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc15_code",
+   "desc": "wrong violation code",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1056.6
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1471.2
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1557.6
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 1170.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc4_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 1.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc5_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 28.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc6_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 48.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc8_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 4.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc8_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 7.7
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc9_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 7.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 24.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc15_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 7.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc16_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 7.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc16_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 51.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 38.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 3.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc21_const+1",
+   "desc": "loop constant +1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 1191.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc23_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 5.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc24_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 12.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc25_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 12.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 73.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc27_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 1191.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc28_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 1191.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc32_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 2.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc38_const+1",
+   "desc": "loop constant +1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc40_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 94.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc41_const+1",
+   "desc": "loop constant +1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc42_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 7.7
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc43_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 23.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc45_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 22.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc45_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 43.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc46_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 47.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc48_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc49_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc50_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc51_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc52_dly+1",
+   "desc": "delay +1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc53_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc54_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc55_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc2_code",
+   "desc": "wrong violation code",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.9
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc7_const+1",
+   "desc": "loop constant +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 18.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 55.8
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc13_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 21.6
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 106.5
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 16.9
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 93.6
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc19_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 63.2
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 62.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc22_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 90.7
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 116.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc25_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 98.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc26_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 21.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 91.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc29_const+1",
+   "desc": "loop constant +1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 51.6
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc33_code",
+   "desc": "wrong violation code",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc9_dly+1",
+   "desc": "delay +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 6.5
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 9.4
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc14_dly+1",
+   "desc": "delay +1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 537.1
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc15_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 554.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc3_const+1",
+   "desc": "loop constant +1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 3.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc5_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 2.1
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc7_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 3.7
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc9_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 5.3
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 14.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 13.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 14.4
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 15.4
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 226.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc18_code",
+   "desc": "wrong violation code",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 16.4
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 31.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 44.1
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 15.1
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc24_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 222.3
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc25_code",
+   "desc": "wrong violation code",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 15.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc27_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 32.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 42.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc29_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 38.6
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 237.4
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc31_const+1",
+   "desc": "loop constant +1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc32_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 41.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc33_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 29.8
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 246.6
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 900.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc40_jmp+1",
+   "desc": "jump target off by one",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 77.2
+  }
+ ]
+}

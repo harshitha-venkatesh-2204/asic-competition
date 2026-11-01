@@ -1,0 +1,7 @@
+{
+ "program": "uart_tx",
+ "mutant": "_sanity_golden_vs_golden",
+ "desc": "sanity",
+ "cls": "EQUIV-BOUNDED",
+ "secs": 379.7
+}

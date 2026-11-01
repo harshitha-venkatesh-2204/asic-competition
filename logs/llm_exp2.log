@@ -36,3 +36,72 @@ chk_uart pc16_jmp+1 EQUIV-BOUNDED  1471.2
 chk_uart pc18_jmp+1 EQUIV-BOUNDED  1557.6
 chk_uart pc21_jmp+1 EQUIV-BOUNDED  1170.1
 i2c_master pc35_jmp+1 DISTINGUISHABLE M_oe 2.6
+i2c_master pc21_const+1 UNKNOWN  1191.3
+i2c_master pc27_oe_pin+1 UNKNOWN  1191.3
+i2c_master pc28_oe_pin+1 UNKNOWN  1191.3
+i2c_master pc40_oe_pin+1 DISTINGUISHABLE M_oe 94.9
+i2c_master pc42_oe_pin+1 DISTINGUISHABLE M_oe 7.7
+i2c_master pc43_dly+1 DISTINGUISHABLE M_oe 23.5
+i2c_master pc45_oe_pin+1 DISTINGUISHABLE M_oe 22.5
+i2c_master pc45_dly+1 DISTINGUISHABLE M_oe 43.8
+i2c_master pc46_jmp+1 DISTINGUISHABLE M_oe 47.8
+i2c_master pc32_oe_pin+1 UNKNOWN  900.1
+i2c_master pc34_jmp+1 UNKNOWN  900.1
+i2c_master pc38_const+1 UNKNOWN  900.1
+i2c_master pc41_const+1 UNKNOWN  900.1
+i2c_master pc48_jmp+1 UNKNOWN  900.0
+i2c_master pc49_jmp+1 UNKNOWN  900.0
+i2c_master pc50_oe_pin+1 UNKNOWN  900.0
+chk_i2c pc2_code DISTINGUISHABLE M_viol 1.9
+chk_i2c pc7_const+1 DISTINGUISHABLE M_viol 18.1
+chk_i2c pc11_jmp+1 DISTINGUISHABLE M_viol 55.8
+i2c_master pc51_oe_pin+1 UNKNOWN  900.1
+chk_i2c pc13_jmp+1 DISTINGUISHABLE M_viol 21.6
+chk_i2c pc16_jmp+1 DISTINGUISHABLE M_viol 16.9
+chk_i2c pc14_jmp+1 DISTINGUISHABLE M_viol 106.5
+chk_i2c pc17_jmp+1 DISTINGUISHABLE M_viol 93.6
+i2c_master pc52_dly+1 UNKNOWN  900.0
+chk_i2c pc19_jmp+1 DISTINGUISHABLE M_viol 63.2
+chk_i2c pc20_jmp+1 DISTINGUISHABLE M_viol 62.3
+chk_i2c pc22_jmp+1 DISTINGUISHABLE M_viol 90.7
+chk_i2c pc26_jmp+1 DISTINGUISHABLE M_viol 21.1
+chk_i2c pc25_jmp+1 DISTINGUISHABLE M_viol 98.1
+chk_i2c pc23_jmp+1 DISTINGUISHABLE M_viol 116.1
+chk_i2c pc28_jmp+1 DISTINGUISHABLE M_viol 91.3
+chk_i2c pc30_jmp+1 DISTINGUISHABLE M_viol 51.6
+i2c_master pc53_oe_pin+1 UNKNOWN  900.0
+spi_mode0 pc9_dly+1 DISTINGUISHABLE M_pins 6.5
+spi_mode0 pc12_jmp+1 DISTINGUISHABLE M_pins 9.4
+i2c_master pc54_oe_pin+1 UNKNOWN  900.0
+i2c_master pc55_jmp+1 UNKNOWN  900.0
+chk_spi_mode0 pc3_const+1 DISTINGUISHABLE M_viol 3.0
+chk_spi_mode0 pc5_jmp+1 DISTINGUISHABLE M_viol 2.1
+chk_spi_mode0 pc7_jmp+1 DISTINGUISHABLE M_viol 3.7
+chk_spi_mode0 pc9_jmp+1 DISTINGUISHABLE M_viol 5.3
+chk_spi_mode0 pc11_jmp+1 DISTINGUISHABLE M_viol 14.0
+chk_spi_mode0 pc12_jmp+1 DISTINGUISHABLE M_viol 13.9
+chk_spi_mode0 pc14_jmp+1 DISTINGUISHABLE M_viol 14.4
+chk_spi_mode0 pc16_jmp+1 DISTINGUISHABLE M_viol 15.4
+chk_spi_mode0 pc17_jmp+1 DISTINGUISHABLE M_viol 226.0
+chk_spi_mode0 pc18_code DISTINGUISHABLE M_viol 16.4
+chk_spi_mode0 pc20_jmp+1 DISTINGUISHABLE M_viol 31.9
+chk_spi_mode0 pc21_jmp+1 DISTINGUISHABLE M_viol 44.1
+spi_mode0 pc14_dly+1 EQUIV-BOUNDED  537.1
+chk_spi_mode0 pc23_jmp+1 DISTINGUISHABLE M_viol 15.1
+chk_spi_mode0 pc25_code DISTINGUISHABLE M_viol 15.2
+chk_spi_mode0 pc27_jmp+1 DISTINGUISHABLE M_viol 32.9
+chk_spi_mode0 pc28_jmp+1 DISTINGUISHABLE M_viol 42.9
+chk_spi_mode0 pc29_jmp+1 DISTINGUISHABLE M_viol 38.6
+chk_i2c pc29_const+1 UNKNOWN  900.0
+spi_mode0 pc15_jmp+1 EQUIV-BOUNDED  554.0
+chk_spi_mode0 pc32_jmp+1 DISTINGUISHABLE M_viol 41.2
+chk_i2c pc33_code UNKNOWN  900.0
+chk_i2c pc35_jmp+1 UNKNOWN  900.0
+chk_spi_mode0 pc33_jmp+1 DISTINGUISHABLE M_viol 29.8
+chk_spi_mode0 pc24_jmp+1 DISTINGUISHABLE M_viol 222.3
+chk_spi_mode0 pc40_jmp+1 DISTINGUISHABLE M_viol 77.2
+chk_spi_mode0 pc30_jmp+1 DISTINGUISHABLE M_viol 237.4
+chk_spi_mode0 pc34_jmp+1 DISTINGUISHABLE M_viol 246.6
+chk_spi_mode0 pc31_const+1 UNKNOWN  900.0
+chk_spi_mode0 pc35_jmp+1 UNKNOWN  900.0
+COUNTS {'EQUIV-BOUNDED': 14, 'DISTINGUISHABLE': 67, 'EQUIV-PROVED': 4, 'UNKNOWN': 20}
