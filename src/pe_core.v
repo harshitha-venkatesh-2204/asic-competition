@@ -225,8 +225,36 @@ module pe_core #(parameter AW = 6) (
       assert ($past(within_wait) || ($past(op) == 3'd1 && $past(pinv) != $past(arg[8])) ||
               ($past(op) == 3'd5 && $past(arg[8:6]) == 3'd0 && $past(tx_empty)) ||
               ($past(op) == 3'd5 && $past(arg[8:6]) == 3'd1 && $past(rx_full)));
-    // ( WITHIN's stall is bounded: Y strictly decreases each stalled tick, see C3 )
+    // ( WITHIN's stall is bounded: Y strictly decreases each stalled tick, see C4 )
+    // ---- Direction 1/2: checker + fuzzer (C1..C4, F1, F2); failing check re-decoded from ins bits
+    if (!$past(soft_rst) && !$past(viol_clr)) begin
+      // C1 soundness: the latch / counter only move after an executed failing check
+      if ((viol_valid && !$past(viol_valid)) || viol_cnt != $past(viol_cnt))
+        assert ($past(f_fail));
+      // C2 completeness: every executed failing check is latched and counted (saturating)
+      if ($past(f_fail))
+        assert (viol_valid && (viol_cnt == $past(viol_cnt) + 8'd1 || $past(viol_cnt) == 8'hff));
+      // C3 first violation wins: code/pc/timestamp frozen once latched; on latching they match the check
+      if ($past(viol_valid))
+        assert ($stable(viol_code) && $stable(viol_pc) && $stable(viol_ts));
+      if (viol_valid && !$past(viol_valid))
+        assert (viol_pc == $past(pc) && viol_code == ($past(ins[8:7]) == 2'd3 ? $past(ins[5:0]) : {3'b000, $past(ins[5:3])}));
+    end
+    if ($past(viol_clr) && !$past(soft_rst)) assert (!viol_valid && viol_cnt == 0);
+    // C4 WITHIN: each stalled tick decrements Y by one (bounded wait)
+    if ($past(within_wait) && $past(tick) && $past(dly) == 0 && !$past(soft_rst) && !$past(halted) && $past(run))
+      assert (y == $past(y) - 8'd1 && $stable(pc));
+    // F2 fz_cnt counts exactly the inverted OUT bits
+    if (!$past(soft_rst))
+      assert (fz_cnt == $past(fz_cnt) + {15'd0, $past(out_ex) && ($past(obit) != $past(obit_n))});
   end
+  // F1 FUZZ P=0 is transparent
+  always @(*) if (fz_p == 0) assert (obit == obit_n);
+  wire f_exec = tick && dly == 0 && !stall;
+  wire f_fail = f_exec && ins[15:13] == 3'd6 && (
+      (ins[8:7] == 2'd1 && ins[5:3] != 0 && pins_in[ins[2:0]] != ins[6]) ||
+      (ins[8:7] == 2'd2 && ins[5:3] != 0 && pins_in[ins[2:0]] != ins[6]) ||
+      (ins[8:7] == 2'd3 && !ins[6]));
   // L1 bounded liveness (no deadlock in the engine itself): while running and not
   // halted, a tick happens at least every clkdiv+1 clocks, even if the host changes
   // clkdiv on the fly.
