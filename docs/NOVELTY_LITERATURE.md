@@ -135,3 +135,4 @@ Directions 1, 2 and 3 are implemented. See `docs/MONITOR_FUZZ_PCF.md`.
   - The Direction 3 proposer is scripted, not an LLM.
   - No signed manifest is produced; `certificate.json` holds only results.
 - Citations unchanged; verified in e144c66.
+- 2026-10-31 22:50 CDT re-check: all 13 DOIs resolve on Crossref; titles, first-six authors and years match the table. No corrections needed. arXiv entries were last checked in e144c66.
