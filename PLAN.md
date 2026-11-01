@@ -117,3 +117,13 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Direction 3 v2: grammar/few-shot/multi-sample got 16/137 kills (hybrid 32/137). Cex repair and the targeted proposer were measured and gave no gain.
 - ⏳ Direction 3 next: bigger local model, repair driven by mutant results. Publish NO-GO.
 - ⛔ Publish / push / submit: NO-GO until she approves.
+
+## Repo & workflow (Nov 1 2026)
+- The private remote is https://github.com/harshitha-venkatesh-2204/asic-competition (PRIVATE), and `master` is pushed. Publish is still **NO-GO**.
+- GitHub Actions workflows (`.github/workflows/*`) are deferred until the gh token has the `workflow` scope. Do not push workflow files before then.
+- Standing loop for daily-protoemu-chip-improvement:
+  1. Make a feature branch.
+  2. Push it with a normal push (never force-push master).
+  3. Open a PR via cursor-github.
+  4. Merge when safe: docs-only, or tests green.
+- Small, focused PRs. Never make the repo public, never submit to Jane Street.
