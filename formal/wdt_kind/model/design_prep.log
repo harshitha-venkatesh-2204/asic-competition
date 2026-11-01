@@ -22,49 +22,51 @@ Found 0 SCCs.
 4. Executing MEMORY_NORDFF pass (extracting $dff cells from memories).
 
 5. Executing ASYNC2SYNC pass.
-Replacing tt_um_hvenkatesh_protoemu.$procdff$533 ($adff): ARST=\rst_n, D=$0\f_any[16:0], Q=\f_any
-Replacing tt_um_hvenkatesh_protoemu.$procdff$538 ($adff): ARST=\rst_n, D=$0\f_lim[16:0], Q=\f_lim
-Replacing tt_um_hvenkatesh_protoemu.$procdff$543 ($adff): ARST=\rst_n, D=\wdt_lim, Q=\f_plim
-Replacing tt_um_hvenkatesh_protoemu.$procdff$548 ($adff): ARST=\rst_n, D=\wdt_r, Q=\f_pwdt
-Replacing tt_um_hvenkatesh_protoemu.$procdff$554 ($adff): ARST=\rst_n, D=$0\wdt_r[0:0], Q=\wdt_r
-Replacing tt_um_hvenkatesh_protoemu.$procdff$559 ($adff): ARST=\rst_n, D=$0\wdt_cnt[15:0], Q=\wdt_cnt
-Replacing tt_um_hvenkatesh_protoemu.$procdff$564 ($adff): ARST=\rst_n, D=\pc, Q=\wdt_pc
-Replacing tt_um_hvenkatesh_protoemu.$procdff$569 ($adff): ARST=\rst_n, D=$0\flag_r[0:0], Q=\flag_r
-Replacing tt_um_hvenkatesh_protoemu.$procdff$574 ($adff): ARST=\rst_n, D=$0\bitc[2:0], Q=\bitc
-Replacing tt_um_hvenkatesh_protoemu.$procdff$579 ($adff): ARST=\rst_n, D=$0\sh_in[7:0], Q=\sh_in
-Replacing tt_um_hvenkatesh_protoemu.$procdff$584 ($adff): ARST=\rst_n, D=$0\sh_out[7:0], Q=\sh_out
-Replacing tt_um_hvenkatesh_protoemu.$procdff$589 ($adff): ARST=\rst_n, D=$0\cmd[7:0], Q=\cmd
-Replacing tt_um_hvenkatesh_protoemu.$procdff$594 ($adff): ARST=\rst_n, D=$0\bytec[1:0], Q=\bytec
-Replacing tt_um_hvenkatesh_protoemu.$procdff$599 ($adff): ARST=\rst_n, D=$0\hi[7:0], Q=\hi
-Replacing tt_um_hvenkatesh_protoemu.$procdff$604 ($adff): ARST=\rst_n, D=$0\clkdiv[15:0], Q=\clkdiv
-Replacing tt_um_hvenkatesh_protoemu.$procdff$609 ($adff): ARST=\rst_n, D=$0\run[0:0], Q=\run
-Replacing tt_um_hvenkatesh_protoemu.$procdff$614 ($adff): ARST=\rst_n, D=$0\flag_clr[0:0], Q=\flag_clr
-Replacing tt_um_hvenkatesh_protoemu.$procdff$619 ($adff): ARST=\rst_n, D=$0\soft_rst[0:0], Q=\soft_rst
-Replacing tt_um_hvenkatesh_protoemu.$procdff$624 ($adff): ARST=\rst_n, D=$0\imem_we[0:0], Q=\imem_we
-Replacing tt_um_hvenkatesh_protoemu.$procdff$629 ($adff): ARST=\rst_n, D=$0\imem_wa[5:0], Q=\imem_wa
-Replacing tt_um_hvenkatesh_protoemu.$procdff$634 ($adff): ARST=\rst_n, D=$0\imem_ra[5:0], Q=\imem_ra
-Replacing tt_um_hvenkatesh_protoemu.$procdff$639 ($adff): ARST=\rst_n, D=$0\lo_hold[7:0], Q=\lo_hold
-Replacing tt_um_hvenkatesh_protoemu.$procdff$644 ($adff): ARST=\rst_n, D=$0\imem_wd[15:0], Q=\imem_wd
-Replacing tt_um_hvenkatesh_protoemu.$procdff$649 ($adff): ARST=\rst_n, D=$0\tx_we[0:0], Q=\tx_we
-Replacing tt_um_hvenkatesh_protoemu.$procdff$654 ($adff): ARST=\rst_n, D=$0\tx_wd[7:0], Q=\tx_wd
-Replacing tt_um_hvenkatesh_protoemu.$procdff$659 ($adff): ARST=\rst_n, D=$0\rx_re[0:0], Q=\rx_re
-Replacing tt_um_hvenkatesh_protoemu.$procdff$664 ($adff): ARST=\rst_n, D=$0\wdt_lim[7:0], Q=\wdt_lim
-Replacing tt_um_hvenkatesh_protoemu.$procdff$669 ($adff): ARST=\rst_n, D=$0\miso[0:0], Q=\miso
-Replacing tt_um_hvenkatesh_protoemu.$procdff$674 ($adff): ARST=\rst_n, D=$0\rb_pend[0:0], Q=\rb_pend
-Replacing tt_um_hvenkatesh_protoemu.$procdff$679 ($adff): ARST=\rst_n, D={ \s_sck [1:0] \ui_in [0] }, Q=\s_sck
-Replacing tt_um_hvenkatesh_protoemu.$procdff$684 ($adff): ARST=\rst_n, D={ \s_cs [0] \ui_in [1] }, Q=\s_cs
-Replacing tt_um_hvenkatesh_protoemu.$procdff$689 ($adff): ARST=\rst_n, D={ \s_mosi [0] \ui_in [2] }, Q=\s_mosi
-Replacing tt_um_hvenkatesh_protoemu.$procdff$694 ($adff): ARST=\rst_n, D=\uio_in, Q=\p0
-Replacing tt_um_hvenkatesh_protoemu.$procdff$699 ($adff): ARST=\rst_n, D=\p0, Q=\p1
-Replacing tt_um_hvenkatesh_protoemu.$procdff$704 ($adff): ARST=\rst_n, D={ \s_usb [0] \ui_in [3] }, Q=\s_usb
-Replacing tt_um_hvenkatesh_protoemu.$procdff$709 ($adff): ARST=\rst_n, D={ \s_ls [0] \ui_in [4] }, Q=\s_ls
+Replacing tt_um_hvenkatesh_protoemu.$procdff$678 ($adff): ARST=\rst_n, D=$0\f_any[16:0], Q=\f_any
+Replacing tt_um_hvenkatesh_protoemu.$procdff$683 ($adff): ARST=\rst_n, D=$0\f_lim[16:0], Q=\f_lim
+Replacing tt_um_hvenkatesh_protoemu.$procdff$688 ($adff): ARST=\rst_n, D=\wdt_lim, Q=\f_plim
+Replacing tt_um_hvenkatesh_protoemu.$procdff$693 ($adff): ARST=\rst_n, D=\wdt_r, Q=\f_pwdt
+Replacing tt_um_hvenkatesh_protoemu.$procdff$699 ($adff): ARST=\rst_n, D=$0\wdt_r[0:0], Q=\wdt_r
+Replacing tt_um_hvenkatesh_protoemu.$procdff$704 ($adff): ARST=\rst_n, D=$0\wdt_cnt[15:0], Q=\wdt_cnt
+Replacing tt_um_hvenkatesh_protoemu.$procdff$709 ($adff): ARST=\rst_n, D=\pc, Q=\wdt_pc
+Replacing tt_um_hvenkatesh_protoemu.$procdff$714 ($adff): ARST=\rst_n, D=$0\flag_r[0:0], Q=\flag_r
+Replacing tt_um_hvenkatesh_protoemu.$procdff$719 ($adff): ARST=\rst_n, D=$0\bitc[2:0], Q=\bitc
+Replacing tt_um_hvenkatesh_protoemu.$procdff$724 ($adff): ARST=\rst_n, D=$0\sh_in[7:0], Q=\sh_in
+Replacing tt_um_hvenkatesh_protoemu.$procdff$729 ($adff): ARST=\rst_n, D=$0\sh_out[7:0], Q=\sh_out
+Replacing tt_um_hvenkatesh_protoemu.$procdff$734 ($adff): ARST=\rst_n, D=$0\cmd[7:0], Q=\cmd
+Replacing tt_um_hvenkatesh_protoemu.$procdff$739 ($adff): ARST=\rst_n, D=$0\bytec[1:0], Q=\bytec
+Replacing tt_um_hvenkatesh_protoemu.$procdff$744 ($adff): ARST=\rst_n, D=$0\hi[7:0], Q=\hi
+Replacing tt_um_hvenkatesh_protoemu.$procdff$749 ($adff): ARST=\rst_n, D=$0\clkdiv[15:0], Q=\clkdiv
+Replacing tt_um_hvenkatesh_protoemu.$procdff$754 ($adff): ARST=\rst_n, D=$0\run[0:0], Q=\run
+Replacing tt_um_hvenkatesh_protoemu.$procdff$759 ($adff): ARST=\rst_n, D=$0\flag_clr[0:0], Q=\flag_clr
+Replacing tt_um_hvenkatesh_protoemu.$procdff$764 ($adff): ARST=\rst_n, D=$0\soft_rst[0:0], Q=\soft_rst
+Replacing tt_um_hvenkatesh_protoemu.$procdff$769 ($adff): ARST=\rst_n, D=$0\imem_we[0:0], Q=\imem_we
+Replacing tt_um_hvenkatesh_protoemu.$procdff$774 ($adff): ARST=\rst_n, D=$0\imem_wa[5:0], Q=\imem_wa
+Replacing tt_um_hvenkatesh_protoemu.$procdff$779 ($adff): ARST=\rst_n, D=$0\imem_ra[5:0], Q=\imem_ra
+Replacing tt_um_hvenkatesh_protoemu.$procdff$784 ($adff): ARST=\rst_n, D=$0\lo_hold[7:0], Q=\lo_hold
+Replacing tt_um_hvenkatesh_protoemu.$procdff$789 ($adff): ARST=\rst_n, D=$0\imem_wd[15:0], Q=\imem_wd
+Replacing tt_um_hvenkatesh_protoemu.$procdff$794 ($adff): ARST=\rst_n, D=$0\tx_we[0:0], Q=\tx_we
+Replacing tt_um_hvenkatesh_protoemu.$procdff$799 ($adff): ARST=\rst_n, D=$0\tx_wd[7:0], Q=\tx_wd
+Replacing tt_um_hvenkatesh_protoemu.$procdff$804 ($adff): ARST=\rst_n, D=$0\rx_re[0:0], Q=\rx_re
+Replacing tt_um_hvenkatesh_protoemu.$procdff$809 ($adff): ARST=\rst_n, D=$0\wdt_lim[7:0], Q=\wdt_lim
+Replacing tt_um_hvenkatesh_protoemu.$procdff$814 ($adff): ARST=\rst_n, D=$0\mon[0:0], Q=\mon
+Replacing tt_um_hvenkatesh_protoemu.$procdff$819 ($adff): ARST=\rst_n, D=$0\seed[15:0], Q=\seed
+Replacing tt_um_hvenkatesh_protoemu.$procdff$824 ($adff): ARST=\rst_n, D=$0\miso[0:0], Q=\miso
+Replacing tt_um_hvenkatesh_protoemu.$procdff$829 ($adff): ARST=\rst_n, D=$0\rb_pend[0:0], Q=\rb_pend
+Replacing tt_um_hvenkatesh_protoemu.$procdff$834 ($adff): ARST=\rst_n, D={ \s_sck [1:0] \ui_in [0] }, Q=\s_sck
+Replacing tt_um_hvenkatesh_protoemu.$procdff$839 ($adff): ARST=\rst_n, D={ \s_cs [0] \ui_in [1] }, Q=\s_cs
+Replacing tt_um_hvenkatesh_protoemu.$procdff$844 ($adff): ARST=\rst_n, D={ \s_mosi [0] \ui_in [2] }, Q=\s_mosi
+Replacing tt_um_hvenkatesh_protoemu.$procdff$849 ($adff): ARST=\rst_n, D=\uio_in, Q=\p0
+Replacing tt_um_hvenkatesh_protoemu.$procdff$854 ($adff): ARST=\rst_n, D=\p0, Q=\p1
+Replacing tt_um_hvenkatesh_protoemu.$procdff$859 ($adff): ARST=\rst_n, D={ \s_usb [0] \ui_in [3] }, Q=\s_usb
+Replacing tt_um_hvenkatesh_protoemu.$procdff$864 ($adff): ARST=\rst_n, D={ \s_ls [0] \ui_in [4] }, Q=\s_ls
 
 6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
 Finding unused cells or wires in module \usb_dev..
-Removed 15 unused cells and 15 unused wires.
-<suppressed ~16 debug messages>
+Removed 17 unused cells and 17 unused wires.
+<suppressed ~18 debug messages>
 
 7. Executing FORMALFF pass.
 
@@ -92,10 +94,10 @@ Optimizing module usb_dev.
 
 11.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
-Computing hashes of 6 cells of `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
+Computing hashes of 7 cells of `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
 Finding duplicate cells in `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
 Finding identical cells in module `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 346 cells of `\tt_um_hvenkatesh_protoemu'.
+Computing hashes of 410 cells of `\tt_um_hvenkatesh_protoemu'.
 Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
 Finding identical cells in module `\usb_dev'.
 Computing hashes of 5 cells of `\usb_dev'.
@@ -115,12 +117,12 @@ Finding unused cells or wires in module \usb_dev..
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
 Finding unused cells or wires in module \usb_dev..
-Removed 0 unused cells and 39 unused wires.
+Removed 0 unused cells and 41 unused wires.
 <suppressed ~1 debug messages>
 
 13. Executing RTLIL backend.
 Output filename: ../model/design_prep.il
 
-End of script. Logfile hash: a609e88a27, time: 0.03s, user: 0.03s, system: 0.01s, MEM: 19.39 MB peak
+End of script. Logfile hash: 596bb5ae7e, time: 0.03s, user: 0.02s, system: 0.01s, MEM: 19.80 MB peak
 Yosys 0.70+277 (git sha1 77dddbd66, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 39% 4x opt_clean (0 sec), 12% 1x check (0 sec), ...
+Time spent: 40% 4x opt_clean (0 sec), 13% 1x check (0 sec), ...
