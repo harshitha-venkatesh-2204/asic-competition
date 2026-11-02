@@ -1,0 +1,1228 @@
+{
+ "program": "chk_spi_mode0",
+ "proposer": "combined: scripted + trace (exp3) + LLM (exp1, exp5)",
+ "summary": {
+  "props": 142,
+  "accepted": 142,
+  "accepted_by_source": {
+   "scripted": 19,
+   "trace": 83,
+   "llm_exp1": 1,
+   "llm_trace": 39
+  },
+  "mutants": 28,
+  "killed": 3,
+  "depth": 12,
+  "secs": 1717.8
+ },
+ "results": [
+  {
+   "id": "scripted_0",
+   "expr": "c_pc < 41",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "scripted_1",
+   "expr": "!c_oe[0]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_2",
+   "expr": "!c_oe[1]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "scripted_3",
+   "expr": "!c_oe[2]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "scripted_4",
+   "expr": "!c_oe[3]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "scripted_5",
+   "expr": "!c_oe[4]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_6",
+   "expr": "!c_oe[5]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_7",
+   "expr": "!c_oe[6]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_8",
+   "expr": "!c_oe[7]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_9",
+   "expr": "!c_halted",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "scripted_10",
+   "expr": "!viol_valid || (viol_code == 1 || viol_code == 2 || viol_code == 3)",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "scripted_11",
+   "expr": "!viol_valid || (viol_pc == 2 || viol_pc == 18 || viol_pc == 25 || viol_pc == 36 || viol_pc == 37 || viol_pc == 39)",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "scripted_12",
+   "expr": "!viol_valid || viol_code != 0",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "scripted_13",
+   "expr": "fz_cnt == 0",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "scripted_14",
+   "expr": "c_x <= 7",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "scripted_15",
+   "expr": "c_y <= 0",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_16",
+   "expr": "f_ref",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "scripted_17",
+   "expr": "c_dly <= 0",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_18",
+   "expr": "!(c_pc == 1 && c_dly == 0) || c_lb == 1",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_19",
+   "expr": "!(c_pc == 37) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_20",
+   "expr": "!(c_pc == 37) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "trace_21",
+   "expr": "!(c_pc == 38) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_22",
+   "expr": "!(c_pc == 38) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_23",
+   "expr": "!(c_pc == 0) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_24",
+   "expr": "!(c_pc == 0) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "trace_25",
+   "expr": "!(c_pc == 39) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_26",
+   "expr": "!(c_pc == 39) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_27",
+   "expr": "!(c_pc == 40) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "trace_28",
+   "expr": "!(c_pc == 40) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_29",
+   "expr": "!(c_pc == 1) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_30",
+   "expr": "!(c_pc == 1) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_31",
+   "expr": "!(viol_valid && viol_pc == 2) || viol_code == 1",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "trace_32",
+   "expr": "!(viol_valid && viol_pc == 18) || viol_code == 3",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_33",
+   "expr": "!(viol_valid && viol_pc == 25) || viol_code == 3",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_34",
+   "expr": "!(viol_valid && viol_pc == 36) || viol_code == 2",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_35",
+   "expr": "!(viol_valid && viol_pc == 37) || viol_code == 1",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_36",
+   "expr": "!(viol_valid && viol_pc == 39) || viol_code == 2",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_37",
+   "expr": "!(c_pc == 4) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_38",
+   "expr": "!(c_pc == 4) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_39",
+   "expr": "!(c_pc == 5) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_40",
+   "expr": "!(c_pc == 5) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_41",
+   "expr": "!(c_pc == 7) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_42",
+   "expr": "!(c_pc == 7) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_43",
+   "expr": "!(c_pc == 6) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_44",
+   "expr": "!(c_pc == 6) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_45",
+   "expr": "!(c_pc == 8) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_46",
+   "expr": "!(c_pc == 8) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_47",
+   "expr": "!(c_pc == 9) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_48",
+   "expr": "!(c_pc == 9) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "trace_49",
+   "expr": "!(c_pc == 14) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_50",
+   "expr": "!(c_pc == 14) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_51",
+   "expr": "!(c_pc == 22) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_52",
+   "expr": "!(c_pc == 22) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_53",
+   "expr": "!(c_pc == 23) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_54",
+   "expr": "!(c_pc == 23) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_55",
+   "expr": "!(c_pc == 25) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_56",
+   "expr": "!(c_pc == 25) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_57",
+   "expr": "!(c_pc == 24) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_58",
+   "expr": "!(c_pc == 24) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_59",
+   "expr": "!(c_pc == 26) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_60",
+   "expr": "!(c_pc == 26) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_61",
+   "expr": "!(c_pc == 10) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_62",
+   "expr": "!(c_pc == 10) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_63",
+   "expr": "!(c_pc == 11) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_64",
+   "expr": "!(c_pc == 11) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_65",
+   "expr": "!(c_pc == 12) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_66",
+   "expr": "!(c_pc == 12) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_67",
+   "expr": "!(c_pc == 15) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_68",
+   "expr": "!(c_pc == 15) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_69",
+   "expr": "!(c_pc == 16) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "trace_70",
+   "expr": "!(c_pc == 16) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_71",
+   "expr": "!(c_pc == 18) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_72",
+   "expr": "!(c_pc == 18) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_73",
+   "expr": "!(c_pc == 19) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_74",
+   "expr": "!(c_pc == 19) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_75",
+   "expr": "!(c_pc == 20) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_76",
+   "expr": "!(c_pc == 20) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_77",
+   "expr": "!(c_pc == 30) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_78",
+   "expr": "!(c_pc == 30) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_79",
+   "expr": "!(c_pc == 33) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_80",
+   "expr": "!(c_pc == 33) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_81",
+   "expr": "!(c_pc == 34) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_82",
+   "expr": "!(c_pc == 34) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_83",
+   "expr": "!(c_pc == 35) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_84",
+   "expr": "!(c_pc == 35) || viol_valid == 0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_85",
+   "expr": "!(c_pc == 35) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_86",
+   "expr": "!(c_pc == 36) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "trace_87",
+   "expr": "!(c_pc == 36) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_88",
+   "expr": "!(c_pc == 17) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_89",
+   "expr": "!(c_pc == 17) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_90",
+   "expr": "!(c_pc == 29) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_91",
+   "expr": "!(c_pc == 29) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_92",
+   "expr": "!(c_pc == 31) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_93",
+   "expr": "!(c_pc == 31) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_94",
+   "expr": "!(c_pc == 27) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_95",
+   "expr": "!(c_pc == 27) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "trace_96",
+   "expr": "!(c_pc == 32) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_97",
+   "expr": "!(c_pc == 32) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_98",
+   "expr": "!(c_pc == 2) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "trace_99",
+   "expr": "!(c_pc == 2) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "trace_100",
+   "expr": "!(c_pc == 3) || c_oe == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "trace_101",
+   "expr": "!(c_pc == 3) || (c_out & c_oe) == 8'd0",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "llm_exp1_102",
+   "expr": "!(c_pc == 15) || (c_lb == 0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "llm_trace_103",
+   "expr": "!(c_pc==38) || (c_out[7]==0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "llm_trace_104",
+   "expr": "!(c_pc==38) || (c_out[6]==0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "llm_trace_105",
+   "expr": "!(c_pc==38) || (c_out[5]==0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "llm_trace_106",
+   "expr": "!(c_pc==38) || (c_out[4]==0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_107",
+   "expr": "!(c_pc == 38) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "llm_trace_108",
+   "expr": "!(c_pc == 38) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_trace_109",
+   "expr": "!(c_pc == 38) || (c_dly == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "llm_trace_110",
+   "expr": "!(c_pc == 24) || (c_lb == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "llm_trace_111",
+   "expr": "!(c_pc == 25) || (c_lb == 1)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_trace_112",
+   "expr": "!(c_pc == 23) || (c_oe[7] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_113",
+   "expr": "!(c_pc == 25) || (c_oe[7] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "llm_trace_114",
+   "expr": "!(c_pc == 18) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_115",
+   "expr": "!(c_pc == 19) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "llm_trace_116",
+   "expr": "!(c_pc == 18) || (c_out[1] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_117",
+   "expr": "!(c_pc == 19) || (c_out[1] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_118",
+   "expr": "!(c_pc == 29) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "llm_trace_119",
+   "expr": "!(c_pc == 30) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "llm_trace_120",
+   "expr": "!(c_pc == 37) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "llm_trace_121",
+   "expr": "!(c_pc == 15) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "llm_trace_122",
+   "expr": "!(c_pc == 16) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "llm_trace_123",
+   "expr": "!(c_pc == 17) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_trace_124",
+   "expr": "!(c_pc == 29) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "llm_trace_125",
+   "expr": "!(c_pc == 23) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_trace_126",
+   "expr": "!(c_pc == 24) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_trace_127",
+   "expr": "!(c_pc == 31) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "llm_trace_128",
+   "expr": "!(c_pc == 32) || (c_oe[6] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_trace_129",
+   "expr": "!(c_pc == 32) || (c_out[6] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_130",
+   "expr": "!(c_pc == 32) || (c_lb == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "llm_trace_131",
+   "expr": "!(c_pc == 32) || (c_dly == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "llm_trace_132",
+   "expr": "!(c_pc == 4) || (c_oe[3] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "llm_trace_133",
+   "expr": "!(c_pc == 5) || (c_oe[3] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "llm_trace_134",
+   "expr": "!(c_pc == 6) || (c_oe[3] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_135",
+   "expr": "!(c_pc == 7) || (c_oe[3] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.1
+  },
+  {
+   "id": "llm_trace_136",
+   "expr": "!(c_pc == 37) || (c_out[1] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "llm_trace_137",
+   "expr": "!(c_pc == 37) || (c_out[2] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "llm_trace_138",
+   "expr": "!(c_pc == 37) || (c_out[3] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "llm_trace_139",
+   "expr": "!(c_pc == 0) || (c_oe[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "llm_trace_140",
+   "expr": "!(c_pc == 0) || (c_out[0] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.7
+  },
+  {
+   "id": "llm_trace_141",
+   "expr": "!(c_pc == 0) || (c_dly == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.8
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "killed": true,
+   "by": [
+    "scripted_10",
+    "trace_31"
+   ],
+   "by_source": [
+    "scripted",
+    "trace"
+   ]
+  },
+  {
+   "id": "pc3_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc5_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc7_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc9_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc18_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc24_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc25_code",
+   "desc": "wrong violation code",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc27_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc29_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc31_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc32_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc33_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc37_code",
+   "desc": "wrong violation code",
+   "killed": true,
+   "by": [
+    "scripted_10",
+    "trace_35"
+   ],
+   "by_source": [
+    "scripted",
+    "trace"
+   ]
+  },
+  {
+   "id": "pc38_jmp+1",
+   "desc": "jump target off by one",
+   "killed": true,
+   "by": [
+    "scripted_18"
+   ],
+   "by_source": [
+    "scripted"
+   ]
+  },
+  {
+   "id": "pc40_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  }
+ ]
+}
