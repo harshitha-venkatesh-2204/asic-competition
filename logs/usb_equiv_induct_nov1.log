@@ -1,0 +1,28 @@
+Sun Nov  1 21:46:34 CST 2026
+# no --ignore
+A001 NOT PROVEN ('396', '395', '1') /tmp/eqi_A001_89kfkc1n
+A006 NOT PROVEN ('396', '395', '1') /tmp/eqi_A006_kyfw491x
+A069 NOT PROVEN ('396', '395', '1') /tmp/eqi_A069_qon_8mej
+A071 NOT PROVEN ('396', '395', '1') /tmp/eqi_A071_3s9jdxd7
+A073 NOT PROVEN ('396', '391', '5') /tmp/eqi_A073_7bweo16y
+A074 NOT PROVEN ('396', '395', '1') /tmp/eqi_A074_e7xv3dso
+A075 NOT PROVEN ('396', '380', '16') /tmp/eqi_A075_ectea0ly
+A076 NOT PROVEN ('396', '395', '1') /tmp/eqi_A076_t98z2ct1
+A084 NOT PROVEN ('396', '393', '3') /tmp/eqi_A084_ek11ck8w
+A119 NOT PROVEN ('396', '380', '16') /tmp/eqi_A119_v93lla85
+A120 NOT PROVEN ('396', '395', '1') /tmp/eqi_A120_w04abfbu
+A161 NOT PROVEN ('396', '393', '3') /tmp/eqi_A161_etbkayou
+A162 NOT PROVEN ('396', '395', '1') /tmp/eqi_A162_g3p6fw07
+A205 PROVEN ('396', '396', '0') /tmp/eqi_A205_9cmw6kj1
+A206 PROVEN ('396', '396', '0') /tmp/eqi_A206_8mkgq17c
+A369 NOT PROVEN ('396', '392', '4') /tmp/eqi_A369_kc6bho01
+A403 NOT PROVEN ('396', '377', '19') /tmp/eqi_A403_px03sdrw
+A407 NOT PROVEN ('396', '392', '4') /tmp/eqi_A407_k36ipnyy
+A420 PROVEN ('396', '396', '0') /tmp/eqi_A420_c56w_s3i
+A428 NOT PROVEN ('396', '395', '1') /tmp/eqi_A428_nev8wdok
+A431 NOT PROVEN ('396', '326', '70') /tmp/eqi_A431_dgt0a6jt
+A432 NOT PROVEN ('396', '373', '23') /tmp/eqi_A432_pjzhxu75
+A483 NOT PROVEN ('396', '393', '3') /tmp/eqi_A483_h18gkiiv
+# --ignore rx.skew_tail
+A069 NOT PROVEN ('395', '394', '1') /tmp/eqi_A069_cgqg7dzc
+A071 PROVEN ('395', '395', '0') /tmp/eqi_A071_v8zqdfhp

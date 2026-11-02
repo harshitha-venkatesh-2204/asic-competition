@@ -118,6 +118,17 @@ The method follows NumGate (H. Venkatesh, *When the Checker Is Noisier Than the 
 * M24 (added 2026-10-30) re-introduces the `usb_rx` double resync on a skewed J/K edge. Only `test_usb_line_impairments` kills it.
 * M09 survives. It is equivalent at the device boundary: a valid PID cannot start with five 1s. The argument is in `usb_mutants.md`.
 
+### 4.1 Automated operator mutation (2026-11-01)
+`tools/mutate_usb_auto.py` generates 509 operator mutants (ROR/LCR/LNEG/BNEG/AOR/CST) over usb_phy.v and usb_dev.v, with FORMAL blocks excluded. It runs the full USB cocotb suite on each one.
+- On current RTL, 485/509 were killed.
+- The new `test_usb_resync_margins` adds ±2 % host drift without skew, SYNC truncated by up to 4 bits, and a 2-zero preamble that must be ignored. It kills A007/A009/A087, so the total is now **488/509 (95.9 %)**. This was a test gap, not an RTL bug: clean-edge resync was never tested under clock error.
+- Of the 21 survivors:
+  - 4 are PROVEN equivalent by `tools/equiv_usb_induct.py` (unbounded Yosys equiv_induct).
+  - 2 are unreachable by the new usb_dev D15 proof.
+  - 12 are argued equivalent but not proven.
+  - 3 are ±1-clock timing changes inside spec.
+- Per-mutant table: `docs/usb_mutants_auto_triage.md`.
+
 ## 5. Synthesis, area and timing (local estimate)
 `tools/synth.sh` runs yosys and ABC with the IHP `sg13g2_stdcell_typ_1p20V_25C` library.
 
