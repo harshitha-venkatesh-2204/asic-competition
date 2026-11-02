@@ -32,3 +32,11 @@ formal/pc/*_llm*/
 agent-tools/
 .env
 *.pem
+
+# generated per-mutant / per-property scratch build dirs (results are kept as *.json / docs/*.md)
+formal/equiv/*/
+formal/equiv_mut/*/
+formal/equiv_mut_retry/*/
+formal/pc/*_tr*/
+formal/pc/*_fewshot/
+formal/pc/*_dlyprobe/

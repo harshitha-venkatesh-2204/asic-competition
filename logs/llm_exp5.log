@@ -1,0 +1,61 @@
+chk_i2c pc7_const+1 T=36 props=4 proved=0 survived
+chk_i2c pc11_jmp+1 T=50 props=4 proved=3 survived
+chk_i2c pc13_jmp+1 T=38 props=4 proved=0 survived
+chk_i2c pc14_jmp+1 T=52 props=4 proved=4 survived
+chk_i2c pc16_jmp+1 T=34 props=4 proved=2 survived
+chk_i2c pc17_jmp+1 T=50 props=4 proved=0 survived
+chk_i2c pc19_jmp+1 T=52 props=4 proved=2 survived
+chk_i2c pc20_jmp+1 T=52 props=4 proved=4 survived
+chk_i2c pc22_jmp+1 T=58 props=4 proved=3 survived
+chk_i2c pc23_jmp+1 T=62 props=4 proved=0 survived
+chk_i2c pc25_jmp+1 T=58 props=4 proved=3 survived
+chk_i2c pc26_jmp+1 T=38 props=4 proved=0 survived
+chk_i2c pc28_jmp+1 T=58 props=4 proved=3 survived
+chk_i2c pc30_jmp+1 T=50 props=4 proved=4 survived
+chk_i2c {'targeted': 14, 'proposed': 56, 'proved': 28, 'killed12': 0, 'killed_deep': 0, 'secs': 3383.2}
+chk_spi_mode0 pc3_const+1 T=20 props=4 proved=0 survived
+chk_spi_mode0 pc5_jmp+1 T=16 props=4 proved=4 survived
+chk_spi_mode0 pc7_jmp+1 T=22 props=4 proved=0 survived
+chk_spi_mode0 pc9_jmp+1 T=24 props=4 proved=3 survived
+chk_spi_mode0 pc11_jmp+1 T=34 props=4 proved=2 survived
+chk_spi_mode0 pc12_jmp+1 T=34 props=4 proved=2 survived
+chk_spi_mode0 pc14_jmp+1 T=34 props=4 proved=2 survived
+chk_spi_mode0 pc16_jmp+1 T=36 props=4 proved=4 survived
+chk_spi_mode0 pc17_jmp+1 T=76 props=4 proved=3 survived
+chk_spi_mode0 pc21_jmp+1 T=48 props=4 proved=4 survived
+chk_spi_mode0 pc23_jmp+1 T=36 props=4 proved=0 survived
+chk_spi_mode0 pc24_jmp+1 T=76 props=4 proved=0 survived
+chk_spi_mode0 pc28_jmp+1 T=48 props=4 proved=4 survived
+chk_spi_mode0 pc29_jmp+1 T=46 props=4 proved=4 survived
+chk_spi_mode0 pc30_jmp+1 T=78 props=4 proved=4 survived
+chk_spi_mode0 pc32_jmp+1 T=48 props=4 proved=0 survived
+chk_spi_mode0 pc33_jmp+1 T=44 props=4 proved=4 survived
+chk_spi_mode0 pc34_jmp+1 T=78 props=4 proved=0 survived
+chk_spi_mode0 pc40_jmp+1 T=58 props=4 proved=3 survived
+chk_spi_mode0 {'targeted': 19, 'proposed': 76, 'proved': 43, 'killed12': 0, 'killed_deep': 0, 'secs': 2307.9}
+chk_uart pc8_jmp+1 T=26 props=4 proved=3 survived
+chk_uart pc11_jmp+1 T=76 props=4 proved=1 survived
+chk_uart {'targeted': 2, 'proposed': 8, 'proved': 4, 'killed12': 0, 'killed_deep': 0, 'secs': 176.9}
+i2c_master pc4_jmp+1 T=14 props=4 proved=4 survived
+i2c_master pc5_oe_pin+1 T=38 props=4 proved=1 survived
+i2c_master pc8_dly+1 T=28 props=4 proved=3 survived
+i2c_master pc10_jmp+1 T=36 props=4 proved=4 survived
+i2c_master pc15_dly+1 T=28 props=4 proved=2 survived
+i2c_master pc16_dly+1 T=42 props=4 proved=4 survived
+i2c_master pc17_jmp+1 T=40 props=4 proved=4 survived
+i2c_master pc18_jmp+1 T=22 props=4 proved=1 survived
+i2c_master pc23_oe_pin+1 T=26 props=4 proved=4 survived
+i2c_master pc24_dly+1 T=32 props=4 proved=4 survived
+i2c_master pc25_oe_pin+1 T=32 props=4 proved=2 survived
+i2c_master pc26_jmp+1 T=36 props=4 proved=4 survived
+i2c_master pc35_jmp+1 T=20 props=4 proved=4 survived
+i2c_master pc43_dly+1 T=36 props=4 proved=3 survived
+i2c_master pc45_dly+1 T=42 props=4 proved=4 survived
+i2c_master {'targeted': 15, 'proposed': 60, 'proved': 48, 'killed12': 0, 'killed_deep': 0, 'secs': 1813.8}
+spi_mode0 pc9_dly+1 T=32 props=4 proved=3 survived
+spi_mode0 pc12_jmp+1 T=36 props=4 proved=2 survived
+spi_mode0 {'targeted': 2, 'proposed': 8, 'proved': 5, 'killed12': 0, 'killed_deep': 0, 'secs': 92.1}
+uart_tx pc5_dly+1 T=42 props=4 proved=1 survived
+uart_tx pc6_jmp+1 T=42 props=4 proved=2 survived
+uart_tx {'targeted': 2, 'proposed': 8, 'proved': 3, 'killed12': 0, 'killed_deep': 0, 'secs': 89.2}
+SUMMARY {'targeted': 54, 'proposed': 216, 'proved': 131, 'killed12': 0, 'killed_deep': 0, 'per_program': {'chk_i2c': {'targeted': 14, 'proposed': 56, 'proved': 28, 'killed12': 0, 'killed_deep': 0, 'secs': 3383.2}, 'chk_spi_mode0': {'targeted': 19, 'proposed': 76, 'proved': 43, 'killed12': 0, 'killed_deep': 0, 'secs': 2307.9}, 'chk_uart': {'targeted': 2, 'proposed': 8, 'proved': 4, 'killed12': 0, 'killed_deep': 0, 'secs': 176.9}, 'i2c_master': {'targeted': 15, 'proposed': 60, 'proved': 48, 'killed12': 0, 'killed_deep': 0, 'secs': 1813.8}, 'spi_mode0': {'targeted': 2, 'proposed': 8, 'proved': 5, 'killed12': 0, 'killed_deep': 0, 'secs': 92.1}, 'uart_tx': {'targeted': 2, 'proposed': 8, 'proved': 3, 'killed12': 0, 'killed_deep': 0, 'secs': 89.2}}}
