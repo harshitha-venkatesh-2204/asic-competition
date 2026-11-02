@@ -23,7 +23,7 @@ Metrics from `runs/wokwi/final/metrics.json` (real, from the artifact):
 | routing DRC / Magic DRC / antenna | 0 / 0 / 0 violating nets |
 | LVS | clean (0 differences) |
 | max slew violations | 0 |
-| max cap violations | **1** (open item; investigate net) |
+| max cap violations | **1**: repair buffer `fanout418/X`, 0.308 pF vs 0.300 pF limit (fast corner, -8 fF; typ -2 fF; slow 0). Also 121 max-fanout warnings. Open item |
 | total power (typ) | 6.25 mW |
 
 Caveat: this is a TT flow signoff on the CI's PDK release, not silicon. Hold margin (0.11 ns) is thin; keep an eye on it.
