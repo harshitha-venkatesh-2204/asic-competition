@@ -49,3 +49,7 @@
 - 16:41 CST: exp4 END COUNTS {'EQUIV-BOUNDED': 20}
 - 16:41 CST: exp5 START (trace_llm)
 - 16:42 CST exp4 done: 20/20 EQUIV-BOUNDED (depth 30); docs PR next
+- 16:47 CST exp5 alive (PID 2359736), 5 mutants done, 0 kills; awaiting SUMMARY
+- 16:47 CST exp5 alive (PID 2359736, own session), 5 done, 0 kills, no SUMMARY
+- 18:53 CST: exp5 END SUMMARY {'targeted': 54, 'proposed': 216, 'proved': 131, 'killed12': 0, 'killed_deep': 0, 'per_program': {'chk_i2c': {'targeted': 14, 'proposed': 56, 'proved': 28, 'killed12': 0, 'killed_deep': 0, 'se
+- 21:20 CST (Nov 1 night session): triage of Oct 31/Nov 1 leftovers: exp5 results committed (formal/pc_trace_llm/*.json, logs/llm_exp5.log, TRACE_PROPS.md regenerated: exp5 0/54 kills), formal/equiv/miter.sv (used by tools/equiv_usb_mutant.py, was untracked) committed, scratch build dirs (formal/equiv/*/, equiv_mut*/*/, pc/*_tr*/ etc., ~13.7 GB) gitignored. Stale docs/usb_mutants_auto.* (pre-R7 survivors) held back; automated USB mutation rerun started on current RTL+tests (logs/usb_mut_auto_nov1.log).

@@ -20,6 +20,17 @@ There are 67 surviving mutants that `tools/mutant_equiv.py` showed are DISTINGUI
 | uart_tx | 2 | 8 | 2 | 0 | 0 |
 | **total** | 67 | 432 | 220 | 1 | 13 |
 
+## Results (exp5, LLM + trace context, on exp3 survivors)
+
+| program | targeted | proposed | proved | kill@12 | deep kill |
+|---|---|---|---|---|---|
+| chk_i2c | 14 | 56 | 28 | 0 | 0 |
+| chk_spi_mode0 | 19 | 76 | 43 | 0 | 0 |
+| chk_uart | 2 | 8 | 4 | 0 | 0 |
+| i2c_master | 15 | 60 | 48 | 0 | 0 |
+| spi_mode0 | 2 | 8 | 5 | 0 | 0 |
+| uart_tx | 2 | 8 | 3 | 0 | 0 |
+
 ## Kill rates
 
 | metric | before | after (@12) | after (incl. deep) |

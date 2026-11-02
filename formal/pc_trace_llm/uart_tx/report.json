@@ -1,0 +1,97 @@
+{
+ "program": "uart_tx",
+ "summary": {
+  "targeted": 2,
+  "proposed": 8,
+  "proved": 3,
+  "killed12": 0,
+  "killed_deep": 0,
+  "secs": 89.2
+ },
+ "records": [
+  {
+   "mutant": "pc5_dly+1",
+   "T": 42,
+   "gen_secs": 17.6,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 5) || (c_dly == 6)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 6) || (c_oe[5] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 7) || (c_out[5] == 1)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 8) || (c_pc == 6)\"}\n]",
+   "results": [
+    {
+     "id": "L0_0_inv1",
+     "expr": "!(c_pc == 5) || (c_dly == 6)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.2
+    },
+    {
+     "id": "L0_1_inv2",
+     "expr": "!(c_pc == 6) || (c_oe[5] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.1
+    },
+    {
+     "id": "L0_2_inv3",
+     "expr": "!(c_pc == 7) || (c_out[5] == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.2
+    },
+    {
+     "id": "L0_3_inv4",
+     "expr": "!(c_pc == 8) || (c_pc == 6)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.2
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc6_jmp+1",
+   "T": 42,
+   "gen_secs": 18.9,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 5) || (c_oe[5] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 5) || (c_out[5] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 6) || (c_oe[5] == 1)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 6) || (c_out[5] == 1)\"}\n]",
+   "results": [
+    {
+     "id": "L1_0_inv1",
+     "expr": "!(c_pc == 5) || (c_oe[5] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.1
+    },
+    {
+     "id": "L1_1_inv2",
+     "expr": "!(c_pc == 5) || (c_out[5] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.1
+    },
+    {
+     "id": "L1_2_inv3",
+     "expr": "!(c_pc == 6) || (c_oe[5] == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.3
+    },
+    {
+     "id": "L1_3_inv4",
+     "expr": "!(c_pc == 6) || (c_out[5] == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.2
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  }
+ ]
+}

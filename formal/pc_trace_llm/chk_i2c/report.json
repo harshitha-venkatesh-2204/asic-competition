@@ -1,0 +1,601 @@
+{
+ "program": "chk_i2c",
+ "summary": {
+  "targeted": 14,
+  "proposed": 56,
+  "proved": 28,
+  "killed12": 0,
+  "killed_deep": 0,
+  "secs": 3383.2
+ },
+ "records": [
+  {
+   "mutant": "pc7_const+1",
+   "T": 36,
+   "gen_secs": 29.9,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 36) || (c_oe[0] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 36) || (c_out[0] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 36) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 36) || (viol_valid == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L0_0_inv1",
+     "expr": "!(c_pc == 36) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.4
+    },
+    {
+     "id": "L0_1_inv2",
+     "expr": "!(c_pc == 36) || (c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.5
+    },
+    {
+     "id": "L0_2_inv3",
+     "expr": "!(c_pc == 36) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.5
+    },
+    {
+     "id": "L0_3_inv4",
+     "expr": "!(c_pc == 36) || (viol_valid == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.5
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc11_jmp+1",
+   "T": 50,
+   "gen_secs": 19.8,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 18) || (c_oe[0] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 18) || (c_out[0] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 18) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 18) || (c_dly == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L1_0_inv1",
+     "expr": "!(c_pc == 18) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "L1_1_inv2",
+     "expr": "!(c_pc == 18) || (c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    },
+    {
+     "id": "L1_2_inv3",
+     "expr": "!(c_pc == 18) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 3.0
+    },
+    {
+     "id": "L1_3_inv4",
+     "expr": "!(c_pc == 18) || (c_dly == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.7
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc13_jmp+1",
+   "T": 38,
+   "gen_secs": 22.3,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 15) || (c_oe[3] && c_out[3] == 0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc == 16) || (c_oe[3] && c_out[3] == 0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc == 17) || (c_oe[3] && c_out[3] == 0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc == 18) || (c_oe[3] && c_out[3] == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L2_0_1",
+     "expr": "!(c_pc == 15) || (c_oe[3] && c_out[3] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "L2_1_2",
+     "expr": "!(c_pc == 16) || (c_oe[3] && c_out[3] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.8
+    },
+    {
+     "id": "L2_2_3",
+     "expr": "!(c_pc == 17) || (c_oe[3] && c_out[3] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "L2_3_4",
+     "expr": "!(c_pc == 18) || (c_oe[3] && c_out[3] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.8
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc14_jmp+1",
+   "T": 52,
+   "gen_secs": 21.5,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 29) || (c_oe[0] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 29) || (c_out[0] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 29) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 29) || (c_dly == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L3_0_inv1",
+     "expr": "!(c_pc == 29) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "L3_1_inv2",
+     "expr": "!(c_pc == 29) || (c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "L3_2_inv3",
+     "expr": "!(c_pc == 29) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.3
+    },
+    {
+     "id": "L3_3_inv4",
+     "expr": "!(c_pc == 29) || (c_dly == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc16_jmp+1",
+   "T": 34,
+   "gen_secs": 16.7,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 27) || (c_lb == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 28) || (c_lb == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 29) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 30) || (c_lb == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L4_0_inv1",
+     "expr": "!(c_pc == 27) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.5
+    },
+    {
+     "id": "L4_1_inv2",
+     "expr": "!(c_pc == 28) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.5
+    },
+    {
+     "id": "L4_2_inv3",
+     "expr": "!(c_pc == 29) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.3
+    },
+    {
+     "id": "L4_3_inv4",
+     "expr": "!(c_pc == 30) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc17_jmp+1",
+   "T": 50,
+   "gen_secs": 16.5,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 13) || (c_lb == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 18) || (c_lb == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 19) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 26) || (c_lb == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L5_0_inv1",
+     "expr": "!(c_pc == 13) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.9
+    },
+    {
+     "id": "L5_1_inv2",
+     "expr": "!(c_pc == 18) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "L5_2_inv3",
+     "expr": "!(c_pc == 19) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.8
+    },
+    {
+     "id": "L5_3_inv4",
+     "expr": "!(c_pc == 26) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.8
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc19_jmp+1",
+   "T": 52,
+   "gen_secs": 20.7,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 22) || (c_lb == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 23) || (c_lb == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 24) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 25) || (c_lb == 1)\"}\n]",
+   "results": [
+    {
+     "id": "L6_0_inv1",
+     "expr": "!(c_pc == 22) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.5
+    },
+    {
+     "id": "L6_1_inv2",
+     "expr": "!(c_pc == 23) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "L6_2_inv3",
+     "expr": "!(c_pc == 24) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.3
+    },
+    {
+     "id": "L6_3_inv4",
+     "expr": "!(c_pc == 25) || (c_lb == 1)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc20_jmp+1",
+   "T": 52,
+   "gen_secs": 18.6,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 28) || (c_out[7] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 29) || (c_out[6] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 30) || (c_out[5] == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 31) || (c_out[4] == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L7_0_inv1",
+     "expr": "!(c_pc == 28) || (c_out[7] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "L7_1_inv2",
+     "expr": "!(c_pc == 29) || (c_out[6] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "L7_2_inv3",
+     "expr": "!(c_pc == 30) || (c_out[5] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "L7_3_inv4",
+     "expr": "!(c_pc == 31) || (c_out[4] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc22_jmp+1",
+   "T": 58,
+   "gen_secs": 24.3,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 22) || (c_lb == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 23) || (c_lb == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 24) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 25) || (c_lb == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L8_0_inv1",
+     "expr": "!(c_pc == 22) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.4
+    },
+    {
+     "id": "L8_1_inv2",
+     "expr": "!(c_pc == 23) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "L8_2_inv3",
+     "expr": "!(c_pc == 24) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.2
+    },
+    {
+     "id": "L8_3_inv4",
+     "expr": "!(c_pc == 25) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.3
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc23_jmp+1",
+   "T": 62,
+   "gen_secs": 19.6,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 26) || (c_oe[0] && c_out[0] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 26) || (c_oe[1] && c_out[1] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 26) || (c_oe[2] && c_out[2] == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 26) || (c_oe[3] && c_out[3] == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L9_0_inv1",
+     "expr": "!(c_pc == 26) || (c_oe[0] && c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    },
+    {
+     "id": "L9_1_inv2",
+     "expr": "!(c_pc == 26) || (c_oe[1] && c_out[1] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    },
+    {
+     "id": "L9_2_inv3",
+     "expr": "!(c_pc == 26) || (c_oe[2] && c_out[2] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.7
+    },
+    {
+     "id": "L9_3_inv4",
+     "expr": "!(c_pc == 26) || (c_oe[3] && c_out[3] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc25_jmp+1",
+   "T": 58,
+   "gen_secs": 16.0,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 0) || (c_oe[0] == 0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc == 0) || (c_out[0] == 0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc == 0) || (c_lb == 0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc == 0) || (c_dly == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L10_0_1",
+     "expr": "!(c_pc == 0) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "L10_1_2",
+     "expr": "!(c_pc == 0) || (c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.3
+    },
+    {
+     "id": "L10_2_3",
+     "expr": "!(c_pc == 0) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.5
+    },
+    {
+     "id": "L10_3_4",
+     "expr": "!(c_pc == 0) || (c_dly == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc26_jmp+1",
+   "T": 38,
+   "gen_secs": 22.1,
+   "text": "[\n {\"id\": \"1\", \"expr\": \"!(c_pc == 38) || (c_oe[0] == 0)\"},\n {\"id\": \"2\", \"expr\": \"!(c_pc == 38) || (c_lb == 0)\"},\n {\"id\": \"3\", \"expr\": \"!(c_pc == 38) || (c_dly == 0)\"},\n {\"id\": \"4\", \"expr\": \"!(c_pc == 38) || (c_out[0] == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L11_0_1",
+     "expr": "!(c_pc == 38) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.4
+    },
+    {
+     "id": "L11_1_2",
+     "expr": "!(c_pc == 38) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.5
+    },
+    {
+     "id": "L11_2_3",
+     "expr": "!(c_pc == 38) || (c_dly == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.4
+    },
+    {
+     "id": "L11_3_4",
+     "expr": "!(c_pc == 38) || (c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "VACUOUS",
+     "secs": 2.4
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc28_jmp+1",
+   "T": 58,
+   "gen_secs": 17.9,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 28) || (c_oe[0] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 28) || (c_out[0] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 28) || (c_lb == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 28) || (c_dly == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L12_0_inv1",
+     "expr": "!(c_pc == 28) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.5
+    },
+    {
+     "id": "L12_1_inv2",
+     "expr": "!(c_pc == 28) || (c_out[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.4
+    },
+    {
+     "id": "L12_2_inv3",
+     "expr": "!(c_pc == 28) || (c_lb == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "BOUNDED",
+     "secs": 2.6
+    },
+    {
+     "id": "L12_3_inv4",
+     "expr": "!(c_pc == 28) || (c_dly == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  },
+  {
+   "mutant": "pc30_jmp+1",
+   "T": 50,
+   "gen_secs": 39.2,
+   "text": "[\n {\"id\": \"inv1\", \"expr\": \"!(c_pc == 27) || (c_oe[0] == 0)\"},\n {\"id\": \"inv2\", \"expr\": \"!(c_pc == 28) || (c_oe[0] == 0)\"},\n {\"id\": \"inv3\", \"expr\": \"!(c_pc == 29) || (c_oe[0] == 0)\"},\n {\"id\": \"inv4\", \"expr\": \"!(c_pc == 30) || (c_oe[0] == 0)\"}\n]",
+   "results": [
+    {
+     "id": "L13_0_inv1",
+     "expr": "!(c_pc == 27) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.7
+    },
+    {
+     "id": "L13_1_inv2",
+     "expr": "!(c_pc == 28) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    },
+    {
+     "id": "L13_2_inv3",
+     "expr": "!(c_pc == 29) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    },
+    {
+     "id": "L13_3_inv4",
+     "expr": "!(c_pc == 30) || (c_oe[0] == 0)",
+     "sample": 0,
+     "round": 0,
+     "status": "PROVED",
+     "secs": 2.6
+    }
+   ],
+   "kill12": [],
+   "kill_deep": []
+  }
+ ]
+}

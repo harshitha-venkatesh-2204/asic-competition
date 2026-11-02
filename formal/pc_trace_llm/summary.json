@@ -1,0 +1,57 @@
+{
+ "targeted": 54,
+ "proposed": 216,
+ "proved": 131,
+ "killed12": 0,
+ "killed_deep": 0,
+ "per_program": {
+  "chk_i2c": {
+   "targeted": 14,
+   "proposed": 56,
+   "proved": 28,
+   "killed12": 0,
+   "killed_deep": 0,
+   "secs": 3383.2
+  },
+  "chk_spi_mode0": {
+   "targeted": 19,
+   "proposed": 76,
+   "proved": 43,
+   "killed12": 0,
+   "killed_deep": 0,
+   "secs": 2307.9
+  },
+  "chk_uart": {
+   "targeted": 2,
+   "proposed": 8,
+   "proved": 4,
+   "killed12": 0,
+   "killed_deep": 0,
+   "secs": 176.9
+  },
+  "i2c_master": {
+   "targeted": 15,
+   "proposed": 60,
+   "proved": 48,
+   "killed12": 0,
+   "killed_deep": 0,
+   "secs": 1813.8
+  },
+  "spi_mode0": {
+   "targeted": 2,
+   "proposed": 8,
+   "proved": 5,
+   "killed12": 0,
+   "killed_deep": 0,
+   "secs": 92.1
+  },
+  "uart_tx": {
+   "targeted": 2,
+   "proposed": 8,
+   "proved": 3,
+   "killed12": 0,
+   "killed_deep": 0,
+   "secs": 89.2
+  }
+ }
+}
