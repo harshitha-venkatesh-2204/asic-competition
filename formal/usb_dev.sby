@@ -1,4 +1,4 @@
-# usb_dev safety properties D1-D14 (in src/usb_dev.v), unbounded; any D+/D- waveform, en toggling.
+# usb_dev safety properties D1-D15 (in src/usb_dev.v), unbounded; any D+/D- waveform, en toggling.
 [tasks]
 prove
 bmc

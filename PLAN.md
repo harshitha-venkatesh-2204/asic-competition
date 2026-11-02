@@ -118,6 +118,13 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏳ Direction 3 next: bigger local model, repair driven by mutant results. Publish NO-GO.
 - ⛔ Publish / push / submit: NO-GO until she approves.
 
+## Status 2026-11-01 night (automated USB mutation, review #10)
+- ✅ `tools/mutate_usb_auto.py` re-run on current RTL: 485/509 killed. New spec-based test `test_usb_resync_margins` (±2 % drift without skew, truncated SYNC, 2-zero preamble) kills A007/A009/A087, giving **488/509 (95.9 %)**.
+- ✅ New `tools/equiv_usb_induct.py` (unbounded Yosys equiv_induct): A205, A206, A420, A071 PROVEN equivalent. New usb_dev **D15** (data packets always carry a CRC16) PROVEN unbounded, which makes A161/A162 unreachable.
+- ⏳ 12 survivors are argued equivalent only (reset values, saturation, encodings, ROM pointer, A069). 3 are ±1-clock timing changes inside spec. Proving the 12 needs relational invariants; the PDR miter did not converge in 15 min.
+- RTL 23/23, usb 9/9, monitor 14/14, demo 1/1; GL 22/22 (+1 skip), usb 9/9, monitor 14/14, demo 1/1. RTL change is FORMAL-only, so the netlist is unchanged.
+- ⛔ Publish NO-GO.
+
 ## Repo & workflow (Nov 1 2026)
 - The private remote is https://github.com/harshitha-venkatesh-2204/asic-competition (PRIVATE), and `master` is pushed. Publish is still **NO-GO**.
 - GitHub Actions workflows (`.github/workflows/*`) are deferred until the gh token has the `workflow` scope. Do not push workflow files before then.

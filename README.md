@@ -65,18 +65,19 @@ Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-revi
 | check | result (2026-11-01) |
 |---|---|
 | cocotb RTL: engine, firmware, host, watchdog, I2C multi-master | **23/23 PASS** (incl. fuzz fault kinds vs golden model) |
-| cocotb RTL: USB (FS/LS enum, errors, 200 random OUT, chapter-9, bus robustness, D+/D- skew + clock drift) | **8/8 PASS** |
+| cocotb RTL: USB (FS/LS enum, errors, 200 random OUT, chapter-9, bus robustness, D+/D- skew + clock drift, clean-edge resync at ±2 % drift, SYNC acceptance) | **9/9 PASS** |
 | cocotb RTL: protocol monitor + fuzzer closed loop | **14/14 PASS**; the intermittent failure was a test-bench bug, fixed; 63/63 random seeds pass (VERIFICATION §9) |
 | `demo/tt_demo.py` run unmodified against the RTL (UART hello + USB enumeration) | **1/1 PASS** |
-| gate-level sim on the yosys netlist with IHP sg13g2 cells | **test 22/22 (+1 RTL-only skip), usb 8/8, monitor 14/14 PASS** (2026-11-01 netlist) |
+| gate-level sim on the yosys netlist with IHP sg13g2 cells | **test 22/22 (+1 RTL-only skip), usb 9/9, monitor 14/14, demo 1/1 PASS** (2026-11-01 netlist) |
 | formal: core, FIFO | proven (k-induction) |
 | formal: FUZZ with P=0 is output-identical to the unfuzzed core (any 64-word program) | **unbounded PASS** (ABC PDR, 337 s); vacuity check without the P=0 assumption FAILs as expected |
 | formal: UART 8E1, SPI modes 0–3, I2C firmware running on the real core | **unbounded PASS**, covers PASS |
-| formal: USB device FSM invariants D1–D13 (`usb_dev`; D12/D13 prove the coverage-excluded bits constant) | **unbounded PASS** (ABC PDR) |
+| formal: USB device FSM invariants D1–D15 (`usb_dev`; D12/D13 prove the coverage-excluded bits constant, D14 bus turnaround, D15 every data packet carries a CRC16) | **unbounded PASS** (ABC PDR, 21 s) |
 | formal: watchdog W1–W4 (never early, never missed, off when 0, sticky bit only by a fire) | **unbounded PASS** (k-induction); found and fixed a missed-fire bug |
 | formal: USB tx→rx loopback, full speed | **complete for 0–2 byte payloads**; 8-byte bounded to step 244 of 562 (run before the 2026-10-30 receiver fix, not repeated); low speed not formal |
 | coverage (Verilator, line / toggle) | **100 % / 100 %** (304/304, 2404/2404, all 4 test modules merged; only the unreachable opcode `default` is excluded) |
 | USB seeded errors | **23/24 killed** (M24 added 2026-10-30 for the skew bug); the survivor (M09) is argued equivalent |
+| USB automated operator mutation (`tools/mutate_usb_auto.py`, 509 mutants of usb_phy.v + usb_dev.v) | **488/509 killed (95.9 %)**; of the 21 survivors 4 are formally PROVEN equivalent (Yosys equiv_induct), 2 are unreachable by the D15 proof, 12 are argued equivalent, 3 are ±1-clock timing changes inside spec tolerance (`docs/usb_mutants_auto_triage.md`) |
 | area (yosys, typical corner) | 10,895 cells, 163,559 µm², about 29 % of 6x4 after a post-route factor |
 | logic depth | ABC estimate 3.03 ns vs a 20.8 ns clock (not signoff STA) |
 

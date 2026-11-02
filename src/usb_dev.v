@@ -186,6 +186,10 @@ module usb_dev (
     // D14 bus turnaround (USB 2.0 7.1.18.1, review R7): a reply starts only after >= 3*(P-1) clocks
     // with no SE0 on the line, i.e. >= 2 bit times after the host's SE0-to-J at either speed
     assert (!tx_start || f_quiet >= {1'b0, last, 1'b0} + {3'b0, last});
+    // D15 every data packet the device sends carries a CRC16 (a non-empty payload is never sent with
+    // crc_en = 0); makes the usb_tx "data, no CRC" branch unreachable (mutants A161/A162, 2026-11-01)
+    assert (!resp || rlen == 4'd0 || rcrc);
+    assert (!tx_start || tx_len == 4'd0 || tx_crc);
   end
   reg [7:0] f_quiet = 8'd0;                                      // clocks since the last SE0 (saturating)
   always @(posedge clk) f_quiet <= se0 ? 8'd0 : (f_quiet == 8'hff ? f_quiet : f_quiet + 8'd1);

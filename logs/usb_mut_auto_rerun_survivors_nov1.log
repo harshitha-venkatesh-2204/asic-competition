@@ -1,0 +1,26 @@
+control (unmutated) run: SURVIVED 61 s
+A007 usb_phy.v 52 LCR &&->|| KILLED stage 2 51 s test_usb_resync_margins
+A009 usb_phy.v 52 LCR &&->|| KILLED stage 2 52 s test_usb_resync_margins
+A069 usb_phy.v 52 CST 2'd0->2'd3 SURVIVED stage 2 62 s 
+A071 usb_phy.v 52 CST 2'd0->2'd3 SURVIVED stage 2 61 s 
+A073 usb_phy.v 66 CST 5'h1f->5'h0 SURVIVED stage 2 64 s 
+A074 usb_phy.v 66 CST 5'h1f->5'h1E SURVIVED stage 2 64 s 
+A075 usb_phy.v 66 CST 16'hffff->16'h0 SURVIVED stage 2 65 s 
+A076 usb_phy.v 66 CST 16'hffff->16'hFFFE SURVIVED stage 2 65 s 
+A084 usb_phy.v 76 CST 3'd7->3'd6 SURVIVED stage 2 67 s 
+A087 usb_phy.v 78 CST 3'd3->3'd2 KILLED stage 2 65 s test_usb_resync_margins
+A119 usb_phy.v 127 CST 16'hffff->16'h0 SURVIVED stage 2 67 s 
+A120 usb_phy.v 127 CST 16'hffff->16'hFFFE SURVIVED stage 2 67 s 
+A161 usb_phy.v 153 CST 3'd4->3'd3 SURVIVED stage 2 66 s 
+A162 usb_phy.v 153 CST 3'd4->3'd5 SURVIVED stage 2 66 s 
+A205 usb_dev.v 88 ROR >->>= SURVIVED stage 2 65 s 
+A206 usb_dev.v 90 ROR >->>= SURVIVED stage 2 65 s 
+A369 usb_dev.v 71 CST 4'd15->4'd14 SURVIVED stage 2 63 s 
+A403 usb_dev.v 81 CST 2'd0->2'd3 SURVIVED stage 2 64 s 
+A407 usb_dev.v 81 CST 2'd2->2'd3 SURVIVED stage 2 62 s 
+A420 usb_dev.v 90 CST 5'd8->5'd7 SURVIVED stage 2 63 s 
+A428 usb_dev.v 101 CST 8'd0->8'd1 SURVIVED stage 2 65 s 
+A431 usb_dev.v 102 CST 8'hff->8'hFE SURVIVED stage 2 64 s 
+A432 usb_dev.v 111 CST 1'b0->1'b1 SURVIVED stage 2 66 s 
+A483 usb_dev.v 142 CST 6'd36->6'd35 SURVIVED stage 2 148 s 
+KILLED 3 SURVIVED 21 STILLBORN 0 ERROR 0

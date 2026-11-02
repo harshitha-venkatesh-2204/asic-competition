@@ -460,3 +460,42 @@ async def test_usb_mutation_gaps(dut):
         dut._log.info(f'{"LS" if ls else "FS"}: reply inter-packet delay '
                       f'{min(u.ipd):.2f}..{max(u.ipd):.2f} bit times over {len(u.ipd)} replies')
         u.task.cancel()
+
+
+async def send_syms(u, syms):
+    for s in syms:
+        u.lvl = s
+        await ClockCycles(u.dut.clk, u.P)
+    await ClockCycles(u.dut.clk, u.P)
+
+
+@cocotb.test(timeout_time=200, timeout_unit="ms")
+async def test_usb_resync_margins(dut):
+    """Receiver timing recovery without D+/D- skew, and the SYNC acceptance rule (2026-11-01, written
+    for survivors of the automated mutation campaign, docs/usb_mutants_auto.md).
+    - Clean edges (no SE0/SE1 transient) must re-time the bit sampler: full enumeration with the host
+      bit rate off by +-2 % (above the USB 1.1 limits FS +-0.25 %, LS +-1.5 %) and no skew. Until now
+      clock error was only exercised together with skew, so the clean-edge resync path was untested.
+    - SYNC: up to 4 of the 8 SYNC bits may be lost in hubs (USB 2.0 7.1.10 / 11.x), so a token whose
+      SYNC kept only KJKK must be answered; the design accepts a SYNC only after >= 3 zero bits (the
+      rule documented in usb_phy.v), so a 2-zero preamble (idle J, K, J, J) must not start a packet."""
+    for i, (ls, d) in enumerate(((False, +0.02), (False, -0.02), (True, +0.02), (True, -0.02))):
+        u, h = await enumerate_(dut, ls, clock=(i == 0), drift=d)
+        u.task.cancel()
+        dut._log.info(f'{"LS" if ls else "FS"} drift {d:+.2%}, no skew: enumerated')
+    for ls in (False, True):
+        h = await setup(dut, None, 0, clock=False)
+        u = UsbHost(dut, h, ls)
+        await u.bus_reset()
+        for drop in (0, 2, 3, 4):
+            await u.send(U.token('IN', 0), drop_sync=drop)
+            assert await u.recv() == [U.pid_byte('NAK')], ('truncated SYNC not accepted', drop)
+        syms = U.encode(U.token('IN', 0))
+        assert syms[:8] == list('KJKJKJKK'), syms[:8]
+        inv = {'J': 'K', 'K': 'J'}
+        short = ['K', 'J', 'J'] + [inv.get(s, s) for s in syms[8:-3]] + syms[-3:]
+        await send_syms(u, short)
+        assert await u.recv() is None, 'a 2-zero preamble was taken as a SYNC'
+        await u.send(U.token('IN', 0))
+        assert await u.recv() == [U.pid_byte('NAK')]
+        u.task.cancel()
