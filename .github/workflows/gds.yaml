@@ -40,6 +40,9 @@ jobs:
   viewer:
     needs: gds
     runs-on: ubuntu-24.04
+    # GitHub Pages is intentionally NOT enabled (private repo, nothing is published
+    # before the owner decides), so the Pages deploy 404s; keep it non-blocking.
+    continue-on-error: true
     permissions:
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
