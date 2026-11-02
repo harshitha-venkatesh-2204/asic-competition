@@ -1,0 +1,278 @@
+{
+ "program": "uart_tx",
+ "proposer": "combined: scripted + trace (exp3) + LLM (exp1, exp5)",
+ "summary": {
+  "props": 28,
+  "accepted": 28,
+  "accepted_by_source": {
+   "scripted": 16,
+   "trace": 2,
+   "llm_exp1": 7,
+   "llm_trace": 3
+  },
+  "mutants": 7,
+  "killed": 2,
+  "depth": 12,
+  "secs": 111.3
+ },
+ "results": [
+  {
+   "id": "scripted_0",
+   "expr": "c_pc < 9",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "scripted_1",
+   "expr": "!c_oe[1]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "scripted_2",
+   "expr": "!c_oe[2]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "scripted_3",
+   "expr": "!c_oe[3]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.8
+  },
+  {
+   "id": "scripted_4",
+   "expr": "!c_oe[4]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.9
+  },
+  {
+   "id": "scripted_5",
+   "expr": "!c_oe[5]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.0
+  },
+  {
+   "id": "scripted_6",
+   "expr": "!c_oe[6]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "scripted_7",
+   "expr": "!c_oe[7]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "scripted_8",
+   "expr": "!c_halted",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "scripted_9",
+   "expr": "!viol_valid",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.2
+  },
+  {
+   "id": "scripted_10",
+   "expr": "c_x <= 7",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "scripted_11",
+   "expr": "c_y <= 0",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.4
+  },
+  {
+   "id": "scripted_12",
+   "expr": "f_ref",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "scripted_13",
+   "expr": "c_dly <= 6",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "scripted_14",
+   "expr": "!(c_pc > 1) || c_oe[0]",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.1
+  },
+  {
+   "id": "scripted_15",
+   "expr": "!(c_pc == 2) || c_out[0] == 1",
+   "src": "scripted",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "trace_16",
+   "expr": "!(c_pc == 6) || c_oe == 8'd1",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 4.2
+  },
+  {
+   "id": "trace_17",
+   "expr": "!(c_pc == 5) || c_oe == 8'd1",
+   "src": "trace",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "llm_exp1_18",
+   "expr": "!(c_pc==6) || (c_oe[5]==0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "llm_exp1_19",
+   "expr": "!(c_pc==6) || (c_x[7]==0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.5
+  },
+  {
+   "id": "llm_exp1_20",
+   "expr": "!(c_pc==8) || (c_oe[5]==0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.3
+  },
+  {
+   "id": "llm_exp1_21",
+   "expr": "!(c_pc == 5) || (c_out[7] == 0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.7
+  },
+  {
+   "id": "llm_exp1_22",
+   "expr": "!(c_pc == 7) || (c_out[5] == 0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "llm_exp1_23",
+   "expr": "!(c_pc == 6) || (c_x[7] == 0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 3.6
+  },
+  {
+   "id": "llm_exp1_24",
+   "expr": "!(c_pc == 8) || (c_x[7] == 0)",
+   "src": "llm_exp1",
+   "status": "PROVED",
+   "secs": 2.9
+  },
+  {
+   "id": "llm_trace_25",
+   "expr": "!(c_pc == 6) || (c_oe[5] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.0
+  },
+  {
+   "id": "llm_trace_26",
+   "expr": "!(c_pc == 5) || (c_oe[5] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 2.8
+  },
+  {
+   "id": "llm_trace_27",
+   "expr": "!(c_pc == 5) || (c_out[5] == 0)",
+   "src": "llm_trace",
+   "status": "PROVED",
+   "secs": 3.1
+  }
+ ],
+ "mutants": [
+  {
+   "id": "pc1_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "killed": true,
+   "by": [
+    "scripted_1",
+    "scripted_12",
+    "scripted_14"
+   ],
+   "by_source": [
+    "scripted"
+   ]
+  },
+  {
+   "id": "pc3_dly+1",
+   "desc": "delay +1",
+   "killed": true,
+   "by": [
+    "scripted_12",
+    "scripted_13"
+   ],
+   "by_source": [
+    "scripted"
+   ]
+  },
+  {
+   "id": "pc4_const+1",
+   "desc": "loop constant +1",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  },
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "killed": false,
+   "by": [],
+   "by_source": []
+  }
+ ]
+}

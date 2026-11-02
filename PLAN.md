@@ -134,3 +134,8 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   3. Open a PR via cursor-github.
   4. Merge when safe: docs-only, or tests green.
 - Small, focused PRs. Never make the repo public, never submit to Jane Street.
+
+## Status 2026-11-02
+- ✅ gds CI fixed (missing src/config.json): first green GDS + precheck + post-PnR GL; STA setup +6.62 ns / hold +0.11 ns at 20.8 ns; 24.4 % util (PR #14).
+- ✅ Combined scripted+trace+LLM certificate tool (`tools/combined_cert.py`).
+- ⏳ Next: fix the 1 max-cap violation; widen hold margin; temporal/relational properties (cycle budgets between pcs) for the timing mutants; USB 8-byte loopback proof after the receiver fix; LS formal.

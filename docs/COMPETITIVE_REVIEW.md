@@ -56,3 +56,10 @@ See `docs/COMPETITIVE_BENCHMARK.md`. Summary:
 - The new test found a real test gap, not an RTL bug: clock error had only been tested together with D+/D- skew, so a sampler that never re-times on clean J/K edges (mutants A007/A009) passed every test.
 - New unbounded equivalence tool (`tools/equiv_usb_induct.py`) and proof D15. Triage: `docs/usb_mutants_auto_triage.md`.
 - Unchanged top gaps: #1 no hardware, #2 FS on TT pads, #3 no GDS/STA, #4 USB loopback complete only to 2 bytes.
+
+## Update 2026-11-02 (weakness #3: no GDS/STA)
+- Closed: first real GDS through the Tiny Tapeout flow. gds, precheck (0 errors) and post-PnR gate-level tests all PASS. Signoff STA at 48 MHz: setup WNS +6.62 ns, hold WNS +0.11 ns, 0 violations, 24.4 % utilization, DRC 0, LVS clean (`docs/GDS_SIGNOFF.md`). The master `gds` check was red only because `src/config.json` was missing.
+- New open items a critic would pick at: 1 max-cap violation, thin hold margin (0.11 ns), viewer job off because Pages stays disabled.
+- Combined certificate (scripted + trace + LLM facts re-proved together, all 137 mutants at depth 12): see `docs/COMBINED_CERT.md`.
+- Unchanged top gaps: #1 no hardware, #2 FS on TT pads, #4 USB loopback complete only to 2 bytes; LLM proposer adds ~0 kills.
+- Publish: still **NO-GO**.
