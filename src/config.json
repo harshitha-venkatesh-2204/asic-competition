@@ -20,8 +20,13 @@
   "CLOCK_PERIOD": 20.8,
 
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
-  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
-  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+  "//": "ProtoEmu 2026-11-02: hold margins raised (signoff hold WNS was only +0.109 ns; setup has +6.6 ns to spare).",
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.25,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.2,
+
+  "//": "ProtoEmu 2026-11-02: extra max-cap repair margin; the first signoff had 1 fast-corner max-cap violation (fanout418/X, 0.308 vs 0.300 pF).",
+  "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
 
   "//": "RUN_LINTER, LINTER_INCLUDE_PDK_MODELS - Disabling the linter is not recommended!",
   "RUN_LINTER": 1,
