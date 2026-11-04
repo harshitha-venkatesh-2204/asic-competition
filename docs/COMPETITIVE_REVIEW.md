@@ -69,3 +69,5 @@ See `docs/COMPETITIVE_BENCHMARK.md`. Summary:
 - GDS config hardening attempted on a separate PR (max-fanout constraint for the max-cap violation, larger hold margin); see that PR and `docs/GDS_SIGNOFF.md` for whether CI confirmed it.
 - Unchanged top gaps: #1 no hardware, #2 FS on TT pads, #4 USB loopback complete only to 2 bytes; pc-conditioned single-state invariants are saturated, so temporal/cycle-budget properties are the next verification step.
 - Publish: still **NO-GO**.
+
+GDS hardening result (2026-11-03): the hold/max-cap config branch passed gds, precheck and post-PnR GL in CI run 41570586430: 0 max-cap violations (was 1), hold WNS +0.266 ns (was +0.109), setup +6.61 ns, 13,233 cells, 27.3 % utilization. The physical-signoff gap is closed for the CI flow; remaining gaps are unchanged (no hardware, USB FS on TT pads unproven in silicon, USB loopback proof only to 2 bytes, LLM proposer adds 0 unique kills). Publish: still NO-GO.
