@@ -137,5 +137,6 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 
 ## Status 2026-11-02
 - ✅ gds CI fixed (missing src/config.json): first green GDS + precheck + post-PnR GL; STA setup +6.62 ns / hold +0.11 ns at 20.8 ns; 24.4 % util (PR #14).
-- ✅ Combined scripted+trace+LLM certificate tool (`tools/combined_cert.py`).
+- ✅ Combined scripted+trace+LLM certificate (`tools/combined_cert.py`), final 2026-11-03: 32/137 combined vs 31/137 scripted-only at depth 12; LLM adds 0 unique kills.
+- ⏭ Next verification step: temporal / cycle-budget properties (single-state pc invariants are saturated); deeper-BMC sweep of the 105 survivors.
 - ⏳ Next: fix the 1 max-cap violation; widen hold margin; temporal/relational properties (cycle budgets between pcs) for the timing mutants; USB 8-byte loopback proof after the receiver fix; LS formal.

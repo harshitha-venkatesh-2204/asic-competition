@@ -160,7 +160,7 @@ NumGate checks the numbers in LLM-written business notes, not hardware. What car
 | Report the checker's own precision, not just raw rates | Every proposer is scored by accepted proofs **and** by mutants killed, not by proposal count. |
 
 To be clear about the Direction 3 result, the **scripted proposer outperforms the local LLM**. It gets 125/129 properties accepted and kills 31/137 mutants (23%).
-The 7B LLM gets 40/131 accepted and kills 4/137 (3%). The LLM is an honest baseline, not the headline. v2 raises it to 16/137, and the hybrid reaches 32/137.
+The 7B LLM gets 40/131 accepted and kills 4/137 (3%). The LLM is an honest baseline, not the headline. v2 raises it to 16/137, and the hybrid reaches 32/137. A final combined certificate (all 501 scripted, trace and LLM facts re-proved together, every mutant checked at one depth of 12) confirms 32/137 vs 31/137 scripted-only; the one extra kill comes from a trace-mined fact, and LLM facts add 0 unique kills ([docs/COMBINED_CERT.md](docs/COMBINED_CERT.md)).
 
 ## Novelty update (2026-11-01)
 The FUZZ instruction now injects four fault kinds from silicon: data flip, start/stop-bit flip, dropped drive (lost ACK), and a one-tick glitch (edge-timing shift). A formal miter proves P=0 is exactly the original program, and the on-chip monitor flags injected start/stop faults with its own violation codes with zero false alarms.

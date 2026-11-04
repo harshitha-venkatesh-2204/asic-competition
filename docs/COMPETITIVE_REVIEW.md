@@ -63,3 +63,9 @@ See `docs/COMPETITIVE_BENCHMARK.md`. Summary:
 - Combined certificate (scripted + trace + LLM facts re-proved together, all 137 mutants at depth 12): see `docs/COMBINED_CERT.md`.
 - Unchanged top gaps: #1 no hardware, #2 FS on TT pads, #4 USB loopback complete only to 2 bytes; LLM proposer adds ~0 kills.
 - Publish: still **NO-GO**.
+
+## Update 2026-11-03
+- Combined certificate finished (all 137 mutants, uniform depth 12): **32/137 combined vs 31/137 scripted-only**. The single extra kill is trace-mined (chk_i2c pc2_code); LLM facts add 0 unique kills. This is now stated plainly in README so a critic cannot say the LLM result is inflated.
+- GDS config hardening attempted on a separate PR (max-fanout constraint for the max-cap violation, larger hold margin); see that PR and `docs/GDS_SIGNOFF.md` for whether CI confirmed it.
+- Unchanged top gaps: #1 no hardware, #2 FS on TT pads, #4 USB loopback complete only to 2 bytes; pc-conditioned single-state invariants are saturated, so temporal/cycle-budget properties are the next verification step.
+- Publish: still **NO-GO**.
