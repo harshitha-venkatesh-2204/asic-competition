@@ -58,3 +58,4 @@
 - 09:22 CST (Nov 2 run): exp5 was already finished+committed (0/54, PR #12). gds CI root cause: src/config.json missing (tt_tool ConfigFileError) -> branch ci/gds-config adds TT ihp template config @20.8 ns; CI run 41469009024 now in hardening. combined_cert (tools/combined_cert.py, branch verif/combined-cert) running nohup, logs/combined_cert.log. RTL suites 23/23 9/9 14/14 1/1 green; GL running (logs/suites_*.log).
 - 10:59 CST combined_cert END rc=0 
 - 21:09 CST (Nov 3 run): combined_cert final 32/137 vs 31/137 scripted-only (i2c_master 10/49 all scripted). Docs PR on verif/combined-cert-final; GDS hardening branch next.
+- 2026-11-03 (run): PR #16 merged (combined cert final 32/137). GDS hardening branch phys/hold-maxcap: CI 41570586430 green, 0 max-cap, hold +0.266 ns, 13,233 cells, 27.3 % util; docs updated.

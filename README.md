@@ -78,9 +78,9 @@ Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-revi
 | coverage (Verilator, line / toggle) | **100 % / 100 %** (304/304, 2404/2404, all 4 test modules merged; only the unreachable opcode `default` is excluded) |
 | USB seeded errors | **23/24 killed** (M24 added 2026-10-30 for the skew bug); the survivor (M09) is argued equivalent |
 | USB automated operator mutation (`tools/mutate_usb_auto.py`, 509 mutants of usb_phy.v + usb_dev.v) | **488/509 killed (95.9 %)**; of the 21 survivors 4 are formally PROVEN equivalent (Yosys equiv_induct), 2 are unreachable by the D15 proof, 12 are argued equivalent, 3 are ±1-clock timing changes inside spec tolerance (`docs/usb_mutants_auto_triage.md`) |
-| GDS / signoff (TT `tt-gds-action`, IHP sg13cmos5l, 6x4, CI 2026-11-02) | **gds PASS, precheck PASS (0 errors), post-PnR GL PASS**; DRC 0, LVS clean, antenna 0; 1 max-cap violation open (`docs/GDS_SIGNOFF.md`) |
-| area (post-route) | 11,609 std cells, **24.4 % utilization** of the 6x4 core |
-| timing (OpenROAD STA, all corners) | 20.8 ns clock: setup WNS **+6.62 ns**, hold WNS **+0.11 ns**, 0 violations |
+| GDS / signoff (TT `tt-gds-action`, IHP sg13cmos5l, 6x4, CI run 41570586430, 2026-11-02 config) | **gds PASS, precheck PASS (0 errors), post-PnR GL PASS**; DRC 0, LVS clean, antenna 0, **0 max-cap / 0 max-slew violations** (119 max-fanout warnings) (`docs/GDS_SIGNOFF.md`) |
+| area (post-route) | 13,233 std cells (3,615 hold buffers), **27.3 % utilization** of the 6x4 core |
+| timing (OpenROAD STA, all corners) | 20.8 ns clock: setup WNS **+6.62 ns**, hold WNS **+0.27 ns** (fast corner), 0 violations |
 
 **Not yet verified:** GDS, DRC/LVS and signoff STA. These need the Tiny Tapeout GitHub Action
 (see [`docs/GITHUB_ACTION.md`](docs/GITHUB_ACTION.md)). There has been no hardware or FPGA run.

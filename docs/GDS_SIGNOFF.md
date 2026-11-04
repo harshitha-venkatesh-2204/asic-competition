@@ -27,3 +27,22 @@ Metrics from `runs/wokwi/final/metrics.json` (real, from the artifact):
 | total power (typ) | 6.25 mW |
 
 Caveat: this is a TT flow signoff on the CI's PDK release, not silicon. Hold margin (0.11 ns) is thin; keep an eye on it.
+
+## Hardened run (config from branch `phys/hold-maxcap`, CI run 41570586430)
+
+Config change in `src/config.json` (above the template's do-not-edit line): `PL_RESIZER_HOLD_SLACK_MARGIN` 0.1 to 0.25, `GRT_RESIZER_HOLD_SLACK_MARGIN` 0.05 to 0.2, `DESIGN_REPAIR_MAX_CAP_PCT` 30 (default 20), `GRT_DESIGN_REPAIR_MAX_CAP_PCT` 25 (default 10). RTL unchanged. gds, precheck and gl_test all PASS (viewer fails only because Pages is off). Metrics from that run's `runs/wokwi/final/metrics.json`:
+
+| metric | first run | hardened |
+|---|---|---|
+| setup WNS, worst corner | +6.62 ns | +6.61 ns |
+| hold WNS, worst (fast) corner | +0.109 ns | **+0.266 ns** (typ +0.528, slow +0.990) |
+| max cap violations | 1 | **0** (all corners) |
+| max slew violations | 0 | 0 |
+| max fanout warnings | 121 | 119 |
+| std cells | 11,609 | 13,233 |
+| hold buffers | 2,008 | 3,615 |
+| utilization | 24.4 % | 27.3 % |
+| routing DRC / Magic DRC / LVS / antenna | 0 / 0 / clean / 0 | 0 / 0 / clean / 0 |
+| total power (typ) | 6.25 mW | 6.26 mW |
+
+Trade-off: +1,624 cells (mostly hold buffers) and +2.9 points of utilization buy 2.4x hold margin and clear the only max-cap violation. Still a CI flow signoff, not silicon.
