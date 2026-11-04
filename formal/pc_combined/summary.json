@@ -1,0 +1,104 @@
+{
+ "mutants": 137,
+ "killed": 32,
+ "per_program": {
+  "uart_tx": {
+   "props": 28,
+   "accepted": 28,
+   "accepted_by_source": {
+    "scripted": 16,
+    "trace": 2,
+    "llm_exp1": 7,
+    "llm_trace": 3
+   },
+   "mutants": 7,
+   "killed": 2,
+   "depth": 12,
+   "secs": 111.3
+  },
+  "uart_rx": {
+   "props": 21,
+   "accepted": 21,
+   "accepted_by_source": {
+    "scripted": 17,
+    "trace": 0,
+    "llm_exp1": 4,
+    "llm_trace": 0
+   },
+   "mutants": 6,
+   "killed": 2,
+   "depth": 12,
+   "secs": 62.3
+  },
+  "spi_mode0": {
+   "props": 32,
+   "accepted": 32,
+   "accepted_by_source": {
+    "scripted": 17,
+    "trace": 5,
+    "llm_exp1": 5,
+    "llm_trace": 5
+   },
+   "mutants": 10,
+   "killed": 6,
+   "depth": 12,
+   "secs": 157.2
+  },
+  "chk_uart": {
+   "props": 56,
+   "accepted": 56,
+   "accepted_by_source": {
+    "scripted": 20,
+    "trace": 29,
+    "llm_exp1": 3,
+    "llm_trace": 4
+   },
+   "mutants": 16,
+   "killed": 5,
+   "depth": 12,
+   "secs": 474.3
+  },
+  "chk_i2c": {
+   "props": 108,
+   "accepted": 108,
+   "accepted_by_source": {
+    "scripted": 21,
+    "trace": 54,
+    "llm_exp1": 10,
+    "llm_trace": 23
+   },
+   "mutants": 21,
+   "killed": 4,
+   "depth": 12,
+   "secs": 1066.9
+  },
+  "chk_spi_mode0": {
+   "props": 142,
+   "accepted": 142,
+   "accepted_by_source": {
+    "scripted": 19,
+    "trace": 83,
+    "llm_exp1": 1,
+    "llm_trace": 39
+   },
+   "mutants": 28,
+   "killed": 3,
+   "depth": 12,
+   "secs": 1717.8
+  },
+  "i2c_master": {
+   "props": 114,
+   "accepted": 114,
+   "accepted_by_source": {
+    "scripted": 15,
+    "trace": 47,
+    "llm_exp1": 12,
+    "llm_trace": 40
+   },
+   "mutants": 49,
+   "killed": 10,
+   "depth": 12,
+   "secs": 5464.5
+  }
+ }
+}
