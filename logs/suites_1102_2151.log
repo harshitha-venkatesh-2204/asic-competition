@@ -1,0 +1,9 @@
+GATES=no test:                                                         ** TESTS=23 PASS=23 FAIL=0 SKIP=0                       18072400.02          64.52     280088.71  **
+GATES=no test_usb:                                                         ** TESTS=9 PASS=9 FAIL=0 SKIP=0                   20952020.01          81.16     258151.56  **
+GATES=no test_monitor:                                                         ** TESTS=14 PASS=14 FAIL=0 SKIP=0                                     29950440.01         179.97     166422.96  **
+GATES=no test_demo:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 3028930.26           9.53     317842.59  **
+GATES=yes test:                                                         ** TESTS=23 PASS=22 FAIL=0 SKIP=1                       13514320.02         188.16      71825.09  **
+GATES=yes test_usb:                                                         ** TESTS=9 PASS=9 FAIL=0 SKIP=0                   20952020.01        1870.22      11202.96  **
+GATES=yes test_monitor:                                                         ** TESTS=14 PASS=14 FAIL=0 SKIP=0                                     29956200.01         676.85      44258.31  **
+GATES=yes test_demo:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 3028930.26          32.21      94044.95  **
+DONE
