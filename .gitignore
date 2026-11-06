@@ -40,3 +40,8 @@ formal/equiv_mut_retry/*/
 formal/pc/*_tr*/
 formal/pc/*_fewshot/
 formal/pc/*_dlyprobe/
+
+# deep_cert / llm_surv scratch (keep formal/pc_deep/{d80,new,llm_surv,d80ls}/ results)
+formal/pc/*_deepnew*/
+formal/pc/*_llmsurv/
+formal/pc_deep/work/

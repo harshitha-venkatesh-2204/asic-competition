@@ -59,3 +59,14 @@
 - 10:59 CST combined_cert END rc=0 
 - 21:09 CST (Nov 3 run): combined_cert final 32/137 vs 31/137 scripted-only (i2c_master 10/49 all scripted). Docs PR on verif/combined-cert-final; GDS hardening branch next.
 - 2026-11-03 (run): PR #16 merged (combined cert final 32/137). GDS hardening branch phys/hold-maxcap: CI 41570586430 green, 0 max-cap, hold +0.266 ns, 13,233 cells, 27.3 % util; docs updated.
+- 2026-11-04 21:18 CST (Nov 4 night session): FOCUS LLM-unique kills + surviving mutants. New tools/deep_cert.py: one conjoined BMC per mutant (facts named, core asserts removed, golden control run must PASS), depth 80; new cfg_edges fact (control-flow edges + legal stalls), PROVED by k-induction on all 7 golden programs. Smoke uart_tx @80 (pre-cfg-fix): 5/7 killed vs 2/7 @12.
+2026-11-04 21:18 CST deep_cert d80 START
+- 2026-11-04 21:32 CST START llm_surv (qwen2.5-coder-7b, survivors of d80)
+- 2026-11-04 21:32 CST llm_surv uart_tx: 1 survivor (pc8_jmp+1, EQUIV-BOUNDED), 8 proposed, 7 PROVED on golden, 0 own kills at depth 80.
+2026-11-05 01:12 CST deep_cert d80 END rc=0
+- 2026-11-05 01:36 CST END llm_surv
+- 2026-11-05 21:12 CST deep_cert d80ls START (only-surv d80, depth 80)
+- 2026-11-05 21:49 CST deep_cert d80ls END rc=0
+- 2026-11-05 21:12 CST (Nov 5 night): package Nov 4 deep_cert/llm_surv; gitignore scratch; branch verif/deep-cert-d80.
+- 2026-11-05 21:12 CST: hand facts PROVED on golden: chk_i2c hand_y0_byte_entry (`!(c_pc==8 && f_ppc==7) || c_y==0`), chk_spi_mode0 hand_x0_after_cs (`!(c_pc==4 && f_ppc==3) || c_x==0`). Quick BMC @80: both DISTINGUISHABLE survivors FAIL those facts (pc7_const+1 step 8; pc3_const+1 step 5).
+- 2026-11-05 21:12–21:49 CST: deep_cert d80ls (only-surv d80, depth 80, llm_surv+hand facts). Rechecked 14 survivors. NEW kills: chk_i2c pc7_const+1 (hand), chk_spi_mode0 pc3_const+1 (hand), i2c_master pc38_const+1 **llm_unique** via ls_pc38_const_1_S1_1_5_2 (EQUIV-BOUNDED; internal-state). Merged: **126/137** killed @80, **llm_unique=1**, survivors 11 (0 DISTINGUISHABLE / 10 EQUIV-BOUNDED / 1 EQUIV-PROVED).

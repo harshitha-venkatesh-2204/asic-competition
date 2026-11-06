@@ -1,0 +1,42 @@
+{
+ "program": "chk_i2c",
+ "summary": {
+  "targeted": 1,
+  "proposed": 8,
+  "invalid": 0,
+  "proved": 3,
+  "own_kills": 0,
+  "secs": 174.0
+ },
+ "records": [
+  {
+   "mutant": "pc7_const+1",
+   "gen_secs": 61.9,
+   "proposed": 8,
+   "invalid": 0,
+   "status": {
+    "ls_pc7_const_1_S0_0_0_1": "REFUTED",
+    "ls_pc7_const_1_S0_0_1_2": "BOUNDED",
+    "ls_pc7_const_1_S0_0_2_3": "BOUNDED",
+    "ls_pc7_const_1_S0_0_3_4": "BOUNDED",
+    "ls_pc7_const_1_S0_1_4_inv1": "PROVED",
+    "ls_pc7_const_1_S0_1_5_inv2": "BOUNDED",
+    "ls_pc7_const_1_S0_1_6_inv3": "PROVED",
+    "ls_pc7_const_1_S0_1_7_inv4": "PROVED"
+   },
+   "exprs": {
+    "ls_pc7_const_1_S0_0_0_1": "!(c_pc == 7 && f_ppc == 6) || c_x == 8",
+    "ls_pc7_const_1_S0_0_1_2": "!(c_pc == 27 && f_ppc == 26) || c_y == 0",
+    "ls_pc7_const_1_S0_0_2_3": "!(c_pc == 28 && f_ppc == 27) || viol_valid",
+    "ls_pc7_const_1_S0_0_3_4": "!(c_pc == 28 && f_ppc == 27) || viol_code == 2",
+    "ls_pc7_const_1_S0_1_4_inv1": "!(c_pc == 28 && f_ppc != 27) || c_y == 0",
+    "ls_pc7_const_1_S0_1_5_inv2": "!(c_pc == 35 && f_ppc == 34) || c_x == 6",
+    "ls_pc7_const_1_S0_1_6_inv3": "!(viol_valid && viol_pc == 28) || viol_code == 2",
+    "ls_pc7_const_1_S0_1_7_inv4": "!(c_pc == 35 && f_ppc != 34) || c_dly == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}

@@ -1,0 +1,1045 @@
+{
+ "summary": {
+  "program": "chk_spi_mode0",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 143,
+   "nonllm": 103,
+   "scripted": 19,
+   "old": 142
+  },
+  "mutants": 28,
+  "killed": 26,
+  "killed_nonllm": 26,
+  "killed_scripted": 7,
+  "killed_old": 9,
+  "llm_unique": 0,
+  "errors": 0,
+  "secs": 2525.4
+ },
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_31"
+    ],
+    "step": 4,
+    "secs": 1.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_31"
+    ],
+    "step": 4,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 4,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_31"
+    ],
+    "step": 4,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc3_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 86.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc5_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 7,
+    "secs": 1.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 71.5,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 1765.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc7_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 9,
+    "secs": 1.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 84.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 1771.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc9_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 11,
+    "secs": 2.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 11,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 75.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 1765.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc11_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 13,
+    "secs": 3.5,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 79.3,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 1758.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc12_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 14,
+    "secs": 4.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 14,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 74.8,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 1757.8,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc14_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "secs": 5.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 1762.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 91.8,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "secs": 8.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 79.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 97.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc17_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 18,
+    "secs": 8.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 78.3,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 234.5,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc18_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_32"
+    ],
+    "step": 18,
+    "secs": 8.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_32"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_32"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc20_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 20,
+    "secs": 9.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 89.9,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "trace_84"
+    ],
+    "step": 21,
+    "secs": 9.8,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "secs": 11.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 88.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 249.0,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc23_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "secs": 6.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 88.7,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 245.4,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc24_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 18,
+    "secs": 9.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 229.3,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 92.0,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc25_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_33"
+    ],
+    "step": 18,
+    "secs": 9.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_33"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_33"
+    ],
+    "step": 18,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc27_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 20,
+    "secs": 9.5,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 229.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "trace_84"
+    ],
+    "step": 21,
+    "secs": 10.5,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc28_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "secs": 138.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 84.9,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 82.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc29_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 19,
+    "secs": 14.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 19,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 85.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 88.7,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc30_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 36,
+    "secs": 35.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 36,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 77.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 81.7,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc31_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_14"
+    ],
+    "step": 20,
+    "secs": 9.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_14"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_14"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_14"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc32_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "secs": 11.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 75.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 80.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc33_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "secs": 11.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 21,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 84.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 73.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc34_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 38,
+    "secs": 40.8,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 38,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 65.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 70.0,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 79.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc37_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_35"
+    ],
+    "step": 8,
+    "secs": 2.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_35"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10",
+     "trace_35"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc38_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 9,
+    "secs": 2.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 9,
+    "secs": 2.0,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 9,
+    "secs": 2.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc40_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "scripted_18"
+    ],
+    "step": 27,
+    "secs": 16.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "scripted_18"
+    ],
+    "step": 27,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 27,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 27,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  }
+ ]
+}

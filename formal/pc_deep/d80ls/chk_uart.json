@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "program": "chk_uart",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 78,
+   "nonllm": 50,
+   "scripted": 20,
+   "old": 56
+  },
+  "mutants": 6,
+  "killed": 0,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "llm_unique": 0,
+  "errors": 0,
+  "secs": 542.0
+ },
+ "mutants": [
+  {
+   "id": "pc2_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 266.8,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc3_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 294.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc15_code",
+   "desc": "wrong violation code",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 300.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc16_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 268.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc18_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 343.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc21_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 300.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  }
+ ]
+}

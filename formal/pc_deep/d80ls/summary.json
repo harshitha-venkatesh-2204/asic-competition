@@ -1,0 +1,128 @@
+{
+ "depth": 80,
+ "total": {
+  "mutants": 14,
+  "killed": 3,
+  "killed_nonllm": 2,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "llm_unique": 1,
+  "errors": 0
+ },
+ "per_program": [
+  {
+   "program": "chk_i2c",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 113,
+    "nonllm": 77,
+    "scripted": 21,
+    "old": 108
+   },
+   "mutants": 1,
+   "killed": 1,
+   "killed_nonllm": 1,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "llm_unique": 0,
+   "errors": 0,
+   "secs": 479.1
+  },
+  {
+   "program": "chk_spi_mode0",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 157,
+    "nonllm": 104,
+    "scripted": 19,
+    "old": 142
+   },
+   "mutants": 2,
+   "killed": 1,
+   "killed_nonllm": 1,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "llm_unique": 0,
+   "errors": 0,
+   "secs": 184.5
+  },
+  {
+   "program": "chk_uart",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 78,
+    "nonllm": 50,
+    "scripted": 20,
+    "old": 56
+   },
+   "mutants": 6,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "llm_unique": 0,
+   "errors": 0,
+   "secs": 542.0
+  },
+  {
+   "program": "i2c_master",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 123,
+    "nonllm": 63,
+    "scripted": 15,
+    "old": 114
+   },
+   "mutants": 3,
+   "killed": 1,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "llm_unique": 1,
+   "errors": 0,
+   "secs": 516.9
+  },
+  {
+   "program": "uart_rx",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 25,
+    "nonllm": 18,
+    "scripted": 17,
+    "old": 21
+   },
+   "mutants": 1,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "llm_unique": 0,
+   "errors": 0,
+   "secs": 292.8
+  },
+  {
+   "program": "uart_tx",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 36,
+    "nonllm": 19,
+    "scripted": 16,
+    "old": 28
+   },
+   "mutants": 1,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "llm_unique": 0,
+   "errors": 0,
+   "secs": 156.9
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "program": "spi_mode0",
+ "summary": {
+  "targeted": 0,
+  "proposed": 0,
+  "invalid": 0,
+  "proved": 0,
+  "own_kills": 0,
+  "secs": 0.0
+ },
+ "records": []
+}

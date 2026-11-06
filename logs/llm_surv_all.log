@@ -1,0 +1,19 @@
+uart_rx pc10_jmp+1 proposed=8 invalid=0 proved=3 no-kill []
+uart_rx {'targeted': 1, 'proposed': 8, 'invalid': 0, 'proved': 3, 'own_kills': 0, 'secs': 769.6}
+spi_mode0 {'targeted': 0, 'proposed': 0, 'invalid': 0, 'proved': 0, 'own_kills': 0, 'secs': 0.0}
+chk_uart pc2_code proposed=6 invalid=2 proved=4 no-kill []
+chk_uart pc3_code proposed=6 invalid=2 proved=2 no-kill []
+chk_uart pc15_code proposed=6 invalid=2 proved=3 no-kill []
+chk_uart pc16_jmp+1 proposed=6 invalid=2 proved=5 no-kill []
+chk_uart pc18_jmp+1 proposed=6 invalid=2 proved=4 no-kill []
+chk_uart pc21_jmp+1 proposed=8 invalid=0 proved=3 no-kill []
+chk_uart {'targeted': 6, 'proposed': 38, 'invalid': 10, 'proved': 21, 'own_kills': 0, 'secs': 8442.0}
+chk_i2c pc7_const+1 proposed=8 invalid=0 proved=3 no-kill []
+chk_i2c {'targeted': 1, 'proposed': 8, 'invalid': 0, 'proved': 3, 'own_kills': 0, 'secs': 174.0}
+chk_spi_mode0 pc3_const+1 proposed=7 invalid=1 proved=6 no-kill []
+chk_spi_mode0 pc35_jmp+1 proposed=8 invalid=0 proved=7 no-kill []
+chk_spi_mode0 {'targeted': 2, 'proposed': 15, 'invalid': 1, 'proved': 13, 'own_kills': 0, 'secs': 3758.5}
+i2c_master pc21_const+1 proposed=7 invalid=1 proved=1 no-kill []
+i2c_master pc38_const+1 proposed=7 invalid=1 proved=6 OWN-KILL ['ls_pc38_const_1_S1_1_5_2']
+i2c_master pc41_const+1 proposed=6 invalid=2 proved=1 no-kill []
+i2c_master {'targeted': 3, 'proposed': 20, 'invalid': 4, 'proved': 8, 'own_kills': 1, 'secs': 695.2}

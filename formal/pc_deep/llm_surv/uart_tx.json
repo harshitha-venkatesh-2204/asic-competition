@@ -1,0 +1,42 @@
+{
+ "program": "uart_tx",
+ "summary": {
+  "targeted": 1,
+  "proposed": 8,
+  "invalid": 0,
+  "proved": 7,
+  "own_kills": 0,
+  "secs": 264.1
+ },
+ "records": [
+  {
+   "mutant": "pc8_jmp+1",
+   "gen_secs": 52.2,
+   "proposed": 8,
+   "invalid": 0,
+   "status": {
+    "ls_pc8_jmp_1_S0_0_0_1": "PROVED",
+    "ls_pc8_jmp_1_S0_0_1_2": "REFUTED",
+    "ls_pc8_jmp_1_S0_0_2_3": "PROVED",
+    "ls_pc8_jmp_1_S0_0_3_4": "PROVED",
+    "ls_pc8_jmp_1_S0_1_4_1": "PROVED",
+    "ls_pc8_jmp_1_S0_1_5_2": "PROVED",
+    "ls_pc8_jmp_1_S0_1_6_3": "PROVED",
+    "ls_pc8_jmp_1_S0_1_7_4": "PROVED"
+   },
+   "exprs": {
+    "ls_pc8_jmp_1_S0_0_0_1": "!(c_pc == 8 && f_ppc == 7) || c_x[7] == 0",
+    "ls_pc8_jmp_1_S0_0_1_2": "!(c_pc == 3 && f_ppc == 2) || c_oe == 8",
+    "ls_pc8_jmp_1_S0_0_2_3": "!(c_pc == 8 && f_ppc == 7) || c_out[4] == 0",
+    "ls_pc8_jmp_1_S0_0_3_4": "!(viol_valid && viol_pc == 8) || viol_code == 6",
+    "ls_pc8_jmp_1_S0_1_4_1": "!(c_pc == 7 && f_ppc == 3) || c_x[7] == 0",
+    "ls_pc8_jmp_1_S0_1_5_2": "!(c_pc == 7 && f_ppc == 3) || c_dly == 6",
+    "ls_pc8_jmp_1_S0_1_6_3": "!(c_pc == 7 && f_ppc == 3) || c_oe[5] == 0",
+    "ls_pc8_jmp_1_S0_1_7_4": "!(c_pc == 7 && f_ppc == 3) || c_lb == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}
