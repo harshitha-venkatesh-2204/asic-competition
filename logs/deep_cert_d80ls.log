@@ -1,0 +1,33 @@
+uart_tx facts {'all': 36, 'nonllm': 19, 'scripted': 16, 'old': 28}
+   uart_tx GOLDEN control (must PASS): PASS [] 38.7 s
+   uart_tx pc8_jmp+1 PASS step 79  [] 118.2 s
+uart_tx {'program': 'uart_tx', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 36, 'nonllm': 19, 'scripted': 16, 'old': 28}, 'mutants': 1, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 156.9}
+uart_rx facts {'all': 25, 'nonllm': 18, 'scripted': 17, 'old': 21}
+   uart_rx GOLDEN control (must PASS): PASS [] 98.8 s
+   uart_rx pc10_jmp+1 PASS step 79  [] 194.0 s
+uart_rx {'program': 'uart_rx', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 25, 'nonllm': 18, 'scripted': 17, 'old': 21}, 'mutants': 1, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 292.8}
+chk_uart facts {'all': 78, 'nonllm': 50, 'scripted': 20, 'old': 56}
+   chk_uart GOLDEN control (must PASS): PASS [] 198.7 s
+   chk_uart pc2_code PASS step 79  [] 266.8 s
+   chk_uart pc16_jmp+1 PASS step 79  [] 268.2 s
+   chk_uart pc3_code PASS step 79  [] 294.9 s
+   chk_uart pc15_code PASS step 79  [] 300.4 s
+   chk_uart pc21_jmp+1 PASS step 79  [] 300.9 s
+   chk_uart pc18_jmp+1 PASS step 79  [] 343.2 s
+chk_uart {'program': 'chk_uart', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 78, 'nonllm': 50, 'scripted': 20, 'old': 56}, 'mutants': 6, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 542.0}
+chk_i2c facts {'all': 113, 'nonllm': 77, 'scripted': 21, 'old': 108}
+   chk_i2c GOLDEN control (must PASS): PASS [] 214.9 s
+   chk_i2c pc7_const+1 KILLED step 8  ['hand_y0_byte_entry'] 1.7 s
+chk_i2c {'program': 'chk_i2c', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 113, 'nonllm': 77, 'scripted': 21, 'old': 108}, 'mutants': 1, 'killed': 1, 'killed_nonllm': 1, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 479.1}
+chk_spi_mode0 facts {'all': 157, 'nonllm': 104, 'scripted': 19, 'old': 142}
+   chk_spi_mode0 GOLDEN control (must PASS): PASS [] 70.4 s
+   chk_spi_mode0 pc35_jmp+1 PASS step 79  [] 66.4 s
+   chk_spi_mode0 pc3_const+1 KILLED step 5  ['hand_x0_after_cs'] 1.1 s
+chk_spi_mode0 {'program': 'chk_spi_mode0', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 157, 'nonllm': 104, 'scripted': 19, 'old': 142}, 'mutants': 2, 'killed': 1, 'killed_nonllm': 1, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 184.5}
+i2c_master facts {'all': 123, 'nonllm': 63, 'scripted': 15, 'old': 114}
+   i2c_master GOLDEN control (must PASS): PASS [] 129.1 s
+   i2c_master pc41_const+1 PASS step 79  [] 163.5 s
+   i2c_master pc21_const+1 PASS step 79  [] 212.5 s
+   i2c_master pc38_const+1 KILLED step 10 llm_unique ['ls_pc38_const_1_S1_1_5_2'] 2.2 s
+i2c_master {'program': 'i2c_master', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 123, 'nonllm': 63, 'scripted': 15, 'old': 114}, 'mutants': 3, 'killed': 1, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 1, 'errors': 0, 'secs': 516.9}
+SUMMARY {'mutants': 14, 'killed': 3, 'killed_nonllm': 2, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 1, 'errors': 0}

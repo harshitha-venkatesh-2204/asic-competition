@@ -1,0 +1,288 @@
+{
+ "summary": {
+  "program": "uart_tx",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 29,
+   "nonllm": 19,
+   "scripted": 16,
+   "old": 28
+  },
+  "mutants": 7,
+  "killed": 6,
+  "killed_nonllm": 6,
+  "killed_scripted": 5,
+  "killed_old": 5,
+  "llm_unique": 0,
+  "errors": 0,
+  "secs": 143.1
+ },
+ "mutants": [
+  {
+   "id": "pc1_oe_pin+1",
+   "desc": "set oe on the wrong pin",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_1",
+     "scripted_12",
+     "scripted_14"
+    ],
+    "step": 3,
+    "secs": 0.8,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_1",
+     "scripted_12",
+     "scripted_14"
+    ],
+    "step": 3,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_1",
+     "scripted_12",
+     "scripted_14"
+    ],
+    "step": 3,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_1",
+     "scripted_12",
+     "scripted_14"
+    ],
+    "step": 3,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc3_dly+1",
+   "desc": "delay +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 5,
+    "secs": 0.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 5,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 5,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 5,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc4_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 12,
+    "secs": 2.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc5_dly+1",
+   "desc": "delay +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 13,
+    "secs": 2.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc6_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 20,
+    "secs": 4.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 53.8,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 38.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc7_dly+1",
+   "desc": "delay +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 77,
+    "secs": 104.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 77,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 77,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12",
+     "scripted_13"
+    ],
+    "step": 77,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 102.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  }
+ ]
+}

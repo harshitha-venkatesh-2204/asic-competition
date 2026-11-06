@@ -1,0 +1,9 @@
+[
+ {
+  "id": "hand_y0_byte_entry",
+  "src": "hand",
+  "expr": "!(c_pc == 8 && f_ppc == 7) || c_y == 0",
+  "status": "PROVED",
+  "secs": 2.9
+ }
+]

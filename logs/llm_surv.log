@@ -1,0 +1,2 @@
+uart_tx pc8_jmp+1 proposed=8 invalid=0 proved=7 no-kill []
+uart_tx {'targeted': 1, 'proposed': 8, 'invalid': 0, 'proved': 7, 'own_kills': 0, 'secs': 264.1}

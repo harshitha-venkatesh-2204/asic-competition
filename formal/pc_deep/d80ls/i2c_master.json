@@ -1,0 +1,85 @@
+{
+ "summary": {
+  "program": "i2c_master",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 123,
+   "nonllm": 63,
+   "scripted": 15,
+   "old": 114
+  },
+  "mutants": 3,
+  "killed": 1,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "llm_unique": 1,
+  "errors": 0,
+  "secs": 516.9
+ },
+ "mutants": [
+  {
+   "id": "pc21_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 212.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  },
+  {
+   "id": "pc38_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc38_const_1_S1_1_5_2"
+    ],
+    "step": 10,
+    "secs": 2.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 160.0,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 112.9,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 112.6,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": true
+  },
+  {
+   "id": "pc41_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 163.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  }
+ ]
+}

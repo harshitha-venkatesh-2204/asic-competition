@@ -140,3 +140,11 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Combined scripted+trace+LLM certificate (`tools/combined_cert.py`), final 2026-11-03: 32/137 combined vs 31/137 scripted-only at depth 12; LLM adds 0 unique kills.
 - ⏭ Next verification step: temporal / cycle-budget properties (single-state pc invariants are saturated); deeper-BMC sweep of the 105 survivors.
 - ✅ 2026-11-03: GDS hardened (CI run 41570586430): 0 max-cap violations, hold WNS +0.266 ns, setup +6.61 ns, 27.3 % util. ⏳ Next: temporal/relational properties (cycle budgets between pcs) for the timing mutants; USB 8-byte loopback proof after the receiver fix; LS formal.
+
+## Status 2026-11-05 (deep certificate @80 + first LLM-unique)
+- ✅ Packaged Nov 4 work: `tools/deep_cert.py`, `deep_report.py`, `llm_surv.py`; results under `formal/pc_deep/{d80,new,llm_surv,d80ls}/`.
+- ✅ Depth-80 certificate with `cfg_edges`: **123/137** killed (was 32/137 @12). LLM unique still 0 before llm_surv overlay.
+- ✅ Survivor-guided LLM (`llm_surv`) + 2 hand post-`set` constant facts rechecked the 14 survivors (`d80ls`): **126/137**, **LLM unique = 1** (`i2c_master pc38_const+1` via `ls_pc38_const_1_S1_1_5_2`, EQUIV-BOUNDED internal-state — not a pin bug).
+- ✅ Both remaining DISTINGUISHABLE survivors killed by hand facts (`chk_i2c pc7_const+1`, `chk_spi_mode0 pc3_const+1`). **0 DISTINGUISHABLE left.**
+- 11 survivors remain, all EQUIV-BOUNDED (10) or EQUIV-PROVED (1). Docs: `docs/COMBINED_CERT.md` deep section, `docs/DEEP_CERT.md`.
+- ⛔ **NO-GO for publish** (her call). Next: do not chase EQUIV survivors as kills; optional deeper/stronger facts only if they yield DISTINGUISHABLE-class unique LLM kills on other programs, or move on to other competitive gaps.

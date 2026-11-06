@@ -1,0 +1,9 @@
+[
+ {
+  "id": "hand_x0_after_cs",
+  "src": "hand",
+  "expr": "!(c_pc == 4 && f_ppc == 3) || c_x == 0",
+  "status": "PROVED",
+  "secs": 2.6
+ }
+]

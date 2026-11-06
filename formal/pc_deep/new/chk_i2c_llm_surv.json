@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ls_pc7_const_1_S0_1_4_inv1",
+  "expr": "!(c_pc == 28 && f_ppc != 27) || c_y == 0",
+  "src": "llm_surv",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_1_6_inv3",
+  "expr": "!(viol_valid && viol_pc == 28) || viol_code == 2",
+  "src": "llm_surv",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_1_7_inv4",
+  "expr": "!(c_pc == 35 && f_ppc != 34) || c_dly == 0",
+  "src": "llm_surv",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ }
+]

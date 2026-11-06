@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "program": "chk_spi_mode0",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 157,
+   "nonllm": 104,
+   "scripted": 19,
+   "old": 142
+  },
+  "mutants": 2,
+  "killed": 1,
+  "killed_nonllm": 1,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "llm_unique": 0,
+  "errors": 0,
+  "secs": 184.5
+ },
+ "mutants": [
+  {
+   "id": "pc3_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "hand_x0_after_cs"
+    ],
+    "step": 5,
+    "secs": 1.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "hand_x0_after_cs"
+    ],
+    "step": 5,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 55.8,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 57.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false
+  },
+  {
+   "id": "pc35_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 66.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  }
+ ]
+}
