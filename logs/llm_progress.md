@@ -84,3 +84,5 @@
 - 2026-11-07 22:03 CST deep_cert d100 START (only-surv d80ps, depth 100, all sources, strict)
 - 2026-11-08 00:21 CST deep_cert d100 END rc=0
 - 2026-11-08 21:06 CST llm_d100 START (llm_surv --tag d100 --src llm_d100 --samples 4 chk_spi_mode0)
+- 2026-11-08 21:19 CST llm_d100 END rc=0; deep_cert d100l START
+- 2026-11-08 21:22 CST deep_cert d100l END rc=0

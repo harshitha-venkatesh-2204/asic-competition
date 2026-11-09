@@ -1,0 +1,40 @@
+{
+ "depth": 100,
+ "total": {
+  "mutants": 1,
+  "killed": 0,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "errors": 0
+ },
+ "per_program": [
+  {
+   "program": "chk_spi_mode0",
+   "depth": 100,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 172,
+    "nonllm": 106,
+    "scripted": 19,
+    "old": 142,
+    "llm": 66
+   },
+   "mutants": 1,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 0,
+   "llm_unique": 0,
+   "llm_rediscovered": 0,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 228.4
+  }
+ ]
+}

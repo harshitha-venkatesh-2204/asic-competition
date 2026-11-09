@@ -154,6 +154,6 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Deterministic post-`set` mining (`tools/postset_mine.py`) + LLM post-set few-shot (`llm_postset`) on the 14 d80 survivors (`d80ps`, strict): 128/137.
 - ✅ BMC depth 100 on the 8 remaining non-proved survivors (`d100`): 7 killed at steps 80–84 → **135/137** killed; **2 survivors** (1 EQUIV-BOUNDED `chk_spi_mode0 pc35_jmp+1`, 1 EQUIV-PROVED `uart_rx pc10_jmp+1`).
 - ⚠️ **LLM-unique = 0 under strict attribution** (was 1 in d80ls): the pc38 LLM kill is also found by a mined postset fact. LLM facts alone rediscover 6 kills (5 in d80ps, 1 in d100). 33 kills are of EQUIV-BOUNDED mutants (internal-state, pin effect unknown).
-- ⏳ Last LLM shot: survivor-guided proposer (`--src llm_d100`) on pc35_jmp+1, then strict recheck @100 (`logs/llm_d100.sh`).
+- ❌ Last LLM shot (2026-11-08): survivor-guided proposer (`--src llm_d100`, 4 samples) on pc35_jmp+1: 7 proposals, 5 PROVED on golden, recheck @100 (`d100l`) PASS → no kill. pc35_jmp+1 stays EQUIV-BOUNDED survivor; likely truly equivalent (next: try to prove it with equiv_induct rather than kill it).
 - ⏭ Next: an honest LLM-unique number needs a held-out protocol — generate LLM facts *before* mining/hand facts on a fresh mutant set (e.g. new mutation operators beyond const+1/jmp+1/code), so non-LLM templates are not tuned to the same survivors.
 - ⛔ **NO-GO for publish** (her call).
