@@ -1,0 +1,41 @@
+{
+ "program": "chk_spi_mode0",
+ "summary": {
+  "targeted": 1,
+  "proposed": 7,
+  "invalid": 9,
+  "proved": 5,
+  "own_kills": 0,
+  "secs": 726.7,
+  "src": "llm_d100"
+ },
+ "records": [
+  {
+   "mutant": "pc35_jmp+1",
+   "gen_secs": 122.8,
+   "proposed": 7,
+   "invalid": 9,
+   "status": {
+    "ls_pc35_jmp_1_S0_1_7_4": "PROVED",
+    "ls_pc35_jmp_1_S0_2_10_3": "PROVED",
+    "ls_pc35_jmp_1_S0_2_11_4": "PROVED",
+    "ls_pc35_jmp_1_S0_3_12_c1": "BOUNDED",
+    "ls_pc35_jmp_1_S0_3_13_c2": "BOUNDED",
+    "ls_pc35_jmp_1_S0_3_14_c3": "PROVED",
+    "ls_pc35_jmp_1_S0_3_15_c4": "PROVED"
+   },
+   "exprs": {
+    "ls_pc35_jmp_1_S0_1_7_4": "!(c_pc == 36 && f_ppc == 35) || c_x == 0",
+    "ls_pc35_jmp_1_S0_2_10_3": "!(c_pc == 38 && f_ppc == 35) || c_oe == 8",
+    "ls_pc35_jmp_1_S0_2_11_4": "!(c_pc == 36 && f_ppc == 35) || c_out[7] == 0",
+    "ls_pc35_jmp_1_S0_3_12_c1": "!((c_pc == 4 && f_ppc == 3) || (c_pc == 32 && f_ppc == 31)) || c_x == 0",
+    "ls_pc35_jmp_1_S0_3_13_c2": "!((c_pc == 4 && f_ppc == 3) || (c_pc == 32 && f_ppc == 31)) || c_y == 0",
+    "ls_pc35_jmp_1_S0_3_14_c3": "!((c_pc == 4 && f_ppc == 3) || (c_pc == 32 && f_ppc == 31)) || c_dly == 0",
+    "ls_pc35_jmp_1_S0_3_15_c4": "!((c_pc == 4 && f_ppc == 3) || (c_pc == 32 && f_ppc == 31)) || c_out[7] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}

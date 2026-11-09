@@ -69,4 +69,6 @@ Merged (`python3 tools/deep_report.py d80 d80ps d100`):
 
 **135/137 killed, 2 survivors, LLM-unique 0 (strict).** Caveat: 33 of the kills are of EQUIV-BOUNDED mutants (no pin divergence within the miter bound of 30 cycles). These kills are internal-state detections (a golden-proved fact is violated), not demonstrated pin bugs; whether the pins diverge later is unknown. A double-core miter BMC to 120 cycles (`equiv_deep`) was abandoned (yices reached step 69 in ~27 min), so no reclassification is claimed from it.
 
+Follow-up 2026-11-08 (`d100l`): survivor-guided LLM (`llm_d100`, 4 samples, 7 proposals, 5 PROVED) on `chk_spi_mode0 pc35_jmp+1`, rechecked at depth 100 with all 172 facts: **PASS (not killed)**. Totals unchanged: 135/137, LLM-unique 0. Logs `logs/llm_d100.log`.
+
 Artifacts: `formal/pc_deep/d80ps/`, `formal/pc_deep/d100/`, `formal/pc_deep/d80ps_excl/` (ablation only), `formal/pc_deep/new/*_postset.json`, `*_llm_postset.json`, `formal/pc_deep/report_d80_d80ps_d100.json`, logs `logs/deep_cert_d80ps.log`, `logs/deep_cert_d100.log`, `logs/llm_postset.log`, `logs/postset_mine.log`.
