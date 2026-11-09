@@ -1,0 +1,89 @@
+{
+ "program": "i2c_master",
+ "summary": {
+  "targeted": 3,
+  "proposed": 17,
+  "invalid": 19,
+  "proved": 8,
+  "own_kills": 1,
+  "secs": 1208.1,
+  "src": "llm_postset"
+ },
+ "records": [
+  {
+   "mutant": "pc21_const+1",
+   "gen_secs": 104.7,
+   "proposed": 6,
+   "invalid": 6,
+   "status": {
+    "ls_pc21_const_1_S0_0_0_post_set_x_7": "PROVED",
+    "ls_pc21_const_1_S0_0_1_post_set_y_1": "PROVED",
+    "ls_pc21_const_1_S0_0_2_post_set_y_0": "PROVED",
+    "ls_pc21_const_1_S0_0_3_post_set_x_7_again": "PROVED",
+    "ls_pc21_const_1_S0_2_8_1": "REFUTED",
+    "ls_pc21_const_1_S0_2_11_4": "PROVED"
+   },
+   "exprs": {
+    "ls_pc21_const_1_S0_0_0_post_set_x_7": "!(c_pc == 22 && f_ppc == 21) || c_x == 7",
+    "ls_pc21_const_1_S0_0_1_post_set_y_1": "!(c_pc == 37 && f_ppc == 36) || c_y == 1",
+    "ls_pc21_const_1_S0_0_2_post_set_y_0": "!(c_pc == 39 && f_ppc == 38) || c_y == 0",
+    "ls_pc21_const_1_S0_0_3_post_set_x_7_again": "!(c_pc == 42 && f_ppc == 41) || c_x == 7",
+    "ls_pc21_const_1_S0_2_8_1": "!(c_pc == 22 && f_ppc == 21) || c_x == 8",
+    "ls_pc21_const_1_S0_2_11_4": "!(c_pc == 55 && f_ppc == 54) || c_out[2] == 0"
+   },
+   "own_kill": true,
+   "own_kill_by": [
+    "ls_pc21_const_1_S0_0_0_post_set_x_7"
+   ],
+   "own_step": 11
+  },
+  {
+   "mutant": "pc38_const+1",
+   "gen_secs": 88.4,
+   "proposed": 5,
+   "invalid": 7,
+   "status": {
+    "ls_pc38_const_1_S1_0_1_38_n4_x_7": "REFUTED",
+    "ls_pc38_const_1_S1_0_2_38_n4_dly_0": "PROVED",
+    "ls_pc38_const_1_S1_0_3_38_n4_out_0": "PROVED",
+    "ls_pc38_const_1_S1_1_4_38a": "REFUTED",
+    "ls_pc38_const_1_S1_1_6_38c": "PROVED"
+   },
+   "exprs": {
+    "ls_pc38_const_1_S1_0_1_38_n4_x_7": "!(c_pc == 39 && f_ppc == 38) || c_x == 7",
+    "ls_pc38_const_1_S1_0_2_38_n4_dly_0": "!(c_pc == 39 && f_ppc != 38) || c_dly == 0",
+    "ls_pc38_const_1_S1_0_3_38_n4_out_0": "!(c_pc == 39 && f_ppc == 38) || c_out[0] == 0",
+    "ls_pc38_const_1_S1_1_4_38a": "!(c_pc == 39 && f_ppc == 37) || c_y == 0",
+    "ls_pc38_const_1_S1_1_6_38c": "!(c_pc == 39 && f_ppc == 37) || c_out[0] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc41_const+1",
+   "gen_secs": 80.0,
+   "proposed": 6,
+   "invalid": 6,
+   "status": {
+    "ls_pc41_const_1_S2_0_0_1": "BOUNDED",
+    "ls_pc41_const_1_S2_0_1_2": "REFUTED",
+    "ls_pc41_const_1_S2_1_6_post_set_y_2": "REFUTED",
+    "ls_pc41_const_1_S2_2_9_inv2": "BOUNDED",
+    "ls_pc41_const_1_S2_2_10_inv3": "BOUNDED",
+    "ls_pc41_const_1_S2_2_11_inv4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc41_const_1_S2_0_0_1": "!(c_pc == 42 && f_ppc == 41) || c_x == 8",
+    "ls_pc41_const_1_S2_0_1_2": "!(c_pc == 37 && f_ppc == 36) || c_y == 0",
+    "ls_pc41_const_1_S2_1_6_post_set_y_2": "!(c_pc == 39 && f_ppc == 38) || c_y == 1",
+    "ls_pc41_const_1_S2_2_9_inv2": "!(c_pc == 43 && f_ppc == 42) || c_x == 7",
+    "ls_pc41_const_1_S2_2_10_inv3": "!(c_pc == 44 && f_ppc == 43) || c_x == 6",
+    "ls_pc41_const_1_S2_2_11_inv4": "!(c_pc == 45 && f_ppc == 44) || c_x == 5"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  }
+ ]
+}

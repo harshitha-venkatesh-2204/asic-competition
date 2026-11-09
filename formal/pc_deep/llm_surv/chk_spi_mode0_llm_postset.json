@@ -1,0 +1,66 @@
+{
+ "program": "chk_spi_mode0",
+ "summary": {
+  "targeted": 2,
+  "proposed": 12,
+  "invalid": 12,
+  "proved": 8,
+  "own_kills": 1,
+  "secs": 235.0,
+  "src": "llm_postset"
+ },
+ "records": [
+  {
+   "mutant": "pc3_const+1",
+   "gen_secs": 87.1,
+   "proposed": 6,
+   "invalid": 6,
+   "status": {
+    "ls_pc3_const_1_S0_0_0_post_set_x_0": "PROVED",
+    "ls_pc3_const_1_S0_0_1_post_set_x_7": "PROVED",
+    "ls_pc3_const_1_S0_0_2_delay_at_pc_37": "PROVED",
+    "ls_pc3_const_1_S0_0_3_pin_out_cs_at_pc_38": "PROVED",
+    "ls_pc3_const_1_S0_1_7_pin_out_at_entry": "PROVED",
+    "ls_pc3_const_1_S0_2_10_3": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc3_const_1_S0_0_0_post_set_x_0": "!(c_pc == 4 && f_ppc == 3) || c_x == 0",
+    "ls_pc3_const_1_S0_0_1_post_set_x_7": "!(c_pc == 32 && f_ppc == 31) || c_x == 7",
+    "ls_pc3_const_1_S0_0_2_delay_at_pc_37": "!(c_pc == 37 && f_ppc != 37) || c_dly == 0",
+    "ls_pc3_const_1_S0_0_3_pin_out_cs_at_pc_38": "!(c_pc == 38 && f_ppc == 37) || c_out[2] == 0",
+    "ls_pc3_const_1_S0_1_7_pin_out_at_entry": "!(c_pc == 37 && f_ppc == 36) || c_out[3] == 0",
+    "ls_pc3_const_1_S0_2_10_3": "!(c_pc == 18 && f_ppc != 18) || c_dly == 3"
+   },
+   "own_kill": true,
+   "own_kill_by": [
+    "ls_pc3_const_1_S0_0_0_post_set_x_0"
+   ],
+   "own_step": 5
+  },
+  {
+   "mutant": "pc35_jmp+1",
+   "gen_secs": 76.6,
+   "proposed": 6,
+   "invalid": 6,
+   "status": {
+    "ls_pc35_jmp_1_S1_0_2_3": "PROVED",
+    "ls_pc35_jmp_1_S1_0_3_4": "BOUNDED",
+    "ls_pc35_jmp_1_S1_1_7_4": "BOUNDED",
+    "ls_pc35_jmp_1_S1_2_8_35_jmp_post": "PROVED",
+    "ls_pc35_jmp_1_S1_2_10_35_viol_post": "PROVED",
+    "ls_pc35_jmp_1_S1_2_11_37_viol_post": "REFUTED"
+   },
+   "exprs": {
+    "ls_pc35_jmp_1_S1_0_2_3": "!(c_pc == 38 && f_ppc == 35) || viol_valid == 0",
+    "ls_pc35_jmp_1_S1_0_3_4": "!(c_pc == 37 && f_ppc == 36) || viol_code == 2",
+    "ls_pc35_jmp_1_S1_1_7_4": "!(c_pc == 37 && f_ppc == 36) || viol_valid == 0",
+    "ls_pc35_jmp_1_S1_2_8_35_jmp_post": "!(c_pc == 38 && f_ppc == 35) || c_x == 7",
+    "ls_pc35_jmp_1_S1_2_10_35_viol_post": "!(viol_valid && viol_pc == 35) || viol_code == 2",
+    "ls_pc35_jmp_1_S1_2_11_37_viol_post": "!(viol_valid && viol_pc == 37) || viol_code == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}

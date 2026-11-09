@@ -70,3 +70,17 @@
 - 2026-11-05 21:12 CST (Nov 5 night): package Nov 4 deep_cert/llm_surv; gitignore scratch; branch verif/deep-cert-d80.
 - 2026-11-05 21:12 CST: hand facts PROVED on golden: chk_i2c hand_y0_byte_entry (`!(c_pc==8 && f_ppc==7) || c_y==0`), chk_spi_mode0 hand_x0_after_cs (`!(c_pc==4 && f_ppc==3) || c_x==0`). Quick BMC @80: both DISTINGUISHABLE survivors FAIL those facts (pc7_const+1 step 8; pc3_const+1 step 5).
 - 2026-11-05 21:12–21:49 CST: deep_cert d80ls (only-surv d80, depth 80, llm_surv+hand facts). Rechecked 14 survivors. NEW kills: chk_i2c pc7_const+1 (hand), chk_spi_mode0 pc3_const+1 (hand), i2c_master pc38_const+1 **llm_unique** via ls_pc38_const_1_S1_1_5_2 (EQUIV-BOUNDED; internal-state). Merged: **126/137** killed @80, **llm_unique=1**, survivors 11 (0 DISTINGUISHABLE / 10 EQUIV-BOUNDED / 1 EQUIV-PROVED).
+- 2026-11-06 21:13 CST llm_postset START (post-set few-shot; src=llm_postset; exclude hand/postset from novelty)
+- 2026-11-06 21:39 CST llm_postset END: chk_i2c OWN-KILL pc7; chk_spi OWN-KILL pc3; i2c_master OWN-KILL pc21; (pc38/pc41/pc35 no own-kill from new facts)
+- 2026-11-06 21:39 CST deep_cert d80ps START (only-surv d80, depth 80, exclude hand,postset)
+- 2026-11-06 22:10 CST deep_cert d80ps END rc=0
+- 2026-11-07 21:05 CST (Nov 7 run) d80ps golden ERROR diagnosed: duplicate assert label P_ls_pc35_jmp_1_S1_0_2_3 (same id from llm_surv and llm_postset) -> Yosys 'Cannot add procedural assertion'. Fix: facts_for uniquifies ids; golden_control drops ERROR/FAIL facts and retries instead of aborting. Also --exclude-src run inflated llm_unique (hand/postset removed from NON-LLM); kept as d80ps_excl ablation, rerunning with strict attribution.
+- 2026-11-07 21:05 CST deep_cert d80ps (strict) START (only-surv d80, depth 80, all sources)
+- 2026-11-07 21:06 CST deep_cert d80ps (strict) END rc=143
+- 2026-11-07 21:06 CST deep_cert d80ps (strict) START (only-surv d80, depth 80, all sources)
+- 2026-11-07 21:07 CST equiv_deep START (miter BMC 120 / k-ind 40 on EQUIV-BOUNDED survivors + pc38)
+- 2026-11-07 21:50 CST equiv_deep (miter BMC 120) ABANDONED: smtbmc yices reached only step 69 in ~27 min, abc bmc3 stalled at step 43; double-core miter beyond ~70 cycles is impractical here. No reclassification claimed from it. Using deep_cert depth 100 (single core + facts) instead (logs/deep_cert_d100.log, chained after d80ps).
+- 2026-11-07 22:03 CST deep_cert d80ps (strict) END rc=0
+- 2026-11-07 22:03 CST deep_cert d100 START (only-surv d80ps, depth 100, all sources, strict)
+- 2026-11-08 00:21 CST deep_cert d100 END rc=0
+- 2026-11-08 21:06 CST llm_d100 START (llm_surv --tag d100 --src llm_d100 --samples 4 chk_spi_mode0)

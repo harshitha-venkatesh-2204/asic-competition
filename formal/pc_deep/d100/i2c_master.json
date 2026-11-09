@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "program": "i2c_master",
+  "depth": 100,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 135,
+   "nonllm": 67,
+   "scripted": 15,
+   "old": 114,
+   "llm": 68
+  },
+  "mutants": 0,
+  "killed": 0,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 274.0
+ },
+ "mutants": []
+}

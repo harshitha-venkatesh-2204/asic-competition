@@ -1,0 +1,59 @@
+{
+ "summary": {
+  "program": "chk_i2c",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 118,
+   "nonllm": 76,
+   "scripted": 21,
+   "old": 108
+  },
+  "mutants": 1,
+  "killed": 1,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "llm_unique": 1,
+  "errors": 0,
+  "secs": 919.2
+ },
+ "mutants": [
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_0_1"
+    ],
+    "step": 8,
+    "secs": 1.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 378.8,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 144.9,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 125.4,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": true
+  }
+ ]
+}

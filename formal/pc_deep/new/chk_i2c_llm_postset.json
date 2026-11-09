@@ -1,0 +1,44 @@
+[
+ {
+  "id": "ls_pc7_const_1_S0_0_0_1",
+  "expr": "!(c_pc == 8 && f_ppc == 7) || c_y == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_0_1_2",
+  "expr": "!(c_pc == 30 && f_ppc == 29) || c_y == 1",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_0_3_4",
+  "expr": "!(c_pc == 29 && f_ppc == 28) || c_y == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_1_6_3",
+  "expr": "!(c_pc == 35 && f_ppc == 34) || c_dly == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_1_7_4",
+  "expr": "!(viol_valid && viol_pc == 8) || viol_code == 2",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ },
+ {
+  "id": "ls_pc7_const_1_S0_2_8_post_set_x",
+  "expr": "!(c_pc == 7 && f_ppc == 6) || c_x == 7",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc7_const+1"
+ }
+]

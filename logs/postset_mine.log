@@ -1,0 +1,96 @@
+chk_i2c sets [(6, 'c_x', 7), (7, 'c_y', 0), (29, 'c_y', 1)] candidates 3
+  ps_x7_after_pc6 !(c_pc == 7 && f_ppc == 6) || c_x == 7
+  ps_y0_after_pc7 !(c_pc == 8 && f_ppc == 7) || c_y == 0
+  ps_y1_after_pc29 !(c_pc == 30 && f_ppc == 29) || c_y == 1
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 6: set x 7  -> candidate  !(c_pc == 7 && f_ppc == 6) || c_x == 7
+    pc 7: set y 0  -> candidate  !(c_pc == 8 && f_ppc == 7) || c_y == 0
+    pc 29: set y 1  -> candidate  !(c_pc == 30 && f_ppc == 29) || c_y == 1
+chk_i2c PROVED 3 / 3
+chk_spi_mode0 sets [(3, 'c_x', 0), (31, 'c_x', 7)] candidates 2
+  ps_x0_after_pc3 !(c_pc == 4 && f_ppc == 3) || c_x == 0
+  ps_x7_after_pc31 !(c_pc == 32 && f_ppc == 31) || c_x == 7
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 3: set x 0  -> candidate  !(c_pc == 4 && f_ppc == 3) || c_x == 0
+    pc 31: set x 7  -> candidate  !(c_pc == 32 && f_ppc == 31) || c_x == 7
+chk_spi_mode0 PROVED 2 / 2
+i2c_master sets [(21, 'c_x', 7), (36, 'c_y', 1), (38, 'c_y', 0), (41, 'c_x', 7)] candidates 4
+  ps_x7_after_pc21 !(c_pc == 22 && f_ppc == 21) || c_x == 7
+  ps_y1_after_pc36 !(c_pc == 37 && f_ppc == 36) || c_y == 1
+  ps_y0_after_pc38 !(c_pc == 39 && f_ppc == 38) || c_y == 0
+  ps_x7_after_pc41 !(c_pc == 42 && f_ppc == 41) || c_x == 7
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 21: set x 7  -> candidate  !(c_pc == 22 && f_ppc == 21) || c_x == 7
+    pc 36: set y 1  -> candidate  !(c_pc == 37 && f_ppc == 36) || c_y == 1
+    pc 38: set y 0  -> candidate  !(c_pc == 39 && f_ppc == 38) || c_y == 0
+    pc 41: set x 7  -> candidate  !(c_pc == 42 && f_ppc == 41) || c_x == 7
+i2c_master PROVED 4 / 4
+chk_uart sets [(9, 'c_x', 6)] candidates 1
+  ps_x6_after_pc9 !(c_pc == 10 && f_ppc == 9) || c_x == 6
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 9: set x 6  -> candidate  !(c_pc == 10 && f_ppc == 9) || c_x == 6
+chk_uart PROVED 1 / 1
+uart_tx sets [(4, 'c_x', 7)] candidates 1
+  ps_x7_after_pc4 !(c_pc == 5 && f_ppc == 4) || c_x == 7
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 4: set x 7  -> candidate  !(c_pc == 5 && f_ppc == 4) || c_x == 7
+uart_tx PROVED 1 / 1
+uart_rx sets [(1, 'c_x', 7)] candidates 1
+  ps_x7_after_pc1 !(c_pc == 2 && f_ppc == 1) || c_x == 7
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 1: set x 7  -> candidate  !(c_pc == 2 && f_ppc == 1) || c_x == 7
+uart_rx PROVED 1 / 1
+spi_mode0 sets [(7, 'c_x', 7)] candidates 1
+  ps_x7_after_pc7 !(c_pc == 8 && f_ppc == 7) || c_x == 7
+HINT:
+Post-set entry-constant pattern (ALWAYS true on the REAL program after `set`):
+  Shape: !(c_pc == K && f_ppc == J) || c_x == V   or   ... || c_y == V
+  Meaning: when pc K is entered from the set at pc J, the counter holds V.
+  Held-out style examples of the shape (different programs; do NOT copy pc numbers blindly):
+    after `set y 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_y == 0
+    after `set x 0` at some pc J with successor K:  !(c_pc == K && f_ppc == J) || c_x == 0
+  Sets in THIS program (use these J/K/V; prefer proposing the matching entry fact):
+    pc 7: set x 7  -> candidate  !(c_pc == 8 && f_ppc == 7) || c_x == 7
+spi_mode0 PROVED 1 / 1

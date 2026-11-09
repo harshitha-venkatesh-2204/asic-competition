@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "program": "uart_tx",
+  "depth": 100,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 37,
+   "nonllm": 20,
+   "scripted": 16,
+   "old": 28,
+   "llm": 17
+  },
+  "mutants": 1,
+  "killed": 1,
+  "killed_nonllm": 1,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 2360.8
+ },
+ "mutants": [
+  {
+   "id": "pc8_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 84,
+    "secs": 103.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 99,
+    "secs": 43.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 99,
+    "secs": 43.5,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 99,
+    "secs": 2114.4,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

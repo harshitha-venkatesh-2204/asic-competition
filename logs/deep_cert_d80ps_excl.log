@@ -1,0 +1,35 @@
+uart_tx excluded src ['hand', 'postset'] remaining 36
+uart_tx facts {'all': 36, 'nonllm': 19, 'scripted': 16, 'old': 28}
+   uart_tx GOLDEN control (must PASS): PASS [] 32.9 s
+   uart_tx pc8_jmp+1 PASS step 79  [] 105.2 s
+uart_tx {'program': 'uart_tx', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 36, 'nonllm': 19, 'scripted': 16, 'old': 28}, 'mutants': 1, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 138.1}
+uart_rx excluded src ['hand', 'postset'] remaining 25
+uart_rx facts {'all': 25, 'nonllm': 18, 'scripted': 17, 'old': 21}
+   uart_rx GOLDEN control (must PASS): PASS [] 94.9 s
+   uart_rx pc10_jmp+1 PASS step 79  [] 189.4 s
+uart_rx {'program': 'uart_rx', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 25, 'nonllm': 18, 'scripted': 17, 'old': 21}, 'mutants': 1, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 284.3}
+chk_uart excluded src ['hand', 'postset'] remaining 78
+chk_uart facts {'all': 78, 'nonllm': 50, 'scripted': 20, 'old': 56}
+   chk_uart GOLDEN control (must PASS): PASS [] 190.4 s
+   chk_uart pc16_jmp+1 PASS step 79  [] 267.6 s
+   chk_uart pc2_code PASS step 79  [] 269.7 s
+   chk_uart pc3_code PASS step 79  [] 290.0 s
+   chk_uart pc15_code PASS step 79  [] 299.0 s
+   chk_uart pc21_jmp+1 PASS step 79  [] 299.2 s
+   chk_uart pc18_jmp+1 PASS step 79  [] 340.3 s
+chk_uart {'program': 'chk_uart', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 78, 'nonllm': 50, 'scripted': 20, 'old': 56}, 'mutants': 6, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 0, 'errors': 0, 'secs': 530.7}
+chk_i2c excluded src ['hand', 'postset'] remaining 118
+chk_i2c facts {'all': 118, 'nonllm': 76, 'scripted': 21, 'old': 108}
+   chk_i2c GOLDEN control (must PASS): PASS [] 268.4 s
+   chk_i2c pc7_const+1 KILLED step 8 llm_unique ['ls_pc7_const_1_S0_0_0_1'] 1.6 s
+chk_i2c {'program': 'chk_i2c', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 118, 'nonllm': 76, 'scripted': 21, 'old': 108}, 'mutants': 1, 'killed': 1, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'llm_unique': 1, 'errors': 0, 'secs': 919.2}
+chk_spi_mode0 excluded src ['hand', 'postset'] remaining 164
+chk_spi_mode0 facts {'all': 164, 'nonllm': 103, 'scripted': 19, 'old': 142}
+   chk_spi_mode0 GOLDEN control (must PASS): ERROR [] 0.2 s
+Traceback (most recent call last):
+  File "/workspace/asic-competition/tools/deep_cert.py", line 205, in <module>
+    main()
+  File "/workspace/asic-competition/tools/deep_cert.py", line 168, in main
+    assert gold['st'] == 'PASS', gold
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'st': 'ERROR', 'failed': [], 'step': None, 'secs': 0.2, 'tail': '] base: finished (returncode=1)\nSBY 22:10:58 [m] base: task failed. ERROR.\nSBY 22:10:58 [m] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)\nSBY 22:10:58 [m] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)\nSBY 22:10:58 [m] summary: engine_0 (smtbmc yices) did not return a status\nSBY 22:10:58 [m] summary: engine_0 did not produce any traces\nSBY 22:10:58 [m] DONE (ERROR, rc=16)\n'}

@@ -1,0 +1,43 @@
+{
+ "program": "chk_i2c",
+ "summary": {
+  "targeted": 1,
+  "proposed": 7,
+  "invalid": 4,
+  "proved": 6,
+  "own_kills": 1,
+  "secs": 93.0,
+  "src": "llm_postset"
+ },
+ "records": [
+  {
+   "mutant": "pc7_const+1",
+   "gen_secs": 89.1,
+   "proposed": 7,
+   "invalid": 4,
+   "status": {
+    "ls_pc7_const_1_S0_0_0_1": "PROVED",
+    "ls_pc7_const_1_S0_0_1_2": "PROVED",
+    "ls_pc7_const_1_S0_0_2_3": "BOUNDED",
+    "ls_pc7_const_1_S0_0_3_4": "PROVED",
+    "ls_pc7_const_1_S0_1_6_3": "PROVED",
+    "ls_pc7_const_1_S0_1_7_4": "PROVED",
+    "ls_pc7_const_1_S0_2_8_post_set_x": "PROVED"
+   },
+   "exprs": {
+    "ls_pc7_const_1_S0_0_0_1": "!(c_pc == 8 && f_ppc == 7) || c_y == 0",
+    "ls_pc7_const_1_S0_0_1_2": "!(c_pc == 30 && f_ppc == 29) || c_y == 1",
+    "ls_pc7_const_1_S0_0_2_3": "!(c_pc == 16 && f_ppc == 15) || c_x == 7",
+    "ls_pc7_const_1_S0_0_3_4": "!(c_pc == 29 && f_ppc == 28) || c_y == 0",
+    "ls_pc7_const_1_S0_1_6_3": "!(c_pc == 35 && f_ppc == 34) || c_dly == 0",
+    "ls_pc7_const_1_S0_1_7_4": "!(viol_valid && viol_pc == 8) || viol_code == 2",
+    "ls_pc7_const_1_S0_2_8_post_set_x": "!(c_pc == 7 && f_ppc == 6) || c_x == 7"
+   },
+   "own_kill": true,
+   "own_kill_by": [
+    "ls_pc7_const_1_S0_0_0_1"
+   ],
+   "own_step": 8
+  }
+ ]
+}

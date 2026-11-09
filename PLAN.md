@@ -148,3 +148,12 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Both remaining DISTINGUISHABLE survivors killed by hand facts (`chk_i2c pc7_const+1`, `chk_spi_mode0 pc3_const+1`). **0 DISTINGUISHABLE left.**
 - 11 survivors remain, all EQUIV-BOUNDED (10) or EQUIV-PROVED (1). Docs: `docs/COMBINED_CERT.md` deep section, `docs/DEEP_CERT.md`.
 - ⛔ **NO-GO for publish** (her call). Next: do not chase EQUIV survivors as kills; optional deeper/stronger facts only if they yield DISTINGUISHABLE-class unique LLM kills on other programs, or move on to other competitive gaps.
+
+## Status 2026-11-08 (strict attribution + depth 100)
+
+- ✅ Deterministic post-`set` mining (`tools/postset_mine.py`) + LLM post-set few-shot (`llm_postset`) on the 14 d80 survivors (`d80ps`, strict): 128/137.
+- ✅ BMC depth 100 on the 8 remaining non-proved survivors (`d100`): 7 killed at steps 80–84 → **135/137** killed; **2 survivors** (1 EQUIV-BOUNDED `chk_spi_mode0 pc35_jmp+1`, 1 EQUIV-PROVED `uart_rx pc10_jmp+1`).
+- ⚠️ **LLM-unique = 0 under strict attribution** (was 1 in d80ls): the pc38 LLM kill is also found by a mined postset fact. LLM facts alone rediscover 6 kills (5 in d80ps, 1 in d100). 33 kills are of EQUIV-BOUNDED mutants (internal-state, pin effect unknown).
+- ⏳ Last LLM shot: survivor-guided proposer (`--src llm_d100`) on pc35_jmp+1, then strict recheck @100 (`logs/llm_d100.sh`).
+- ⏭ Next: an honest LLM-unique number needs a held-out protocol — generate LLM facts *before* mining/hand facts on a fresh mutant set (e.g. new mutation operators beyond const+1/jmp+1/code), so non-LLM templates are not tuned to the same survivors.
+- ⛔ **NO-GO for publish** (her call).

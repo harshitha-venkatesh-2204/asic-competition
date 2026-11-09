@@ -12,10 +12,16 @@ golden program is violated by a concrete BMC counterexample on the mutant), with
      (formal/equiv_mut) go up to ~78 cycles, so depth 12 could not reach most bugs.
 New fact sources (each must be PROVED on the golden program with k-induction before use):
   cfg       : control-flow-edge fact from the program's CFG (template, deterministic, no LLM)
-  llm_surv  : survivor-guided LLM facts, formal/pc_deep/<prog>/llm_surv.json (tools/llm_surv.py)
+  llm_surv  : survivor-guided LLM facts, formal/pc_deep/new/<prog>_llm_surv.json (tools/llm_surv.py)
+  llm_postset: survivor-guided LLM facts steered by post-set templates (tools/llm_surv.py --src llm_postset)
+  postset   : deterministic post-set entry facts (tools/postset_mine.py) — NON-LLM, not llm_unique
+  hand      : manually written facts — NON-LLM
 Attribution: ALL facts; if killed, NON-LLM facts; if killed, SCRIPTED-only; plus OLD pool (the 4 sources of
-combined_cert.py) to separate the depth effect from new facts. LLM-unique kill = ALL kills, NON-LLM does not.
-usage: deep_cert.py [PROG...] [--depth K] [--jobs J] [--tag T]   (resumable per program)
+combined_cert.py) to separate the depth effect from new facts. LLM-unique kill = ALL kills, NON-LLM does not
+(NON-LLM = every non-LLM source incl. scripted, trace, cfg, hand, postset). LLM-rediscovered = LLM facts alone kill
+but a NON-LLM fact also kills. Do NOT use --exclude-src for attribution (it removes hand/postset from NON-LLM and
+inflates llm_unique); it is kept only for ablations.
+usage: deep_cert.py [PROG...] [--depth K] [--jobs J] [--tag T] [--only-surv TAG] [--exclude-src a,b]   (resumable per program)
 out:   formal/pc_deep/<tag>/<prog>.json, formal/pc_deep/<tag>/summary.json"""
 import json, os, re, subprocess, sys, time, shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -31,7 +37,7 @@ AUX = '''  // aux monitor registers (deep_cert): previous pc and whether the pre
 # golden-proof harness = pcprove harness + aux registers (old facts do not use them)
 pcprove.HARNESS = pcprove.HARNESS.replace('`include "fw_common.vh"\n', '`include "fw_common.vh"\n' + AUX)
 OLD = ('scripted', 'trace', 'llm_exp1', 'llm_trace')
-LLM = ('llm_exp1', 'llm_trace', 'llm_surv')
+LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100')
 MUTH = '''`default_nettype none
 `define FW_FREE_VIOL
 module pc_h (input wire clk, rst_n, run, soft_rst, input wire [15:0] clkdiv,
@@ -104,7 +110,7 @@ def bmc(d, words, facts, depth, ref):
     steps = re.findall(r'Checking assertions in step (\d+)', out)
     shutil.rmtree(d / 'm', ignore_errors=True)
     return dict(st=st, failed=failed, step=int(steps[-1]) if steps else None, secs=round(time.time() - t, 1),
-                tail='' if st != 'ERROR' else out[-400:])
+                tail='' if st != 'ERROR' else out[-400:], **({'full': out[-6000:]} if st == 'ERROR' else {}))
 
 
 def prove_new(p, facts, name):
@@ -121,7 +127,39 @@ def facts_for(p):
     F = [dict(id=r['id'].replace('+', 'p'), src=r['src'], expr=r['expr']) for r in c['results'] if r['status'] == 'PROVED']
     for f in sorted((R / 'formal/pc_deep/new').glob(f'{p}_*.json')):   # new proved facts (cfg, llm_surv)
         F += [x for x in json.load(open(f)) if x.get('status') == 'PROVED']
-    return F
+    # 2026-11-07: unique assert names. Two sources (llm_surv, llm_postset) produced the same id, and the
+    # duplicate `P_<id>` label made Yosys reject h.sv (chk_spi_mode0 golden ERROR in d80ps).
+    seen, out = {}, []
+    for f in F:
+        f = dict(f); base = re.sub(r'\W', '_', f['id'])[:70]; i = base; n = 1
+        while i in seen: n += 1; i = f'{base}_{n}'
+        seen[i] = 1; f['id'] = i; out.append(f)
+    return out
+
+
+def golden_control(d, words, facts, depth, ref, tries=12):
+    """Golden control run that cannot be killed by one bad fact: on a Yosys/SMT ERROR the offending assert
+    (named in the error, or located by h.sv line) is dropped; on FAIL the failing facts are dropped (they are
+    not invariants at this depth, whatever the k-induction gate said). Returns (result, kept, dropped)."""
+    kept, dropped = list(facts), []
+    for _ in range(tries):
+        g = bmc(d, words, kept, depth, ref)
+        if g['st'] == 'PASS': return g, kept, dropped
+        bad = set()
+        if g['st'] == 'FAIL': bad = set(g['failed'])
+        else:
+            log = (d / 'm' / 'logfile.txt')
+            txt = g.get('full', '')
+            bad |= set(re.findall(r'assertion `\\P_([A-Za-z0-9_]+)', txt))
+            lines = (d / 'h.sv').read_text().splitlines()
+            for ln in re.findall(r'h\.sv:(\d+)', txt):
+                m = re.search(r'P_([A-Za-z0-9_]+):', lines[int(ln) - 1]) if int(ln) <= len(lines) else None
+                if m: bad.add(m.group(1))
+        if not bad: return g, kept, dropped
+        dropped += [dict(id=f['id'], src=f['src'], why=g['st']) for f in kept if f['id'] in bad]
+        kept = [f for f in kept if f['id'] not in bad]
+        print('    golden', g['st'], '-> dropping', sorted(bad), flush=True)
+    return g, kept, dropped
 
 
 def kill(r):
@@ -129,13 +167,14 @@ def kill(r):
 
 
 def main():
-    a = sys.argv[1:]; depth, jobs, tag, only = 80, 6, 'd80', None
-    for k in ('--depth', '--jobs', '--tag', '--only-surv'):
+    a = sys.argv[1:]; depth, jobs, tag, only, excl = 80, 6, 'd80', None, set()
+    for k in ('--depth', '--jobs', '--tag', '--only-surv', '--exclude-src'):
         if k in a:
             i = a.index(k); v = a[i + 1]; del a[i:i + 2]
             if k == '--depth': depth = int(v)
             elif k == '--jobs': jobs = int(v)
             elif k == '--only-surv': only = v   # re-check only mutants that survived run <only> (e.g. after new facts)
+            elif k == '--exclude-src': excl = {x.strip() for x in v.split(',') if x.strip()}
             else: tag = v
     if '--prove-cfg' in a:
         a.remove('--prove-cfg')
@@ -149,15 +188,22 @@ def main():
         of = OUT / f'{p}.json'
         if of.exists(): print(p, 'done, skipped', flush=True); continue
         t0 = time.time(); src = (R / 'firmware' / f'{p}.pe').read_text(); words = pcprove.assemble(src)
-        F = facts_for(p); ref = R / 'formal/pc' / (p + '_trcomb') / 'prog_inv.vh'
+        F = facts_for(p)
+        if excl:
+            F = [f for f in F if f.get('src') not in excl]
+            print(p, 'excluded src', sorted(excl), 'remaining', len(F), flush=True)
+        ref = R / 'formal/pc' / (p + '_trcomb') / 'prog_inv.vh'
         assert ref.exists(), ref
         sets = {'all': F, 'nonllm': [f for f in F if f['src'] not in LLM], 'scripted': [f for f in F if f['src'] == 'scripted'],
                 'old': [f for f in F if f['src'] in OLD]}
         print(p, 'facts', {k: len(v) for k, v in sets.items()}, flush=True)
 
-        gold = bmc(R / 'formal/pc_deep/work' / tag / p / '_golden', list(words), sets['all'], depth, ref)
-        print('  ', p, 'GOLDEN control (must PASS):', gold['st'], gold['failed'], gold['secs'], 's', flush=True)
-        assert gold['st'] == 'PASS', gold
+        gold, F, dropped = golden_control(R / 'formal/pc_deep/work' / tag / p / '_golden', list(words), F, depth, ref)
+        print('  ', p, 'GOLDEN control (must PASS):', gold['st'], gold['failed'], gold['secs'], 's', 'dropped', len(dropped), flush=True)
+        if gold['st'] != 'PASS':
+            print('  ', p, 'GOLDEN control not PASS after dropping; program SKIPPED', gold.get('tail', ''), flush=True); continue
+        sets = {'all': F, 'nonllm': [f for f in F if f['src'] not in LLM], 'scripted': [f for f in F if f['src'] == 'scripted'],
+                'old': [f for f in F if f['src'] in OLD], 'llm': [f for f in F if f['src'] in LLM]}
 
         def one(m):
             mid, pc, w2, desc = m; mw = list(words); mw[pc] = w2 & 0xFFFF
@@ -165,7 +211,7 @@ def main():
             rec = dict(id=mid, desc=desc)
             rec['all'] = bmc(base / 'all', mw, sets['all'], depth, ref)
             if kill(rec['all']):
-                for s in ('nonllm', 'scripted', 'old'):
+                for s in ('nonllm', 'scripted', 'old', 'llm'):
                     ids = {f['id'] for f in sets[s]}
                     if ids & set(rec['all']['failed']):   # same counterexample already violates a fact in s
                         rec[s] = dict(st='FAIL', failed=sorted(ids & set(rec['all']['failed'])), step=rec['all']['step'], via='same-trace')
@@ -173,6 +219,8 @@ def main():
                         rec[s] = bmc(base / s, mw, sets[s], depth, ref) if sets[s] else dict(st='EMPTY', failed=[])
             rec['killed'] = kill(rec['all'])
             rec['llm_unique'] = rec['killed'] and not kill(rec.get('nonllm', {'st': 'x'}))
+            # LLM facts alone also kill, but some non-LLM fact (scripted/hand/postset/cfg) does too
+            rec['llm_rediscovered'] = rec['killed'] and kill(rec.get('llm', {'st': 'x'})) and not rec['llm_unique']
             print('  ', p, mid, 'KILLED' if rec['killed'] else rec['all']['st'], 'step', rec['all']['step'],
                   'llm_unique' if rec['llm_unique'] else '', rec['all']['failed'][:4], rec['all']['secs'], 's', flush=True)
             return rec
@@ -184,12 +232,13 @@ def main():
             M = list(ex.map(one, ML))
         k = lambda s: sum(kill(m[s]) for m in M if s in m)
         sm = dict(program=p, depth=depth, golden_control=gold['st'], facts={s: len(v) for s, v in sets.items()}, mutants=len(M),
-                  killed=k('all'), killed_nonllm=k('nonllm'), killed_scripted=k('scripted'), killed_old=k('old'),
-                  llm_unique=sum(m['llm_unique'] for m in M), errors=sum(m['all']['st'] == 'ERROR' for m in M),
+                  killed=k('all'), killed_nonllm=k('nonllm'), killed_scripted=k('scripted'), killed_old=k('old'), killed_llm=k('llm'),
+                  llm_unique=sum(m['llm_unique'] for m in M), llm_rediscovered=sum(m.get('llm_rediscovered', False) for m in M),
+                  golden_dropped=dropped, excluded_src=sorted(excl), errors=sum(m['all']['st'] == 'ERROR' for m in M),
                   secs=round(time.time() - t0, 1))
         of.write_text(json.dumps(dict(summary=sm, mutants=M), indent=1)); print(p, sm, flush=True)
     S = [json.load(open(f))['summary'] for f in sorted(OUT.glob('*.json')) if f.name != 'summary.json']
-    tot = {k: sum(s[k] for s in S) for k in ('mutants', 'killed', 'killed_nonllm', 'killed_scripted', 'killed_old', 'llm_unique', 'errors')}
+    tot = {k: sum(s.get(k, 0) for s in S) for k in ('mutants', 'killed', 'killed_nonllm', 'killed_scripted', 'killed_old', 'killed_llm', 'llm_unique', 'llm_rediscovered', 'errors')}
     (OUT / 'summary.json').write_text(json.dumps(dict(depth=depth, total=tot, per_program=S), indent=1)); print('SUMMARY', tot, flush=True)
 
 

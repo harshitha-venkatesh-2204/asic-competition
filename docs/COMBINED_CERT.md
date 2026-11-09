@@ -28,6 +28,8 @@ The only kill that needs a non-scripted fact is chk_i2c `pc2_code`, killed by a 
 | combined_cert (prior) | 12 | 501 (scripted/trace/llm_exp1/llm_trace) | 32 | 0 | see table above |
 | deep_cert `d80` | 80 | +`cfg_edges` (no llm_surv yet) | **123** | **0** | depth effect + CFG; 14 survivors |
 | deep_cert `d80ls` overlay | 80 | +llm_surv + 2 hand facts on the 14 survivors | **126** | **1** | see below |
+| deep_cert `d80ps` overlay (strict) | 80 | +`postset` (deterministic post-`set` mining) + `llm_postset` on the 14 d80 survivors | **128** | **0** | pc38 LLM kill now also found by a non-LLM postset fact |
+| deep_cert `d100` overlay (strict) | 100 | same facts, BMC depth 100 on the 8 non-proved d80ps survivors | **135** | **0** | 7/8 killed at steps 80–84 |
 
 Equiv-class breakdown (`tools/deep_report.py`; miter classes from `formal/equiv_mut`):
 
@@ -46,3 +48,25 @@ New kills on the d80 survivors (authoritative `d80ls`):
 Remaining 11 survivors are all EQUIV-* (10 EQUIV-BOUNDED, 1 EQUIV-PROVED: `uart_rx pc10_jmp+1`). Do not count them as open pin bugs.
 
 Artifacts: `formal/pc_deep/d80/`, `formal/pc_deep/d80ls/`, `formal/pc_deep/new/`, `formal/pc_deep/llm_surv/`, `formal/pc_deep/report_d80.json`, `formal/pc_deep/report_d80_d80ls.json`, logs `logs/deep_cert_d80.log`, `logs/deep_cert_d80ls.log`, `logs/llm_surv_all.log`.
+
+## Strict attribution and depth 100 (2026-11-06/07, packaged 2026-11-08)
+
+Two changes to `tools/deep_cert.py`: fact ids are uniquified (a duplicate assert label from `llm_surv` and `llm_postset` made Yosys reject the golden harness in the first d80ps attempt), and the golden control drops any fact that FAILs/ERRORs at the run depth and retries instead of aborting. A new metric `llm_rediscovered` counts kills where the LLM facts alone kill but a non-LLM fact also kills.
+
+**Strict attribution** (NON-LLM = scripted + trace + cfg + hand + postset). The `--exclude-src` ablation (`d80ps_excl`, hand/postset removed from NON-LLM) inflates LLM-unique and is not used for the headline.
+
+- `d80ps` (14 survivors of d80, depth 80): 5 killed — `chk_i2c pc7_const+1`, `chk_spi_mode0 pc3_const+1`, `i2c_master pc38_const+1`, `pc41_const+1`, `pc21_const+1`. All 5 are also killed by LLM facts alone (`llm_rediscovered` = 5), but every one is also killed by a deterministic `postset` fact, so **LLM-unique = 0**. The d80ls LLM-unique kill (pc38) is therefore downgraded to "rediscovered" under strict attribution.
+- `d100` (8 remaining non-EQUIV-PROVED survivors, depth 100; a UART frame is ~78 cycles at clkdiv=0): 7 killed at steps 80–84 — `chk_uart` pc18/pc2/pc15/pc3/pc16/pc21, `uart_tx pc8_jmp+1` — by `cfg_edges` / scripted / trace facts (1 also by LLM facts). **LLM-unique = 0.**
+
+Merged (`python3 tools/deep_report.py d80 d80ps d100`):
+
+| class | killed (non-LLM) | LLM-unique | survived |
+|---|---|---|---|
+| KILLED-AT-DEPTH-12 | 32 | 0 | 0 |
+| DISTINGUISHABLE | 67 | 0 | **0** |
+| EQUIV-BOUNDED | 33 | 0 | **1** (`chk_spi_mode0 pc35_jmp+1`, PASS @100) |
+| EQUIV-PROVED | 3 | 0 | **1** (`uart_rx pc10_jmp+1`, proved output-equivalent, unkillable by design) |
+
+**135/137 killed, 2 survivors, LLM-unique 0 (strict).** Caveat: 33 of the kills are of EQUIV-BOUNDED mutants (no pin divergence within the miter bound of 30 cycles). These kills are internal-state detections (a golden-proved fact is violated), not demonstrated pin bugs; whether the pins diverge later is unknown. A double-core miter BMC to 120 cycles (`equiv_deep`) was abandoned (yices reached step 69 in ~27 min), so no reclassification is claimed from it.
+
+Artifacts: `formal/pc_deep/d80ps/`, `formal/pc_deep/d100/`, `formal/pc_deep/d80ps_excl/` (ablation only), `formal/pc_deep/new/*_postset.json`, `*_llm_postset.json`, `formal/pc_deep/report_d80_d80ps_d100.json`, logs `logs/deep_cert_d80ps.log`, `logs/deep_cert_d100.log`, `logs/llm_postset.log`, `logs/postset_mine.log`.
