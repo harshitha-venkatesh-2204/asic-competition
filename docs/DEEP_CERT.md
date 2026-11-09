@@ -9,10 +9,16 @@ Headline (2026-11-05):
 - Both remaining DISTINGUISHABLE survivors (`chk_i2c pc7_const+1`, `chk_spi_mode0 pc3_const+1`) killed by hand facts. **0 DISTINGUISHABLE left.**
 - 11 survivors remain, all EQUIV-BOUNDED or EQUIV-PROVED.
 
+Update (2026-11-08, strict attribution): + mined post-set facts (`d80ps`) and BMC depth 100 (`d100`): **135/137** killed, 2 survivors (`chk_spi_mode0 pc35_jmp+1` EQUIV-BOUNDED, `uart_rx pc10_jmp+1` EQUIV-PROVED). **LLM unique = 0** (pc38 is also killed by a non-LLM postset fact; LLM facts rediscover 6 kills).
+
 Reproduce:
 ```
 python3 tools/deep_cert.py --depth 80 --jobs 6 --tag d80
 python3 tools/llm_surv.py <prog>          # after d80/<prog>.json exists
 python3 tools/deep_cert.py --tag d80ls --only-surv d80 --depth 80 --jobs 6
 python3 tools/deep_report.py d80 d80ls
+python3 tools/postset_mine.py; python3 tools/llm_surv.py --src llm_postset <prog>
+python3 tools/deep_cert.py --tag d80ps --only-surv d80 --depth 80 --jobs 6
+python3 tools/deep_cert.py --tag d100 --only-surv d80ps --depth 100 --jobs 6
+python3 tools/deep_report.py d80 d80ps d100
 ```

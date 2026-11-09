@@ -1,0 +1,58 @@
+[
+ {
+  "id": "ls_pc3_const_1_S0_0_0_post_set_x_0",
+  "expr": "!(c_pc == 4 && f_ppc == 3) || c_x == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc3_const+1"
+ },
+ {
+  "id": "ls_pc3_const_1_S0_0_1_post_set_x_7",
+  "expr": "!(c_pc == 32 && f_ppc == 31) || c_x == 7",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc3_const+1"
+ },
+ {
+  "id": "ls_pc3_const_1_S0_0_2_delay_at_pc_37",
+  "expr": "!(c_pc == 37 && f_ppc != 37) || c_dly == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc3_const+1"
+ },
+ {
+  "id": "ls_pc3_const_1_S0_0_3_pin_out_cs_at_pc_38",
+  "expr": "!(c_pc == 38 && f_ppc == 37) || c_out[2] == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc3_const+1"
+ },
+ {
+  "id": "ls_pc3_const_1_S0_1_7_pin_out_at_entry",
+  "expr": "!(c_pc == 37 && f_ppc == 36) || c_out[3] == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc3_const+1"
+ },
+ {
+  "id": "ls_pc35_jmp_1_S1_0_2_3",
+  "expr": "!(c_pc == 38 && f_ppc == 35) || viol_valid == 0",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc35_jmp+1"
+ },
+ {
+  "id": "ls_pc35_jmp_1_S1_2_8_35_jmp_post",
+  "expr": "!(c_pc == 38 && f_ppc == 35) || c_x == 7",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc35_jmp+1"
+ },
+ {
+  "id": "ls_pc35_jmp_1_S1_2_10_35_viol_post",
+  "expr": "!(viol_valid && viol_pc == 35) || viol_code == 2",
+  "src": "llm_postset",
+  "status": "PROVED",
+  "target": "pc35_jmp+1"
+ }
+]

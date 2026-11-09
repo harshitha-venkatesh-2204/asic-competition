@@ -1,0 +1,77 @@
+{
+ "summary": {
+  "program": "chk_i2c",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 122,
+   "nonllm": 80,
+   "scripted": 21,
+   "old": 108,
+   "llm": 42
+  },
+  "mutants": 1,
+  "killed": 1,
+  "killed_nonllm": 1,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 1,
+  "llm_unique": 0,
+  "llm_rediscovered": 1,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 1023.2
+ },
+ "mutants": [
+  {
+   "id": "pc7_const+1",
+   "desc": "loop constant +1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "hand_y0_byte_entry",
+     "ls_pc7_const_1_S0_0_0_1",
+     "ps_y0_after_pc7"
+    ],
+    "step": 8,
+    "secs": 1.5,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "hand_y0_byte_entry",
+     "ps_y0_after_pc7"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 652.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 114.3,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_0_1"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  }
+ ]
+}

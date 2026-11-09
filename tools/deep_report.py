@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Merge deep-certificate runs with the output-equivalence classes of the mutants.
-usage: deep_report.py BASE_TAG [SURV_TAG]   -> formal/pc_deep/report_<BASE>[_<SURV>].json + markdown table on stdout
+usage: deep_report.py BASE_TAG [SURV_TAG ...]   -> formal/pc_deep/report_<BASE>[_<SURV>...].json (overlays applied in order) + markdown table on stdout
 Classes: formal/equiv_mut/results.json (miter BMC 60 / k-ind 20) overridden by formal/equiv_mut_retry/retry.json (BMC 30).
 UNKNOWN that the retry bounded become EQUIV-BOUNDED. A kill of an EQUIV-* mutant means a proved fact detects an
 internal-state change (pc/delay/registers) that has no effect on the pins within the bound: reported separately."""
@@ -10,7 +10,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 cls = {(x['program'], x['mutant']): x['cls'] for x in json.load(open(R / 'formal/equiv_mut/results.json'))['results']}
 for x in json.load(open(R / 'formal/equiv_mut_retry/retry.json'))['results']: cls[(x['program'], x['mutant'])] = x['cls']
-base = sys.argv[1]; surv = sys.argv[2] if len(sys.argv) > 2 else None
+base = sys.argv[1]; survs = sys.argv[2:]; surv = '_'.join(survs) or None
 progs = ['uart_tx', 'uart_rx', 'spi_mode0', 'chk_uart', 'chk_i2c', 'chk_spi_mode0', 'i2c_master']
 rows, out = [], dict(base=base, surv=surv, programs={})
 T = {}
@@ -18,8 +18,9 @@ for p in progs:
     f = R / 'formal/pc_deep' / base / f'{p}.json'
     if not f.exists(): continue
     M = {m['id']: m for m in json.load(open(f))['mutants']}
-    if surv and (R / 'formal/pc_deep' / surv / f'{p}.json').exists():
-        for m in json.load(open(R / 'formal/pc_deep' / surv / f'{p}.json'))['mutants']: M[m['id']] = m
+    for sv in survs:
+        if (R / 'formal/pc_deep' / sv / f'{p}.json').exists():
+            for m in json.load(open(R / 'formal/pc_deep' / sv / f'{p}.json'))['mutants']: M[m['id']] = m
     by = {}
     for mid, m in M.items():
         c = cls.get((p, mid), 'KILLED-AT-DEPTH-12 (not in equiv study)')

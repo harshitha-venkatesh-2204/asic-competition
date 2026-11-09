@@ -1,0 +1,36 @@
+{
+ "summary": {
+  "program": "uart_rx",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 25,
+   "nonllm": 18,
+   "scripted": 17,
+   "old": 21
+  },
+  "mutants": 1,
+  "killed": 0,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "llm_unique": 0,
+  "errors": 0,
+  "secs": 284.3
+ },
+ "mutants": [
+  {
+   "id": "pc10_jmp+1",
+   "desc": "jump target off by one",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 189.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false
+  }
+ ]
+}

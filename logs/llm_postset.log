@@ -1,0 +1,9 @@
+chk_i2c pc7_const+1 proposed=7 invalid=4 proved=6 OWN-KILL ['ls_pc7_const_1_S0_0_0_1']
+chk_i2c {'targeted': 1, 'proposed': 7, 'invalid': 4, 'proved': 6, 'own_kills': 1, 'secs': 93.0, 'src': 'llm_postset'}
+chk_spi_mode0 pc3_const+1 proposed=6 invalid=6 proved=5 OWN-KILL ['ls_pc3_const_1_S0_0_0_post_set_x_0']
+chk_spi_mode0 pc35_jmp+1 proposed=6 invalid=6 proved=3 no-kill []
+chk_spi_mode0 {'targeted': 2, 'proposed': 12, 'invalid': 12, 'proved': 8, 'own_kills': 1, 'secs': 235.0, 'src': 'llm_postset'}
+i2c_master pc21_const+1 proposed=6 invalid=6 proved=5 OWN-KILL ['ls_pc21_const_1_S0_0_0_post_set_x_7']
+i2c_master pc38_const+1 proposed=5 invalid=7 proved=3 no-kill []
+i2c_master pc41_const+1 proposed=6 invalid=6 proved=0 no-kill []
+i2c_master {'targeted': 3, 'proposed': 17, 'invalid': 19, 'proved': 8, 'own_kills': 1, 'secs': 1208.1, 'src': 'llm_postset'}

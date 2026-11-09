@@ -1,0 +1,160 @@
+{
+ "depth": 80,
+ "total": {
+  "mutants": 14,
+  "killed": 5,
+  "killed_nonllm": 5,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 5,
+  "llm_unique": 0,
+  "llm_rediscovered": 5,
+  "errors": 0
+ },
+ "per_program": [
+  {
+   "program": "chk_i2c",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 122,
+    "nonllm": 80,
+    "scripted": 21,
+    "old": 108,
+    "llm": 42
+   },
+   "mutants": 1,
+   "killed": 1,
+   "killed_nonllm": 1,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 1,
+   "llm_unique": 0,
+   "llm_rediscovered": 1,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 1023.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 167,
+    "nonllm": 106,
+    "scripted": 19,
+    "old": 142,
+    "llm": 61
+   },
+   "mutants": 2,
+   "killed": 1,
+   "killed_nonllm": 1,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 1,
+   "llm_unique": 0,
+   "llm_rediscovered": 1,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 213.2
+  },
+  {
+   "program": "chk_uart",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 79,
+    "nonllm": 51,
+    "scripted": 20,
+    "old": 56,
+    "llm": 28
+   },
+   "mutants": 6,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 0,
+   "llm_unique": 0,
+   "llm_rediscovered": 0,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 609.0
+  },
+  {
+   "program": "i2c_master",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 135,
+    "nonllm": 67,
+    "scripted": 15,
+    "old": 114,
+    "llm": 68
+   },
+   "mutants": 3,
+   "killed": 3,
+   "killed_nonllm": 3,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 3,
+   "llm_unique": 0,
+   "llm_rediscovered": 3,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 750.3
+  },
+  {
+   "program": "uart_rx",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 26,
+    "nonllm": 19,
+    "scripted": 17,
+    "old": 21,
+    "llm": 7
+   },
+   "mutants": 1,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 0,
+   "llm_unique": 0,
+   "llm_rediscovered": 0,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 703.3
+  },
+  {
+   "program": "uart_tx",
+   "depth": 80,
+   "golden_control": "PASS",
+   "facts": {
+    "all": 37,
+    "nonllm": 20,
+    "scripted": 16,
+    "old": 28,
+    "llm": 17
+   },
+   "mutants": 1,
+   "killed": 0,
+   "killed_nonllm": 0,
+   "killed_scripted": 0,
+   "killed_old": 0,
+   "killed_llm": 0,
+   "llm_unique": 0,
+   "llm_rediscovered": 0,
+   "golden_dropped": [],
+   "excluded_src": [],
+   "errors": 0,
+   "secs": 118.3
+  }
+ ]
+}

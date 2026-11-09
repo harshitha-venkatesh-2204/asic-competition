@@ -1,0 +1,30 @@
+[
+ {
+  "id": "ps_x7_after_pc21",
+  "expr": "!(c_pc == 22 && f_ppc == 21) || c_x == 7",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "ps_y1_after_pc36",
+  "expr": "!(c_pc == 37 && f_ppc == 36) || c_y == 1",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "ps_y0_after_pc38",
+  "expr": "!(c_pc == 39 && f_ppc == 38) || c_y == 0",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "ps_x7_after_pc41",
+  "expr": "!(c_pc == 42 && f_ppc == 41) || c_x == 7",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 3.0
+ }
+]

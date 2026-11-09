@@ -1,0 +1,16 @@
+[
+ {
+  "id": "ps_x0_after_pc3",
+  "expr": "!(c_pc == 4 && f_ppc == 3) || c_x == 0",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 2.3
+ },
+ {
+  "id": "ps_x7_after_pc31",
+  "expr": "!(c_pc == 32 && f_ppc == 31) || c_x == 7",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 2.3
+ }
+]

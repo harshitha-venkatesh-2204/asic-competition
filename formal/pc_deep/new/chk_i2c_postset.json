@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ps_x7_after_pc6",
+  "expr": "!(c_pc == 7 && f_ppc == 6) || c_x == 7",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "ps_y0_after_pc7",
+  "expr": "!(c_pc == 8 && f_ppc == 7) || c_y == 0",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "ps_y1_after_pc29",
+  "expr": "!(c_pc == 30 && f_ppc == 29) || c_y == 1",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 3.0
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "ps_x6_after_pc9",
+  "expr": "!(c_pc == 10 && f_ppc == 9) || c_x == 6",
+  "src": "postset",
+  "status": "PROVED",
+  "secs": 2.4
+ }
+]
