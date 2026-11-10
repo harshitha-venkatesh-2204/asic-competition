@@ -72,3 +72,13 @@ Merged (`python3 tools/deep_report.py d80 d80ps d100`):
 Follow-up 2026-11-08 (`d100l`): survivor-guided LLM (`llm_d100`, 4 samples, 7 proposals, 5 PROVED) on `chk_spi_mode0 pc35_jmp+1`, rechecked at depth 100 with all 172 facts: **PASS (not killed)**. Totals unchanged: 135/137, LLM-unique 0. Logs `logs/llm_d100.log`.
 
 Artifacts: `formal/pc_deep/d80ps/`, `formal/pc_deep/d100/`, `formal/pc_deep/d80ps_excl/` (ablation only), `formal/pc_deep/new/*_postset.json`, `*_llm_postset.json`, `formal/pc_deep/report_d80_d80ps_d100.json`, logs `logs/deep_cert_d80ps.log`, `logs/deep_cert_d100.log`, `logs/llm_postset.log`, `logs/postset_mine.log`.
+
+## pc35 proved equivalent (2026-11-09)
+
+The last EQUIV-BOUNDED survivor, `chk_spi_mode0 pc35_jmp+1`, is now **EQUIV-PROVED**. Word 35 (`jmp end`) is dead code: pc33 `jmp !x endw` falls through only when x != 0, so pc34 `jmp x-- end` always jumps and pc35 never executes. Evidence:
+- Golden fact `c_pc != 35` (and the stronger `c_pc != 35 && (c_pc != 34 || c_x != 0)`) PROVED by k-induction; non-vacuity controls `c_pc != 34`, `!= 36`, `!= 37` are REFUTED.
+- Lockstep miter (golden vs mutant, outputs compared every cycle) strengthened with `M_dead` and `M_lock` (pc, x, y, dly, lb, fuzz flag equal): basecase and induction PASS at k=12 in 3.6 s. The same harness on the DISTINGUISHABLE control `pc3_const+1` FAILs (`M_lock`), as it should. The unstrengthened miter k-induction had failed, which is why it was EQUIV-BOUNDED.
+
+Artifacts: `formal/equiv_mut_dead/`, `formal/pc_deep/new/chk_spi_mode0_deadcode.json`.
+
+**Totals: 135/137 killed, 2 survivors, both EQUIV-PROVED (`uart_rx pc10_jmp+1`, `chk_spi_mode0 pc35_jmp+1`) → 135/135 non-equivalent mutants killed. LLM-unique = 0 (strict), unchanged.** With every killable mutant already killed by a non-LLM fact, LLM-unique cannot rise on this mutant set; measuring it further needs a harder mutant set.

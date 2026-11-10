@@ -1,0 +1,16 @@
+[
+ {
+  "id": "dead_pc35",
+  "src": "hand",
+  "expr": "c_pc != 35 && (c_pc != 34 || c_x != 0)",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "dead_pc35_only",
+  "src": "hand",
+  "expr": "c_pc != 35",
+  "status": "PROVED",
+  "secs": 3.0
+ }
+]
