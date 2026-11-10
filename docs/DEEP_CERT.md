@@ -22,3 +22,6 @@ python3 tools/deep_cert.py --tag d80ps --only-surv d80 --depth 80 --jobs 6
 python3 tools/deep_cert.py --tag d100 --only-surv d80ps --depth 100 --jobs 6
 python3 tools/deep_report.py d80 d80ps d100
 ```
+
+## 2026-11-09
+`chk_spi_mode0 pc35_jmp+1` reclassified EQUIV-PROVED (dead code, lockstep miter k-induction); both remaining survivors are now proved equivalent. Details in docs/COMBINED_CERT.md.

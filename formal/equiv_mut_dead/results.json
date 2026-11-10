@@ -1,0 +1,9 @@
+{
+ "method": "lockstep miter k-induction (smtbmc yices, k=12): golden vs mutant, pins/oe/viol/halt compared, strengthened with M_dead (golden pc never 35; pc 34 implies x != 0) and M_lock (pc, x, y, dly, lb, fz equal)",
+ "results": [
+  {"program": "chk_spi_mode0", "mutant": "pc35_jmp+1", "old_cls": "EQUIV-BOUNDED", "cls": "EQUIV-PROVED", "basecase": "pass", "induction": "pass", "secs": 3.6,
+   "why": "pc35 (jmp end) is dead code: pc33 'jmp !x endw' leaves only when x != 0, so pc34 'jmp x-- end' always jumps"},
+  {"program": "chk_spi_mode0", "mutant": "pc3_const+1", "role": "non-vacuity control (DISTINGUISHABLE)", "cls": "FAIL as expected", "failed": "M_lock (basecase)"}
+ ],
+ "golden_facts": "formal/pc_deep/new/chk_spi_mode0_deadcode.json: c_pc != 35 PROVED (k-induction); controls c_pc != 34/36/37 REFUTED"
+}

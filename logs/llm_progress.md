@@ -86,3 +86,5 @@
 - 2026-11-08 21:06 CST llm_d100 START (llm_surv --tag d100 --src llm_d100 --samples 4 chk_spi_mode0)
 - 2026-11-08 21:19 CST llm_d100 END rc=0; deep_cert d100l START
 - 2026-11-08 21:22 CST deep_cert d100l END rc=0
+- 2026-11-09 21:06 CST (Nov 9 run) pc35 dead-code proof START
+- 2026-11-09 21:08 CST pc35_jmp+1 EQUIV-PROVED (dead code; lockstep miter k-ind PASS 3.6 s, control pc3_const+1 FAIL). 135/137, both survivors EQUIV-PROVED, LLM-unique 0.
