@@ -37,7 +37,7 @@ AUX = '''  // aux monitor registers (deep_cert): previous pc and whether the pre
 # golden-proof harness = pcprove harness + aux registers (old facts do not use them)
 pcprove.HARNESS = pcprove.HARNESS.replace('`include "fw_common.vh"\n', '`include "fw_common.vh"\n' + AUX)
 OLD = ('scripted', 'trace', 'llm_exp1', 'llm_trace')
-LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100')
+LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100', 'llm_v2')
 MUTH = '''`default_nettype none
 `define FW_FREE_VIOL
 module pc_h (input wire clk, rst_n, run, soft_rst, input wire [15:0] clkdiv,

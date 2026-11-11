@@ -168,8 +168,43 @@ def prove_all(name, src, words, props, depth, tag=''):
     return [dict(p, status=s, secs=round(t, 1)) for p, (s, t) in zip(props, res)]
 
 
+V2_CONDSWAP = {1: 2, 2: 1, 3: 4, 4: 3, 6: 7, 7: 6, 5: 0, 0: 5}   # !x<->x--, !y<->y--, txe<->!txe, lb<->always
+
+
+def mutants_v2(src):
+    """Held-out mutant set v2 (2026-11-10): operators NOT used by mutants() (v1), so no existing fact was
+    tuned to these mutants. Each changes one instruction field: jump condition swapped to its sibling,
+    jump target -1, loop constant -1, set x<->set y, set pin level flipped, wait polarity flipped,
+    wait on the neighbour pin, delay -1, expect/within level flipped."""
+    words = assemble(src); M = []
+    for pc, w in enumerate(words):
+        op, d, a = w >> 13, (w >> 9) & 15, w & 511
+        if op == 0:
+            c = (a >> 6) & 7
+            M.append((f'pc{pc}_condsw', pc, (w & ~(7 << 6)) | (V2_CONDSWAP[c] << 6), 'jump condition swapped'))
+            if (a & 63) > 0 and (a & 63) - 1 != pc:
+                M.append((f'pc{pc}_jmp-1', pc, w - 1, 'jump target -1'))
+        if op == 4 and a >> 7 in (2, 3):
+            if a & 127:
+                M.append((f'pc{pc}_const-1', pc, w - 1, 'loop constant -1'))
+            M.append((f'pc{pc}_xysw', pc, w ^ (1 << 7), 'set x/y register swapped'))
+        if op == 4 and a >> 7 == 0:
+            M.append((f'pc{pc}_lvlflip', pc, w ^ (1 << 3), 'set pin level flipped'))
+        if op == 1:
+            M.append((f'pc{pc}_wpolflip', pc, w ^ (1 << 8), 'wait polarity flipped'))
+            M.append((f'pc{pc}_wpin+1', pc, (w & ~7) | ((a + 1) & 7), 'wait on the wrong pin'))
+        if d > 0:
+            M.append((f'pc{pc}_dly-1', pc, w - (1 << 9), 'delay -1'))
+        if op == 6 and a >> 7 in (1, 2) and ((a >> 3) & 7 or a >> 7 == 2):
+            M.append((f'pc{pc}_elvlflip', pc, w ^ (1 << 6), 'expect/within level flipped'))
+    return M
+
+
 def mutants(src):
-    """Program mutants: each changes one instruction field of the assembled program."""
+    """Program mutants: each changes one instruction field of the assembled program.
+    PE_MUTSET=v2 in the environment selects the held-out v2 set (mutants_v2) instead."""
+    if os.environ.get('PE_MUTSET') == 'v2':
+        return mutants_v2(src)
     words = assemble(src); M = []
     for pc, w in enumerate(words):
         op, d, a = w >> 13, (w >> 9) & 15, w & 511
