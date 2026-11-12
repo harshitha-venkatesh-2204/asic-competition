@@ -62,6 +62,25 @@ PRIORITY when the bug is a mutated `set x/y` constant (const+1): propose the mat
 Answer with ONLY a JSON array [{{"id": "...", "expr": "..."}}, ...].'''
 
 
+CN = {0: 'always', 1: '!x', 2: 'x--', 3: '!y', 4: 'y--', 5: 'lb', 6: 'txe', 7: '!txe'}
+
+
+def v2bug(mid, w, w2):
+    """2026-11-10: plain-language effect of a held-out v2 mutant (PE_MUTSET=v2), so the model sees the bug."""
+    a, b = w & 511, w2 & 511
+    k = mid.split('_', 1)[1]
+    if k == 'condsw': return f'; with the bug the jump condition is {CN[(b >> 6) & 7]} instead of {CN[(a >> 6) & 7]} (same target pc {a & 63})'
+    if k == 'jmp-1': return f'; with the bug it jumps to pc {b & 63} instead of pc {a & 63}'
+    if k == 'const-1': return f'; with the bug the register is loaded with {b & 127} instead of {a & 127}'
+    if k == 'xysw': return f'; with the bug the constant {a & 127} goes to register {"y" if b >> 7 == 3 else "x"} instead of {"y" if a >> 7 == 3 else "x"}'
+    if k == 'lvlflip': return f'; with the bug the pin is driven to {(b >> 3) & 1} instead of {(a >> 3) & 1}'
+    if k == 'wpolflip': return f'; with the bug it waits for level {(b >> 8) & 1} instead of {(a >> 8) & 1}'
+    if k == 'wpin+1': return f'; with the bug it waits on pin {b & 7} instead of pin {a & 7}'
+    if k == 'dly-1': return f'; with the bug the delay is {(w2 >> 9) & 15} instead of {(w >> 9) & 15} cycles'
+    if k == 'elvlflip': return f'; with the bug it checks for level {(b >> 6) & 1} instead of {(a >> 6) & 1}'
+    return ''
+
+
 def main():
     a = sys.argv[1:]; tag, samples, force, src_tag = 'd80', 2, False, 'llm_surv'
     if '--tag' in a: i = a.index('--tag'); tag = a[i + 1]; del a[i:i + 2]
@@ -98,8 +117,9 @@ def main():
                 if vf.exists():
                     tr = tp.vcd(vf); T, _ = tp.candidates(tr, 6)
                     trace = f'A simulation of REAL vs BUGGY from reset with the same inputs (outputs first differ at cycle {T}):\n{tl.table(tr, T, 10)}\n'
+                bug = e1.describe(mid, d, pc, w2, rows) + v2bug(mid, words[pc], w2)
                 prompt = ASK.format(signals=SIGX, isa=v2.ISA, name=name, n=len(words), last=len(words) - 1, listing=lst,
-                                    bug=e1.describe(mid, d, pc, w2, rows), known='\n'.join('  ' + k for k in known),
+                                    bug=bug, known='\n'.join('  ' + k for k in known),
                                     trace=trace, postset_hint=hint)
                 props, inv, gen = [], [], 0.0
                 for s in range(samples):

@@ -1,0 +1,1553 @@
+{
+ "summary": {
+  "program": "chk_i2c",
+  "depth": 40,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 122,
+   "nonllm": 80,
+   "scripted": 21,
+   "old": 108,
+   "llm": 42
+  },
+  "mutants": 47,
+  "killed": 26,
+  "killed_nonllm": 21,
+  "killed_scripted": 4,
+  "killed_old": 14,
+  "killed_llm": 17,
+  "llm_unique": 5,
+  "llm_rediscovered": 12,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 653.6
+ },
+ "mutants": [
+  {
+   "id": "pc0_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 2,
+    "secs": 1.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 2,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 2,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_18"
+    ],
+    "step": 2,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 110.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 60.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc1_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 48.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc1_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 56.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc2_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 56.3,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc3_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 67.7,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc3_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 38.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc4_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 6,
+    "secs": 1.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 6,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 45.8,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 52.1,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 103.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc5_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_19"
+    ],
+    "step": 6,
+    "secs": 1.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_19"
+    ],
+    "step": 6,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_19"
+    ],
+    "step": 6,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_19"
+    ],
+    "step": 6,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 112.7,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc5_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 67.7,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc6_const-1",
+   "desc": "loop constant -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_2_8_post_set_x",
+     "ps_x7_after_pc6"
+    ],
+    "step": 7,
+    "secs": 2.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "ps_x7_after_pc6"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 41.1,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 40.8,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_2_8_post_set_x"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc6_xysw",
+   "desc": "set x/y register swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_2_8_post_set_x",
+     "ps_x7_after_pc6",
+     "scripted_15"
+    ],
+    "step": 7,
+    "secs": 1.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "ps_x7_after_pc6",
+     "scripted_15"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_15"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_15"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_2_8_post_set_x"
+    ],
+    "step": 7,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc7_xysw",
+   "desc": "set x/y register swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "hand_y0_byte_entry",
+     "ls_pc7_const_1_S0_0_0_1",
+     "ps_y0_after_pc7"
+    ],
+    "step": 24,
+    "secs": 18.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "hand_y0_byte_entry",
+     "ps_y0_after_pc7"
+    ],
+    "step": 24,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 41.9,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 40.5,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_0_1"
+    ],
+    "step": 24,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc9_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_20"
+    ],
+    "step": 10,
+    "secs": 2.8,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_20"
+    ],
+    "step": 10,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_20"
+    ],
+    "step": 10,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_20"
+    ],
+    "step": 10,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 110.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc9_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 54.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc11_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 12,
+    "secs": 3.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 52.4,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 33.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": true,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc11_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "llm_exp1_76",
+     "llm_exp1_77"
+    ],
+    "step": 12,
+    "secs": 3.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 35.8,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_76",
+     "llm_exp1_77"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_76",
+     "llm_exp1_77"
+    ],
+    "step": 12,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc13_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 52.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc13_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_90"
+    ],
+    "step": 15,
+    "secs": 5.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 50.4,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 37.5,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_90"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_90"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": true,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc14_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "secs": 7.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 34.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 38.7,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 95.7,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc14_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "secs": 5.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 36.0,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.3,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_1_4_inv1"
+    ],
+    "step": 23,
+    "secs": 14.0,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc16_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 52.8,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc16_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "llm_trace_99"
+    ],
+    "step": 16,
+    "secs": 5.8,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 34.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_99"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_99"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc17_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 17,
+    "secs": 6.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 33.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc17_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "secs": 6.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 27.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 34.7,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 99.6,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc19_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_83"
+    ],
+    "step": 14,
+    "secs": 4.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 48.8,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 37.9,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_83"
+    ],
+    "step": 14,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_83"
+    ],
+    "step": 14,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": true,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc19_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_90"
+    ],
+    "step": 15,
+    "secs": 5.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 53.5,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 31.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_90"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_trace_90"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": true,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc20_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "llm_exp1_83"
+    ],
+    "step": 15,
+    "secs": 5.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 33.7,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_83"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_83"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc20_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "secs": 5.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 15,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 36.0,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 35.9,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_1_4_inv1"
+    ],
+    "step": 23,
+    "secs": 16.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc22_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 16,
+    "secs": 5.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 55.1,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 37.3,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_75",
+     "llm_exp1_78"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": true,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc22_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "llm_exp1_76",
+     "llm_exp1_77"
+    ],
+    "step": 16,
+    "secs": 5.5,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_76",
+     "llm_exp1_77"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_76",
+     "llm_exp1_77"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc23_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 43.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc23_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "secs": 7.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.7,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 48.6,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 116.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc25_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 27,
+    "secs": 20.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 27,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.5,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 42.9,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 114.9,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc26_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 58.0,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc28_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 68.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc29_const-1",
+   "desc": "loop constant -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_1_2",
+     "ps_y1_after_pc29"
+    ],
+    "step": 16,
+    "secs": 6.5,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "ps_y1_after_pc29"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.0,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 42.0,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_1_2"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc29_xysw",
+   "desc": "set x/y register swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_1_2",
+     "ps_y1_after_pc29"
+    ],
+    "step": 16,
+    "secs": 7.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "ps_y1_after_pc29"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 37.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 37.8,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc7_const_1_S0_0_1_2"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc30_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 58.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc30_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "secs": 7.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 37.7,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.7,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 113.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc32_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 49.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc32_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 64.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc33_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 58.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc34_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 71.7,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc34_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 64.7,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc35_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 70.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc35_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 63.7,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

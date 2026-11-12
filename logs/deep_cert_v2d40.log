@@ -1,0 +1,244 @@
+uart_tx facts {'all': 37, 'nonllm': 20, 'scripted': 16, 'old': 28}
+   uart_tx GOLDEN control (must PASS): PASS [] 15.2 s dropped 0
+   uart_tx pc5_dly-1 PASS step 39  [] 11.1 s
+   uart_tx pc3_dly-1 PASS step 39  [] 16.5 s
+   uart_tx pc6_condsw PASS step 39  [] 23.3 s
+   uart_tx pc7_lvlflip PASS step 39  [] 21.1 s
+   uart_tx pc7_dly-1 PASS step 39  [] 21.3 s
+   uart_tx pc3_lvlflip KILLED step 5  ['scripted_12'] 1.1 s
+   uart_tx pc0_lvlflip KILLED step 2  ['scripted_12'] 0.9 s
+   uart_tx pc4_xysw KILLED step 12  ['ps_x7_after_pc4', 'scripted_11'] 2.4 s
+   uart_tx pc8_jmp-1 PASS step 39  [] 22.4 s
+   uart_tx pc4_const-1 KILLED step 12  ['ps_x7_after_pc4'] 2.4 s
+   uart_tx pc6_jmp-1 KILLED step 20  ['cfg_edges'] 5.9 s
+   uart_tx pc8_condsw PASS step 39  [] 34.7 s
+uart_tx {'program': 'uart_tx', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 37, 'nonllm': 20, 'scripted': 16, 'old': 28, 'llm': 17}, 'mutants': 12, 'killed': 5, 'killed_nonllm': 5, 'killed_scripted': 4, 'killed_old': 4, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 87.6}
+uart_rx facts {'all': 26, 'nonllm': 19, 'scripted': 17, 'old': 21}
+   uart_rx GOLDEN control (must PASS): PASS [] 22.1 s dropped 0
+   uart_rx pc0_wpolflip KILLED step 2  ['scripted_16'] 0.9 s
+   uart_rx pc0_wpin+1 PASS step 39  [] 23.3 s
+   uart_rx pc2_dly-1 PASS step 39  [] 24.2 s
+   uart_rx pc3_condsw PASS step 39  [] 25.1 s
+   uart_rx pc3_jmp-1 KILLED step 20  ['cfg_edges'] 5.5 s
+   uart_rx pc1_dly-1 PASS step 39  [] 28.9 s
+   uart_rx pc8_wpin+1 PASS step 39  [] 23.3 s
+   uart_rx pc10_condsw PASS step 39  [] 21.4 s
+   uart_rx pc1_xysw KILLED step 3  ['ps_x7_after_pc1', 'scripted_13'] 1.0 s
+   uart_rx pc6_condsw PASS step 39  [] 28.1 s
+   uart_rx pc8_wpolflip PASS step 39  [] 33.8 s
+   uart_rx pc1_const-1 KILLED step 3  ['ps_x7_after_pc1'] 1.1 s
+uart_rx {'program': 'uart_rx', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 26, 'nonllm': 19, 'scripted': 17, 'old': 21, 'llm': 7}, 'mutants': 12, 'killed': 4, 'killed_nonllm': 4, 'killed_scripted': 3, 'killed_old': 3, 'killed_llm': 2, 'llm_unique': 0, 'llm_rediscovered': 2, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 114.6}
+spi_mode0 facts {'all': 34, 'nonllm': 24, 'scripted': 17, 'old': 32}
+   spi_mode0 GOLDEN control (must PASS): PASS [] 24.4 s dropped 0
+   spi_mode0 pc6_lvlflip KILLED step 8  ['scripted_10'] 2.0 s
+   spi_mode0 pc7_dly-1 PASS step 39  [] 19.6 s
+   spi_mode0 pc8_dly-1 PASS step 39  [] 24.9 s
+   spi_mode0 pc1_lvlflip KILLED step 3  ['scripted_10'] 1.2 s
+   spi_mode0 pc0_lvlflip KILLED step 2  ['scripted_10'] 1.2 s
+   spi_mode0 pc9_dly-1 PASS step 39  [] 23.4 s
+   spi_mode0 pc7_xysw KILLED step 9  ['ps_x7_after_pc7', 'scripted_9'] 2.4 s
+   spi_mode0 pc9_lvlflip KILLED step 13  ['scripted_10'] 2.9 s
+   spi_mode0 pc12_condsw PASS step 39  [] 24.2 s
+   spi_mode0 pc14_dly-1 PASS step 39  [] 26.0 s
+   spi_mode0 pc11_lvlflip KILLED step 16  ['scripted_10'] 4.5 s
+   spi_mode0 pc14_lvlflip PASS step 39  [] 30.3 s
+   spi_mode0 pc15_condsw PASS step 39  [] 32.5 s
+   spi_mode0 pc7_const-1 KILLED step 9  ['ps_x7_after_pc7'] 2.3 s
+   spi_mode0 pc15_jmp-1 PASS step 39  [] 30.8 s
+   spi_mode0 pc12_jmp-1 KILLED step 17  ['cfg_edges'] 4.6 s
+spi_mode0 {'program': 'spi_mode0', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 34, 'nonllm': 24, 'scripted': 17, 'old': 32, 'llm': 10}, 'mutants': 16, 'killed': 8, 'killed_nonllm': 8, 'killed_scripted': 6, 'killed_old': 6, 'killed_llm': 1, 'llm_unique': 0, 'llm_rediscovered': 1, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 160.5}
+chk_uart facts {'all': 79, 'nonllm': 51, 'scripted': 20, 'old': 56}
+   chk_uart GOLDEN control (must PASS): PASS [] 42.9 s dropped 0
+   chk_uart pc0_wpolflip KILLED step 2  ['llm_exp1_49', 'scripted_18'] 0.8 s
+   chk_uart pc3_elvlflip PASS step 39  [] 51.8 s
+   chk_uart pc0_wpin+1 PASS step 39  [] 57.3 s
+   chk_uart pc5_wpin+1 PASS step 39  [] 57.3 s
+   chk_uart pc2_elvlflip PASS step 39  [] 58.7 s
+   chk_uart pc1_condsw PASS step 39  [] 61.0 s
+   chk_uart pc5_wpolflip KILLED step 4  ['scripted_19'] 1.0 s
+   chk_uart pc8_condsw PASS step 39  [] 44.8 s
+   chk_uart pc6_dly-1 PASS step 39  [] 52.9 s
+   chk_uart pc7_elvlflip PASS step 39  [] 50.4 s
+   chk_uart pc9_dly-1 PASS step 39  [] 54.0 s
+   chk_uart pc9_xysw KILLED step 9  ['ps_x6_after_pc9', 'scripted_15'] 2.2 s
+   chk_uart pc1_jmp-1 KILLED step 3  ['cfg_edges'] 0.9 s
+   chk_uart pc11_condsw PASS step 39  [] 53.2 s
+   chk_uart pc10_dly-1 PASS step 39  [] 63.8 s
+   chk_uart pc12_dly-1 PASS step 39  [] 65.5 s
+   chk_uart pc14_condsw PASS step 39  [] 63.9 s
+   chk_uart pc14_jmp-1 PASS step 39  [] 306.6 s
+   chk_uart pc15_elvlflip PASS step 39  [] 311.4 s
+   chk_uart pc16_condsw PASS step 39  [] 313.7 s
+   chk_uart pc9_const-1 KILLED step 9  ['ps_x6_after_pc9'] 2.5 s
+   chk_uart pc16_jmp-1 PASS step 39  [] 304.4 s
+   chk_uart pc21_condsw PASS step 39  [] 49.9 s
+   chk_uart pc18_condsw PASS step 39  [] 312.8 s
+   chk_uart pc11_jmp-1 KILLED step 22  ['cfg_edges'] 13.3 s
+chk_uart {'program': 'chk_uart', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 79, 'nonllm': 51, 'scripted': 20, 'old': 56, 'llm': 28}, 'mutants': 25, 'killed': 6, 'killed_nonllm': 6, 'killed_scripted': 3, 'killed_old': 3, 'killed_llm': 1, 'llm_unique': 0, 'llm_rediscovered': 1, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 601.1}
+chk_i2c facts {'all': 122, 'nonllm': 80, 'scripted': 21, 'old': 108}
+   chk_i2c GOLDEN control (must PASS): PASS [] 53.6 s dropped 0
+   chk_i2c pc3_jmp-1 PASS step 39  [] 38.6 s
+   chk_i2c pc1_wpolflip PASS step 39  [] 48.1 s
+   chk_i2c pc1_wpin+1 PASS step 39  [] 56.1 s
+   chk_i2c pc2_elvlflip PASS step 39  [] 56.3 s
+   chk_i2c pc0_wpin+1 PASS step 39  [] 60.6 s
+   chk_i2c pc6_xysw KILLED step 7  ['ls_pc7_const_1_S0_2_8_post_set_x', 'ps_x7_after_pc6', 'scripted_15'] 1.7 s
+   chk_i2c pc3_condsw PASS step 39  [] 67.7 s
+   chk_i2c pc0_wpolflip KILLED step 2  ['scripted_18'] 1.0 s
+   chk_i2c pc5_wpin+1 PASS step 39  [] 67.7 s
+   chk_i2c pc6_const-1 KILLED step 7  ['ls_pc7_const_1_S0_2_8_post_set_x', 'ps_x7_after_pc6'] 2.0 s
+   chk_i2c pc5_wpolflip KILLED step 6  ['scripted_19'] 1.9 s
+   chk_i2c pc7_xysw KILLED step 24  ['hand_y0_byte_entry', 'ls_pc7_const_1_S0_0_0_1', 'ps_y0_after_pc7'] 18.7 s
+   chk_i2c pc9_wpin+1 PASS step 39  [] 54.1 s
+   chk_i2c pc11_jmp-1 KILLED step 12  ['cfg_edges', 'llm_exp1_76', 'llm_exp1_77'] 3.3 s
+   chk_i2c pc9_wpolflip KILLED step 10  ['scripted_20'] 2.8 s
+   chk_i2c pc11_condsw KILLED step 12 llm_unique ['llm_exp1_75', 'llm_exp1_78'] 3.9 s
+   chk_i2c pc13_condsw PASS step 39  [] 52.4 s
+   chk_i2c pc16_condsw PASS step 39  [] 52.8 s
+   chk_i2c pc4_condsw KILLED step 6  ['cfg_edges'] 1.4 s
+   chk_i2c pc16_jmp-1 KILLED step 16  ['cfg_edges', 'llm_trace_99'] 5.8 s
+   chk_i2c pc17_condsw KILLED step 17  ['cfg_edges', 'llm_exp1_75', 'llm_exp1_78'] 6.4 s
+   chk_i2c pc13_jmp-1 KILLED step 15 llm_unique ['llm_trace_90'] 5.3 s
+   chk_i2c pc14_jmp-1 KILLED step 15  ['cfg_edges'] 5.1 s
+   chk_i2c pc20_condsw KILLED step 15  ['cfg_edges', 'llm_exp1_83'] 5.0 s
+   chk_i2c pc19_condsw KILLED step 14 llm_unique ['llm_exp1_83'] 4.6 s
+   chk_i2c pc22_jmp-1 KILLED step 16  ['cfg_edges', 'llm_exp1_76', 'llm_exp1_77'] 5.5 s
+   chk_i2c pc14_condsw KILLED step 15  ['cfg_edges'] 7.3 s
+   chk_i2c pc19_jmp-1 KILLED step 15 llm_unique ['llm_trace_90'] 5.3 s
+   chk_i2c pc20_jmp-1 KILLED step 15  ['cfg_edges'] 5.3 s
+   chk_i2c pc22_condsw KILLED step 16 llm_unique ['llm_exp1_75', 'llm_exp1_78'] 5.7 s
+   chk_i2c pc23_condsw PASS step 39  [] 43.5 s
+   chk_i2c pc17_jmp-1 KILLED step 17  ['cfg_edges'] 6.2 s
+   chk_i2c pc26_condsw PASS step 39  [] 58.0 s
+   chk_i2c pc28_condsw PASS step 39  [] 68.9 s
+   chk_i2c pc29_xysw KILLED step 16  ['ls_pc7_const_1_S0_0_1_2', 'ps_y1_after_pc29'] 7.4 s
+   chk_i2c pc29_const-1 KILLED step 16  ['ls_pc7_const_1_S0_0_1_2', 'ps_y1_after_pc29'] 6.5 s
+   chk_i2c pc30_condsw PASS step 39  [] 58.1 s
+   chk_i2c pc32_wpolflip PASS step 39  [] 49.9 s
+   chk_i2c pc33_elvlflip PASS step 39  [] 58.9 s
+   chk_i2c pc32_wpin+1 PASS step 39  [] 64.9 s
+   chk_i2c pc34_wpolflip PASS step 39  [] 71.7 s
+   chk_i2c pc34_wpin+1 PASS step 39  [] 64.7 s
+   chk_i2c pc23_jmp-1 KILLED step 17  ['cfg_edges'] 7.1 s
+   chk_i2c pc25_condsw KILLED step 27  ['cfg_edges'] 20.2 s
+   chk_i2c pc35_jmp-1 PASS step 39  [] 63.7 s
+   chk_i2c pc35_condsw PASS step 39  [] 70.5 s
+   chk_i2c pc30_jmp-1 KILLED step 17  ['cfg_edges'] 7.1 s
+chk_i2c {'program': 'chk_i2c', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 122, 'nonllm': 80, 'scripted': 21, 'old': 108, 'llm': 42}, 'mutants': 47, 'killed': 26, 'killed_nonllm': 21, 'killed_scripted': 4, 'killed_old': 14, 'killed_llm': 17, 'llm_unique': 5, 'llm_rediscovered': 12, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 653.6}
+chk_spi_mode0 facts {'all': 174, 'nonllm': 108, 'scripted': 19, 'old': 142}
+   chk_spi_mode0 GOLDEN control (must PASS): PASS [] 24.6 s dropped 0
+   chk_spi_mode0 pc2_elvlflip PASS step 39  [] 29.4 s
+   chk_spi_mode0 pc1_wpin+1 PASS step 39  [] 32.1 s
+   chk_spi_mode0 pc0_wpin+1 PASS step 39  [] 34.1 s
+   chk_spi_mode0 pc5_condsw PASS step 39  [] 36.4 s
+   chk_spi_mode0 pc1_wpolflip PASS step 39  [] 43.4 s
+   chk_spi_mode0 pc7_condsw PASS step 39  [] 33.9 s
+   chk_spi_mode0 pc9_condsw PASS step 39  [] 31.0 s
+   chk_spi_mode0 pc3_xysw KILLED step 31  ['hand_x0_after_cs', 'ls_pc3_const_1_S0_0_0_post_set_x_0', 'ps_x0_after_pc3'] 37.7 s
+   chk_spi_mode0 pc11_condsw PASS step 39  [] 26.7 s
+   chk_spi_mode0 pc11_jmp-1 PASS step 39  [] 30.4 s
+   chk_spi_mode0 pc0_wpolflip KILLED step 2  ['scripted_18'] 1.8 s
+   chk_spi_mode0 pc14_condsw PASS step 39  [] 32.2 s
+   chk_spi_mode0 pc16_condsw PASS step 39  [] 26.9 s
+   chk_spi_mode0 pc14_jmp-1 KILLED step 15  ['cfg_edges'] 6.0 s
+   chk_spi_mode0 pc5_jmp-1 KILLED step 7  ['cfg_edges'] 2.2 s
+   chk_spi_mode0 pc7_jmp-1 KILLED step 9  ['cfg_edges'] 2.9 s
+   chk_spi_mode0 pc9_jmp-1 KILLED step 11  ['cfg_edges'] 3.8 s
+   chk_spi_mode0 pc16_jmp-1 KILLED step 20 llm_unique ['llm_trace_130'] 9.3 s
+   chk_spi_mode0 pc18_elvlflip PASS step 39  [] 33.1 s
+   chk_spi_mode0 pc20_condsw PASS step 39  [] 31.2 s
+   chk_spi_mode0 pc20_jmp-1 KILLED step 20  ['cfg_edges', 'llm_trace_130'] 11.2 s
+   chk_spi_mode0 pc12_jmp-1 KILLED step 14  ['cfg_edges'] 6.1 s
+   chk_spi_mode0 pc12_condsw KILLED step 14  ['cfg_edges'] 5.2 s
+   chk_spi_mode0 pc24_condsw KILLED step 18  ['cfg_edges', 'llm_trace_111'] 7.2 s
+   chk_spi_mode0 pc23_condsw KILLED step 17 llm_unique ['llm_trace_111'] 7.3 s
+   chk_spi_mode0 pc23_jmp-1 KILLED step 17 llm_unique ['llm_trace_110'] 6.8 s
+   chk_spi_mode0 pc25_elvlflip PASS step 39  [] 954.8 s
+   chk_spi_mode0 pc17_condsw KILLED step 18  ['cfg_edges'] 7.4 s
+   chk_spi_mode0 pc27_condsw PASS step 39  [] 31.6 s
+   chk_spi_mode0 pc17_jmp-1 KILLED step 18  ['cfg_edges'] 7.2 s
+   chk_spi_mode0 pc27_jmp-1 KILLED step 20  ['cfg_edges', 'llm_trace_130'] 10.4 s
+   chk_spi_mode0 pc29_condsw PASS step 39  [] 32.2 s
+   chk_spi_mode0 pc29_jmp-1 PASS step 39  [] 27.2 s
+   chk_spi_mode0 pc21_condsw KILLED step 21  ['cfg_edges'] 10.9 s
+   chk_spi_mode0 pc30_condsw PASS step 39  [] 1275.5 s
+   chk_spi_mode0 pc21_jmp-1 KILLED step 21  ['cfg_edges'] 10.3 s
+   chk_spi_mode0 pc31_xysw KILLED step 20  ['ls_pc3_const_1_S0_0_1_post_set_x_7', 'ps_x7_after_pc31', 'scripted_15'] 12.2 s
+   chk_spi_mode0 pc31_const-1 KILLED step 20  ['ls_pc3_const_1_S0_0_1_post_set_x_7', 'ps_x7_after_pc31'] 1252.0 s
+   chk_spi_mode0 pc24_jmp-1 KILLED step 18  ['cfg_edges'] 11.0 s
+   chk_spi_mode0 pc28_condsw KILLED step 21  ['cfg_edges'] 12.9 s
+   chk_spi_mode0 pc33_condsw KILLED step 21  ['dead_pc35'] 11.4 s
+   chk_spi_mode0 pc28_jmp-1 KILLED step 21  ['cfg_edges'] 12.5 s
+   chk_spi_mode0 pc35_condsw PASS step 39  [] 660.1 s
+   chk_spi_mode0 pc35_jmp-1 PASS step 39  [] 31.9 s
+   chk_spi_mode0 pc32_condsw KILLED step 21  ['cfg_edges'] 13.7 s
+   chk_spi_mode0 pc30_jmp-1 KILLED step 36  ['cfg_edges'] 1285.0 s
+   chk_spi_mode0 pc32_jmp-1 KILLED step 21  ['cfg_edges'] 12.8 s
+   chk_spi_mode0 pc37_elvlflip PASS step 39  [] 542.6 s
+   chk_spi_mode0 pc38_condsw PASS step 39  [] 538.2 s
+   chk_spi_mode0 pc33_jmp-1 KILLED step 21  ['cfg_edges', 'dead_pc35', 'dead_pc35_only'] 10.9 s
+   chk_spi_mode0 pc34_jmp-1 KILLED step 38  ['cfg_edges'] 675.4 s
+   chk_spi_mode0 pc40_condsw KILLED step 27  ['cfg_edges', 'scripted_0', 'scripted_16'] 528.7 s
+   chk_spi_mode0 pc34_condsw KILLED step 38  ['dead_pc35', 'dead_pc35_only'] 671.5 s
+chk_spi_mode0 {'program': 'chk_spi_mode0', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 174, 'nonllm': 108, 'scripted': 19, 'old': 142, 'llm': 66}, 'mutants': 53, 'killed': 31, 'killed_nonllm': 28, 'killed_scripted': 3, 'killed_old': 13, 'killed_llm': 11, 'llm_unique': 3, 'llm_rediscovered': 8, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 4089.0}
+i2c_master facts {'all': 135, 'nonllm': 67, 'scripted': 15, 'old': 114}
+   i2c_master GOLDEN control (must PASS): PASS [] 59.0 s dropped 0
+   i2c_master pc0_lvlflip KILLED step 2  ['scripted_10'] 1.7 s
+   i2c_master pc1_lvlflip KILLED step 3  ['scripted_10', 'scripted_14'] 1.8 s
+   i2c_master pc4_condsw PASS step 39  [] 53.4 s
+   i2c_master pc8_dly-1 PASS step 39  [] 47.9 s
+   i2c_master pc7_dly-1 PASS step 39  [] 54.7 s
+   i2c_master pc7_wpin+1 PASS step 39  [] 67.2 s
+   i2c_master pc5_dly-1 PASS step 39  [] 70.0 s
+   i2c_master pc4_jmp-1 KILLED step 6  ['cfg_edges', 'scripted_10', 'trace_29'] 2.4 s
+   i2c_master pc7_wpolflip PASS step 39  [] 86.5 s
+   i2c_master pc11_condsw PASS step 39  [] 49.1 s
+   i2c_master pc10_condsw PASS step 39  [] 61.7 s
+   i2c_master pc13_dly-1 PASS step 39  [] 47.8 s
+   i2c_master pc15_wpolflip PASS step 39  [] 51.6 s
+   i2c_master pc15_wpin+1 PASS step 39  [] 61.4 s
+   i2c_master pc17_condsw PASS step 39  [] 49.0 s
+   i2c_master pc16_dly-1 PASS step 39  [] 54.0 s
+   i2c_master pc15_dly-1 PASS step 39  [] 69.5 s
+   i2c_master pc21_xysw KILLED step 11  ['ls_pc21_const_1_S0_0_0_post_set_x_7', 'ps_x7_after_pc21', 'scripted_9'] 3.5 s
+   i2c_master pc11_jmp-1 KILLED step 7  ['cfg_edges'] 2.2 s
+   i2c_master pc10_jmp-1 KILLED step 15  ['cfg_edges', 'scripted_10'] 7.5 s
+   i2c_master pc18_condsw PASS step 39  [] 63.5 s
+   i2c_master pc24_wpin+1 PASS step 39  [] 48.9 s
+   i2c_master pc24_wpolflip PASS step 39  [] 67.0 s
+   i2c_master pc26_condsw PASS step 39  [] 909.7 s
+   i2c_master pc21_const-1 KILLED step 11  ['ls_pc21_const_1_S0_0_0_post_set_x_7', 'ps_x7_after_pc21'] 3.7 s
+   i2c_master pc24_dly-1 PASS step 39  [] 929.8 s
+   i2c_master pc18_jmp-1 KILLED step 8  ['cfg_edges', 'scripted_10'] 2.8 s
+   i2c_master pc29_wpolflip PASS step 39  [] 928.2 s
+   i2c_master pc29_wpin+1 PASS step 39  [] 55.9 s
+   i2c_master pc34_condsw PASS step 39  [] 1964.0 s
+   i2c_master pc35_condsw PASS step 39  [] 1958.7 s
+   i2c_master pc17_jmp-1 KILLED step 16  ['cfg_edges'] 6.3 s
+   i2c_master pc34_jmp-1 PASS step 39  [] 2008.7 s
+   i2c_master pc36_const-1 KILLED step 10  ['ls_pc21_const_1_S0_0_1_post_set_y_1', 'ps_y1_after_pc36'] 1880.8 s
+   i2c_master pc36_xysw KILLED step 10  ['ls_pc21_const_1_S0_0_1_post_set_y_1', 'ps_y1_after_pc36'] 4.5 s
+   i2c_master pc37_condsw KILLED step 11  ['cfg_edges', 'ls_pc38_const_1_S1_0_0_1'] 3.6 s
+   i2c_master pc41_xysw KILLED step 13  ['scripted_9'] 5.3 s
+   i2c_master pc37_jmp-1 KILLED step 11  ['cfg_edges', 'ls_pc38_const_1_S1_0_0_1'] 4.1 s
+   i2c_master pc38_xysw PASS step 39  [] 539.4 s
+   i2c_master pc43_wpolflip PASS step 39  [] 501.8 s
+   i2c_master pc26_jmp-1 KILLED step 17  ['cfg_edges'] 8.4 s
+   i2c_master pc43_wpin+1 PASS step 39  [] 515.3 s
+   i2c_master pc41_const-1 KILLED step 13  ['ls_pc21_const_1_S0_0_3_post_set_x_7_again', 'ps_x7_after_pc41'] 4.7 s
+   i2c_master pc43_dly-1 PASS step 39  [] 252.0 s
+   i2c_master pc46_condsw PASS step 39  [] 56.2 s
+   i2c_master pc45_dly-1 PASS step 39  [] 82.7 s
+   i2c_master pc35_jmp-1 KILLED step 9  ['cfg_edges'] 3.0 s
+   i2c_master pc48_condsw PASS step 39  [] 87.5 s
+   i2c_master pc48_jmp-1 PASS step 39  [] 95.0 s
+   i2c_master pc49_condsw PASS step 39  [] 69.6 s
+   i2c_master pc49_jmp-1 PASS step 39  [] 71.7 s
+   i2c_master pc52_wpolflip PASS step 39  [] 59.1 s
+   i2c_master pc52_wpin+1 PASS step 39  [] 68.0 s
+   i2c_master pc55_condsw PASS step 39  [] 65.2 s
+   i2c_master pc52_dly-1 PASS step 39  [] 80.2 s
+   i2c_master pc55_jmp-1 PASS step 39  [] 73.3 s
+   i2c_master pc46_jmp-1 KILLED step 20  ['cfg_edges'] 15.6 s
+i2c_master {'program': 'i2c_master', 'depth': 40, 'golden_control': 'PASS', 'facts': {'all': 135, 'nonllm': 67, 'scripted': 15, 'old': 114, 'llm': 68}, 'mutants': 57, 'killed': 18, 'killed_nonllm': 18, 'killed_scripted': 8, 'killed_old': 8, 'killed_llm': 10, 'llm_unique': 0, 'llm_rediscovered': 10, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 4028.5}
+SUMMARY {'mutants': 222, 'killed': 98, 'killed_nonllm': 90, 'killed_scripted': 31, 'killed_old': 51, 'killed_llm': 42, 'llm_unique': 8, 'llm_rediscovered': 34, 'errors': 0}

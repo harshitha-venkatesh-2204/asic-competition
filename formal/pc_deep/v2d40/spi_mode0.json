@@ -1,0 +1,516 @@
+{
+ "summary": {
+  "program": "spi_mode0",
+  "depth": 40,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 34,
+   "nonllm": 24,
+   "scripted": 17,
+   "old": 32,
+   "llm": 10
+  },
+  "mutants": 16,
+  "killed": 8,
+  "killed_nonllm": 8,
+  "killed_scripted": 6,
+  "killed_old": 6,
+  "killed_llm": 1,
+  "llm_unique": 0,
+  "llm_rediscovered": 1,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 160.5
+ },
+ "mutants": [
+  {
+   "id": "pc0_lvlflip",
+   "desc": "set pin level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 2,
+    "secs": 1.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 2,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 2,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 2,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 40.6,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc1_lvlflip",
+   "desc": "set pin level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 3,
+    "secs": 1.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 3,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 3,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 3,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 39.6,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc6_lvlflip",
+   "desc": "set pin level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 8,
+    "secs": 2.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 8,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_26"
+    ],
+    "step": 11,
+    "secs": 2.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc7_const-1",
+   "desc": "loop constant -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ps_x7_after_pc7"
+    ],
+    "step": 9,
+    "secs": 2.3,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "ps_x7_after_pc7"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 21.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 25.1,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 43.4,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc7_xysw",
+   "desc": "set x/y register swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ps_x7_after_pc7",
+     "scripted_9"
+    ],
+    "step": 9,
+    "secs": 2.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "ps_x7_after_pc7",
+     "scripted_9"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_9"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_9"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 42.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc7_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 19.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc8_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 24.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc9_lvlflip",
+   "desc": "set pin level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 13,
+    "secs": 2.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 40.0,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc9_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 23.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc11_lvlflip",
+   "desc": "set pin level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 16,
+    "secs": 4.5,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_10"
+    ],
+    "step": 16,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 42.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc12_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 24.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc12_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "secs": 4.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 23.4,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 22.3,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 44.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc14_lvlflip",
+   "desc": "set pin level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 30.3,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc14_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 26.0,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc15_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 32.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc15_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 39,
+    "secs": 30.8,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

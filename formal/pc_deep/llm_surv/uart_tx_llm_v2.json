@@ -1,0 +1,153 @@
+{
+ "program": "uart_tx",
+ "summary": {
+  "targeted": 7,
+  "proposed": 24,
+  "invalid": 32,
+  "proved": 12,
+  "own_kills": 0,
+  "secs": 6667.4,
+  "src": "llm_v2"
+ },
+ "records": [
+  {
+   "mutant": "pc3_dly-1",
+   "gen_secs": 518.0,
+   "proposed": 7,
+   "invalid": 1,
+   "status": {
+    "ls_pc3_dly_1_S0_0_0_1": "PROVED",
+    "ls_pc3_dly_1_S0_0_1_2": "PROVED",
+    "ls_pc3_dly_1_S0_0_2_3": "PROVED",
+    "ls_pc3_dly_1_S0_0_3_4": "BOUNDED",
+    "ls_pc3_dly_1_S0_1_4_1": "PROVED",
+    "ls_pc3_dly_1_S0_1_6_3": "PROVED",
+    "ls_pc3_dly_1_S0_1_7_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc3_dly_1_S0_0_0_1": "!(c_pc == 5 && f_ppc == 4) || c_x == 7",
+    "ls_pc3_dly_1_S0_0_1_2": "!(c_pc == 6 && f_ppc == 5) || c_dly == 6",
+    "ls_pc3_dly_1_S0_0_2_3": "!(c_pc == 7 && f_ppc == 6) || c_oe[5] == 0",
+    "ls_pc3_dly_1_S0_0_3_4": "!(c_pc == 8 && f_ppc == 7) || c_lb == 1",
+    "ls_pc3_dly_1_S0_1_4_1": "!(c_pc == 6 && f_ppc == 4) || c_x == 7",
+    "ls_pc3_dly_1_S0_1_6_3": "!(c_pc == 7 && f_ppc == 5) || c_out[3] == 1",
+    "ls_pc3_dly_1_S0_1_7_4": "!(c_pc == 6 && f_ppc == 5) || c_out[3] == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc5_dly-1",
+   "gen_secs": 150.3,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc5_dly_1_S1_0_1_2": "BOUNDED",
+    "ls_pc5_dly_1_S1_0_2_3": "PROVED",
+    "ls_pc5_dly_1_S1_0_3_4": "PROVED"
+   },
+   "exprs": {
+    "ls_pc5_dly_1_S1_0_1_2": "!(c_pc == 6 && f_ppc == 5) || c_dly == 5",
+    "ls_pc5_dly_1_S1_0_2_3": "!(c_pc == 7 && f_ppc == 6) || c_out[5] == 0",
+    "ls_pc5_dly_1_S1_0_3_4": "!(c_pc == 8 && f_ppc == 7) || c_oe[5] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc6_condsw",
+   "gen_secs": 60.4,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc6_condsw_S2_0_1_2": "BOUNDED",
+    "ls_pc6_condsw_S2_0_2_3": "BOUNDED",
+    "ls_pc6_condsw_S2_0_3_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc6_condsw_S2_0_1_2": "!(c_pc == 6 && f_ppc == 5) || c_x == 6",
+    "ls_pc6_condsw_S2_0_2_3": "!(c_pc == 7 && f_ppc == 6) || c_x == 5",
+    "ls_pc6_condsw_S2_0_3_4": "!(c_pc == 8 && f_ppc == 7) || c_x == 4"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc7_lvlflip",
+   "gen_secs": 69.3,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc7_lvlflip_S3_1_5_2": "PROVED",
+    "ls_pc7_lvlflip_S3_1_6_3": "PROVED",
+    "ls_pc7_lvlflip_S3_1_7_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc7_lvlflip_S3_1_5_2": "!(c_pc == 6 && f_ppc == 5) || c_out[7] == 0",
+    "ls_pc7_lvlflip_S3_1_6_3": "!(c_pc == 7 && f_ppc == 4) || c_x == 0",
+    "ls_pc7_lvlflip_S3_1_7_4": "!(c_pc == 8 && f_ppc == 7) || c_out[4] == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc7_dly-1",
+   "gen_secs": 67.0,
+   "proposed": 5,
+   "invalid": 3,
+   "status": {
+    "ls_pc7_dly_1_S4_0_0_1": "BOUNDED",
+    "ls_pc7_dly_1_S4_0_1_2": "BOUNDED",
+    "ls_pc7_dly_1_S4_0_2_3": "BOUNDED",
+    "ls_pc7_dly_1_S4_1_5_2": "PROVED",
+    "ls_pc7_dly_1_S4_1_6_3": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc7_dly_1_S4_0_0_1": "!(c_pc == 6 && f_ppc == 5) || c_x == 7",
+    "ls_pc7_dly_1_S4_0_1_2": "!(c_pc == 7 && f_ppc == 6) || c_x == 6",
+    "ls_pc7_dly_1_S4_0_2_3": "!(c_pc == 8 && f_ppc == 7) || c_x == 5",
+    "ls_pc7_dly_1_S4_1_5_2": "!(c_pc == 5 && f_ppc == 3) || c_x == 7",
+    "ls_pc7_dly_1_S4_1_6_3": "!(c_pc == 8 && f_ppc == 7) || c_dly == 5"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc8_condsw",
+   "gen_secs": 64.0,
+   "proposed": 2,
+   "invalid": 6,
+   "status": {
+    "ls_pc8_condsw_S5_1_5_2": "REFUTED",
+    "ls_pc8_condsw_S5_1_6_3": "PROVED"
+   },
+   "exprs": {
+    "ls_pc8_condsw_S5_1_5_2": "!(c_pc == 3 && f_ppc == 2) || c_dly == 6",
+    "ls_pc8_condsw_S5_1_6_3": "!(c_pc == 7 && f_ppc == 6) || c_out[4] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc8_jmp-1",
+   "gen_secs": 76.7,
+   "proposed": 1,
+   "invalid": 7,
+   "status": {
+    "ls_pc8_jmp_1_S6_1_5_2": "PROVED"
+   },
+   "exprs": {
+    "ls_pc8_jmp_1_S6_1_5_2": "!(c_pc == 8 && f_ppc == 6) || c_out[4] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}
