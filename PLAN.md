@@ -159,3 +159,9 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - Next: a harder mutant set (multi-word / operand-range / delay-field mutants) so LLM-unique has room to be non-zero; reuse the lockstep strengthening to classify new survivors.
 - ⏭ Next: an honest LLM-unique number needs a held-out protocol — generate LLM facts *before* mining/hand facts on a fresh mutant set (e.g. new mutation operators beyond const+1/jmp+1/code), so non-LLM templates are not tuned to the same survivors.
 - ⛔ **NO-GO for publish** (her call).
+
+## Status 2026-11-11 (held-out mutant set v2)
+- ✅ v2 mutant set (9 new operators, 222 mutants) checked with the existing fact pool at depth 40 (`v2d40`, strict): **98/222 killed, LLM-unique = 8** (chk_i2c 5, chk_spi_mode0 3), the first non-zero strict LLM-unique count, on mutants none of the facts were tuned to.
+- ⏳ `llm_v2` survivor-guided proposer on the 124 v2 survivors: 6/7 programs done, 2 provisional own-kills (spi_mode0 pc12_condsw, pc14_dly-1); i2c_master running. Then `v2d80l` strict recheck at depth 80 (chained, nohup).
+- ⏭ Next: after v2d80l, classify v2 survivors (lockstep miter k-induction with dead-pc/state-lock strengthening) and only then add non-LLM facts for v2.
+- ⛔ **NO-GO for publish** (her call).

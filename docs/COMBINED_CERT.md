@@ -82,3 +82,26 @@ The last EQUIV-BOUNDED survivor, `chk_spi_mode0 pc35_jmp+1`, is now **EQUIV-PROV
 Artifacts: `formal/equiv_mut_dead/`, `formal/pc_deep/new/chk_spi_mode0_deadcode.json`.
 
 **Totals: 135/137 killed, 2 survivors, both EQUIV-PROVED (`uart_rx pc10_jmp+1`, `chk_spi_mode0 pc35_jmp+1`) → 135/135 non-equivalent mutants killed. LLM-unique = 0 (strict), unchanged.** With every killable mutant already killed by a non-LLM fact, LLM-unique cannot rise on this mutant set; measuring it further needs a harder mutant set.
+
+## Held-out mutant set v2 (2026-11-10/11)
+
+To get an honest LLM-unique number, a fresh mutant set (`PE_MUTSET=v2`, 9 new operators: `condsw` jump-condition swap, `jmp-1`, `dly-1`, `wpolflip`, `wpin+1`, `lvlflip`, `elvlflip`, `xysw`, `const-1`; **222 mutants**) was checked with the **existing** fact pool only (no fact was written or mined for v2). Protocol (`logs/mutset_v2.sh`): measure first, then let the LLM propose on v2 survivors **before** any new non-LLM facts, then strict recheck at depth 80.
+
+`v2d40` (`tools/deep_cert.py`, depth 40, strict attribution, golden control PASS on all 7 programs, 0 errors):
+
+| program | mutants | killed | killed non-LLM | LLM-unique |
+|---|---|---|---|---|
+| chk_i2c | 47 | 26 | 21 | **5** |
+| chk_spi_mode0 | 53 | 31 | 28 | **3** |
+| chk_uart | 25 | 6 | 6 | 0 |
+| i2c_master | 57 | 18 | 18 | 0 |
+| spi_mode0 | 16 | 8 | 8 | 0 |
+| uart_rx | 12 | 4 | 4 | 0 |
+| uart_tx | 12 | 5 | 5 | 0 |
+| **total** | **222** | **98** | **90** | **8** |
+
+**LLM-unique = 8 (strict)**: in each case the all-facts BMC FAILs on an LLM fact while the non-LLM BMC PASSes the full 40 steps. Mutants: chk_i2c `pc11_condsw`, `pc13_jmp-1`, `pc19_condsw`, `pc19_jmp-1`, `pc22_condsw` (facts `llm_exp1_75/78/83`, `llm_trace_90`); chk_spi_mode0 `pc16_jmp-1`, `pc23_condsw`, `pc23_jmp-1` (`llm_trace_110/111/130`). These LLM facts predate v2, so they were not tuned to these mutants. 124 survivors remain at depth 40 and are **not yet classified** (no equivalence check run on v2), so none of them is counted as equivalent.
+
+`llm_v2` (survivor-guided proposer, qwen2.5-coder-7b, 2 samples) on v2d40 survivors — **partial, still running** (i2c_master in progress): uart_tx 0, uart_rx 0, spi_mode0 **2 own-kills** (`pc12_condsw` via `ls_pc12_condsw_S3_0_1_2`, `pc14_dly-1` via `ls_pc14_dly_1_S5_0_2_3`), chk_uart 0, chk_i2c 0, chk_spi_mode0 0. Own-kills are provisional until the strict depth-80 recheck (`v2d80l`, chained after llm_v2) confirms no non-LLM fact also kills them at depth 80.
+
+Artifacts: `formal/pc_deep/v2d40/`, `formal/pc_deep/{llm_surv,new}/*_llm_v2.json`, logs `logs/deep_cert_v2d40.log`, `logs/llm_v2.log` (partial snapshot).

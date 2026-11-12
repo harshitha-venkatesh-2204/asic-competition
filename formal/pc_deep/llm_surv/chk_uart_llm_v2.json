@@ -1,0 +1,373 @@
+{
+ "program": "chk_uart",
+ "summary": {
+  "targeted": 19,
+  "proposed": 58,
+  "invalid": 94,
+  "proved": 19,
+  "own_kills": 0,
+  "secs": 18261.8,
+  "src": "llm_v2"
+ },
+ "records": [
+  {
+   "mutant": "pc0_wpin+1",
+   "gen_secs": 69.9,
+   "proposed": 4,
+   "invalid": 4,
+   "status": {
+    "ls_pc0_wpin_1_S0_0_0_1": "PROVED",
+    "ls_pc0_wpin_1_S0_0_1_2": "BOUNDED",
+    "ls_pc0_wpin_1_S0_0_2_3": "BOUNDED",
+    "ls_pc0_wpin_1_S0_0_3_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc0_wpin_1_S0_0_0_1": "!(c_pc == 10 && f_ppc == 9) || c_x == 6",
+    "ls_pc0_wpin_1_S0_0_1_2": "!(c_pc == 11 && f_ppc == 10) || c_x == 5",
+    "ls_pc0_wpin_1_S0_0_2_3": "!(c_pc == 12 && f_ppc == 11) || c_x == 4",
+    "ls_pc0_wpin_1_S0_0_3_4": "!(c_pc == 13 && f_ppc == 12) || c_x == 3"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc1_condsw",
+   "gen_secs": 67.5,
+   "proposed": 4,
+   "invalid": 4,
+   "status": {
+    "ls_pc1_condsw_S1_1_4_1a": "REFUTED",
+    "ls_pc1_condsw_S1_1_5_2a": "BOUNDED",
+    "ls_pc1_condsw_S1_1_6_3a": "PROVED",
+    "ls_pc1_condsw_S1_1_7_4a": "PROVED"
+   },
+   "exprs": {
+    "ls_pc1_condsw_S1_1_4_1a": "!((c_pc == 10 && f_ppc == 9) && (c_x == 6 || c_x == 7))",
+    "ls_pc1_condsw_S1_1_5_2a": "!((c_pc == 11 && f_ppc == 10) && (c_x == 5 || c_x == 6))",
+    "ls_pc1_condsw_S1_1_6_3a": "!((c_pc == 12 && f_ppc == 11) && (c_x == 4 || c_x == 5))",
+    "ls_pc1_condsw_S1_1_7_4a": "!((c_pc == 13 && f_ppc == 12) && (c_x == 3 || c_x == 4))"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc2_elvlflip",
+   "gen_secs": 2150.4,
+   "proposed": 0,
+   "invalid": 8,
+   "status": {},
+   "exprs": {},
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc3_elvlflip",
+   "gen_secs": 61.5,
+   "proposed": 2,
+   "invalid": 6,
+   "status": {
+    "ls_pc3_elvlflip_S3_1_5_post_expect_rx_0_1": "PROVED",
+    "ls_pc3_elvlflip_S3_1_7_post_halt": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc3_elvlflip_S3_1_5_post_expect_rx_0_1": "!(c_pc == 7 && f_ppc == 3) || c_lb == 0",
+    "ls_pc3_elvlflip_S3_1_7_post_halt": "!(c_pc == 21 && f_ppc == 20) || c_halted"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc5_wpin+1",
+   "gen_secs": 72.5,
+   "proposed": 0,
+   "invalid": 8,
+   "status": {},
+   "exprs": {},
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc6_dly-1",
+   "gen_secs": 64.1,
+   "proposed": 2,
+   "invalid": 6,
+   "status": {
+    "ls_pc6_dly_1_S5_0_1_2": "PROVED",
+    "ls_pc6_dly_1_S5_0_3_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc6_dly_1_S5_0_1_2": "!(c_pc == 7 && f_ppc == 5) || c_dly == 1",
+    "ls_pc6_dly_1_S5_0_3_4": "!(c_pc == 18 && f_ppc == 17) || c_dly == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc7_elvlflip",
+   "gen_secs": 66.4,
+   "proposed": 6,
+   "invalid": 2,
+   "status": {
+    "ls_pc7_elvlflip_S6_0_1_post_set_y_0": "BOUNDED",
+    "ls_pc7_elvlflip_S6_0_2_delay_at_10": "REFUTED",
+    "ls_pc7_elvlflip_S6_0_3_pin_out_at_10": "PROVED",
+    "ls_pc7_elvlflip_S6_1_5_post_set_y_0": "BOUNDED",
+    "ls_pc7_elvlflip_S6_1_6_delay_at_pc_7": "PROVED",
+    "ls_pc7_elvlflip_S6_1_7_pin_level_at_pc_7": "REFUTED"
+   },
+   "exprs": {
+    "ls_pc7_elvlflip_S6_0_1_post_set_y_0": "!(c_pc == 11 && f_ppc == 10) || c_y == 0",
+    "ls_pc7_elvlflip_S6_0_2_delay_at_10": "!(c_pc == 10 && f_ppc == 9) || c_dly == 6",
+    "ls_pc7_elvlflip_S6_0_3_pin_out_at_10": "!(c_pc == 10 && f_ppc == 9) || c_out[7] == 0",
+    "ls_pc7_elvlflip_S6_1_5_post_set_y_0": "!(c_pc == 12 && f_ppc == 11) || c_y == 0",
+    "ls_pc7_elvlflip_S6_1_6_delay_at_pc_7": "!(c_pc == 8 && f_ppc == 7) || c_dly == 0",
+    "ls_pc7_elvlflip_S6_1_7_pin_level_at_pc_7": "!(c_pc == 8 && f_ppc == 7) || c_out[7] == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc8_condsw",
+   "gen_secs": 72.6,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc8_condsw_S7_1_5_post_set_y_0": "PROVED",
+    "ls_pc8_condsw_S7_1_6_delay_load_5": "REFUTED",
+    "ls_pc8_condsw_S7_1_7_pin_level_rx": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc8_condsw_S7_1_5_post_set_y_0": "!(c_pc == 11 && f_ppc == 17) || c_y == 0",
+    "ls_pc8_condsw_S7_1_6_delay_load_5": "!(c_pc == 9 && f_ppc == 8) || c_dly == 5",
+    "ls_pc8_condsw_S7_1_7_pin_level_rx": "!(c_pc == 12 && f_ppc == 11) || c_out[7] == c_lb"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc9_dly-1",
+   "gen_secs": 74.3,
+   "proposed": 4,
+   "invalid": 4,
+   "status": {
+    "ls_pc9_dly_1_S8_0_2_delay_at_pc_10": "REFUTED",
+    "ls_pc9_dly_1_S8_0_3_pin_out_at_pc_10": "PROVED",
+    "ls_pc9_dly_1_S8_1_6_out_pin_after_set_x_6": "PROVED",
+    "ls_pc9_dly_1_S8_1_7_viol_code_at_pc_20": "PROVED"
+   },
+   "exprs": {
+    "ls_pc9_dly_1_S8_0_2_delay_at_pc_10": "!(c_pc == 10 && f_ppc != 10) || c_dly == 4",
+    "ls_pc9_dly_1_S8_0_3_pin_out_at_pc_10": "!(c_pc == 10 && f_ppc != 10) || c_out[3] == 0",
+    "ls_pc9_dly_1_S8_1_6_out_pin_after_set_x_6": "!(c_pc == 10 && f_ppc == 9) || c_out[0] == 0",
+    "ls_pc9_dly_1_S8_1_7_viol_code_at_pc_20": "!(viol_valid && viol_pc == 20) || viol_code == 3"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc10_dly-1",
+   "gen_secs": 3157.2,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc10_dly_1_S9_1_5_delay_after_bit": "BOUNDED",
+    "ls_pc10_dly_1_S9_1_6_pin_out_after_bit": "BOUNDED",
+    "ls_pc10_dly_1_S9_1_7_control_after_bit": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc10_dly_1_S9_1_5_delay_after_bit": "!(c_pc == 11 && f_ppc == 10) || c_dly == 5",
+    "ls_pc10_dly_1_S9_1_6_pin_out_after_bit": "!(c_pc == 12 && f_ppc == 11) || c_out[4] == (c_lb == 1)",
+    "ls_pc10_dly_1_S9_1_7_control_after_bit": "!(c_pc == 13 && f_ppc == 12) || c_pc == 14"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc11_condsw",
+   "gen_secs": 81.8,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc11_condsw_S10_1_5_2": "BOUNDED",
+    "ls_pc11_condsw_S10_1_6_3": "BOUNDED",
+    "ls_pc11_condsw_S10_1_7_4": "PROVED"
+   },
+   "exprs": {
+    "ls_pc11_condsw_S10_1_5_2": "!(c_pc == 11 && f_ppc == 10) || !c_x",
+    "ls_pc11_condsw_S10_1_6_3": "!(c_pc == 12 && f_ppc == 11) || (c_x == 5)",
+    "ls_pc11_condsw_S10_1_7_4": "!(c_pc == 18 && f_ppc == 17) || c_dly == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc12_dly-1",
+   "gen_secs": 221.9,
+   "proposed": 6,
+   "invalid": 2,
+   "status": {
+    "ls_pc12_dly_1_S11_0_1_2": "BOUNDED",
+    "ls_pc12_dly_1_S11_0_2_3": "BOUNDED",
+    "ls_pc12_dly_1_S11_0_3_4": "PROVED",
+    "ls_pc12_dly_1_S11_1_5_post_set_y_0": "BOUNDED",
+    "ls_pc12_dly_1_S11_1_6_delay_on_entry": "BOUNDED",
+    "ls_pc12_dly_1_S11_1_7_pin_level_change": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc12_dly_1_S11_0_1_2": "!(c_pc == 13 && f_ppc == 12) || c_x == 5",
+    "ls_pc12_dly_1_S11_0_2_3": "!(c_pc == 16 && f_ppc == 15) || c_x == 4",
+    "ls_pc12_dly_1_S11_0_3_4": "!(c_pc == 19 && f_ppc == 18) || c_x == 3",
+    "ls_pc12_dly_1_S11_1_5_post_set_y_0": "!(c_pc == 3 && f_ppc == 2) || c_y == 0",
+    "ls_pc12_dly_1_S11_1_6_delay_on_entry": "!(c_pc == 13 && f_ppc == 12) || c_dly == 5",
+    "ls_pc12_dly_1_S11_1_7_pin_level_change": "!(c_pc == 14 && f_ppc == 13) || c_out[0] != c_lb"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc14_condsw",
+   "gen_secs": 96.3,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc14_condsw_S12_1_5_2": "BOUNDED",
+    "ls_pc14_condsw_S12_1_6_3": "BOUNDED",
+    "ls_pc14_condsw_S12_1_7_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc14_condsw_S12_1_5_2": "!(c_pc == 13 && f_ppc == 12) || c_y == 4",
+    "ls_pc14_condsw_S12_1_6_3": "!(c_pc == 15 && f_ppc == 14) || c_x == 5",
+    "ls_pc14_condsw_S12_1_7_4": "!(c_pc == 17 && f_ppc == 16) || c_y == 3"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc14_jmp-1",
+   "gen_secs": 81.5,
+   "proposed": 2,
+   "invalid": 6,
+   "status": {
+    "ls_pc14_jmp_1_S13_1_6_post_set_x_5": "BOUNDED",
+    "ls_pc14_jmp_1_S13_1_7_post_set_y_5": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc14_jmp_1_S13_1_6_post_set_x_5": "!(c_pc == 12 && f_ppc == 11) || c_x == 5",
+    "ls_pc14_jmp_1_S13_1_7_post_set_y_5": "!(c_pc == 13 && f_ppc == 12) || c_y == 5"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc15_elvlflip",
+   "gen_secs": 77.6,
+   "proposed": 2,
+   "invalid": 6,
+   "status": {
+    "ls_pc15_elvlflip_S14_1_5_delay_at_15": "PROVED",
+    "ls_pc15_elvlflip_S14_1_6_rx_pin_level_15": "PROVED"
+   },
+   "exprs": {
+    "ls_pc15_elvlflip_S14_1_5_delay_at_15": "!(c_pc == 16 && f_ppc != 15) || c_dly == 0",
+    "ls_pc15_elvlflip_S14_1_6_rx_pin_level_15": "!(c_pc == 16 && f_ppc != 15) || c_out[7] == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc16_condsw",
+   "gen_secs": 78.9,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc16_condsw_S15_1_4_0": "BOUNDED",
+    "ls_pc16_condsw_S15_1_5_1": "BOUNDED",
+    "ls_pc16_condsw_S15_1_7_3": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc16_condsw_S15_1_4_0": "!(c_pc == 17 && f_ppc == 16) || c_x == 5",
+    "ls_pc16_condsw_S15_1_5_1": "!(c_pc == 18 && f_ppc == 17) || c_x == 4",
+    "ls_pc16_condsw_S15_1_7_3": "!(c_pc == 20 && f_ppc == 19) || c_x == 2"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc16_jmp-1",
+   "gen_secs": 90.0,
+   "proposed": 6,
+   "invalid": 2,
+   "status": {
+    "ls_pc16_jmp_1_S16_0_1_2": "BOUNDED",
+    "ls_pc16_jmp_1_S16_0_2_3": "PROVED",
+    "ls_pc16_jmp_1_S16_0_3_4": "BOUNDED",
+    "ls_pc16_jmp_1_S16_1_5_post_set_y": "BOUNDED",
+    "ls_pc16_jmp_1_S16_1_6_delay_after_jump": "PROVED",
+    "ls_pc16_jmp_1_S16_1_7_pin_level_after_wait": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc16_jmp_1_S16_0_1_2": "!(c_pc == 18 && f_ppc == 17) || c_y == 5",
+    "ls_pc16_jmp_1_S16_0_2_3": "!(c_pc == 19 && f_ppc == 18) || c_x == 6",
+    "ls_pc16_jmp_1_S16_0_3_4": "!(c_pc == 20 && f_ppc == 19) || c_y == 5",
+    "ls_pc16_jmp_1_S16_1_5_post_set_y": "!(c_pc == 12 && f_ppc == 11) || c_y == 5",
+    "ls_pc16_jmp_1_S16_1_6_delay_after_jump": "!(c_pc == 10 && f_ppc == 9) || c_dly == 5",
+    "ls_pc16_jmp_1_S16_1_7_pin_level_after_wait": "!(c_pc == 15 && f_ppc == 14) || c_out[2] == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc18_condsw",
+   "gen_secs": 602.4,
+   "proposed": 4,
+   "invalid": 4,
+   "status": {
+    "ls_pc18_condsw_S17_1_4_10": "BOUNDED",
+    "ls_pc18_condsw_S17_1_5_12": "BOUNDED",
+    "ls_pc18_condsw_S17_1_6_14": "PROVED",
+    "ls_pc18_condsw_S17_1_7_16": "PROVED"
+   },
+   "exprs": {
+    "ls_pc18_condsw_S17_1_4_10": "!(c_pc == 11 && f_ppc == 10) || c_x == 7",
+    "ls_pc18_condsw_S17_1_5_12": "!(c_pc == 13 && f_ppc == 12) || c_y == 6",
+    "ls_pc18_condsw_S17_1_6_14": "!(c_pc == 15 && f_ppc == 14) || c_dly == 0",
+    "ls_pc18_condsw_S17_1_7_16": "!(c_pc == 17 && f_ppc == 16) || c_out[0] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc21_condsw",
+   "gen_secs": 62.0,
+   "proposed": 1,
+   "invalid": 7,
+   "status": {
+    "ls_pc21_condsw_S18_1_7_post_set_y_1": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc21_condsw_S18_1_7_post_set_y_1": "!(c_pc == 14 && f_ppc == 13) || c_y == 1"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  }
+ ]
+}

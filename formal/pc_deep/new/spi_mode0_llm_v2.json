@@ -1,0 +1,86 @@
+[
+ {
+  "id": "ls_pc7_dly_1_S0_0_0_1",
+  "expr": "!(c_pc == 8 && f_ppc == 7) || c_x == 7",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc7_dly-1"
+ },
+ {
+  "id": "ls_pc9_dly_1_S2_0_2_3",
+  "expr": "!(c_pc == 10 && f_ppc == 9) || c_out[5] == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc9_dly-1"
+ },
+ {
+  "id": "ls_pc9_dly_1_S2_0_3_4",
+  "expr": "!(c_pc == 11 && f_ppc == 10) || c_out[6] == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc9_dly-1"
+ },
+ {
+  "id": "ls_pc12_condsw_S3_0_1_2",
+  "expr": "!(c_pc == 13 && f_ppc == 12) || c_x == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc12_condsw"
+ },
+ {
+  "id": "ls_pc12_condsw_S3_0_3_4",
+  "expr": "!(c_pc == 15 && f_ppc == 14) || c_out[6] == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc12_condsw"
+ },
+ {
+  "id": "ls_pc14_lvlflip_S4_1_6_3",
+  "expr": "!(c_pc == 15 && f_ppc == 14) || c_out[7] == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc14_lvlflip"
+ },
+ {
+  "id": "ls_pc14_dly_1_S5_0_2_3",
+  "expr": "!(c_pc == 15 && f_ppc == 14) || c_dly == 3",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc14_dly-1"
+ },
+ {
+  "id": "ls_pc15_condsw_S6_0_3_4",
+  "expr": "!(viol_valid && viol_pc == 15) || viol_code == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc15_condsw"
+ },
+ {
+  "id": "ls_pc15_condsw_S6_1_6_3",
+  "expr": "!(c_pc == 16 && f_ppc == 15) || c_dly == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc15_condsw"
+ },
+ {
+  "id": "ls_pc15_jmp_1_S7_0_1_2",
+  "expr": "!(c_pc == 9 && f_ppc == 8) || c_out[6] == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc15_jmp-1"
+ },
+ {
+  "id": "ls_pc15_jmp_1_S7_1_5_post_set_y_0",
+  "expr": "!(c_pc == 1 && f_ppc == 15) || c_y == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc15_jmp-1"
+ },
+ {
+  "id": "ls_pc15_jmp_1_S7_1_6_delay_on_entry_5",
+  "expr": "!(c_pc == 6 && f_ppc == 5) || c_dly == 0",
+  "src": "llm_v2",
+  "status": "PROVED",
+  "target": "pc15_jmp-1"
+ }
+]
