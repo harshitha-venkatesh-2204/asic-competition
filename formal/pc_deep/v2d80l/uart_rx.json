@@ -1,0 +1,171 @@
+{
+ "summary": {
+  "program": "uart_rx",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 32,
+   "nonllm": 19,
+   "scripted": 17,
+   "old": 21,
+   "llm": 13
+  },
+  "mutants": 8,
+  "killed": 1,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 1,
+  "llm_unique": 1,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 2980.5
+ },
+ "mutants": [
+  {
+   "id": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2316.7,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc1_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2316.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc2_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2300.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc3_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc10_condsw_S7_1_4_1"
+    ],
+    "step": 20,
+    "secs": 11.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2175.1,
+    "tail": ""
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 114.5,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 88.0,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc10_condsw_S7_1_4_1"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": true,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc6_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2333.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc8_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2595.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc8_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 2332.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc10_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 403.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

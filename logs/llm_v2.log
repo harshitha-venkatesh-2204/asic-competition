@@ -94,3 +94,65 @@ i2c_master pc5_dly-1 proposed=1 invalid=7 proved=1 no-kill []
 i2c_master pc7_wpolflip proposed=0 invalid=8 proved=0 no-kill []
 i2c_master pc7_wpin+1 proposed=1 invalid=7 proved=1 no-kill []
 i2c_master pc7_dly-1 proposed=1 invalid=7 proved=1 no-kill []
+i2c_master pc8_dly-1 proposed=3 invalid=5 proved=1 no-kill []
+i2c_master pc10_condsw proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc11_condsw proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc13_dly-1 proposed=2 invalid=6 proved=1 no-kill []
+i2c_master pc15_wpolflip proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc15_wpin+1 proposed=1 invalid=7 proved=0 no-kill []
+i2c_master pc15_dly-1 proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc16_dly-1 proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc17_condsw proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc18_condsw proposed=4 invalid=4 proved=0 no-kill []
+i2c_master pc24_wpolflip proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc24_wpin+1 proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc24_dly-1 proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc26_condsw proposed=1 invalid=7 proved=0 no-kill []
+i2c_master pc29_wpolflip proposed=4 invalid=4 proved=2 no-kill []
+i2c_master pc29_wpin+1 proposed=3 invalid=5 proved=2 no-kill []
+i2c_master pc34_condsw proposed=1 invalid=7 proved=0 no-kill []
+i2c_master pc34_jmp-1 proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc35_condsw proposed=3 invalid=5 proved=3 no-kill []
+i2c_master pc38_xysw proposed=5 invalid=3 proved=2 no-kill []
+i2c_master pc43_wpolflip proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc43_wpin+1 proposed=2 invalid=6 proved=1 no-kill []
+i2c_master pc43_dly-1 proposed=0 invalid=8 proved=0 no-kill []
+i2c_master pc45_dly-1 proposed=4 invalid=4 proved=2 no-kill []
+i2c_master pc46_condsw proposed=3 invalid=5 proved=0 no-kill []
+i2c_master pc48_condsw proposed=2 invalid=6 proved=2 no-kill []
+i2c_master pc48_jmp-1 proposed=2 invalid=6 proved=1 no-kill []
+Traceback (most recent call last):
+  File "/workspace/asic-competition/tools/llm_surv.py", line 150, in <module>
+    main()
+  File "/workspace/asic-competition/tools/llm_surv.py", line 126, in main
+    text, dt, _ = v2.ask(8089, prompt, 0.2 if s == 0 else 0.7, 4242 + 31 * j + s, gram, maxtok=500); gen += dt
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/asic-competition/tools/pcasm_llm_v2.py", line 123, in ask
+    t = time.time(); r = json.load(urllib.request.urlopen(req, timeout=3600))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/urllib/request.py", line 1352, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/http/client.py", line 1378, in getresponse
+    response.begin()
+  File "/home/box/oss-cad-suite/lib/python3.11/http/client.py", line 318, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/http/client.py", line 287, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response

@@ -90,3 +90,11 @@
 - 2026-11-09 21:08 CST pc35_jmp+1 EQUIV-PROVED (dead code; lockstep miter k-ind PASS 3.6 s, control pc3_const+1 FAIL). 135/137, both survivors EQUIV-PROVED, LLM-unique 0.
 - 2026-11-10 20:51 CST v2d40 START (deep_cert v2 mutants, depth 40, existing facts)
 - 2026-11-10 23:34 CST v2d40 END rc=0; llm_v2 START
+- 2026-11-11 20:48 CST (Nov 11 run) PR #22 merged: v2d40 98/222, LLM-unique 8 strict; llm_v2 i2c_master + v2d80l still running (nohup chain)
+- 2026-11-12 08:06 CST llm_v2 END rc=0; v2d80l START (only-surv v2d40, depth 80, all facts incl llm_v2, strict)
+- 2026-11-12 20:56 CST equiv_v2 START (6 progs, miter BMC 40 / k-ind 20, timeout 900 s)
+- 2026-11-12 21:23 CST equiv_v2 END rc=0; waiting for v2d80l
+- 2026-11-12 21:28 CST v2d80l END rc=0
+- 2026-11-12 23:41 CST equiv_v2 i2c_master END rc=0
+- 2026-11-13 20:52 CST llm_v2cex START (DISTINGUISHABLE v2 survivors + miter cex traces; spi_mode0 uart_tx chk_uart chk_i2c chk_spi_mode0)
+- 2026-11-13 20:54 CST (Nov 13 run) packaged v2d80l + equiv_v2: v2 = 119/222 killed (98@40 + 21@80), LLM-unique 16 strict (8+8; 7 of new from llm_v2), 103 survivors = 65 DISTINGUISHABLE / 27 EQUIV-BOUNDED / 11 UNKNOWN / 0 EQUIV-PROVED (7 uart_rx narrow-miter PROVED withdrawn: wide miter only bounds them). llm_v2 crashed on i2c_master (llama-server disconnect).

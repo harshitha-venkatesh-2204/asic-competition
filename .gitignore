@@ -45,3 +45,8 @@ formal/pc/*_dlyprobe/
 formal/pc/*_deepnew*/
 formal/pc/*_llmsurv/
 formal/pc_deep/work/
+
+# v2 equivalence / llm scratch (results kept as results_*.json)
+formal/equiv_mut_v2/*/
+formal/equiv_mut_v2w/*/
+formal/pc_deep/work/

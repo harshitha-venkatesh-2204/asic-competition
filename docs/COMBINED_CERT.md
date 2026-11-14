@@ -102,6 +102,37 @@ To get an honest LLM-unique number, a fresh mutant set (`PE_MUTSET=v2`, 9 new op
 
 **LLM-unique = 8 (strict)**: in each case the all-facts BMC FAILs on an LLM fact while the non-LLM BMC PASSes the full 40 steps. Mutants: chk_i2c `pc11_condsw`, `pc13_jmp-1`, `pc19_condsw`, `pc19_jmp-1`, `pc22_condsw` (facts `llm_exp1_75/78/83`, `llm_trace_90`); chk_spi_mode0 `pc16_jmp-1`, `pc23_condsw`, `pc23_jmp-1` (`llm_trace_110/111/130`). These LLM facts predate v2, so they were not tuned to these mutants. 124 survivors remain at depth 40 and are **not yet classified** (no equivalence check run on v2), so none of them is counted as equivalent.
 
-`llm_v2` (survivor-guided proposer, qwen2.5-coder-7b, 2 samples) on v2d40 survivors — **partial, still running** (i2c_master in progress): uart_tx 0, uart_rx 0, spi_mode0 **2 own-kills** (`pc12_condsw` via `ls_pc12_condsw_S3_0_1_2`, `pc14_dly-1` via `ls_pc14_dly_1_S5_0_2_3`), chk_uart 0, chk_i2c 0, chk_spi_mode0 0. Own-kills are provisional until the strict depth-80 recheck (`v2d80l`, chained after llm_v2) confirms no non-LLM fact also kills them at depth 80.
+`llm_v2` (survivor-guided proposer, qwen2.5-coder-7b, 2 samples) on v2d40 survivors — (snapshot of 2026-11-11; final status in the next section): uart_tx 0, uart_rx 0, spi_mode0 **2 own-kills** (`pc12_condsw` via `ls_pc12_condsw_S3_0_1_2`, `pc14_dly-1` via `ls_pc14_dly_1_S5_0_2_3`), chk_uart 0, chk_i2c 0, chk_spi_mode0 0. Own-kills are provisional until the strict depth-80 recheck (`v2d80l`, chained after llm_v2) confirms no non-LLM fact also kills them at depth 80.
 
 Artifacts: `formal/pc_deep/v2d40/`, `formal/pc_deep/{llm_surv,new}/*_llm_v2.json`, logs `logs/deep_cert_v2d40.log`, `logs/llm_v2.log` (partial snapshot).
+
+## v2 after the strict depth-80 recheck + survivor classification (2026-11-12 runs, packaged 2026-11-13)
+
+`llm_v2` finished 6/7 programs (uart_tx 0, uart_rx 0, spi_mode0 2 own-kills, chk_uart 0, chk_i2c 0, chk_spi_mode0 0 own-kills; 114 facts PROVED on golden). On i2c_master it **crashed** after 32 survivors (the local llama-server dropped the connection, `logs/llm_v2.log`), so no `llm_v2` facts exist for i2c_master.
+
+`v2d80l` (`logs/deep_cert_v2d80l.log`, `formal/pc_deep/v2d80l/`): strict depth-80 recheck of the 124 v2d40 survivors with all facts (incl. `llm_v2`), golden control PASS on all 7 programs, 0 errors: **21 more killed, 8 more LLM-unique**.
+
+Per-mutant merge (`tools/v2_summary.py` → `logs/v2_summary.md`, `formal/pc_deep/v2_merged.json`; it asserts that the v2d80l mutant list is exactly the v2d40 survivors, so nothing is counted twice). `k40` = killed at depth 40, `k80` = killed only in the depth-80 recheck; survivor columns are the miter classes below:
+
+| program | mutants | k40 | k80 | killed | llm_unique | surv | EQUIV-PROVED | EQUIV-BOUNDED | UNKNOWN | DISTINGUISHABLE | NOT-RUN |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| uart_tx | 12 | 5 | 2 | 7 | 1 | 5 | 0 | 3 | 0 | 2 | 0 |
+| uart_rx | 12 | 4 | 1 | 5 | 1 | 7 | 0 | 7 | 0 | 0 | 0 |
+| spi_mode0 | 16 | 8 | 5 | 13 | 2 | 3 | 0 | 0 | 0 | 3 | 0 |
+| chk_uart | 25 | 6 | 3 | 9 | 2 | 16 | 0 | 10 | 0 | 6 | 0 |
+| chk_i2c | 47 | 26 | 3 | 29 | 5 | 18 | 0 | 5 | 0 | 13 | 0 |
+| chk_spi_mode0 | 53 | 31 | 2 | 33 | 5 | 20 | 0 | 2 | 0 | 18 | 0 |
+| i2c_master | 57 | 18 | 5 | 23 | 0 | 34 | 0 | 0 | 11 | 23 | 0 |
+| **total** | 222 | 98 | 21 | 119 | 16 | 103 | 0 | 27 | 11 | 65 | 0 |
+
+- **Killed: 98 → 119 / 222. LLM-unique (strict): 8 → 16.** Strict means the all-facts BMC FAILs on an LLM fact while the conjunction of all non-LLM facts (scripted, mined, trace, hand, post-set, cfg) PASSes the full depth (40 for the first 8, 80 for the new 8).
+- The 8 new LLM-unique kills: uart_tx `pc5_dly-1`, uart_rx `pc3_condsw`, spi_mode0 `pc12_condsw`, `pc14_dly-1`, chk_uart `pc9_dly-1`, `pc14_condsw`, chk_spi_mode0 `pc29_condsw`, `pc29_jmp-1`. **7 come from `llm_v2` facts.** Those facts were proposed while looking at v2 survivors, so they are survivor-guided, not held-out. Only 2 are the target mutant's own kill (spi_mode0 pc12/pc14). The other 5 are cross-kills, where a fact proposed for one survivor kills another. 1 (chk_uart `pc14_condsw`, `llm_exp1_50`) is from a pre-v2 LLM fact, killed at step 79. The first 8 (v2d40) all come from pre-v2 LLM facts. Non-LLM facts were **not** extended for v2 before this measurement, per the held-out protocol.
+- **103 survivors**, classified with the observable-output miter (`tools/mutant_equiv_v2.py`, BMC 40 / k-induction 20, `logs/equiv_v2.log`, `logs/equiv_v2_i2c_master.log`, `formal/equiv_mut_v2/results_*.json`):
+  - **DISTINGUISHABLE 65**: a real output difference within 40 cycles, so these are real missed bugs (uart_tx 2, spi_mode0 3, chk_uart 6, chk_i2c 13, chk_spi_mode0 18, i2c_master 23).
+  - **EQUIV-BOUNDED 27**: no output difference within 40 cycles, but no k-induction proof. These are **not** counted as equivalent or killed and stay in the denominator.
+  - **UNKNOWN 11** (i2c_master, BMC timeout at 900 s).
+  - **EQUIV-PROVED 0.**
+- **Correction (uart_rx):** the first equiv run used the narrow miter, which compares only pins/oe/viol/halted, and it reported 7 uart_rx survivors as EQUIV-PROVED. That miter cannot see uart_rx's result (RX FIFO byte/status, flag). The same narrow miter also "proved" the control `uart_rx pc3_condsw`, which depth-80 BMC kills. With the wider miter (adds FIFO status/data + flag; `formal/equiv_mut_v2w/results_uart_rx_wide.json`), the control is DISTINGUISHABLE (M_fifo, step 21) and all 7 are only **EQUIV-BOUNDED** (BMC 40 PASS, k-induction UNKNOWN on M_fifo/M_rxd). The 7 "proved" results are therefore withdrawn. The other EQUIV-BOUNDED survivors (uart_tx, chk_*) were classified with the narrow miter, so a wider observation could still split some of them.
+- Old v1 set unchanged: 135/137, both survivors EQUIV-PROVED.
+
+Next (started 2026-11-13, `logs/llm_v2cex.sh`): `llm_surv.py --eqdir equiv_mut_v2 --only-cls DISTINGUISHABLE --src llm_v2cex`. This targets only the DISTINGUISHABLE v2 survivors and shows the model the golden-vs-mutant miter counterexample (llm_v2 never saw v2 traces, which did not exist yet). It is followed by a strict depth-80 recheck (`v2d80c`, only v2d80l survivors, 5 programs; i2c_master later).
