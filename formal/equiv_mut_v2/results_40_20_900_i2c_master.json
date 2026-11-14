@@ -1,0 +1,283 @@
+{
+ "depth": 40,
+ "k": 20,
+ "timeout": 900,
+ "counts": {
+  "DISTINGUISHABLE": 23,
+  "UNKNOWN": 11
+ },
+ "results": [
+  {
+   "program": "i2c_master",
+   "mutant": "pc4_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 1.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc5_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 3.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc7_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 4.3
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc7_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 3.9
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc7_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 3.7
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc8_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 5.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc10_condsw",
+   "desc": "jump condition swapped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 2704.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc11_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 1.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc13_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 2.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc15_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 6.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc15_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 8.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc15_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 5.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc16_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 36.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc17_condsw",
+   "desc": "jump condition swapped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 2704.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc18_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 2.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc24_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 14.2
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc24_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 13.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc24_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 10.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc26_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 23.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc29_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 2704.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc29_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 2704.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc35_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 3.4
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc38_xysw",
+   "desc": "set x/y register swapped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 2704.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc43_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 21.0
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc43_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 22.5
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc43_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 23.1
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc45_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 66.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc46_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_oe",
+   "secs": 75.7
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc48_condsw",
+   "desc": "jump condition swapped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 2704.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc48_jmp-1",
+   "desc": "jump target -1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 4153.7
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc52_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 4153.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc52_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 4781.6
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc52_dly-1",
+   "desc": "delay -1",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 4780.8
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc55_condsw",
+   "desc": "jump condition swapped",
+   "cls": "UNKNOWN",
+   "err": "timeout",
+   "secs": 4768.8
+  }
+ ]
+}

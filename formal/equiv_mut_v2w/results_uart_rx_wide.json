@@ -1,0 +1,16 @@
+{
+ "miter": "wide (pins/oe/viol/halted + FIFO status/data + flag)",
+ "bmc_depth": 40,
+ "kind": 20,
+ "note": "pc3_condsw is the control (KILLED at depth 80)",
+ "results": {
+  "pc0_wpin+1": "EQUIV-BOUNDED",
+  "pc10_condsw": "EQUIV-BOUNDED",
+  "pc1_dly-1": "EQUIV-BOUNDED",
+  "pc2_dly-1": "EQUIV-BOUNDED",
+  "pc3_condsw": "DISTINGUISHABLE",
+  "pc6_condsw": "EQUIV-BOUNDED",
+  "pc8_wpin+1": "EQUIV-BOUNDED",
+  "pc8_wpolflip": "EQUIV-BOUNDED"
+ }
+}

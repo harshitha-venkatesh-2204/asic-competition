@@ -1,0 +1,35 @@
+i2c_master pc4_condsw DISTINGUISHABLE M_oe 1.9
+i2c_master pc5_dly-1 DISTINGUISHABLE M_oe 3.5
+i2c_master pc7_dly-1 DISTINGUISHABLE M_oe 3.7
+i2c_master pc7_wpin+1 DISTINGUISHABLE M_oe 3.9
+i2c_master pc7_wpolflip DISTINGUISHABLE M_oe 4.3
+i2c_master pc11_condsw DISTINGUISHABLE M_oe 1.8
+i2c_master pc8_dly-1 DISTINGUISHABLE M_oe 5.6
+i2c_master pc13_dly-1 DISTINGUISHABLE M_oe 2.6
+i2c_master pc15_wpolflip DISTINGUISHABLE M_oe 6.8
+i2c_master pc15_dly-1 DISTINGUISHABLE M_oe 5.5
+i2c_master pc15_wpin+1 DISTINGUISHABLE M_oe 8.0
+i2c_master pc18_condsw DISTINGUISHABLE M_oe 2.6
+i2c_master pc24_dly-1 DISTINGUISHABLE M_oe 10.5
+i2c_master pc24_wpolflip DISTINGUISHABLE M_oe 14.2
+i2c_master pc24_wpin+1 DISTINGUISHABLE M_oe 13.5
+i2c_master pc16_dly-1 DISTINGUISHABLE M_oe 36.1
+i2c_master pc35_condsw DISTINGUISHABLE M_oe 3.4
+i2c_master pc26_condsw DISTINGUISHABLE M_oe 23.1
+i2c_master pc43_wpolflip DISTINGUISHABLE M_oe 21.0
+i2c_master pc43_wpin+1 DISTINGUISHABLE M_oe 22.5
+i2c_master pc43_dly-1 DISTINGUISHABLE M_oe 23.1
+i2c_master pc45_dly-1 DISTINGUISHABLE M_oe 66.6
+i2c_master pc46_condsw DISTINGUISHABLE M_oe 75.7
+i2c_master pc10_condsw UNKNOWN  2704.8
+i2c_master pc17_condsw UNKNOWN  2704.8
+i2c_master pc29_wpolflip UNKNOWN  2704.8
+i2c_master pc29_wpin+1 UNKNOWN  2704.8
+i2c_master pc38_xysw UNKNOWN  2704.8
+i2c_master pc48_condsw UNKNOWN  2704.8
+i2c_master pc48_jmp-1 UNKNOWN  4153.7
+i2c_master pc52_wpolflip UNKNOWN  4153.8
+i2c_master pc52_wpin+1 UNKNOWN  4781.6
+i2c_master pc52_dly-1 UNKNOWN  4780.8
+i2c_master pc55_condsw UNKNOWN  4768.8
+COUNTS {'DISTINGUISHABLE': 23, 'UNKNOWN': 11}

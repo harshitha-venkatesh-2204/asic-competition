@@ -1,0 +1,537 @@
+{
+ "depth": 40,
+ "k": 20,
+ "timeout": 900,
+ "counts": {
+  "DISTINGUISHABLE": 42,
+  "EQUIV-BOUNDED": 20,
+  "EQUIV-PROVED": 7
+ },
+ "results": [
+  {
+   "program": "uart_tx",
+   "mutant": "pc3_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 3.8
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc6_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 16.1
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc7_dly-1",
+   "desc": "delay -1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 132.6
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc8_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 143.3
+  },
+  {
+   "program": "uart_tx",
+   "mutant": "pc8_jmp-1",
+   "desc": "jump target -1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 135.4
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "EQUIV-PROVED",
+   "secs": 70.3
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc1_dly-1",
+   "desc": "delay -1",
+   "cls": "EQUIV-PROVED",
+   "secs": 70.0
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc2_dly-1",
+   "desc": "delay -1",
+   "cls": "EQUIV-PROVED",
+   "secs": 59.6
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc6_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-PROVED",
+   "secs": 63.5
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc8_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "EQUIV-PROVED",
+   "secs": 64.8
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc8_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "EQUIV-PROVED",
+   "secs": 66.5
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc10_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-PROVED",
+   "secs": 62.7
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc7_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 2.3
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc8_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 3.4
+  },
+  {
+   "program": "spi_mode0",
+   "mutant": "pc9_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_pins",
+   "secs": 6.3
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.7
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc1_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 238.3
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc2_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 221.4
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc3_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 275.3
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc5_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.9
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc6_dly-1",
+   "desc": "delay -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.5
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc7_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.8
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc8_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 7.3
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc10_dly-1",
+   "desc": "delay -1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 218.1
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc11_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 97.3
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc12_dly-1",
+   "desc": "delay -1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 196.7
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc15_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 236.4
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc16_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 203.5
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc16_jmp-1",
+   "desc": "jump target -1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 217.5
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc18_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 227.9
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc21_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 209.5
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc1_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.2
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc1_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc2_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc3_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 2.6
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc3_jmp-1",
+   "desc": "jump target -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 2.6
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc5_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 30.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc9_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 29.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc13_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 29.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc16_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 26.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc23_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 19.0
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc26_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 19.3
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc28_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 340.0
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc30_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 27.1
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc32_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 351.8
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc32_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 361.9
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc33_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 355.4
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc34_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 352.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc1_wpolflip",
+   "desc": "wait polarity flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc1_wpin+1",
+   "desc": "wait on the wrong pin",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc2_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 1.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc5_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 2.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc7_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 11.2
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc9_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 5.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc11_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 14.5
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc11_jmp-1",
+   "desc": "jump target -1",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 14.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc14_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 15.1
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc16_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 19.3
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc18_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 16.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc20_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 32.8
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc25_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 17.3
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc27_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 33.3
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc30_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 287.4
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc35_condsw",
+   "desc": "jump condition swapped",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 323.9
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc35_jmp-1",
+   "desc": "jump target -1",
+   "cls": "EQUIV-BOUNDED",
+   "secs": 316.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc37_elvlflip",
+   "desc": "expect/within level flipped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 2.0
+  },
+  {
+   "program": "chk_spi_mode0",
+   "mutant": "pc38_condsw",
+   "desc": "jump condition swapped",
+   "cls": "DISTINGUISHABLE",
+   "diff": "M_viol",
+   "secs": 3.2
+  }
+ ]
+}

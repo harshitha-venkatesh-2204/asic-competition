@@ -1,0 +1,70 @@
+uart_tx pc3_dly-1 DISTINGUISHABLE M_pins 3.8
+uart_tx pc6_condsw DISTINGUISHABLE M_pins 16.1
+uart_rx pc0_wpin+1 EQUIV-PROVED  70.3
+uart_tx pc7_dly-1 EQUIV-BOUNDED  132.6
+uart_tx pc8_jmp-1 EQUIV-BOUNDED  135.4
+uart_tx pc8_condsw EQUIV-BOUNDED  143.3
+uart_rx pc1_dly-1 EQUIV-PROVED  70.0
+uart_rx pc2_dly-1 EQUIV-PROVED  59.6
+uart_rx pc6_condsw EQUIV-PROVED  63.5
+spi_mode0 pc7_dly-1 DISTINGUISHABLE M_pins 2.3
+uart_rx pc8_wpolflip EQUIV-PROVED  64.8
+spi_mode0 pc8_dly-1 DISTINGUISHABLE M_pins 3.4
+chk_uart pc0_wpin+1 DISTINGUISHABLE M_viol 1.7
+spi_mode0 pc9_dly-1 DISTINGUISHABLE M_pins 6.3
+uart_rx pc8_wpin+1 EQUIV-PROVED  66.5
+uart_rx pc10_condsw EQUIV-PROVED  62.7
+chk_uart pc5_wpin+1 DISTINGUISHABLE M_viol 1.9
+chk_uart pc6_dly-1 DISTINGUISHABLE M_viol 1.5
+chk_uart pc7_elvlflip DISTINGUISHABLE M_viol 1.8
+chk_uart pc8_condsw DISTINGUISHABLE M_viol 7.3
+chk_uart pc2_elvlflip EQUIV-BOUNDED  221.4
+chk_uart pc1_condsw EQUIV-BOUNDED  238.3
+chk_uart pc10_dly-1 EQUIV-BOUNDED  218.1
+chk_uart pc3_elvlflip EQUIV-BOUNDED  275.3
+chk_uart pc11_condsw DISTINGUISHABLE M_viol 97.3
+chk_uart pc12_dly-1 EQUIV-BOUNDED  196.7
+chk_uart pc16_condsw EQUIV-BOUNDED  203.5
+chk_uart pc15_elvlflip EQUIV-BOUNDED  236.4
+chk_i2c pc0_wpin+1 DISTINGUISHABLE M_viol 1.3
+chk_i2c pc1_wpolflip DISTINGUISHABLE M_viol 1.2
+chk_i2c pc1_wpin+1 DISTINGUISHABLE M_viol 1.3
+chk_i2c pc2_elvlflip DISTINGUISHABLE M_viol 1.3
+chk_i2c pc3_condsw DISTINGUISHABLE M_viol 2.6
+chk_i2c pc3_jmp-1 DISTINGUISHABLE M_viol 2.6
+chk_uart pc16_jmp-1 EQUIV-BOUNDED  217.5
+chk_i2c pc5_wpin+1 DISTINGUISHABLE M_viol 30.3
+chk_i2c pc9_wpin+1 DISTINGUISHABLE M_viol 29.1
+chk_i2c pc13_condsw DISTINGUISHABLE M_viol 29.1
+chk_i2c pc16_condsw DISTINGUISHABLE M_viol 26.3
+chk_i2c pc23_condsw DISTINGUISHABLE M_viol 19.0
+chk_i2c pc26_condsw DISTINGUISHABLE M_viol 19.3
+chk_i2c pc30_condsw DISTINGUISHABLE M_viol 27.1
+chk_uart pc18_condsw EQUIV-BOUNDED  227.9
+chk_uart pc21_condsw EQUIV-BOUNDED  209.5
+chk_i2c pc28_condsw EQUIV-BOUNDED  340.0
+chk_i2c pc32_wpolflip EQUIV-BOUNDED  351.8
+chk_spi_mode0 pc0_wpin+1 DISTINGUISHABLE M_viol 1.2
+chk_spi_mode0 pc1_wpolflip DISTINGUISHABLE M_viol 1.2
+chk_spi_mode0 pc1_wpin+1 DISTINGUISHABLE M_viol 1.2
+chk_spi_mode0 pc2_elvlflip DISTINGUISHABLE M_viol 1.2
+chk_spi_mode0 pc5_condsw DISTINGUISHABLE M_viol 2.0
+chk_spi_mode0 pc7_condsw DISTINGUISHABLE M_viol 11.2
+chk_spi_mode0 pc9_condsw DISTINGUISHABLE M_viol 5.9
+chk_i2c pc32_wpin+1 EQUIV-BOUNDED  361.9
+chk_spi_mode0 pc11_condsw DISTINGUISHABLE M_viol 14.5
+chk_spi_mode0 pc11_jmp-1 DISTINGUISHABLE M_viol 14.9
+chk_spi_mode0 pc14_condsw DISTINGUISHABLE M_viol 15.1
+chk_i2c pc33_elvlflip EQUIV-BOUNDED  355.4
+chk_spi_mode0 pc16_condsw DISTINGUISHABLE M_viol 19.3
+chk_spi_mode0 pc18_elvlflip DISTINGUISHABLE M_viol 16.9
+chk_spi_mode0 pc25_elvlflip DISTINGUISHABLE M_viol 17.3
+chk_spi_mode0 pc20_condsw DISTINGUISHABLE M_viol 32.8
+chk_spi_mode0 pc27_condsw DISTINGUISHABLE M_viol 33.3
+chk_i2c pc34_wpin+1 EQUIV-BOUNDED  352.0
+chk_spi_mode0 pc37_elvlflip DISTINGUISHABLE M_viol 2.0
+chk_spi_mode0 pc38_condsw DISTINGUISHABLE M_viol 3.2
+chk_spi_mode0 pc30_condsw DISTINGUISHABLE M_viol 287.4
+chk_spi_mode0 pc35_condsw EQUIV-BOUNDED  323.9
+chk_spi_mode0 pc35_jmp-1 EQUIV-BOUNDED  316.0
+COUNTS {'DISTINGUISHABLE': 42, 'EQUIV-BOUNDED': 20, 'EQUIV-PROVED': 7}

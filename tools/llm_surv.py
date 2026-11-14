@@ -17,7 +17,7 @@ Gate: every proposal is proved on the golden program (BMC 12 + k-induction k=4, 
 only PROVED facts are kept (formal/pc_deep/new/<prog>_<src>.json). The kill check is done
 by tools/deep_cert.py (a later run over the same survivors with all facts), not here; here we only do a quick
 per-mutant BMC (depth 80) with the mutant's own new facts, for the report.
-usage: llm_surv.py [--tag d80] [--samples 2] [--force] [--src llm_surv|llm_postset] PROG...
+usage: llm_surv.py [--tag d80] [--samples 2] [--force] [--src llm_surv|llm_postset] [--eqdir equiv_mut_v2] [--only-cls DISTINGUISHABLE] PROG...
 out: formal/pc_deep/llm_surv/<prog>[_<src>].json  and  formal/pc_deep/new/<prog>_<src>.json"""
 import json, sys, time, re
 from pathlib import Path
@@ -87,6 +87,14 @@ def main():
     if '--samples' in a: i = a.index('--samples'); samples = int(a[i + 1]); del a[i:i + 2]
     if '--src' in a: i = a.index('--src'); src_tag = a[i + 1]; del a[i:i + 2]
     if '--force' in a: a.remove('--force'); force = True
+    # 2026-11-13: v2 survivors: read classes + golden-vs-mutant miter counterexamples from a v2 equiv dir
+    # (formal/equiv_mut_v2), and optionally target only one class (e.g. DISTINGUISHABLE).
+    eqdir, only_cls = 'equiv_mut', None
+    if '--eqdir' in a: i = a.index('--eqdir'); eqdir = a[i + 1]; del a[i:i + 2]
+    if '--only-cls' in a: i = a.index('--only-cls'); only_cls = a[i + 1]; del a[i:i + 2]
+    if eqdir != 'equiv_mut':
+        for f in sorted((R / 'formal' / eqdir).glob('results_*.json')):
+            CLS.update({(x['program'], x['mutant']): x['cls'] for x in json.load(open(f))['results']})
     OUT = R / 'formal/pc_deep/llm_surv'; OUT.mkdir(parents=True, exist_ok=True)
     gram = v2.grammar(4)
     srv = v1.start_server(Path(v1.LLM / 'qwen2.5-coder-7b-instruct-q4_k_m.gguf'), 8089, 6)
@@ -97,6 +105,7 @@ def main():
             dj = json.load(open(R / 'formal/pc_deep' / tag / f'{name}.json'))
             surv = [m['id'] for m in dj['mutants'] if not m['killed']]
             # output-equivalent (EQUIV-PROVED) survivors are skipped: no pin-level bug to find; real bugs first
+            if only_cls: surv = [m for m in surv if CLS.get((name, m)) == only_cls]
             surv = sorted([m for m in surv if CLS.get((name, m)) != 'EQUIV-PROVED'],
                           key=lambda m: ['DISTINGUISHABLE', 'EQUIV-BOUNDED'].index(CLS[(name, m)]) if CLS.get((name, m)) in ('DISTINGUISHABLE', 'EQUIV-BOUNDED') else 2)
             src = (R / 'firmware' / f'{name}.pe').read_text(); words = pcprove.assemble(src)
@@ -112,7 +121,7 @@ def main():
             for j, mid in enumerate(surv):
                 pc, w2, d = muts[mid]
                 known = [f['expr'] for f in pool if f.get('src') not in ('hand', 'postset') and re.search(rf'\b{pc}\b', f['expr'])][:12] or ['(none)']
-                vf = R / 'formal/equiv_mut' / name / mid / 'm_bmc/engine_0/trace.vcd'
+                vf = R / 'formal' / eqdir / name / mid / 'm_bmc/engine_0/trace.vcd'
                 trace = ''
                 if vf.exists():
                     tr = tp.vcd(vf); T, _ = tp.candidates(tr, 6)

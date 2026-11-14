@@ -165,3 +165,11 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏳ `llm_v2` survivor-guided proposer on the 124 v2 survivors: 6/7 programs done, 2 provisional own-kills (spi_mode0 pc12_condsw, pc14_dly-1); i2c_master running. Then `v2d80l` strict recheck at depth 80 (chained, nohup).
 - ⏭ Next: after v2d80l, classify v2 survivors (lockstep miter k-induction with dead-pc/state-lock strengthening) and only then add non-LLM facts for v2.
 - ⛔ **NO-GO for publish** (her call).
+
+## Status 2026-11-13 (v2 depth-80 recheck + survivor classes)
+- ✅ v2d80l strict depth-80 recheck of the 124 v2d40 survivors (all facts incl. llm_v2): +21 kills, +8 LLM-unique → **v2 = 119/222 killed, LLM-unique = 16 (strict)** (per-mutant merge, `tools/v2_summary.py`). 7 of the new 8 come from survivor-guided `llm_v2` facts (5 cross-kills), and 1 comes from a pre-v2 LLM fact.
+- ✅ 103 v2 survivors classified (miter BMC 40 / k-ind 20): 65 DISTINGUISHABLE, 27 EQUIV-BOUNDED, 11 UNKNOWN (i2c_master timeouts), 0 EQUIV-PROVED. 7 uart_rx narrow-miter "proofs" were withdrawn: the wide miter (FIFO + flag) only bounds them, and its control is killed as expected.
+- ⚠️ llm_v2 crashed on i2c_master (llama-server disconnect), so there are no llm_v2 facts for i2c_master.
+- ⏳ llm_v2cex: LLM on the 65 DISTINGUISHABLE survivors, with miter counterexample traces, then a strict v2d80c recheck (`logs/llm_v2cex.sh`).
+- ⏭ Next: i2c_master (23 DISTINGUISHABLE, 11 UNKNOWN) with cex-guided LLM; wide-miter reclassification of chk_*/uart_tx EQUIV-BOUNDED; lockstep k-induction strengthening to try to prove the bounded ones.
+
