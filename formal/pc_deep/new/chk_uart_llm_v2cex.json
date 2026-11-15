@@ -1,0 +1,23 @@
+[
+ {
+  "id": "ls_pc5_wpin_1_S1_1_5_2",
+  "expr": "!(c_pc == 7 && f_ppc == 5) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc5_wpin+1"
+ },
+ {
+  "id": "ls_pc6_dly_1_S2_1_6_6_oe_entry",
+  "expr": "!(c_pc == 7 && f_ppc == 6) || c_oe == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc6_dly-1"
+ },
+ {
+  "id": "ls_pc7_elvlflip_S3_1_6_post_expect_rx_1",
+  "expr": "!(c_pc == 2 && f_ppc == 1) || viol_valid",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc7_elvlflip"
+ }
+]

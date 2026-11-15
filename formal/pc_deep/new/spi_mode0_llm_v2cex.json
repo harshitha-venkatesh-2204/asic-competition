@@ -1,0 +1,30 @@
+[
+ {
+  "id": "ls_pc7_dly_1_S0_1_7_4",
+  "expr": "!(c_pc == 12 && f_ppc == 8) || c_x == 7",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc7_dly-1"
+ },
+ {
+  "id": "ls_pc9_dly_1_S2_0_0_1",
+  "expr": "!(c_pc == 9 && f_ppc == 7) || c_x == 7",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc9_dly-1"
+ },
+ {
+  "id": "ls_pc9_dly_1_S2_1_6_out_entry_12",
+  "expr": "!(c_pc == 13 && f_ppc == 12) || c_out[5] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc9_dly-1"
+ },
+ {
+  "id": "ls_pc9_dly_1_S2_1_7_viol_entry_14",
+  "expr": "!(viol_valid && viol_pc == 14) || viol_code == 6",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc9_dly-1"
+ }
+]

@@ -173,3 +173,8 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏳ llm_v2cex: LLM on the 65 DISTINGUISHABLE survivors, with miter counterexample traces, then a strict v2d80c recheck (`logs/llm_v2cex.sh`).
 - ⏭ Next: i2c_master (23 DISTINGUISHABLE, 11 UNKNOWN) with cex-guided LLM; wide-miter reclassification of chk_*/uart_tx EQUIV-BOUNDED; lockstep k-induction strengthening to try to prove the bounded ones.
 
+## Status 2026-11-14 (llm_v2cex + ISA-semantics facts)
+- ❌ llm_v2cex (LLM given the miter counterexample traces, 65 DISTINGUISHABLE v2 survivors, 5 programs): 56 new PROVED facts, 0 own-kills; v2d80c strict recheck 0/62. LLM-unique stays 16.
+- ✅ `tools/isa_mine.py`: per-pc ISA-semantics facts (NON-LLM template), 422/422 PROVED on golden, golden depth-80 controls PASS.
+- ⏳ v2d80i strict recheck of the 103 v2 survivors with isa facts: **partial** 10/15 killed on spi_mode0/uart_tx/uart_rx → v2 **129/222 (partial)**; chk_uart/chk_i2c/chk_spi_mode0/i2c_master still running (`logs/isa_v2.sh`).
+- ⏭ Next: finish v2d80i. Re-attribute the 16 LLM-unique kills with isa in the NON-LLM pool. Gap 1: give the LLM the ISA-semantics template as a few-shot, scored only on mutants that isa does not kill, or have it propose multi-instruction (path) facts, which isa cannot express.

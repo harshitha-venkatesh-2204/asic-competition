@@ -1,0 +1,30 @@
+[
+ {
+  "id": "ls_pc3_dly_1_S0_0_1_2",
+  "expr": "!(c_pc == 6 && f_ppc == 5) || c_out[3] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc3_dly-1"
+ },
+ {
+  "id": "ls_pc6_condsw_S1_0_1_2",
+  "expr": "!(c_pc == 6 && f_ppc == 5) || c_oe[5] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc6_condsw"
+ },
+ {
+  "id": "ls_pc6_condsw_S1_0_2_3",
+  "expr": "!(c_pc == 7 && f_ppc == 6) || c_x[7] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc6_condsw"
+ },
+ {
+  "id": "ls_pc6_condsw_S1_1_4_1",
+  "expr": "!(c_pc == 7 && f_ppc == 6) || c_out[7] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc6_condsw"
+ }
+]

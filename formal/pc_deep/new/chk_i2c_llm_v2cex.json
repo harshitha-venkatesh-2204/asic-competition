@@ -1,0 +1,107 @@
+[
+ {
+  "id": "ls_pc0_wpin_1_S0_1_7_4",
+  "expr": "!(c_pc == 2 && f_ppc != 2) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc0_wpin+1"
+ },
+ {
+  "id": "ls_pc1_wpin_1_S2_1_7_correct_delay_load",
+  "expr": "!(c_pc == 5 && f_ppc != 5) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc1_wpin+1"
+ },
+ {
+  "id": "ls_pc2_elvlflip_S3_1_6_inv3",
+  "expr": "!(c_pc == 13 && f_ppc == 12) || c_out[2] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc2_elvlflip"
+ },
+ {
+  "id": "ls_pc3_jmp_1_S5_1_7_4",
+  "expr": "!(c_pc == 11 && f_ppc == 10) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc3_jmp-1"
+ },
+ {
+  "id": "ls_pc5_wpin_1_S6_0_3_4",
+  "expr": "!(c_pc == 1 && f_ppc == 0) || c_lb == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc5_wpin+1"
+ },
+ {
+  "id": "ls_pc5_wpin_1_S6_1_7_4",
+  "expr": "!(c_pc == 16 && f_ppc == 15) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc5_wpin+1"
+ },
+ {
+  "id": "ls_pc9_wpin_1_S7_1_7_delay_at_byte",
+  "expr": "!(c_pc == 8 && f_ppc == 7) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc9_wpin+1"
+ },
+ {
+  "id": "ls_pc13_condsw_S8_0_1_2",
+  "expr": "!(c_pc == 15 && f_ppc == 14) || c_lb == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc13_condsw"
+ },
+ {
+  "id": "ls_pc13_condsw_S8_0_3_4",
+  "expr": "!(c_pc == 17 && f_ppc == 16) || c_lb == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc13_condsw"
+ },
+ {
+  "id": "ls_pc13_condsw_S8_1_6_inv3",
+  "expr": "!(c_pc == 15 && f_ppc == 14) || c_y == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc13_condsw"
+ },
+ {
+  "id": "ls_pc23_condsw_S10_0_2_3",
+  "expr": "!(c_pc == 5 && f_ppc == 4) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc23_condsw"
+ },
+ {
+  "id": "ls_pc23_condsw_S10_1_4_1",
+  "expr": "!(c_pc == 5 && f_ppc == 23) || c_y == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc23_condsw"
+ },
+ {
+  "id": "ls_pc23_condsw_S10_1_6_3",
+  "expr": "!(c_pc == 25 && f_ppc == 23) || viol_code == 2",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc23_condsw"
+ },
+ {
+  "id": "ls_pc23_condsw_S10_1_7_4",
+  "expr": "!(c_pc == 26 && f_ppc == 23) || c_y == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc23_condsw"
+ },
+ {
+  "id": "ls_pc26_condsw_S11_1_6_inv3",
+  "expr": "!(c_pc == 32 && f_ppc == 31) || c_out[2] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc26_condsw"
+ }
+]

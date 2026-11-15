@@ -33,11 +33,15 @@ R = pcprove.R
 AUX = '''  // aux monitor registers (deep_cert): previous pc and whether the previous cycle was out of reset
   reg [5:0] f_ppc = 0; reg [3:0] f_pdly = 0; reg f_pv = 0;
   always @(posedge clk) begin f_ppc <= c_pc; f_pdly <= c_dly; f_pv <= rst_n; end
+  // 2026-11-14 (isa facts): previous-cycle operands of the instruction that just executed
+  reg [7:0] f_px = 0, f_py = 0, f_pin = 0; reg f_plb = 0, f_psr = 0, f_ptxe = 0, f_pvv = 0, f_pvclr = 0;
+  always @(posedge clk) begin f_px <= c_x; f_py <= c_y; f_pin <= pins_in; f_plb <= c_lb; f_psr <= soft_rst;
+    f_ptxe <= txe; f_pvv <= viol_valid; f_pvclr <= viol_clr; end
 '''
 # golden-proof harness = pcprove harness + aux registers (old facts do not use them)
 pcprove.HARNESS = pcprove.HARNESS.replace('`include "fw_common.vh"\n', '`include "fw_common.vh"\n' + AUX)
 OLD = ('scripted', 'trace', 'llm_exp1', 'llm_trace')
-LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100', 'llm_v2')
+LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100', 'llm_v2', 'llm_v2cex')
 MUTH = '''`default_nettype none
 `define FW_FREE_VIOL
 module pc_h (input wire clk, rst_n, run, soft_rst, input wire [15:0] clkdiv,
