@@ -1,0 +1,308 @@
+{
+ "summary": {
+  "program": "chk_spi_mode0",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 243,
+   "nonllm": 138,
+   "scripted": 19,
+   "old": 142,
+   "llm": 105
+  },
+  "mutants": 20,
+  "killed": 0,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 1196.1
+ },
+ "mutants": [
+  {
+   "id": "pc0_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 91.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc1_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 87.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc1_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 89.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc2_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 88.0,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc5_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 86.4,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc7_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 92.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc9_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 84.0,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc11_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 78.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc11_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 82.1,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc14_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 84.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc16_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 78.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc18_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 76.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc20_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 85.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc25_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 87.3,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc27_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 87.3,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc30_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 952.2,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc35_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 89.5,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc35_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 80.3,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc37_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 155.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc38_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 157.3,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

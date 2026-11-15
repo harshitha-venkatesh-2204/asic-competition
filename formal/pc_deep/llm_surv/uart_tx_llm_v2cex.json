@@ -1,0 +1,58 @@
+{
+ "program": "uart_tx",
+ "summary": {
+  "targeted": 2,
+  "proposed": 9,
+  "invalid": 7,
+  "proved": 4,
+  "own_kills": 0,
+  "secs": 670.6,
+  "src": "llm_v2cex"
+ },
+ "records": [
+  {
+   "mutant": "pc3_dly-1",
+   "gen_secs": 60.1,
+   "proposed": 6,
+   "invalid": 2,
+   "status": {
+    "ls_pc3_dly_1_S0_0_1_2": "PROVED",
+    "ls_pc3_dly_1_S0_0_2_3": "BOUNDED",
+    "ls_pc3_dly_1_S0_0_3_4": "BOUNDED",
+    "ls_pc3_dly_1_S0_1_5_2": "BOUNDED",
+    "ls_pc3_dly_1_S0_1_6_3": "BOUNDED",
+    "ls_pc3_dly_1_S0_1_7_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc3_dly_1_S0_0_1_2": "!(c_pc == 6 && f_ppc == 5) || c_out[3] == 0",
+    "ls_pc3_dly_1_S0_0_2_3": "!(c_pc == 7 && f_ppc == 6) || c_dly == 6",
+    "ls_pc3_dly_1_S0_0_3_4": "!(c_pc == 8 && f_ppc == 7) || c_lb == 1",
+    "ls_pc3_dly_1_S0_1_5_2": "!(c_pc == 5 && f_ppc == 4) || c_x == 6",
+    "ls_pc3_dly_1_S0_1_6_3": "!(c_pc == 6 && f_ppc == 5) || c_y == 7",
+    "ls_pc3_dly_1_S0_1_7_4": "!(c_pc == 5 && f_ppc == 6) || c_dly == 5"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc6_condsw",
+   "gen_secs": 52.2,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc6_condsw_S1_0_1_2": "PROVED",
+    "ls_pc6_condsw_S1_0_2_3": "PROVED",
+    "ls_pc6_condsw_S1_1_4_1": "PROVED"
+   },
+   "exprs": {
+    "ls_pc6_condsw_S1_0_1_2": "!(c_pc == 6 && f_ppc == 5) || c_oe[5] == 0",
+    "ls_pc6_condsw_S1_0_2_3": "!(c_pc == 7 && f_ppc == 6) || c_x[7] == 0",
+    "ls_pc6_condsw_S1_1_4_1": "!(c_pc == 7 && f_ppc == 6) || c_out[7] == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}

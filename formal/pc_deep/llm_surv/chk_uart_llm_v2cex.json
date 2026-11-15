@@ -1,0 +1,118 @@
+{
+ "program": "chk_uart",
+ "summary": {
+  "targeted": 6,
+  "proposed": 14,
+  "invalid": 34,
+  "proved": 3,
+  "own_kills": 0,
+  "secs": 6707.8,
+  "src": "llm_v2cex"
+ },
+ "records": [
+  {
+   "mutant": "pc0_wpin+1",
+   "gen_secs": 63.1,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc0_wpin_1_S0_0_1_2": "BOUNDED",
+    "ls_pc0_wpin_1_S0_0_2_3": "BOUNDED",
+    "ls_pc0_wpin_1_S0_0_3_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc0_wpin_1_S0_0_1_2": "!(c_pc == 11 && f_ppc == 10) || c_x == 5",
+    "ls_pc0_wpin_1_S0_0_2_3": "!(c_pc == 12 && f_ppc == 11) || c_x == 4",
+    "ls_pc0_wpin_1_S0_0_3_4": "!(c_pc == 13 && f_ppc == 12) || c_x == 3"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc5_wpin+1",
+   "gen_secs": 56.7,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc5_wpin_1_S1_1_5_2": "PROVED",
+    "ls_pc5_wpin_1_S1_1_6_3": "BOUNDED",
+    "ls_pc5_wpin_1_S1_1_7_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc5_wpin_1_S1_1_5_2": "!(c_pc == 7 && f_ppc == 5) || c_dly == 0",
+    "ls_pc5_wpin_1_S1_1_6_3": "!(c_pc == 14 && f_ppc == 13) || c_x == 5",
+    "ls_pc5_wpin_1_S1_1_7_4": "!(c_pc == 18 && f_ppc == 17) || c_y <= 5"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc6_dly-1",
+   "gen_secs": 941.8,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc6_dly_1_S2_1_5_7_dly_entry": "REFUTED",
+    "ls_pc6_dly_1_S2_1_6_6_oe_entry": "PROVED",
+    "ls_pc6_dly_1_S2_1_7_12_x_entry": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc6_dly_1_S2_1_5_7_dly_entry": "!(c_pc == 8 && f_ppc == 7) || c_dly == 6",
+    "ls_pc6_dly_1_S2_1_6_6_oe_entry": "!(c_pc == 7 && f_ppc == 6) || c_oe == 0",
+    "ls_pc6_dly_1_S2_1_7_12_x_entry": "!(c_pc == 13 && f_ppc == 12) || c_x == 5"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc7_elvlflip",
+   "gen_secs": 58.0,
+   "proposed": 3,
+   "invalid": 5,
+   "status": {
+    "ls_pc7_elvlflip_S3_1_5_post_wait_rx": "BOUNDED",
+    "ls_pc7_elvlflip_S3_1_6_post_expect_rx_1": "PROVED",
+    "ls_pc7_elvlflip_S3_1_7_post_expect_rx_0": "REFUTED"
+   },
+   "exprs": {
+    "ls_pc7_elvlflip_S3_1_5_post_wait_rx": "!(c_pc == 5 && f_ppc == 4) || c_dly == 1",
+    "ls_pc7_elvlflip_S3_1_6_post_expect_rx_1": "!(c_pc == 2 && f_ppc == 1) || viol_valid",
+    "ls_pc7_elvlflip_S3_1_7_post_expect_rx_0": "!(c_pc == 7 && f_ppc == 6) || viol_valid"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc8_condsw",
+   "gen_secs": 54.8,
+   "proposed": 0,
+   "invalid": 8,
+   "status": {},
+   "exprs": {},
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  },
+  {
+   "mutant": "pc11_condsw",
+   "gen_secs": 55.8,
+   "proposed": 2,
+   "invalid": 6,
+   "status": {
+    "ls_pc11_condsw_S5_1_6_3": "BOUNDED",
+    "ls_pc11_condsw_S5_1_7_4": "BOUNDED"
+   },
+   "exprs": {
+    "ls_pc11_condsw_S5_1_6_3": "!(c_pc == 17 && f_ppc == 16) || c_y == 0",
+    "ls_pc11_condsw_S5_1_7_4": "!(c_pc == 20 && f_ppc == 19) || c_y == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": null
+  }
+ ]
+}

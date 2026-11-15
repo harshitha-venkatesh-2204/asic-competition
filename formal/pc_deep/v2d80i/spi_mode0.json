@@ -1,0 +1,163 @@
+{
+ "summary": {
+  "program": "spi_mode0",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 80,
+   "nonllm": 54,
+   "scripted": 17,
+   "old": 32,
+   "llm": 26
+  },
+  "mutants": 3,
+  "killed": 3,
+  "killed_nonllm": 3,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 642.1
+ },
+ "mutants": [
+  {
+   "id": "pc7_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc7_dly"
+    ],
+    "step": 9,
+    "secs": 1.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc7_dly"
+    ],
+    "step": 9,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 72.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 70.3,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 302.7,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc8_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc8_dly"
+    ],
+    "step": 11,
+    "secs": 1.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc8_dly"
+    ],
+    "step": 11,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 69.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 67.5,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 321.2,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc9_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc9_dly"
+    ],
+    "step": 13,
+    "secs": 2.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc9_dly"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 64.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 70.8,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 304.5,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

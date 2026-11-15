@@ -136,3 +136,41 @@ Per-mutant merge (`tools/v2_summary.py` → `logs/v2_summary.md`, `formal/pc_dee
 - Old v1 set unchanged: 135/137, both survivors EQUIV-PROVED.
 
 Next (started 2026-11-13, `logs/llm_v2cex.sh`): `llm_surv.py --eqdir equiv_mut_v2 --only-cls DISTINGUISHABLE --src llm_v2cex`. This targets only the DISTINGUISHABLE v2 survivors and shows the model the golden-vs-mutant miter counterexample (llm_v2 never saw v2 traces, which did not exist yet). It is followed by a strict depth-80 recheck (`v2d80c`, only v2d80l survivors, 5 programs; i2c_master later).
+
+## LLM with counterexample traces (llm_v2cex) and ISA-semantics facts (2026-11-13/14 runs, packaged 2026-11-14)
+
+**llm_v2cex (gap 1, negative result).** The local LLM proposer was run on the 65 DISTINGUISHABLE v2 survivors
+of 5 programs (i2c_master left out), and this time each prompt also had the golden-vs-mutant miter
+counterexample trace (`logs/llm_v2cex.sh`). Per program (targeted / proposed / invalid / PROVED / own-kills):
+spi_mode0 3/16/8/4/0, uart_tx 2/9/7/4/0, chk_uart 6/14/34/3/0, chk_i2c 13/24/79/15/0, chk_spi_mode0 18/58/86/30/0.
+That gives 56 new PROVED facts and **0 own-kills**. The strict depth-80 recheck `v2d80c` (62 survivors, all facts)
+killed **0/62**. LLM-unique stays **16**. Counterexample traces did not help the 7B model write a property that
+separates the golden program from the mutant: its PROVED facts are true of both programs.
+Bookkeeping fix: `llm_v2cex` was missing from `deep_cert.LLM`, so in v2d80c its facts were counted as
+non-LLM. Nothing was killed, so no number changes, and it is fixed now.
+
+**ISA-semantics facts (gap 2, `tools/isa_mine.py`, src `isa`, NON-LLM).** This is a deterministic template. For each
+instruction at pc p of the golden program, it states what the ISA says that instruction does when it executes, using new
+previous-cycle operand registers in `deep_cert.AUX` (`f_px f_py f_pin f_plb f_ptxe f_pvv f_pvclr f_psr`):
+branch outcome, x/y decrement, wait stall/exit, lb sampling, expect/within violation and no-violation, set
+pin/oe/x/y value, and the delay field. 422 candidates, **422/422 PROVED** (BMC 12 + k-induction 4) on the golden
+programs, and every golden depth-80 control run PASSes with them. Vacuity control (spi_mode0, negated facts, BMC 12): 16
+refuted, 13 not reached within 12 cycles, and 1 vacuous (the delay fact on an always-taken jump). Caveat: these facts
+are close to an instruction-level reference model of the program, so their kills are reported separately and
+never count toward LLM-unique.
+
+Strict depth-80 recheck of the 103 v2 survivors with all facts including `isa` (`v2d80i`, `logs/isa_v2.sh`),
+**PARTIAL (3 of 7 programs done when packaged; the rest are running under nohup)**:
+
+| program | survivors rechecked | killed | by | LLM-unique |
+|---|---|---|---|---|
+| spi_mode0 | 3 | 3 | isa (dly x3) | 0 |
+| uart_tx | 5 | 3 | isa (dly x2, br+xdec on pc6_condsw) | 0 |
+| uart_rx | 7 | 4 | isa (dly x2, wait exit/stall, br) | 0 |
+| chk_uart, chk_i2c, chk_spi_mode0, i2c_master | 88 | running | | |
+
+v2 so far: **129/222 killed (partial; was 119)**, 93 survivors. The 4 uart_rx kills are on mutants the wide
+miter only classed EQUIV-BOUNDED, so they are internal-state detections (dly/branch timing), not pin-level
+bugs. LLM-unique is still 16. Those 16 were attributed before the `isa` facts existed, and an `isa` fact may also
+catch some of them. A strict re-attribution of those 16 with `isa` in the NON-LLM pool is needed before
+the 16 is quoted again.

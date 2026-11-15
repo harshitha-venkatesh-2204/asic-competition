@@ -1,0 +1,709 @@
+[
+ {
+  "id": "isa_pc0_wstall",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd0 && f_pdly == 0 && f_pin[4] != 1'b1) || c_pc == 6'd0",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc0_wexit",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd0 && f_pdly == 0 && c_pc != 6'd0) || (f_pin[4] == 1'b1 && c_lb == 1'b1)",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc0_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd0 && f_pdly == 0 && c_pc != 6'd0) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc1_wstall",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd1 && f_pdly == 0 && f_pin[4] != 1'b0) || c_pc == 6'd1",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc1_wexit",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd1 && f_pdly == 0 && c_pc != 6'd1) || (f_pin[4] == 1'b0 && c_lb == 1'b0)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc1_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd1 && f_pdly == 0 && c_pc != 6'd1) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc2_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd2 && f_pdly == 0 && c_pc != 6'd2) || c_lb == f_pin[2]",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc2_viol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd2 && f_pdly == 0 && c_pc != 6'd2) && f_pin[2] != 1'b0 && !f_pvclr) || viol_valid",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc2_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd2 && f_pdly == 0 && c_pc != 6'd2) && f_pin[2] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc2_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd2 && f_pdly == 0 && c_pc != 6'd2) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.3
+ },
+ {
+  "id": "isa_pc3_x",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd3 && f_pdly == 0 && c_pc != 6'd3) || c_x == 8'd0",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc3_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd3 && f_pdly == 0 && c_pc != 6'd3) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc4_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd4 && f_pdly == 0 && c_pc != 6'd4) || c_lb == f_pin[4]",
+  "status": "PROVED",
+  "secs": 3.3
+ },
+ {
+  "id": "isa_pc4_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd4 && f_pdly == 0 && c_pc != 6'd4) && f_pin[4] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 3.2
+ },
+ {
+  "id": "isa_pc4_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd4 && f_pdly == 0 && c_pc != 6'd4) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.3
+ },
+ {
+  "id": "isa_pc5_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd5 && f_pdly == 0 && c_pc != 6'd5) || c_pc == ((f_plb) ? 6'd37 : 6'd6)",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc5_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd5 && f_pdly == 0 && c_pc != 6'd5) && c_pc == 6'd6) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc6_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd6 && f_pdly == 0 && c_pc != 6'd6) || c_lb == f_pin[2]",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc6_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd6 && f_pdly == 0 && c_pc != 6'd6) && f_pin[2] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc6_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd6 && f_pdly == 0 && c_pc != 6'd6) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc7_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd7 && f_pdly == 0 && c_pc != 6'd7) || c_pc == ((f_plb) ? 6'd4 : 6'd8)",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc7_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd7 && f_pdly == 0 && c_pc != 6'd7) && c_pc == 6'd8) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc8_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd8 && f_pdly == 0 && c_pc != 6'd8) || c_lb == f_pin[4]",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc8_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd8 && f_pdly == 0 && c_pc != 6'd8) && f_pin[4] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc8_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd8 && f_pdly == 0 && c_pc != 6'd8) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc9_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd9 && f_pdly == 0 && c_pc != 6'd9) || c_pc == ((f_plb) ? 6'd37 : 6'd10)",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc9_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd9 && f_pdly == 0 && c_pc != 6'd9) && c_pc == 6'd10) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc10_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd10 && f_pdly == 0 && c_pc != 6'd10) || c_lb == f_pin[2]",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc10_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd10 && f_pdly == 0 && c_pc != 6'd10) && f_pin[2] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc10_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd10 && f_pdly == 0 && c_pc != 6'd10) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc11_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd11 && f_pdly == 0 && c_pc != 6'd11) || c_pc == ((f_plb) ? 6'd13 : 6'd12)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc11_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd11 && f_pdly == 0 && c_pc != 6'd11) && c_pc == 6'd12) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc12_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd12 && f_pdly == 0 && c_pc != 6'd12) || c_pc == ((1) ? 6'd8 : 6'd13)",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc12_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd12 && f_pdly == 0 && c_pc != 6'd12) && c_pc == 6'd13) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc13_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd13 && f_pdly == 0 && c_pc != 6'd13) || c_lb == f_pin[3]",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc13_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd13 && f_pdly == 0 && c_pc != 6'd13) && f_pin[3] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc13_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd13 && f_pdly == 0 && c_pc != 6'd13) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc14_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd14 && f_pdly == 0 && c_pc != 6'd14) || c_pc == ((f_plb) ? 6'd22 : 6'd15)",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc14_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd14 && f_pdly == 0 && c_pc != 6'd14) && c_pc == 6'd15) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc15_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd15 && f_pdly == 0 && c_pc != 6'd15) || c_lb == f_pin[2]",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc15_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd15 && f_pdly == 0 && c_pc != 6'd15) && f_pin[2] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc15_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd15 && f_pdly == 0 && c_pc != 6'd15) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc16_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd16 && f_pdly == 0 && c_pc != 6'd16) || c_pc == ((f_plb) ? 6'd18 : 6'd17)",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc16_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd16 && f_pdly == 0 && c_pc != 6'd16) && c_pc == 6'd17) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc17_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd17 && f_pdly == 0 && c_pc != 6'd17) || c_pc == ((1) ? 6'd29 : 6'd18)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc17_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd17 && f_pdly == 0 && c_pc != 6'd17) && c_pc == 6'd18) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc18_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd18 && f_pdly == 0 && c_pc != 6'd18) || c_lb == f_pin[3]",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc18_viol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd18 && f_pdly == 0 && c_pc != 6'd18) && f_pin[3] != 1'b0 && !f_pvclr) || viol_valid",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc18_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd18 && f_pdly == 0 && c_pc != 6'd18) && f_pin[3] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc18_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd18 && f_pdly == 0 && c_pc != 6'd18) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.6
+ },
+ {
+  "id": "isa_pc19_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd19 && f_pdly == 0 && c_pc != 6'd19) || c_lb == f_pin[4]",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc19_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd19 && f_pdly == 0 && c_pc != 6'd19) && f_pin[4] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc19_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd19 && f_pdly == 0 && c_pc != 6'd19) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc20_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd20 && f_pdly == 0 && c_pc != 6'd20) || c_pc == ((f_plb) ? 6'd33 : 6'd21)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc20_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd20 && f_pdly == 0 && c_pc != 6'd20) && c_pc == 6'd21) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc21_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd21 && f_pdly == 0 && c_pc != 6'd21) || c_pc == ((1) ? 6'd15 : 6'd22)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc21_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd21 && f_pdly == 0 && c_pc != 6'd21) && c_pc == 6'd22) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc22_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd22 && f_pdly == 0 && c_pc != 6'd22) || c_lb == f_pin[2]",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc22_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd22 && f_pdly == 0 && c_pc != 6'd22) && f_pin[2] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc22_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd22 && f_pdly == 0 && c_pc != 6'd22) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc23_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd23 && f_pdly == 0 && c_pc != 6'd23) || c_pc == ((f_plb) ? 6'd25 : 6'd24)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc23_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd23 && f_pdly == 0 && c_pc != 6'd23) && c_pc == 6'd24) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc24_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd24 && f_pdly == 0 && c_pc != 6'd24) || c_pc == ((1) ? 6'd29 : 6'd25)",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc24_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd24 && f_pdly == 0 && c_pc != 6'd24) && c_pc == 6'd25) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc25_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd25 && f_pdly == 0 && c_pc != 6'd25) || c_lb == f_pin[3]",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc25_viol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd25 && f_pdly == 0 && c_pc != 6'd25) && f_pin[3] != 1'b1 && !f_pvclr) || viol_valid",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc25_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd25 && f_pdly == 0 && c_pc != 6'd25) && f_pin[3] == 1'b1 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc25_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd25 && f_pdly == 0 && c_pc != 6'd25) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.2
+ },
+ {
+  "id": "isa_pc26_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd26 && f_pdly == 0 && c_pc != 6'd26) || c_lb == f_pin[4]",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc26_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd26 && f_pdly == 0 && c_pc != 6'd26) && f_pin[4] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc26_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd26 && f_pdly == 0 && c_pc != 6'd26) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc27_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd27 && f_pdly == 0 && c_pc != 6'd27) || c_pc == ((f_plb) ? 6'd33 : 6'd28)",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc27_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd27 && f_pdly == 0 && c_pc != 6'd27) && c_pc == 6'd28) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc28_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd28 && f_pdly == 0 && c_pc != 6'd28) || c_pc == ((1) ? 6'd22 : 6'd29)",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc28_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd28 && f_pdly == 0 && c_pc != 6'd28) && c_pc == 6'd29) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc29_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd29 && f_pdly == 0 && c_pc != 6'd29) || c_pc == ((f_px == 0) ? 6'd31 : 6'd30)",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc29_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd29 && f_pdly == 0 && c_pc != 6'd29) && c_pc == 6'd30) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc30_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd30 && f_pdly == 0 && c_pc != 6'd30) || c_pc == ((f_px != 0) ? 6'd4 : 6'd31)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc30_xdec",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd30 && f_pdly == 0 && c_pc != 6'd30) || f_px == 0 || c_x == f_px - 8'd1",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc30_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd30 && f_pdly == 0 && c_pc != 6'd30) && c_pc == 6'd31) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc31_x",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd31 && f_pdly == 0 && c_pc != 6'd31) || c_x == 8'd7",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc31_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd31 && f_pdly == 0 && c_pc != 6'd31) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc32_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd32 && f_pdly == 0 && c_pc != 6'd32) || c_pc == ((1) ? 6'd4 : 6'd33)",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc32_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd32 && f_pdly == 0 && c_pc != 6'd32) && c_pc == 6'd33) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc33_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd33 && f_pdly == 0 && c_pc != 6'd33) || c_pc == ((f_px == 0) ? 6'd36 : 6'd34)",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc33_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd33 && f_pdly == 0 && c_pc != 6'd33) && c_pc == 6'd34) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc34_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd34 && f_pdly == 0 && c_pc != 6'd34) || c_pc == ((f_px != 0) ? 6'd37 : 6'd35)",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc34_xdec",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd34 && f_pdly == 0 && c_pc != 6'd34) || f_px == 0 || c_x == f_px - 8'd1",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc34_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd34 && f_pdly == 0 && c_pc != 6'd34) && c_pc == 6'd35) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc35_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd35 && f_pdly == 0 && c_pc != 6'd35) || c_pc == ((1) ? 6'd37 : 6'd36)",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc35_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd35 && f_pdly == 0 && c_pc != 6'd35) && c_pc == 6'd36) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc36_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd36 && f_pdly == 0 && c_pc != 6'd36) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc37_lb",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd37 && f_pdly == 0 && c_pc != 6'd37) || c_lb == f_pin[2]",
+  "status": "PROVED",
+  "secs": 3.1
+ },
+ {
+  "id": "isa_pc37_viol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd37 && f_pdly == 0 && c_pc != 6'd37) && f_pin[2] != 1'b0 && !f_pvclr) || viol_valid",
+  "status": "PROVED",
+  "secs": 2.9
+ },
+ {
+  "id": "isa_pc37_noviol",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd37 && f_pdly == 0 && c_pc != 6'd37) && f_pin[2] == 1'b0 && !f_pvv && !f_pvclr) || !viol_valid",
+  "status": "PROVED",
+  "secs": 3.0
+ },
+ {
+  "id": "isa_pc37_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd37 && f_pdly == 0 && c_pc != 6'd37) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc38_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd38 && f_pdly == 0 && c_pc != 6'd38) || c_pc == ((f_px == 0) ? 6'd0 : 6'd39)",
+  "status": "PROVED",
+  "secs": 2.7
+ },
+ {
+  "id": "isa_pc38_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd38 && f_pdly == 0 && c_pc != 6'd38) && c_pc == 6'd39) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc39_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd39 && f_pdly == 0 && c_pc != 6'd39) && 1) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.8
+ },
+ {
+  "id": "isa_pc40_br",
+  "src": "isa",
+  "expr": "!(f_pv && !f_psr && f_ppc == 6'd40 && f_pdly == 0 && c_pc != 6'd40) || c_pc == ((1) ? 6'd0 : 6'd41)",
+  "status": "PROVED",
+  "secs": 2.5
+ },
+ {
+  "id": "isa_pc40_dly",
+  "src": "isa",
+  "expr": "!((f_pv && !f_psr && f_ppc == 6'd40 && f_pdly == 0 && c_pc != 6'd40) && c_pc == 6'd41) || c_dly == 4'd0",
+  "status": "PROVED",
+  "secs": 2.5
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "id": "ls_pc1_wpolflip_S1_0_2_3",
+  "expr": "!(c_pc == 2 && f_ppc == 1) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc1_wpolflip"
+ },
+ {
+  "id": "ls_pc2_elvlflip_S3_1_7_pin_out_at_pc_17",
+  "expr": "!(c_pc == 18 && f_ppc == 17) || c_out[2] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc2_elvlflip"
+ },
+ {
+  "id": "ls_pc5_condsw_S4_1_6_3",
+  "expr": "!(c_pc == 38 && f_ppc == 37) || c_out[5] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc5_condsw"
+ },
+ {
+  "id": "ls_pc7_condsw_S5_0_2_3",
+  "expr": "!(c_pc == 38 && f_ppc == 37) || c_out[7] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc7_condsw"
+ },
+ {
+  "id": "ls_pc7_condsw_S5_0_3_4",
+  "expr": "!(c_pc == 29 && f_ppc == 28) || c_y <= 7",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc7_condsw"
+ },
+ {
+  "id": "ls_pc9_condsw_S6_0_3_4",
+  "expr": "!(c_pc == 29 && f_ppc == 28) || c_lb == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc9_condsw"
+ },
+ {
+  "id": "ls_pc11_condsw_S7_0_2_3",
+  "expr": "!(c_pc == 22 && f_ppc == 11) || c_y == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc11_condsw"
+ },
+ {
+  "id": "ls_pc11_condsw_S7_1_6_3",
+  "expr": "!(c_pc == 25 && f_ppc == 24) || c_y <= 7",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc11_condsw"
+ },
+ {
+  "id": "ls_pc11_jmp_1_S8_0_2_3",
+  "expr": "!(c_pc == 23 && f_ppc == 22) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc11_jmp-1"
+ },
+ {
+  "id": "ls_pc11_jmp_1_S8_1_7_12_dly_0",
+  "expr": "!(c_pc == 13 && f_ppc == 12) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc11_jmp-1"
+ },
+ {
+  "id": "ls_pc14_condsw_S9_1_6_14_before_jump",
+  "expr": "!(c_pc == 15 && f_ppc == 14) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc14_condsw"
+ },
+ {
+  "id": "ls_pc16_condsw_S10_0_0_1",
+  "expr": "!(c_pc == 18 && f_ppc == 17) || c_x == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc16_condsw"
+ },
+ {
+  "id": "ls_pc16_condsw_S10_1_4_1",
+  "expr": "!(c_pc == 29 && f_ppc == 18) || c_x == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc16_condsw"
+ },
+ {
+  "id": "ls_pc18_elvlflip_S11_0_0_1",
+  "expr": "!(c_pc == 18 && f_ppc == 17) || c_out[0] == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc18_elvlflip"
+ },
+ {
+  "id": "ls_pc18_elvlflip_S11_0_1_2",
+  "expr": "!(c_pc == 18 && f_ppc == 17) || c_out[1] == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc18_elvlflip"
+ },
+ {
+  "id": "ls_pc18_elvlflip_S11_0_2_3",
+  "expr": "!(c_pc == 18 && f_ppc == 17) || c_out[2] == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc18_elvlflip"
+ },
+ {
+  "id": "ls_pc18_elvlflip_S11_0_3_4",
+  "expr": "!(c_pc == 18 && f_ppc == 17) || c_out[3] == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc18_elvlflip"
+ },
+ {
+  "id": "ls_pc25_elvlflip_S13_0_0_1",
+  "expr": "!(c_pc == 25 && f_ppc == 24) || c_y == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc25_elvlflip"
+ },
+ {
+  "id": "ls_pc25_elvlflip_S13_0_2_3",
+  "expr": "!(c_pc == 26 && f_ppc == 24) || c_lb == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc25_elvlflip"
+ },
+ {
+  "id": "ls_pc25_elvlflip_S13_1_5_inv2",
+  "expr": "!((c_pc == 25 && f_ppc == 24) || (c_pc == 26 && f_ppc == 25)) || c_out[6] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc25_elvlflip"
+ },
+ {
+  "id": "ls_pc25_elvlflip_S13_1_6_inv3",
+  "expr": "!((c_pc == 25 && f_ppc == 24) || (c_pc == 26 && f_ppc == 25)) || c_oe[7] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc25_elvlflip"
+ },
+ {
+  "id": "ls_pc27_condsw_S14_0_2_3",
+  "expr": "!(c_pc == 33 && f_ppc == 27) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc27_condsw"
+ },
+ {
+  "id": "ls_pc27_condsw_S14_0_3_4",
+  "expr": "!(c_pc == 36 && f_ppc == 28) || c_out[3] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc27_condsw"
+ },
+ {
+  "id": "ls_pc27_condsw_S14_1_6_inv3",
+  "expr": "!(c_pc == 40 && f_ppc == 39) || c_out[7] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc27_condsw"
+ },
+ {
+  "id": "ls_pc27_condsw_S14_1_7_inv4",
+  "expr": "!(c_pc == 27 && f_ppc == 26) || c_dly == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc27_condsw"
+ },
+ {
+  "id": "ls_pc30_condsw_S15_0_2_32",
+  "expr": "!(c_pc == 4 && f_ppc == 31) || c_x == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc30_condsw"
+ },
+ {
+  "id": "ls_pc30_condsw_S15_0_3_33",
+  "expr": "!(c_pc == 34 && f_ppc == 32) || c_x == 7",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc30_condsw"
+ },
+ {
+  "id": "ls_pc30_condsw_S15_1_7_viol_code_check",
+  "expr": "!(viol_valid && viol_pc == 4) || viol_code == 1",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc30_condsw"
+ },
+ {
+  "id": "ls_pc38_condsw_S17_0_2_3",
+  "expr": "!(c_pc == 38 && f_ppc == 35) || c_oe[2] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc38_condsw"
+ },
+ {
+  "id": "ls_pc38_condsw_S17_1_6_3",
+  "expr": "!(c_pc == 37 && f_ppc == 35) || c_oe[2] == 0",
+  "src": "llm_v2cex",
+  "status": "PROVED",
+  "target": "pc38_condsw"
+ }
+]

@@ -98,3 +98,13 @@
 - 2026-11-12 23:41 CST equiv_v2 i2c_master END rc=0
 - 2026-11-13 20:52 CST llm_v2cex START (DISTINGUISHABLE v2 survivors + miter cex traces; spi_mode0 uart_tx chk_uart chk_i2c chk_spi_mode0)
 - 2026-11-13 20:54 CST (Nov 13 run) packaged v2d80l + equiv_v2: v2 = 119/222 killed (98@40 + 21@80), LLM-unique 16 strict (8+8; 7 of new from llm_v2), 103 survivors = 65 DISTINGUISHABLE / 27 EQUIV-BOUNDED / 11 UNKNOWN / 0 EQUIV-PROVED (7 uart_rx narrow-miter PROVED withdrawn: wide miter only bounds them). llm_v2 crashed on i2c_master (llama-server disconnect).
+- 2026-11-13 21:28 CST llm_v2cex spi_mode0 done: spi_mode0 {'targeted': 3, 'proposed': 16, 'invalid': 8, 'proved': 4, 'own_kills': 0, 'secs': 2140.1, 'src': 'llm_v2cex'}
+- 2026-11-13 21:40 CST llm_v2cex uart_tx done: uart_tx {'targeted': 2, 'proposed': 9, 'invalid': 7, 'proved': 4, 'own_kills': 0, 'secs': 670.6, 'src': 'llm_v2cex'}
+- 2026-11-13 23:32 CST llm_v2cex chk_uart done: chk_uart {'targeted': 6, 'proposed': 14, 'invalid': 34, 'proved': 3, 'own_kills': 0, 'secs': 6707.8, 'src': 'llm_v2cex'}
+- 2026-11-14 01:35 CST llm_v2cex chk_i2c done: chk_i2c {'targeted': 13, 'proposed': 24, 'invalid': 79, 'proved': 15, 'own_kills': 0, 'secs': 7337.6, 'src': 'llm_v2cex'}
+- 2026-11-14 07:21 CST llm_v2cex chk_spi_mode0 done: chk_spi_mode0 {'targeted': 18, 'proposed': 58, 'invalid': 86, 'proved': 30, 'own_kills': 0, 'secs': 20769.9, 'src': 'llm_v2cex'}
+- 2026-11-14 07:21 CST llm_v2cex END; v2d80c START (only-surv v2d80l, depth 80, all facts, strict; spi_mode0 uart_tx chk_uart chk_i2c chk_spi_mode0)
+- 2026-11-14 12:00 CST v2d80c END rc=0
+- 2026-11-14 21:19 CST isa_mine START (spi_mode0 uart_tx uart_rx chk_uart chk_i2c chk_spi_mode0 i2c_master)
+- 2026-11-14 21:22 CST isa_mine END rc=0: spi_mode0 30 {'PROVED': 30} uart_tx 17 {'PROVED': 17} uart_rx 22 {'PROVED': 22} chk_uart 51 {'PROVED': 51} chk_i2c 83 {'PROVED': 83} chk_spi_mode0 101 {'PROVED': 101} i2c_master 118 {'PROVED': 118} 
+- 2026-11-14 21:22 CST v2d80i START (only-surv v2d80l, depth 80, all facts incl isa, strict)
