@@ -108,3 +108,5 @@
 - 2026-11-14 21:19 CST isa_mine START (spi_mode0 uart_tx uart_rx chk_uart chk_i2c chk_spi_mode0 i2c_master)
 - 2026-11-14 21:22 CST isa_mine END rc=0: spi_mode0 30 {'PROVED': 30} uart_tx 17 {'PROVED': 17} uart_rx 22 {'PROVED': 22} chk_uart 51 {'PROVED': 51} chk_i2c 83 {'PROVED': 83} chk_spi_mode0 101 {'PROVED': 101} i2c_master 118 {'PROVED': 118} 
 - 2026-11-14 21:22 CST v2d80i START (only-surv v2d80l, depth 80, all facts incl isa, strict)
+- 2026-11-15 21:25 CST reattr16 START (16 v2 LLM-unique kills, depth 80, all facts incl isa, strict)
+- 2026-11-15 21:43 CST (Nov 15 run) packaged v2d80i chk_uart 8/16 + chk_i2c 17/18 -> v2 154/222 (partial); reattr16 partial 4/16 all also killed by isa -> LLM-unique <=12

@@ -1,0 +1,77 @@
+{
+ "summary": {
+  "program": "uart_rx",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 54,
+   "nonllm": 41,
+   "scripted": 17,
+   "old": 21,
+   "llm": 13
+  },
+  "mutants": 1,
+  "killed": 1,
+  "killed_nonllm": 1,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 1,
+  "llm_unique": 0,
+  "llm_rediscovered": 1,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 356.8
+ },
+ "mutants": [
+  {
+   "id": "pc3_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc3_br",
+     "isa_pc3_xdec",
+     "ls_pc10_condsw_S7_1_4_1"
+    ],
+    "step": 20,
+    "secs": 5.0,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc3_br",
+     "isa_pc3_xdec"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 72.3,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 73.5,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc10_condsw_S7_1_4_1"
+    ],
+    "step": 20,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  }
+ ]
+}

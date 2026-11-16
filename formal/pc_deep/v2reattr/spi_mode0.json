@@ -1,0 +1,124 @@
+{
+ "summary": {
+  "program": "spi_mode0",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 80,
+   "nonllm": 54,
+   "scripted": 17,
+   "old": 32,
+   "llm": 26
+  },
+  "mutants": 2,
+  "killed": 2,
+  "killed_nonllm": 2,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 2,
+  "llm_unique": 0,
+  "llm_rediscovered": 2,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 524.8
+ },
+ "mutants": [
+  {
+   "id": "pc12_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc12_br",
+     "isa_pc12_xdec",
+     "ls_pc12_condsw_S3_0_1_2"
+    ],
+    "step": 17,
+    "secs": 4.8,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc12_br",
+     "isa_pc12_xdec"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 70.5,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 72.3,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc12_condsw_S3_0_1_2"
+    ],
+    "step": 17,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc14_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc14_dly",
+     "ls_pc14_dly_1_S5_0_2_3"
+    ],
+    "step": 68,
+    "secs": 165.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc14_dly"
+    ],
+    "step": 68,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 72.1,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 71.4,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc14_dly_1_S5_0_2_3"
+    ],
+    "step": 68,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  }
+ ]
+}

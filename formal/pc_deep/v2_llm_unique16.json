@@ -1,0 +1,30 @@
+{
+ "chk_i2c": [
+  "pc11_condsw",
+  "pc13_jmp-1",
+  "pc19_condsw",
+  "pc19_jmp-1",
+  "pc22_condsw"
+ ],
+ "chk_spi_mode0": [
+  "pc16_jmp-1",
+  "pc23_condsw",
+  "pc23_jmp-1",
+  "pc29_condsw",
+  "pc29_jmp-1"
+ ],
+ "chk_uart": [
+  "pc9_dly-1",
+  "pc14_condsw"
+ ],
+ "spi_mode0": [
+  "pc12_condsw",
+  "pc14_dly-1"
+ ],
+ "uart_rx": [
+  "pc3_condsw"
+ ],
+ "uart_tx": [
+  "pc5_dly-1"
+ ]
+}

@@ -1,0 +1,14 @@
+uart_tx facts {'all': 70, 'nonllm': 37, 'scripted': 16, 'old': 28}
+   uart_tx GOLDEN control (must PASS): PASS [] 54.4 s dropped 0
+   uart_tx pc5_dly-1 KILLED step 13  ['isa_pc5_dly', 'ls_pc3_dly_1_S0_0_1_2'] 2.7 s
+uart_tx {'program': 'uart_tx', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 70, 'nonllm': 37, 'scripted': 16, 'old': 28, 'llm': 33}, 'mutants': 1, 'killed': 1, 'killed_nonllm': 1, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 1, 'llm_unique': 0, 'llm_rediscovered': 1, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 136.7}
+uart_rx facts {'all': 54, 'nonllm': 41, 'scripted': 17, 'old': 21}
+   uart_rx GOLDEN control (must PASS): PASS [] 206.0 s dropped 0
+   uart_rx pc3_condsw KILLED step 20  ['isa_pc3_br', 'isa_pc3_xdec', 'ls_pc10_condsw_S7_1_4_1'] 5.0 s
+uart_rx {'program': 'uart_rx', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 54, 'nonllm': 41, 'scripted': 17, 'old': 21, 'llm': 13}, 'mutants': 1, 'killed': 1, 'killed_nonllm': 1, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 1, 'llm_unique': 0, 'llm_rediscovered': 1, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 356.8}
+spi_mode0 facts {'all': 80, 'nonllm': 54, 'scripted': 17, 'old': 32}
+   spi_mode0 GOLDEN control (must PASS): PASS [] 215.9 s dropped 0
+   spi_mode0 pc12_condsw KILLED step 17  ['isa_pc12_br', 'isa_pc12_xdec', 'ls_pc12_condsw_S3_0_1_2'] 4.8 s
+   spi_mode0 pc14_dly-1 KILLED step 68  ['isa_pc14_dly', 'ls_pc14_dly_1_S5_0_2_3'] 165.4 s
+spi_mode0 {'program': 'spi_mode0', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 80, 'nonllm': 54, 'scripted': 17, 'old': 32, 'llm': 26}, 'mutants': 2, 'killed': 2, 'killed_nonllm': 2, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 2, 'llm_unique': 0, 'llm_rediscovered': 2, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 524.8}
+chk_uart facts {'all': 152, 'nonllm': 102, 'scripted': 20, 'old': 56}
