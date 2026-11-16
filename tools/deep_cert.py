@@ -21,7 +21,7 @@ combined_cert.py) to separate the depth effect from new facts. LLM-unique kill =
 (NON-LLM = every non-LLM source incl. scripted, trace, cfg, hand, postset). LLM-rediscovered = LLM facts alone kill
 but a NON-LLM fact also kills. Do NOT use --exclude-src for attribution (it removes hand/postset from NON-LLM and
 inflates llm_unique); it is kept only for ablations.
-usage: deep_cert.py [PROG...] [--depth K] [--jobs J] [--tag T] [--only-surv TAG] [--exclude-src a,b]   (resumable per program)
+usage: deep_cert.py [PROG...] [--depth K] [--jobs J] [--tag T] [--only-surv TAG] [--only-ids FILE.json] [--exclude-src a,b]   (resumable per program)
 out:   formal/pc_deep/<tag>/<prog>.json, formal/pc_deep/<tag>/summary.json"""
 import json, os, re, subprocess, sys, time, shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -171,14 +171,15 @@ def kill(r):
 
 
 def main():
-    a = sys.argv[1:]; depth, jobs, tag, only, excl = 80, 6, 'd80', None, set()
-    for k in ('--depth', '--jobs', '--tag', '--only-surv', '--exclude-src'):
+    a = sys.argv[1:]; depth, jobs, tag, only, excl, onlyids = 80, 6, 'd80', None, set(), None
+    for k in ('--depth', '--jobs', '--tag', '--only-surv', '--exclude-src', '--only-ids'):
         if k in a:
             i = a.index(k); v = a[i + 1]; del a[i:i + 2]
             if k == '--depth': depth = int(v)
             elif k == '--jobs': jobs = int(v)
             elif k == '--only-surv': only = v   # re-check only mutants that survived run <only> (e.g. after new facts)
             elif k == '--exclude-src': excl = {x.strip() for x in v.split(',') if x.strip()}
+            elif k == '--only-ids': onlyids = json.load(open(v))   # {prog: [mutant ids]} e.g. re-attribution of earlier LLM-unique kills
             else: tag = v
     if '--prove-cfg' in a:
         a.remove('--prove-cfg')
@@ -233,6 +234,9 @@ def main():
             if only:
                 prev = json.load(open(R / 'formal/pc_deep' / only / f'{p}.json'))['mutants']
                 sv = {m['id'] for m in prev if not m['killed']}; ML = [m for m in ML if m[0] in sv]
+            if onlyids is not None:
+                want = set(onlyids.get(p, [])); ML = [m for m in ML if m[0] in want]
+                assert len(ML) == len(want), (p, want - {m[0] for m in ML})
             M = list(ex.map(one, ML))
         k = lambda s: sum(kill(m[s]) for m in M if s in m)
         sm = dict(program=p, depth=depth, golden_control=gold['st'], facts={s: len(v) for s, v in sets.items()}, mutants=len(M),

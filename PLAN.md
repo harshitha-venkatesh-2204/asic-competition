@@ -178,3 +178,9 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ `tools/isa_mine.py`: per-pc ISA-semantics facts (NON-LLM template), 422/422 PROVED on golden, golden depth-80 controls PASS.
 - ⏳ v2d80i strict recheck of the 103 v2 survivors with isa facts: **partial** 10/15 killed on spi_mode0/uart_tx/uart_rx → v2 **129/222 (partial)**; chk_uart/chk_i2c/chk_spi_mode0/i2c_master still running (`logs/isa_v2.sh`).
 - ⏭ Next: finish v2d80i. Re-attribute the 16 LLM-unique kills with isa in the NON-LLM pool. Gap 1: give the LLM the ISA-semantics template as a few-shot, scored only on mutants that isa does not kill, or have it propose multi-instruction (path) facts, which isa cannot express.
+
+## Status 2026-11-15 (v2d80i continued + re-attribution)
+- ✅ v2d80i chk_uart 8/16 and chk_i2c 17/18 killed by isa facts; all DISTINGUISHABLE survivors of both programs are dead; the 9 left are EQUIV-BOUNDED. v2 = **154/222 (partial; was 129)**, 68 survivors, 0 counted equivalent.
+- ⚠️ Re-attribution of the 16 LLM-unique kills with isa in NON-LLM (`logs/reattr16.sh`, partial 4/16): all 4 rechecked are now also killed by isa → LLM-unique **≤ 12** (was 16). chk_uart/chk_spi_mode0/chk_i2c still running.
+- ⏳ Still running: v2d80i chk_spi_mode0 + i2c_master; reattr16 remaining 12.
+- ⏭ Next: gap 1 — score LLM only on mutants isa can't kill (multi-instruction/path facts, e.g. loop-count and inter-wait cycle budgets); gap 2 — try proving the 9 chk_* EQUIV-BOUNDED survivors equivalent with a wider miter + dead-pc strengthening, else keep them as survivors.

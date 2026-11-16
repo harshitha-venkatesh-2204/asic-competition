@@ -1,0 +1,75 @@
+{
+ "summary": {
+  "program": "uart_tx",
+  "depth": 80,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 70,
+   "nonllm": 37,
+   "scripted": 16,
+   "old": 28,
+   "llm": 33
+  },
+  "mutants": 1,
+  "killed": 1,
+  "killed_nonllm": 1,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 1,
+  "llm_unique": 0,
+  "llm_rediscovered": 1,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 136.7
+ },
+ "mutants": [
+  {
+   "id": "pc5_dly-1",
+   "desc": "delay -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc5_dly",
+     "ls_pc3_dly_1_S0_0_1_2"
+    ],
+    "step": 13,
+    "secs": 2.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc5_dly"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 39.0,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 79,
+    "secs": 40.7,
+    "tail": ""
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "ls_pc3_dly_1_S0_0_1_2"
+    ],
+    "step": 13,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  }
+ ]
+}

@@ -174,3 +174,25 @@ miter only classed EQUIV-BOUNDED, so they are internal-state detections (dly/bra
 bugs. LLM-unique is still 16. Those 16 were attributed before the `isa` facts existed, and an `isa` fact may also
 catch some of them. A strict re-attribution of those 16 with `isa` in the NON-LLM pool is needed before
 the 16 is quoted again.
+
+## v2d80i continued + LLM-unique re-attribution (2026-11-15 run)
+
+`v2d80i` finished two more programs (strict, depth 80, golden control PASS, 0 errors):
+
+| program | survivors rechecked | killed | by | still surviving (miter class) |
+|---|---|---|---|---|
+| chk_uart | 16 | 8 | isa (wait exit/stall, dly x3, noviol, br, br+xdec) | 8, all EQUIV-BOUNDED |
+| chk_i2c | 18 | 17 | isa (wait exit/stall, br, viol) | 1 (`pc28_condsw`), EQUIV-BOUNDED |
+
+Every DISTINGUISHABLE survivor of chk_uart (6) and chk_i2c (13) is now killed; 6 of the kills are on EQUIV-BOUNDED
+mutants (internal-state detections). chk_spi_mode0 and i2c_master are still running under nohup (`logs/isa_v2.sh`).
+
+v2 so far: **154/222 killed (partial; was 129)**, 68 survivors, 0 counted as equivalent (none EQUIV-PROVED on v2).
+
+**Re-attribution of the 16 LLM-unique kills** (`logs/reattr16.sh`, `tools/deep_cert.py --only-ids
+formal/pc_deep/v2_llm_unique16.json --tag v2reattr`, depth 80, strict, `isa` in the NON-LLM pool), **PARTIAL**:
+4 of 16 rechecked so far (uart_tx `pc5_dly-1`, uart_rx `pc3_condsw`, spi_mode0 `pc12_condsw`, `pc14_dly-1`), and
+**all 4 are now also killed by a NON-LLM `isa` fact** (same counterexample), so they move from LLM-unique to
+LLM-rediscovered. LLM-unique is therefore **at most 12** (was 16); the other 12 (chk_uart 2, chk_spi_mode0 5,
+chk_i2c 5) are still being rechecked. The per-instruction ISA template catches branch-condition and delay mutants
+directly, which is where the LLM's unique kills came from, so the LLM-unique count is expected to fall further.
