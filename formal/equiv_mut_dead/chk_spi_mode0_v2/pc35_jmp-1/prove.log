@@ -1,0 +1,59 @@
+SBY 21:24:49 [m_prove] Removing directory '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove'.
+SBY 21:24:49 [m_prove] Copy '/workspace/asic-competition/src/pe_fifo.v' to '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove/src/pe_fifo.v'.
+SBY 21:24:49 [m_prove] Copy '/workspace/asic-competition/src/pe_core.v' to '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove/src/pe_core.v'.
+SBY 21:24:49 [m_prove] Copy '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/pe_core_b.v' to '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove/src/pe_core_b.v'.
+SBY 21:24:49 [m_prove] Copy '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/miter.sv' to '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove/src/miter.sv'.
+SBY 21:24:49 [m_prove] Copy '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/a.hex' to '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove/src/a.hex'.
+SBY 21:24:49 [m_prove] Copy '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/b.hex' to '/workspace/asic-competition/formal/equiv_mut_dead/chk_spi_mode0_v2/pc35_jmp-1/m_prove/src/b.hex'.
+SBY 21:24:49 [m_prove] engine_0: smtbmc yices
+SBY 21:24:49 [m_prove] base: starting process "cd m_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:24:50 [m_prove] base: finished (returncode=0)
+SBY 21:24:50 [m_prove] prep: starting process "cd m_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:24:50 [m_prove] prep: finished (returncode=0)
+SBY 21:24:50 [m_prove] smt2: starting process "cd m_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:24:50 [m_prove] smt2: finished (returncode=0)
+SBY 21:24:50 [m_prove] engine_0.basecase: starting process "cd m_prove; yosys-smtbmc -s yices --presat --unroll --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 21:24:50 [m_prove] engine_0.induction: starting process "cd m_prove; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 12  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 21:24:50 [m_prove] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 21:24:50 [m_prove] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 21:24:50 [m_prove] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 21:24:50 [m_prove] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 21:24:50 [m_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 21:24:50 [m_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 21:24:50 [m_prove] engine_0.induction: finished (returncode=0)
+SBY 21:24:50 [m_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 21:24:50 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 21:24:51 [m_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 21:24:51 [m_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 21:24:51 [m_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 9..
+SBY 21:24:51 [m_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 9..
+SBY 21:24:52 [m_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 10..
+SBY 21:24:52 [m_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 10..
+SBY 21:24:52 [m_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 11..
+SBY 21:24:52 [m_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 11..
+SBY 21:24:53 [m_prove] engine_0.basecase: ##   0:00:03  Status: passed
+SBY 21:24:53 [m_prove] engine_0.basecase: finished (returncode=0)
+SBY 21:24:53 [m_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 21:24:53 [m_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 21:24:53 [m_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 21:24:53 [m_prove] summary: engine_0 (smtbmc yices) returned pass for basecase
+SBY 21:24:53 [m_prove] summary: engine_0 (smtbmc yices) returned pass for induction
+SBY 21:24:53 [m_prove] summary: engine_0 did not produce any traces
+SBY 21:24:53 [m_prove] summary: successful proof by k-induction.
+SBY 21:24:53 [m_prove] DONE (PASS, rc=0)

@@ -196,3 +196,41 @@ formal/pc_deep/v2_llm_unique16.json --tag v2reattr`, depth 80, strict, `isa` in 
 LLM-rediscovered. LLM-unique is therefore **at most 12** (was 16); the other 12 (chk_uart 2, chk_spi_mode0 5,
 chk_i2c 5) are still being rechecked. The per-instruction ISA template catches branch-condition and delay mutants
 directly, which is where the LLM's unique kills came from, so the LLM-unique count is expected to fall further.
+
+## v2 final numbers: re-attribution complete, chk_spi_mode0 done, i2c_master re-running (2026-11-16 run)
+
+**Re-attribution of the 16 LLM-unique kills: complete** (`v2reattr`, depth 80, strict, golden controls PASS, 0 errors).
+**All 16/16** are also killed by a NON-LLM fact (same counterexample, mostly an `isa` branch, delay or wait fact). The
+strict **LLM-unique count on v2 is 0** (was 16 before the `isa` facts existed, ≤12 after the partial recheck). The LLM facts still
+kill all 16 on their own (LLM-rediscovered 16), so the LLM pass found real bugs, but a deterministic per-instruction ISA
+template finds the same ones. Against the older non-LLM pool (scripted, trace, mined, hand, without `isa`), the count stays 16.
+
+**v2d80i chk_spi_mode0: complete.** 18/20 survivors killed (all by `isa` facts; LLM-unique 0). The 2 left, `pc35_condsw` and
+`pc35_jmp-1`, both change the dead instruction at pc 35. Both are now **EQUIV-PROVED** with the same lockstep miter
+k-induction used for v1's `pc35_jmp+1` (M_dead + M_lock, basecase and induction pass). The non-vacuity control
+`pc5_condsw` fails M_lock as expected (`formal/equiv_mut_dead/chk_spi_mode0_v2/`).
+
+**v2d80i i2c_master: no result yet.** The Nov 14-16 run ended at 11:49 CST on Nov 16 (rc 0) without writing
+`i2c_master.json`, and `deep_cert.py` kept no per-mutant record. That makes the cause unrecoverable (its log was overwritten
+when PR #25 was checked out). `deep_cert.py` now checkpoints every mutant to `<tag>/<prog>.partial.jsonl` and resumes from it.
+i2c_master (34 survivors) was restarted under nohup on Nov 16 at 21:23 CST (`logs/i2cm_v2d80i.sh`,
+`logs/deep_cert_v2d80i_i2cm.log`). The last run took about 13 h.
+
+Per-mutant merge (`tools/v2_final.py` → `formal/pc_deep/v2_final.json`):
+
+| program | mutants | killed | llm_unique | llm_unique_pre_isa | surv | EQUIV-PROVED | EQUIV-BOUNDED | UNKNOWN | DISTINGUISHABLE | pending |
+|---|---|---|---|---|---|---|---|---|---|---|
+| uart_tx | 12 | 10 | 0 | 1 | 2 | 0 | 2 | 0 | 0 | 0 |
+| uart_rx | 12 | 9 | 0 | 1 | 3 | 0 | 3 | 0 | 0 | 0 |
+| spi_mode0 | 16 | 16 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chk_uart | 25 | 17 | 0 | 2 | 8 | 0 | 8 | 0 | 0 | 0 |
+| chk_i2c | 47 | 46 | 0 | 5 | 1 | 0 | 1 | 0 | 0 | 0 |
+| chk_spi_mode0 | 53 | 51 | 0 | 5 | 2 | 2 | 0 | 0 | 0 | 0 |
+| i2c_master | 57 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 34 |
+
+killed 172/222; killed or EQUIV-PROVED 174/222; kill rate excl. proved-equivalent 172/220; strict LLM-unique 0 (pre-isa 16); PARTIAL: i2c_master v2d80i (0/34 rechecked)
+
+i2c_master is counted with its 23 pre-isa kills and its 34 survivors still pending. Every pending mutant would have to stay
+alive for the final numbers to be the ones above, so **≥172/222 killed and ≥174/222 killed-or-EQUIV-PROVED (78 %)**
+are lower bounds. Outside i2c_master, all 14 remaining survivors are EQUIV-BOUNDED (no observable divergence within 40
+cycles) and 2 are EQUIV-PROVED. No DISTINGUISHABLE survivor is left in the six finished programs.

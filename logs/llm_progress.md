@@ -110,3 +110,7 @@
 - 2026-11-14 21:22 CST v2d80i START (only-surv v2d80l, depth 80, all facts incl isa, strict)
 - 2026-11-15 21:25 CST reattr16 START (16 v2 LLM-unique kills, depth 80, all facts incl isa, strict)
 - 2026-11-15 21:43 CST (Nov 15 run) packaged v2d80i chk_uart 8/16 + chk_i2c 17/18 -> v2 154/222 (partial); reattr16 partial 4/16 all also killed by isa -> LLM-unique <=12
+- 2026-11-15 23:59 CST reattr16 END rc=0
+- 2026-11-16 11:49 CST v2d80i END rc=0
+- 2026-11-16 21:24 CST i2cm_v2d80i START (i2c_master only-surv v2d80l, depth 80, all facts incl isa, strict, checkpointed)
+- 2026-11-16 21:26 CST (Nov 16 run) reattr16 final 16/16 also NON-LLM -> strict LLM-unique 0; v2d80i chk_spi_mode0 18/20 + pc35 x2 EQUIV-PROVED -> v2 172/222 killed + 2 EQUIV-PROVED (i2c_master pending, restarted with checkpoints)

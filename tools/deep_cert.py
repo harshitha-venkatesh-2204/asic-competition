@@ -23,6 +23,7 @@ but a NON-LLM fact also kills. Do NOT use --exclude-src for attribution (it remo
 inflates llm_unique); it is kept only for ablations.
 usage: deep_cert.py [PROG...] [--depth K] [--jobs J] [--tag T] [--only-surv TAG] [--only-ids FILE.json] [--exclude-src a,b]   (resumable per program)
 out:   formal/pc_deep/<tag>/<prog>.json, formal/pc_deep/<tag>/summary.json"""
+import threading
 import json, os, re, subprocess, sys, time, shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -193,6 +194,7 @@ def main():
         of = OUT / f'{p}.json'
         if of.exists(): print(p, 'done, skipped', flush=True); continue
         t0 = time.time(); src = (R / 'firmware' / f'{p}.pe').read_text(); words = pcprove.assemble(src)
+        PART = OUT / f'{p}.partial.jsonl'; plock = threading.Lock()
         F = facts_for(p)
         if excl:
             F = [f for f in F if f.get('src') not in excl]
@@ -228,6 +230,7 @@ def main():
             rec['llm_rediscovered'] = rec['killed'] and kill(rec.get('llm', {'st': 'x'})) and not rec['llm_unique']
             print('  ', p, mid, 'KILLED' if rec['killed'] else rec['all']['st'], 'step', rec['all']['step'],
                   'llm_unique' if rec['llm_unique'] else '', rec['all']['failed'][:4], rec['all']['secs'], 's', flush=True)
+            with plock, open(PART, 'a') as fh: fh.write(json.dumps(rec) + '\n')   # 2026-11-16: per-mutant checkpoint
             return rec
         with ThreadPoolExecutor(jobs) as ex:
             ML = pcprove.mutants(src)
@@ -237,7 +240,11 @@ def main():
             if onlyids is not None:
                 want = set(onlyids.get(p, [])); ML = [m for m in ML if m[0] in want]
                 assert len(ML) == len(want), (p, want - {m[0] for m in ML})
-            M = list(ex.map(one, ML))
+            # 2026-11-16: resume from per-mutant checkpoint (the Nov 15-16 i2c_master run ended without its json)
+            done = [json.loads(l) for l in open(PART)] if PART.exists() else []
+            dids = {r['id'] for r in done}
+            if done: print('  ', p, 'resuming,', len(dids), 'mutants already checkpointed', flush=True)
+            M = done + list(ex.map(one, [m for m in ML if m[0] not in dids]))
         k = lambda s: sum(kill(m[s]) for m in M if s in m)
         sm = dict(program=p, depth=depth, golden_control=gold['st'], facts={s: len(v) for s, v in sets.items()}, mutants=len(M),
                   killed=k('all'), killed_nonllm=k('nonllm'), killed_scripted=k('scripted'), killed_old=k('old'), killed_llm=k('llm'),
