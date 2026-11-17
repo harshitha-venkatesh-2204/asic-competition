@@ -1,0 +1,11 @@
+{
+ "method": "same lockstep miter as formal/equiv_mut_dead/chk_spi_mode0 (smtbmc yices k-induction, k=12): golden vs mutant, pins/oe/viol/halt compared, strengthened with M_dead (golden pc never 35; pc 34 implies x != 0) and M_lock (pc, x, y, dly, lb, fz equal)",
+ "date": "2026-11-16",
+ "results": [
+  {"program": "chk_spi_mode0", "mutant": "pc35_condsw", "word": "0x0025 -> 0x0165", "cls": "EQUIV-PROVED", "basecase": "pass", "induction": "pass",
+   "why": "v2 mutant of the same dead instruction at pc35 (unreachable: pc33 leaves only when x != 0, so pc34 always jumps)"},
+  {"program": "chk_spi_mode0", "mutant": "pc35_jmp-1", "word": "0x0025 -> 0x0024", "cls": "EQUIV-PROVED", "basecase": "pass", "induction": "pass",
+   "why": "same dead instruction at pc35"},
+  {"program": "chk_spi_mode0", "mutant": "pc5_condsw", "role": "non-vacuity control (killed v2 mutant)", "cls": "FAIL as expected", "failed": "M_lock (basecase)"}
+ ]
+}

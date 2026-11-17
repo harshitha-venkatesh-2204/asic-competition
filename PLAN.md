@@ -184,3 +184,12 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⚠️ Re-attribution of the 16 LLM-unique kills with isa in NON-LLM (`logs/reattr16.sh`, partial 4/16): all 4 rechecked are now also killed by isa → LLM-unique **≤ 12** (was 16). chk_uart/chk_spi_mode0/chk_i2c still running.
 - ⏳ Still running: v2d80i chk_spi_mode0 + i2c_master; reattr16 remaining 12.
 - ⏭ Next: gap 1 — score LLM only on mutants isa can't kill (multi-instruction/path facts, e.g. loop-count and inter-wait cycle budgets); gap 2 — try proving the 9 chk_* EQUIV-BOUNDED survivors equivalent with a wider miter + dead-pc strengthening, else keep them as survivors.
+
+## Status 2026-11-16 (v2 final numbers, except i2c_master)
+- ✅ Re-attribution of the 16 LLM-unique kills done: 16/16 also killed by NON-LLM isa facts → **strict LLM-unique = 0** (16 vs pre-isa pool).
+- ✅ v2d80i chk_spi_mode0 18/20 killed; the 2 left (dead pc35) **EQUIV-PROVED** by lockstep miter k-induction (control fails as expected).
+- ✅ v2 = **172/222 killed + 2 EQUIV-PROVED = 174/222 (78 %)**; lower bound until i2c_master finishes. Six programs have no DISTINGUISHABLE survivor left; 14 EQUIV-BOUNDED remain.
+- ⚠️ v2d80i i2c_master ended without writing results; deep_cert now checkpoints per mutant; restarted under nohup (`logs/i2cm_v2d80i.sh`, ~13 h).
+- Publish-readiness thresholds (proposed): ≥3 reproducible LLM-unique kills: **NOT met (0)**; ≥ half of v2 killed or EQUIV-PROVED: **met (≥174/222)**.
+- ⏭ Next: gap 1 — LLM proposes multi-instruction/path facts (loop-count, inter-wait cycle budgets) that the per-pc isa template cannot express, scored only on mutants isa can't kill; gap 2 — try k-induction proofs on the 14 EQUIV-BOUNDED survivors.
+- ⛔ **NO-GO for publish** until she decides.
