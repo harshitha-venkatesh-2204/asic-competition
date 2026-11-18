@@ -114,3 +114,5 @@
 - 2026-11-16 11:49 CST v2d80i END rc=0
 - 2026-11-16 21:24 CST i2cm_v2d80i START (i2c_master only-surv v2d80l, depth 80, all facts incl isa, strict, checkpointed)
 - 2026-11-16 21:26 CST (Nov 16 run) reattr16 final 16/16 also NON-LLM -> strict LLM-unique 0; v2d80i chk_spi_mode0 18/20 + pc35 x2 EQUIV-PROVED -> v2 172/222 killed + 2 EQUIV-PROVED (i2c_master pending, restarted with checkpoints)
+- 2026-11-17 21:20 CST (Nov 17 run) i2cm_v2d80i found dead: box restarted 08:12 CST; log stopped after golden PASS at 22:32 Nov 16; 0 mutants checkpointed. Relaunching with --jobs 3.
+- 2026-11-17 21:20 CST i2cm_v2d80i START (i2c_master only-surv v2d80l, depth 80, all facts incl isa, strict, checkpointed)

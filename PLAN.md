@@ -193,3 +193,11 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - Publish-readiness thresholds (proposed): ≥3 reproducible LLM-unique kills: **NOT met (0)**; ≥ half of v2 killed or EQUIV-PROVED: **met (≥174/222)**.
 - ⏭ Next: gap 1 — LLM proposes multi-instruction/path facts (loop-count, inter-wait cycle budgets) that the per-pc isa template cannot express, scored only on mutants isa can't kill; gap 2 — try k-induction proofs on the 14 EQUIV-BOUNDED survivors.
 - ⛔ **NO-GO for publish** until she decides.
+
+
+## Status 2026-11-17 (publish-readiness, decision day)
+- ⚠️ i2c_master v2d80i died: the box restarted at 08:12 CST and 0 mutants were checkpointed. Relaunched at 21:20 CST with `--jobs 3` (`logs/i2cm_v2d80i.sh`).
+- Final numbers (i2c_master pending, lower bounds): v2 **≥172/222 killed + 2 EQUIV-PROVED = ≥174/222 (78 %)**; strict LLM-unique **0**.
+- Thresholds: ≥3 LLM-unique: **NOT met (0)**; ≥ half of v2 killed or EQUIV-PROVED: **met**. i2c_master can't change either verdict.
+- ⏭ Next: gap 1: have the LLM propose multi-instruction/path facts that the per-pc isa template can't express, scored only on mutants that isa doesn't kill; gap 2: k-induction on the 14 EQUIV-BOUNDED survivors.
+- ⛔ **Not published.** Harshitha decides.
