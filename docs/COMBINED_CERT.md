@@ -234,3 +234,22 @@ i2c_master is counted with its 23 pre-isa kills and its 34 survivors still pendi
 alive for the final numbers to be the ones above, so **≥172/222 killed and ≥174/222 killed-or-EQUIV-PROVED (78 %)**
 are lower bounds. Outside i2c_master, all 14 remaining survivors are EQUIV-BOUNDED (no observable divergence within 40
 cycles) and 2 are EQUIV-PROVED. No DISTINGUISHABLE survivor is left in the six finished programs.
+
+
+## Nov 17 run: publish-readiness assessment (decision day)
+
+**i2c_master v2d80i: still no result.** The run restarted on Nov 16 at 21:23 CST passed its golden control (163 s) at 22:32 CST and then
+logged nothing more. The box restarted at 08:12 CST on Nov 17, and the process was gone with **0 mutants checkpointed** (no
+`formal/pc_deep/v2d80i/i2c_master.partial.jsonl`). It was relaunched on Nov 17 at 21:20 CST under nohup with `--jobs 3` instead of 6,
+to reduce memory pressure on the 15 GB box (`logs/i2cm_v2d80i.sh`). No new numbers came out of tonight's run.
+
+Final numbers, with i2c_master's 34 survivors still pending (`tools/v2_final.py`):
+- v2: **172/222 killed, plus 2 EQUIV-PROVED = 174/222 (78 %) killed or proved equivalent**. This is a lower bound, because i2c_master can only add kills.
+- Strict LLM-unique kills on v2: **0**. The re-attribution is complete (16/16 former LLM-unique kills are also caught by NON-LLM isa facts). The count is 16 against the pre-isa non-LLM pool. On v1 the count is also 0.
+
+| proposed threshold | value | met? |
+|---|---|---|
+| ≥ 3 reproducible LLM-unique kills (strict) | 0 | **NO** |
+| ≥ half of v2 mutants (111/222) killed or EQUIV-PROVED | ≥ 174/222 | **YES** |
+
+i2c_master cannot change either verdict. The LLM-unique count is 0 for all 23 of its earlier kills, and any new i2c_master kills would be checked with isa in the NON-LLM pool.
