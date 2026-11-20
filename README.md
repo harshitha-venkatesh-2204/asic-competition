@@ -24,7 +24,7 @@ the chip can be reprogrammed for protocols it was not designed for. Details and 
 | Bus monitors (UART, I2C, SPI 0–3 checkers) | `chk_*.pe` | protocol + fault injection | PASS / PASS | monitor never drives, unbounded | see `docs/COMBINED_CERT.md` |
 | **WS2812 / NeoPixel** *(new)* | `ws2812.pe` (12 words) | 8-LED chain, datasheet windows on every pulse | PASS / PASS | bit timing W1–W4, unbounded k-induction | 42/44 (2 argued equivalent) |
 | **1-Wire master** *(new)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8, sample-point probes | PASS / PASS | pulse widths + recovery O1–O5, unbounded k-induction | 76/84 (8 idle-latency survivors, argued equivalent) |
-| **PS/2 device → host** *(new)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, CLK/DATA timing, inhibit | PASS / PASS | frame + parity + CLK phases P1–P4, unbounded k-induction | PS2_MUT |
+| **PS/2 device → host** *(new)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, CLK/DATA timing, inhibit | PASS / PASS | frame + parity + CLK phases P1–P4, unbounded k-induction | 104/117 (13 survivors, not yet triaged) |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter-9 | PASS / PASS | FSM invariants, 0–2 byte loopback | 488/509 RTL mutants |
 
 ## Architecture

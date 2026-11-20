@@ -1,0 +1,112 @@
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:42: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:44: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:50: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:52: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:66: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:68: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:103: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:105: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:111: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:113: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:127: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:129: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:177: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:179: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:227: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:229: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:274: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:276: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:290: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:292: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:306: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:308: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:322: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:324: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:346: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:348: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:385: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:387: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:393: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:395: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:405: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:407: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:417: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:419: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1786: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1788: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1830: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1832: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1881: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1883: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1901: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1903: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2487: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2489: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2733: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2735: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2743: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2745: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2802: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2804: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2811: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2813: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2866: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2868: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2875: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2877: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2932: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2934: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2990: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2992: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3199: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3201: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3211: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3213: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3250: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3252: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3262: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3264: sorry: ifnone with an edge-sensitive path is not supported.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795212797
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_ws2812_chain (1/7)
+                                                            Two frames to an 8-LED chain, separated by a 300 us latch gap; strict datasheet timing.
+1113514.80ns INFO     cocotb.tb                          WS2812 high pulses [375, 750] ns, bit lows [500, 875] ns
+1113514.80ns INFO     cocotb.regression                  test_protocols.test_ws2812_chain passed
+1113514.80ns INFO     cocotb.regression                  running test_protocols.test_ws2812_idle_low_and_partial_refill (2/7)
+                                                            Idle DIN stays low (no spurious pulse); a single-LED frame latches only after a >= 50 us low gap.
+1374689.82ns INFO     cocotb.regression                  test_protocols.test_ws2812_idle_low_and_partial_refill passed
+1374689.82ns INFO     cocotb.regression                  running test_protocols.test_onewire_read_rom_and_scratchpad (3/7)
+                                                            READ ROM (CRC-8 checked), SKIP ROM + WRITE/READ SCRATCHPAD, MATCH ROM hit and miss.
+34266950.68ns INFO     cocotb.tb                          1-Wire master lows (kind, us): [('reset', 482), ('w0', 60), ('w1', 6)], slot periods {70}, reset recovery {491}
+34266950.68ns INFO     cocotb.regression                  test_protocols.test_onewire_read_rom_and_scratchpad passed
+34266950.68ns INFO     cocotb.regression                  running test_protocols.test_onewire_sample_points (4/7)
+                                                            Pins the master's two sample instants with a slave that answers at the edge of them:
+43033439.53ns INFO     cocotb.regression                  test_protocols.test_onewire_sample_points passed
+43033439.53ns INFO     cocotb.regression                  running test_protocols.test_onewire_no_device (5/7)
+                                                            No slave on the bus: presence status 0x80, read bytes come back as 0xFF (line pulled up).
+45412724.00ns INFO     cocotb.regression                  test_protocols.test_onewire_no_device passed
+45412724.00ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_scancodes (6/7)
+                                                            Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes.
+60191405.23ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+60191405.23ns INFO     cocotb.regression                  test_protocols.test_ps2_device_scancodes passed
+60191405.23ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_host_inhibit (7/7)
+                                                            While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
+62986578.01ns INFO     cocotb.regression                  test_protocols.test_ps2_device_host_inhibit passed
+62986578.01ns INFO     cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** test_protocols.test_ws2812_chain                         PASS     1113514.80          12.35      90180.80  **
+                                                        ** test_protocols.test_ws2812_idle_low_and_partial_refill   PASS      261175.02           2.59     101032.41  **
+                                                        ** test_protocols.test_onewire_read_rom_and_scratchpad      PASS    32892260.85         320.14     102742.29  **
+                                                        ** test_protocols.test_onewire_sample_points                PASS     8766488.85          87.10     100650.82  **
+                                                        ** test_protocols.test_onewire_no_device                    PASS     2379284.47          21.12     112672.69  **
+                                                        ** test_protocols.test_ps2_device_scancodes                 PASS    14778681.24         147.93      99904.62  **
+                                                        ** test_protocols.test_ps2_device_host_inhibit              PASS     2795172.78          39.16      71380.78  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                     62986578.01         630.39      99916.98  **
+                                                        ****************************************************************************************************************
+VCD info: dumping is suppressed.

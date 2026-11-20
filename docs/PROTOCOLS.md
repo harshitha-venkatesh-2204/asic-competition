@@ -99,7 +99,7 @@ so a host holding CLK low (inhibit) holds the frame back.
 | `test_ps2_device_host_inhibit`: the host holds CLK low for 1 ms with a byte queued. DATA is never touched, and after release the byte arrives intact | **PASS RTL, PASS gate level** |
 | formal `fw_ps2.sby` (k-induction, unbounded, any byte, any FIFO timing, any soft reset; host does not inhibit): P1 start 0, odd parity, stop 1; P2 every CLK phase in a frame is exactly 4 ticks; P3 DATA changes only mid-CLK-high; P4 open drain only, P6/P7 only, never halts | **PASS** (prove; cover reaches a complete frame and both parity values) |
 | formal negative control: parity path mutated (`set oe DATA 0` → `1` in the even-parity branch), invariant regenerated as the plain reachable set | **FAILS as expected** on the P1 odd-parity assertion |
-| firmware mutation (`docs/fw_mutants_ps2_device.md`) | PS2_MUT |
+| firmware mutation (`docs/fw_mutants_ps2_device.md`) | **104/117 killed**. 13 survivors remain and have not been triaged or proved equivalent. The run was taken just before the host model also checked the CLK low after the stop bit |
 | not covered | host → device commands (for example LED set and reset). Real devices also check for inhibit before every bit; this firmware checks only before each frame |
 
 ## Why these three
