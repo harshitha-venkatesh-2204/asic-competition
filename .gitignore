@@ -51,3 +51,9 @@ formal/equiv_mut_v2/*/
 formal/equiv_mut_v2w/*/
 formal/pc_deep/work/
 formal/pc/*_isaneg/
+# sby scratch from equivalence / repro runs (results are kept in prove.log / *.json)
+formal/equiv_mut_dead/**/m/
+formal/equiv_mut_dead/**/m_prove/
+formal/equiv_mut_dead/**/ports.json
+formal/pc/*_repro/
+formal/pc_deep/repro_*/

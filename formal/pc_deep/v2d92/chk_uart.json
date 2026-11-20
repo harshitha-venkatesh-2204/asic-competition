@@ -1,0 +1,210 @@
+{
+ "summary": {
+  "program": "chk_uart",
+  "depth": 92,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 175,
+   "nonllm": 102,
+   "scripted": 20,
+   "old": 56,
+   "llm": 73
+  },
+  "mutants": 4,
+  "killed": 4,
+  "killed_nonllm": 4,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 14736.1
+ },
+ "mutants": [
+  {
+   "id": "pc2_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc2_viol"
+    ],
+    "step": 80,
+    "secs": 564.4,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc2_viol"
+    ],
+    "step": 80,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 310.0,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 2606.0,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 10802.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc3_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc3_viol"
+    ],
+    "step": 81,
+    "secs": 592.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc3_viol"
+    ],
+    "step": 81,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 263.2,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 2579.6,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 7139.0,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc15_elvlflip",
+   "desc": "expect/within level flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc15_viol"
+    ],
+    "step": 80,
+    "secs": 506.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc15_viol"
+    ],
+    "step": 80,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 138.1,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 2055.7,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 7788.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc16_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "isa_pc16_br"
+    ],
+    "step": 81,
+    "secs": 577.1,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "isa_pc16_br"
+    ],
+    "step": 81,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 278.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 2593.4,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 91,
+    "secs": 7181.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}
