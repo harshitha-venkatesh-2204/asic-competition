@@ -3,7 +3,7 @@ project:
   title:        "ProtoEmu: programmable protocol emulator"
   author:       "Harshitha Venkatesh"
   discord:      ""
-  description:  "PIO-style bit-bang engine running UART/SPI/I2C firmware loaded over SPI, plus a hardware USB 1.1 LS/FS device, a listen-only protocol-monitor mode and a seeded fault injector"
+  description:  "PIO-style bit-bang engine running UART/SPI/I2C/WS2812/1-Wire/PS-2 firmware loaded over SPI, plus a hardware USB 1.1 LS/FS device, a listen-only protocol-monitor mode and a seeded fault injector"
   language:     "Verilog"
   clock_hz:     48000000   # 48 MHz: required for USB full speed (4 clocks/bit)
   tiles: "6x4"

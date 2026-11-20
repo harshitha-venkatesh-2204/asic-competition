@@ -17,6 +17,8 @@ out_md = sys.argv[4] if len(sys.argv) > 4 else None
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 lines = open(src_path).read().splitlines()
 golden = assemble('\n'.join(lines))
+PINS = {m.group(1): int(m.group(2)) for m in (re.match(r'^\.pin\s+(\w+)\s+(\d)', l.strip()) for l in lines) if m}
+ONLY = os.environ.get('ONLY_OPS', '').split(',') if os.environ.get('ONLY_OPS') else None
 
 
 def code_lines():
@@ -52,7 +54,8 @@ def variants(ins):
         yield 'jmpnever', 'nop' + suf
     if t[0] in ('in', 'wait'):
         k = 1 if t[0] == 'in' else 2
-        yield 'pin+1', ' '.join(t[:k] + [str((int(t[k]) + 1) % 8) if t[k].isdigit() else t[k] + '_X'] + t[k + 1:]) + suf
+        pn = int(t[k]) if t[k].isdigit() else PINS[t[k]]
+        yield 'pin+1', ' '.join(t[:k] + [str((pn + 1) % 8)] + t[k + 1:]) + suf
     yield 'delete', None
 
 
@@ -61,6 +64,8 @@ FILTER = os.environ.get('COCOTB_TEST_FILTER')     # optional: only the tests for
 results, jobs = [], []
 for i, lab, ins in code_lines():
     for name, new in variants(ins):
+        if ONLY and name not in ONLY:
+            continue
         ml = list(lines)
         ml[i] = (lab + ' ' + new) if new is not None else (lab + ' nop' if lab else '')
         if new is None and not lab:

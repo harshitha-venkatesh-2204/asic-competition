@@ -386,3 +386,112 @@ async def test_onewire_no_device(dut):
     h = await ow_setup(dut)
     r = await ow_txn(h, [0x33, 0xFF])
     assert r == [0x80, 0x33, 0xFF], r
+
+
+# ---------------------------------------------------------------- PS/2 (device -> host)
+# Far-end model: a PS/2 host (IBM PS/2 Technical Reference / the usual Chapweske timing summary):
+# samples DATA on each CLK falling edge; a frame is start 0, 8 data LSB first, odd parity, stop 1.
+# Checked: CLK 10-16.7 kHz, CLK high and low 30-50 us inside a frame, DATA changes only while CLK
+# is high and >= 5 us away from both CLK edges, parity and framing.
+PS2_CLK, PS2_DATA = 6, 7
+
+
+class Ps2Host:
+    def __init__(self, dut):
+        self.dut = dut
+        self.bytes, self.errors = [], []
+        self.highs, self.lows = set(), set()
+
+    def lines(self):
+        v = bus(self.dut)
+        return (v >> PS2_CLK) & 1, (v >> PS2_DATA) & 1
+
+    async def run(self):
+        cyc = 0
+        pclk, pdat = self.lines()
+        t_clk = 0                 # cycle of the last CLK edge
+        t_dat = -10**9            # cycle of the last DATA change
+        bits = []
+        while True:
+            await RisingEdge(self.dut.clk)
+            cyc += 1
+            clk, dat = self.lines()
+            us = lambda c: c * CLK_NS / 1000.0
+            if dat != pdat:
+                if not clk:
+                    self.errors.append(f'DATA changed while CLK low (bit {len(bits)})')
+                elif us(cyc - t_clk) < 5:
+                    self.errors.append(f'DATA changed {us(cyc - t_clk):.1f} us after CLK rose')
+                t_dat = cyc
+            if clk != pclk:
+                ph = us(cyc - t_clk)
+                if bits:          # inside a frame: check the phase that just ended
+                    (self.highs if pclk else self.lows).add(round(ph))
+                    if not 30 <= ph <= 50:
+                        self.errors.append(f'CLK {"high" if pclk else "low"} {ph:.1f} us not in 30-50')
+                if not clk:       # falling edge: sample
+                    if us(cyc - t_dat) < 5:
+                        self.errors.append(f'DATA set only {us(cyc - t_dat):.1f} us before CLK fell')
+                    bits.append(dat)
+                    if len(bits) == 11:
+                        b = sum(v << i for i, v in enumerate(bits[1:9]))
+                        if bits[0] != 0 or bits[10] != 1:
+                            self.errors.append(f'framing {bits}')
+                        if (sum(bits[1:9]) + bits[9]) % 2 != 1:
+                            self.errors.append(f'parity {bits}')
+                        self.bytes.append(b)
+                        bits = []
+                        self.frame_end = cyc
+                t_clk = cyc
+            pclk, pdat = clk, dat
+
+
+async def ps2_setup(dut):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+    h = await setup(dut, None, 0, clock=False)
+    from test import fw
+    await h.load(fw(os.environ.get('PS2_FW', 'ps2_device.pe')))
+    await h.clkdiv(479)              # 48 MHz / 480 = 10 us tick
+    await h.ctrl(run=1)
+    return h
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_ps2_device_scancodes(dut):
+    """Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes."""
+    h = await ps2_setup(dut)
+    host = Ps2Host(dut)
+    cocotb.start_soon(host.run())
+    data = [0x1C, 0xF0, 0x1C, 0xE0, 0x74, 0xE0, 0xF0, 0x74, 0x00, 0xFF] + \
+           [random.Random(2).randrange(256) for _ in range(6)]
+    for b in data:
+        while (await h.status()) & ST_TX_FULL:
+            await ClockCycles(dut.clk, 2000)
+        await h.push([b])
+    for _ in range(200):
+        if len(host.bytes) == len(data):
+            break
+        await ClockCycles(dut.clk, round(100_000 / CLK_NS))
+    assert not host.errors, host.errors[:5]
+    assert host.bytes == data, (host.bytes, data)
+    assert host.highs == {40} and host.lows == {40}, (host.highs, host.lows)
+    dut._log.info(f'PS/2 CLK high {host.highs} us, low {host.lows} us')
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_ps2_device_host_inhibit(dut):
+    """While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
+    after the host releases CLK the queued byte goes out intact."""
+    h = await ps2_setup(dut)
+    host = Ps2Host(dut)
+    set_ext(dut, PS2_CLK, 0)                      # host inhibits
+    await ClockCycles(dut.clk, 100)
+    cocotb.start_soon(host.run())
+    await h.push([0x5A])
+    for _ in range(round(1_000_000 / CLK_NS) // 1000):         # 1 ms of inhibit
+        await ClockCycles(dut.clk, 1000)
+        assert (bus(dut) >> PS2_DATA) & 1 == 1, 'DATA driven during inhibit'
+    assert host.bytes == []
+    set_ext(dut, PS2_CLK, 1)                      # release
+    await ClockCycles(dut.clk, round(1_500_000 / CLK_NS))
+    assert host.bytes == [0x5A] and not host.errors, (host.bytes, host.errors[:3])

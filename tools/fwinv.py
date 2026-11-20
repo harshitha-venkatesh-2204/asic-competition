@@ -110,6 +110,40 @@ class OneWireMon:         # 1-Wire master timing checker on P7 (open drain: driv
         if not p and d:
             assert c >= (480 if k else 10), f'release {c} ticks before the next low (after reset: {k})'
 
+class Ps2Mon:             # PS/2 device->host frame checker; CLK = P6, DATA = P7, open drain
+    # Observes what the device drives (line = 0 iff oe); the host never inhibits or drives DATA
+    # (harness assumption), so both pins read back as !oe (od_loop).
+    fields = [('m_pc', 1), ('m_pd', 1), ('m_t', 3), ('m_sd', 2), ('m_n', 4), ('m_par', 1)]
+    loop = set()
+    od_loop = {6, 7}
+    init = (1, 1, 7, 3, 0, 0)
+    @staticmethod
+    def lines(oe):
+        return 1 - ((oe >> 6) & 1), 1 - ((oe >> 7) & 1)
+    def step(self, m, out, oe):
+        pc, pd, t, sd, n, par = m; c, d = self.lines(oe)
+        sd = 0 if d != pd else min(sd + 1, 3)
+        if c != pc:
+            t = 0
+            if not c:                      # falling: host samples d
+                if 1 <= n <= 8: par ^= d
+                if n == 0: par = 0
+                n = n + 1
+            elif n == 11: n = 0
+        else: t = min(t + 1, 7)
+        return (c, d, t, sd, n, par)
+    def check(self, m, out, oe):
+        pc, pd, t, sd, n, par = m; c, d = self.lines(oe)
+        assert not (out >> 6) & 1 and not (out >> 7) & 1, 'line driven high'
+        if d != pd: assert c and pc and t >= 1, 'DATA changed outside mid-CLK-high'
+        if pc and not c:
+            assert sd >= 1, 'DATA changed in the tick before CLK fell'
+            if 1 <= n <= 10: assert t + 1 == 4, f'CLK high {t + 1} ticks'
+            if n == 0: assert d == 0, 'start bit'
+            if n == 9: assert par ^ d == 1, 'odd parity'
+            if n == 10: assert d == 1, 'stop bit'
+        if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
+
 # ---------------- core step ----------------
 def core_succ(c, exact, loop):
     pc, dly, out, oe, x, y, lb = c
@@ -117,6 +151,8 @@ def core_succ(c, exact, loop):
     w = words[pc]; op, idl, arg = w >> 13, (w >> 9) & 15, w & 511
     nx = (pc + 1) % N; pin = arg & 7; b = 1 << pin
     pv = ((out >> pin) & 1) if (exact and pin in loop) else U
+    if exact and pin in getattr(mon, 'od_loop', ()):  # open-drain read-back: low iff driven
+        pv = 0 if (oe >> pin) & 1 else 1
     R = []
     def go(p=nx, o=out, e=oe, xx=x, yy=y, l=lb): R.append((p, idl, o, e, xx, yy, l))
     def both(v): return [0, 1] if v == U else [v]
@@ -173,7 +209,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())

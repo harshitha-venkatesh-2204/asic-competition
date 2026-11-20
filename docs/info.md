@@ -1,6 +1,6 @@
 ## How it works
 
-ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI and I2C on the 8 `uio` pins. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
+ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI, I2C, WS2812, 1-Wire and PS/2 (device side) on the 8 `uio` pins. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
 
 - **Timing:** each instruction takes one *tick*, plus an optional 0–15 tick delay. One tick is `clkdiv+1` system clocks.
 - **Registers:**
@@ -53,6 +53,9 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
    - **UART:** `uart_tx.pe` uses one tick per 1/8 bit; set `clkdiv = clk/(8*baud) - 1`.
    - **SPI master:** `spi_master.pe` uses P2–P5.
    - **I2C:** `i2c_master_write.pe` / `i2c_master.pe` (write + repeated-start read) use P6/P7. They need external pull-ups.
+   - **WS2812 / NeoPixel:** `ws2812.pe` drives DIN on P0. Set `clkdiv = 5` at 48 MHz (125 ns tick), then push G, R, B bytes per LED. Stop pushing for at least 280 µs to latch. Add a 3.3 V→5 V level shifter if the LEDs run at 5 V.
+   - **1-Wire master:** `onewire.pe` uses P7 (open drain, 4.7k pull-up). Set `clkdiv = 47` at 48 MHz (1 µs tick), then push N-1 and N bytes (send 0xFF to read). RX returns the presence byte (0x00 present, 0x80 none), then one byte per byte sent.
+   - **PS/2 device (keyboard/mouse side):** `ps2_device.pe`, with CLK on P6 and DATA on P7 (open drain; the PS/2 host has the pull-ups). Set `clkdiv = 479` at 48 MHz (10 µs tick) and push one byte per frame. CLK runs at 12.5 kHz. Use a level shifter for 5 V PS/2 hosts.
 4. USB: set ui[3]=1 (and ui[4]=1 for low speed), wire D+/D-/pull-up to a USB connector, plug into a PC: it should enumerate as 1209:0001. Read command 0x06 to see the assigned address.
 5. A MicroPython demo is in `demo/tt_demo.py` (untested on hardware).
 
