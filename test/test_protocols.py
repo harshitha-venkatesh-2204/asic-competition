@@ -425,7 +425,8 @@ class Ps2Host:
                 t_dat = cyc
             if clk != pclk:
                 ph = us(cyc - t_clk)
-                if bits:          # inside a frame: check the phase that just ended
+                if bits or (clk and getattr(self, 'tail', False)):   # in a frame, or the low after its stop bit
+                    self.tail = False
                     (self.highs if pclk else self.lows).add(round(ph))
                     if not 30 <= ph <= 50:
                         self.errors.append(f'CLK {"high" if pclk else "low"} {ph:.1f} us not in 30-50')
@@ -441,7 +442,7 @@ class Ps2Host:
                             self.errors.append(f'parity {bits}')
                         self.bytes.append(b)
                         bits = []
-                        self.frame_end = cyc
+                        self.tail = True  # the CLK low after the stop bit is checked too
                 t_clk = cyc
             pclk, pdat = clk, dat
 
