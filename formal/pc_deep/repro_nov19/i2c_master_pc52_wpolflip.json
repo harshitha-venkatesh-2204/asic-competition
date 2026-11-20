@@ -1,0 +1,35 @@
+{
+ "program": "i2c_master",
+ "mutant": "pc52_wpolflip",
+ "fact": "lm_pc52_wpolflip_M3_1_5_value_carried",
+ "expr": "!(c_pc == 53) || c_lb == 1",
+ "n_instr": 56,
+ "referenced_pcs": [
+  53
+ ],
+ "pcs_in_range": true,
+ "golden": "PROVED",
+ "llm_only_bmc80": {
+  "st": "FAIL",
+  "failed": [
+   "lm_pc52_wpolflip_M3_1_5_value_carried"
+  ],
+  "step": 74,
+  "killed": true
+ },
+ "nonllm_v2d80i": {
+  "nonllm": {
+   "st": "FAIL",
+   "failed": [
+    "isa_pc52_wexit",
+    "isa_pc52_wstall"
+   ],
+   "step": 74,
+   "via": "same-trace"
+  },
+  "scripted": "PASS",
+  "killed": true,
+  "llm_unique": false
+ },
+ "strict_llm_unique": false
+}

@@ -1,0 +1,141 @@
+{
+ "summary": {
+  "program": "uart_rx",
+  "depth": 120,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 54,
+   "nonllm": 41,
+   "scripted": 17,
+   "old": 21,
+   "llm": 13
+  },
+  "mutants": 3,
+  "killed": 2,
+  "killed_nonllm": 2,
+  "killed_scripted": 0,
+  "killed_old": 1,
+  "killed_llm": 1,
+  "llm_unique": 0,
+  "llm_rediscovered": 1,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 7521.7
+ },
+ "mutants": [
+  {
+   "id": "pc8_wpolflip",
+   "desc": "wait polarity flipped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc8_wexit",
+     "isa_pc8_wstall",
+     "llm_exp1_20",
+     "ls_pc0_wpin_1_S0_1_6_3"
+    ],
+    "step": 81,
+    "secs": 908.7,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc8_wexit",
+     "isa_pc8_wstall"
+    ],
+    "step": 81,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 174.8,
+    "tail": ""
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_20"
+    ],
+    "step": 81,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "FAIL",
+    "failed": [
+     "llm_exp1_20",
+     "ls_pc0_wpin_1_S0_1_6_3"
+    ],
+    "step": 81,
+    "via": "same-trace"
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": true
+  },
+  {
+   "id": "pc8_wpin+1",
+   "desc": "wait on the wrong pin",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc8_wexit",
+     "isa_pc8_wstall"
+    ],
+    "step": 81,
+    "secs": 931.9,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "isa_pc8_wexit",
+     "isa_pc8_wstall"
+    ],
+    "step": 81,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 159.6,
+    "tail": ""
+   },
+   "old": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 456.6,
+    "tail": ""
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 5271.1,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc10_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 1542.9,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

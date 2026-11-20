@@ -1,0 +1,21 @@
+i2c_master pc38_xysw proposed=11 invalid=1 proved=2 no-kill [] 79
+i2c_master pc52_dly-1 proposed=12 invalid=0 proved=8 no-kill [] 79
+i2c_master pc52_wpin+1 proposed=11 invalid=1 proved=7 no-kill [] 79
+i2c_master pc52_wpolflip proposed=11 invalid=1 proved=6 OWN-KILL ['lm_pc52_wpolflip_M3_1_5_value_carried'] 74
+i2c_master pc55_condsw proposed=12 invalid=0 proved=6 no-kill [] 79
+i2c_master {'targeted': 5, 'proposed': 57, 'invalid': 3, 'proved': 29, 'own_kills': 1, 'secs': 10226.7, 'src': 'llm_multi'}
+uart_rx pc8_wpin+1 proposed=11 invalid=1 proved=3 no-kill [] 79
+uart_rx pc8_wpolflip proposed=10 invalid=2 proved=4 no-kill [] 79
+uart_rx {'targeted': 2, 'proposed': 21, 'invalid': 3, 'proved': 7, 'own_kills': 0, 'secs': 5467.2, 'src': 'llm_multi'}
+chk_uart pc15_elvlflip proposed=12 invalid=0 proved=7 no-kill [] 79
+chk_uart pc16_condsw proposed=11 invalid=1 proved=1 no-kill [] 79
+chk_uart pc16_jmp-1 proposed=11 invalid=1 proved=2 no-kill [] 79
+chk_uart pc18_condsw proposed=11 invalid=1 proved=4 no-kill [] 79
+chk_uart pc2_elvlflip proposed=12 invalid=0 proved=6 no-kill [] 79
+chk_uart pc3_elvlflip proposed=9 invalid=0 proved=3 no-kill [] 79
+chk_uart {'targeted': 6, 'proposed': 66, 'invalid': 3, 'proved': 23, 'own_kills': 0, 'secs': 6827.1, 'src': 'llm_multi'}
+uart_tx pc8_condsw proposed=11 invalid=1 proved=3 no-kill [] 79
+uart_tx pc8_jmp-1 proposed=10 invalid=2 proved=2 no-kill [] 79
+uart_tx {'targeted': 2, 'proposed': 21, 'invalid': 3, 'proved': 5, 'own_kills': 0, 'secs': 2418.2, 'src': 'llm_multi'}
+chk_i2c pc28_condsw proposed=11 invalid=1 proved=5 no-kill [] 79
+chk_i2c {'targeted': 1, 'proposed': 11, 'invalid': 1, 'proved': 5, 'own_kills': 0, 'secs': 262.3, 'src': 'llm_multi'}

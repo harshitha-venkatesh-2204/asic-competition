@@ -1,0 +1,49 @@
+{
+ "program": "chk_i2c",
+ "summary": {
+  "targeted": 1,
+  "proposed": 11,
+  "invalid": 1,
+  "proved": 5,
+  "own_kills": 0,
+  "secs": 262.3,
+  "src": "llm_multi"
+ },
+ "records": [
+  {
+   "mutant": "pc28_condsw",
+   "gen_secs": 149.0,
+   "proposed": 11,
+   "invalid": 1,
+   "status": {
+    "lm_pc28_condsw_M0_0_0_lb_still_set": "PROVED",
+    "lm_pc28_condsw_M0_0_1_x_not_changed": "PROVED",
+    "lm_pc28_condsw_M0_0_2_y_not_changed": "PROVED",
+    "lm_pc28_condsw_M0_0_3_dly_not_changed": "PROVED",
+    "lm_pc28_condsw_M0_1_4_loop_count": "BOUNDED",
+    "lm_pc28_condsw_M0_1_5_sda_state": "BOUNDED",
+    "lm_pc28_condsw_M0_1_6_lb_state": "REFUTED",
+    "lm_pc28_condsw_M0_1_7_x_value": "BOUNDED",
+    "lm_pc28_condsw_M0_2_8_inv1": "BOUNDED",
+    "lm_pc28_condsw_M0_2_10_inv3": "BOUNDED",
+    "lm_pc28_condsw_M0_2_11_inv4": "PROVED"
+   },
+   "exprs": {
+    "lm_pc28_condsw_M0_0_0_lb_still_set": "!(c_pc == 28 && f_ppc != 28) || c_lb == f_plb",
+    "lm_pc28_condsw_M0_0_1_x_not_changed": "!(c_pc == 28 && f_ppc != 28) || c_x == f_px",
+    "lm_pc28_condsw_M0_0_2_y_not_changed": "!(c_pc == 28 && f_ppc != 28) || c_y == f_py",
+    "lm_pc28_condsw_M0_0_3_dly_not_changed": "!(c_pc == 28 && f_ppc != 28) || c_dly == f_pdly",
+    "lm_pc28_condsw_M0_1_4_loop_count": "!(c_pc == 28 && f_ppc == 27) || c_y == 0",
+    "lm_pc28_condsw_M0_1_5_sda_state": "!(c_pc == 13 && f_ppc != 13) || c_lb == 0",
+    "lm_pc28_condsw_M0_1_6_lb_state": "!(c_pc == 11 && f_ppc == 10) || c_lb == 1",
+    "lm_pc28_condsw_M0_1_7_x_value": "!(c_pc == 27 && f_ppc == 26) || c_x == 0",
+    "lm_pc28_condsw_M0_2_8_inv1": "!(c_pc == 28 && f_ppc != 28) || c_oe[0] == f_px[0]",
+    "lm_pc28_condsw_M0_2_10_inv3": "!(c_pc == 28 && f_ppc != 28) || c_y == f_py[0]",
+    "lm_pc28_condsw_M0_2_11_inv4": "!(c_pc == 28 && f_ppc != 28) || c_dly == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}

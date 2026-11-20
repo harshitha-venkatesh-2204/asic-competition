@@ -1,0 +1,4 @@
+{"uart_tx": ["pc8_condsw", "pc8_jmp-1"],
+ "uart_rx": ["pc10_condsw", "pc8_wpin+1", "pc8_wpolflip"],
+ "chk_uart": ["pc15_elvlflip", "pc16_condsw", "pc16_jmp-1", "pc18_condsw", "pc1_condsw", "pc21_condsw", "pc2_elvlflip", "pc3_elvlflip"],
+ "chk_i2c": ["pc28_condsw"]}

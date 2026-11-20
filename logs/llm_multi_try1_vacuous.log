@@ -1,0 +1,4 @@
+i2c_master pc10_condsw proposed=11 invalid=1 proved=6 no-kill [] 79
+i2c_master pc17_condsw proposed=12 invalid=0 proved=5 no-kill [] 79
+i2c_master pc38_xysw proposed=11 invalid=1 proved=2 no-kill [] 79
+i2c_master pc52_dly-1 proposed=11 invalid=1 proved=9 no-kill [] 79

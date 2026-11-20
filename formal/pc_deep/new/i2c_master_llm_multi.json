@@ -1,0 +1,205 @@
+[
+ {
+  "id": "lm_pc38_xysw_M0_1_4_reg_y_unmodified",
+  "expr": "!(c_pc == 38 && f_ppc != 38) || c_y == f_py",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc38_xysw"
+ },
+ {
+  "id": "lm_pc38_xysw_M0_1_6_clk_reset_before_read",
+  "expr": "!(c_pc == 48 && f_ppc != 48) || !c_oe[1]",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc38_xysw"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_0_0_i2c_master_bug1",
+  "expr": "!(c_pc == 52 && f_ppc != 52) || c_dly == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_0_1_i2c_master_bug2",
+  "expr": "!(c_pc == 53 && f_ppc == 52) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_0_3_i2c_master_bug4",
+  "expr": "!(c_pc == 55 && f_ppc == 54) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_1_4_lb_still_set",
+  "expr": "!(c_pc == 30 && f_ppc != 30) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_1_6_y_still_one",
+  "expr": "!(c_pc == 37 && f_ppc != 37) || c_y == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_2_8_lb_after_wait_52",
+  "expr": "!(c_pc == 53 && f_ppc == 52 && f_pdly == 0) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_2_9_x_after_rbit_46",
+  "expr": "!(c_pc == 47 && f_ppc == 46 && f_pdly == 0) || c_x == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_dly_1_M1_2_10_y_before_ack_49",
+  "expr": "!(c_pc == 50 && f_ppc == 49 && f_pdly == 0) || c_y == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_dly-1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_0_3_sda_level_after_stop",
+  "expr": "!(c_pc == 12 && f_ppc != 12) || c_out[6] == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_1_4_i2c_master_wait_pin_52",
+  "expr": "!(c_pc == 53 && f_ppc != 52) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_1_5_i2c_master_x_value_at_jump_n",
+  "expr": "!(c_pc == 30 && f_ppc != 29) || c_x == 7",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_1_6_i2c_master_read_loop_bound",
+  "expr": "!(c_pc == 48 && f_ppc != 47) || c_y >= 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_2_9_52_lb_reset",
+  "expr": "!(f_ppc == 52 && f_pdly == 0 && c_pc == 53 && c_lb == 0)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_2_10_53_pin_check",
+  "expr": "!(f_ppc == 53 && f_pdly == 0 && c_pc == 54 && f_plb != 1)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpin_1_M2_2_11_53_lb_wait",
+  "expr": "!(f_ppc == 53 && f_pdly == 0 && c_pc == 54 && c_lb == 0)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpin+1"
+ },
+ {
+  "id": "lm_pc52_wpolflip_M3_0_1_x_not_changed",
+  "expr": "!(c_pc == 52 && f_ppc != 52) || c_x == f_px",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpolflip"
+ },
+ {
+  "id": "lm_pc52_wpolflip_M3_0_2_y_not_changed",
+  "expr": "!(c_pc == 52 && f_ppc != 52) || c_y == f_py",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpolflip"
+ },
+ {
+  "id": "lm_pc52_wpolflip_M3_0_3_dly_not_changed",
+  "expr": "!(c_pc == 52 && f_ppc != 52) || c_dly == f_pdly",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpolflip"
+ },
+ {
+  "id": "lm_pc52_wpolflip_M3_1_4_frame_condition",
+  "expr": "!(c_pc == 52 && f_ppc != 52) || c_lb == f_plb",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpolflip"
+ },
+ {
+  "id": "lm_pc52_wpolflip_M3_1_5_value_carried",
+  "expr": "!(c_pc == 53) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpolflip"
+ },
+ {
+  "id": "lm_pc52_wpolflip_M3_1_7_loop_count_bound",
+  "expr": "!(c_pc == 52 && f_ppc == 52) || c_x == f_px",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc52_wpolflip"
+ },
+ {
+  "id": "lm_pc55_condsw_M4_0_0_lb_reset",
+  "expr": "!(c_pc == 55 && f_ppc != 55) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc55_condsw"
+ },
+ {
+  "id": "lm_pc55_condsw_M4_1_5_x_invariant",
+  "expr": "!(c_pc == 2 && f_ppc != 55) || c_x == f_px",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc55_condsw"
+ },
+ {
+  "id": "lm_pc55_condsw_M4_1_7_dly_invariant",
+  "expr": "!(c_pc == 55 && f_ppc != 55) || c_dly == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc55_condsw"
+ },
+ {
+  "id": "lm_pc55_condsw_M4_2_8_lb_still_set",
+  "expr": "!(c_pc == 56 && f_ppc == 55 && c_lb == 0)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc55_condsw"
+ },
+ {
+  "id": "lm_pc55_condsw_M4_2_9_x_not_increased",
+  "expr": "!(c_pc == 27 && f_ppc == 26 && c_x > 0)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc55_condsw"
+ },
+ {
+  "id": "lm_pc55_condsw_M4_2_11_lb_reset_after_read",
+  "expr": "!(c_pc == 56 && f_ppc == 54 && c_lb == 1)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc55_condsw"
+ }
+]

@@ -253,3 +253,65 @@ Final numbers, with i2c_master's 34 survivors still pending (`tools/v2_final.py`
 | ≥ half of v2 mutants (111/222) killed or EQUIV-PROVED | ≥ 174/222 | **YES** |
 
 i2c_master cannot change either verdict. The LLM-unique count is 0 for all 23 of its earlier kills, and any new i2c_master kills would be checked with isa in the NON-LLM pool.
+
+## Nov 18–19 runs: i2c_master isa recheck, depth-120 recheck, llm_multi, lb-invariant equivalence proofs (2026-11-19 run)
+
+The Nov 18 run stopped mid-way and left its work uncommitted; the background jobs it started finished afterwards
+and are merged here (`tools/v2_final.py` → `formal/pc_deep/v2_final.json`).
+
+- **i2c_master v2d80i** (34 survivors, depth 80, all facts incl. `isa`, strict, golden control PASS, 0 errors, ended
+  Nov 18 22:28 CST): **30/34 killed, all by NON-LLM facts**, LLM-unique 0. Left: `pc10_condsw`, `pc17_condsw`,
+  `pc38_xysw`, `pc55_condsw`.
+- **v2d120** (depth 120, 14 EQUIV-BOUNDED survivors, strict, golden controls PASS): uart_tx 2/2, uart_rx 2/3,
+  chk_i2c 0/1 killed, all by NON-LLM facts (LLM-unique 0). **chk_uart crashed** with a `TimeoutExpired` (one sby call
+  over 7200 s) after 3/8 mutants (`pc16_condsw`, `pc18_condsw` killed; `pc1_condsw` not). The `rc=0` in the progress
+  log was the status of `date`, not of the job. `deep_cert.py` now records a timeout as `st=TIMEOUT` (never a kill)
+  instead of crashing, with `DC_TIMEOUT` to set the limit. A kill now counts as LLM-unique only if the NON-LLM BMC
+  finished with PASS. A TIMEOUT or ERROR there leaves the attribution undecided.
+- **Lockstep equivalence with a state invariant** (`tools/equiv_lbdead.py`, `formal/equiv_mut_dead/v2_lb/`). This uses a
+  full-state lockstep miter: every flip-flop of both cores is exposed and asserted equal in every cycle, plus a
+  case invariant on the golden core. k-induction runs at k=12 with yices. A `condsw` mutant (`jmp top` → `jmp lb top`)
+  is equivalent when `lb` is provably 1 at that pc, because an earlier `wait 1 PIN` sets it and nothing in between
+  writes it. **EQUIV-PROVED** (basecase and induction pass; all re-run on Nov 19 with the same result):
+  uart_rx `pc10_condsw`, chk_uart `pc1_condsw`, `pc21_condsw`, chk_i2c `pc28_condsw`, i2c_master `pc10_condsw`,
+  `pc17_condsw`, and `pc55_condsw` (new on Nov 19). Controls fail as expected: chk_uart `pc18_condsw` with the opposite
+  invariant, and the killed i2c_master `pc4_condsw`.
+- **i2c_master `pc38_xysw` EQUIV-PROVED (Nov 19).** The mutation is `set y 0` → `set x 0` at pc 38. The invariant is
+  `y <= 1 && (pc == 37 || 39 <= pc <= 48 || y == 0)`: y is set to 1 only at pc 36, which jumps over pc 38, and
+  pc 48 `jmp y--` returns it to 0 (y-- saturates at 0), so the golden write at pc 38 is a no-op. The **relaxed** lockstep
+  lets only `x`/`f_x` differ, and only while pc ∈ {39, 40, 41}: pc 41 `set x 7` overwrites x, and pc 39–40 (`set oe`)
+  do not read it. Every other flip-flop stays locked in every cycle. Basecase and induction pass. Control: the killed
+  `pc36_xysw` (`set y 1` → `set x 1`) under the same invariant and relaxation **fails** M_lock (basecase, step 10).
+- **llm_multi** (`tools/llm_multi.py`, local 7B, multi-instruction / frame / ordering prompts, 16 targets in 5
+  programs; 176 proposals, 69 PROVED on golden). One provisional own-kill: i2c_master **`pc52_wpolflip`** by
+  `lm_pc52_wpolflip_M3_1_5_value_carried` = `!(c_pc == 53) || c_lb == 1`. **Strict check (Nov 19,
+  `tools/repro_own_kill.py`, `formal/pc_deep/repro_nov19/i2c_master_pc52_wpolflip.json`):** re-proved on golden
+  (PROVED). It is non-vacuous: pc 53 exists in the 56-instruction program. A depth-80 BMC with only that fact reproduces
+  the kill (FAIL at step 74). But the NON-LLM `isa_pc52_wexit` / `isa_pc52_wstall` facts kill the same mutant on the same
+  step-74 trace (v2d80i), so it is **LLM-rediscovered, not LLM-unique**. llm_multi picked it as a target only because
+  i2c_master's isa recheck had not finished when llm_multi started. The other 15 targets gave 0 own-kills.
+- **v2d92** (started Nov 19 21:27 CST under nohup, `logs/v2d92.sh`, `logs/deep_cert_v2d92.log`) rechecks the last 4
+  chk_uart survivors at depth 92 with a 6 h per-BMC timeout. Still running when this was written: **PARTIAL**.
+
+Per-mutant merge (Nov 19, 21:45 CST):
+
+| program | mutants | killed | llm_unique | llm_unique_pre_isa | surv | EQUIV-PROVED | EQUIV-BOUNDED | UNKNOWN | DISTINGUISHABLE | pending |
+|---|---|---|---|---|---|---|---|---|---|---|
+| uart_tx | 12 | 12 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| uart_rx | 12 | 11 | 0 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| spi_mode0 | 16 | 16 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chk_uart | 25 | 19 | 0 | 2 | 6 | 2 | 4 | 0 | 0 | 0 |
+| chk_i2c | 47 | 46 | 0 | 5 | 1 | 1 | 0 | 0 | 0 | 0 |
+| chk_spi_mode0 | 53 | 51 | 0 | 5 | 2 | 2 | 0 | 0 | 0 | 0 |
+| i2c_master | 57 | 53 | 0 | 0 | 4 | 4 | 0 | 0 | 0 | 0 |
+| **total** | 222 | 208 | 0 | 16 | 14 | 10 | 4 | 0 | 0 | 0 |
+
+killed 208/222; killed or EQUIV-PROVED **218/222 (98 %)**; kill rate excl. proved-equivalent 208/212; strict LLM-unique **0**.
+The 4 survivors not proved equivalent, all chk_uart and all EQUIV-BOUNDED, are `pc2_elvlflip`, `pc3_elvlflip`,
+`pc15_elvlflip` and `pc16_jmp-1`. They act at t=76–77 of a UART frame (stop-bit checks), so they are probably
+distinguishable just past depth 80. That is why v2d92 is running.
+
+| threshold | value | met? |
+|---|---|---|
+| ≥ 3 reproducible strict LLM-unique kills | 0 (1 reproducible LLM own-kill, but also NON-LLM) | **NO** |
+| ≥ half of v2 (111/222) killed or EQUIV-PROVED | 218/222 | **YES** |

@@ -1,0 +1,82 @@
+{
+ "program": "uart_rx",
+ "summary": {
+  "targeted": 2,
+  "proposed": 21,
+  "invalid": 3,
+  "proved": 7,
+  "own_kills": 0,
+  "secs": 5467.2,
+  "src": "llm_multi"
+ },
+ "records": [
+  {
+   "mutant": "pc8_wpin+1",
+   "gen_secs": 375.3,
+   "proposed": 11,
+   "invalid": 1,
+   "status": {
+    "lm_pc8_wpin_1_M0_0_0_lb_stable": "PROVED",
+    "lm_pc8_wpin_1_M0_0_1_x_value": "BOUNDED",
+    "lm_pc8_wpin_1_M0_0_2_y_value": "BOUNDED",
+    "lm_pc8_wpin_1_M0_0_3_pin_state": "BOUNDED",
+    "lm_pc8_wpin_1_M0_1_4_1": "PROVED",
+    "lm_pc8_wpin_1_M0_1_5_2": "PROVED",
+    "lm_pc8_wpin_1_M0_1_6_3": "BOUNDED",
+    "lm_pc8_wpin_1_M0_1_7_4": "BOUNDED",
+    "lm_pc8_wpin_1_M0_2_9_x_value_after_jump": "BOUNDED",
+    "lm_pc8_wpin_1_M0_2_10_pin_state_before_wait": "BOUNDED",
+    "lm_pc8_wpin_1_M0_2_11_program_counter_after_jump": "BOUNDED"
+   },
+   "exprs": {
+    "lm_pc8_wpin_1_M0_0_0_lb_stable": "!(c_pc == 8 && f_ppc != 8) || c_lb == f_plb",
+    "lm_pc8_wpin_1_M0_0_1_x_value": "!(c_pc == 10) || c_x == 7",
+    "lm_pc8_wpin_1_M0_0_2_y_value": "!(c_pc == 3) || c_y <= 1",
+    "lm_pc8_wpin_1_M0_0_3_pin_state": "!(c_pc == 8 && f_ppc != 8) || f_pin[2] == 0",
+    "lm_pc8_wpin_1_M0_1_4_1": "!(c_pc == 8 && f_ppc != 8) || c_lb == 0",
+    "lm_pc8_wpin_1_M0_1_5_2": "!(c_pc == 9 && f_ppc != 9) || c_lb == 1",
+    "lm_pc8_wpin_1_M0_1_6_3": "!(c_pc == 10 && f_ppc != 10) || c_lb == 0",
+    "lm_pc8_wpin_1_M0_1_7_4": "!(c_pc == 2 && f_ppc != 2) || f_px[7] == f_py[7]",
+    "lm_pc8_wpin_1_M0_2_9_x_value_after_jump": "!(c_pc == 9 && f_ppc == 8) || c_x[7] == 0",
+    "lm_pc8_wpin_1_M0_2_10_pin_state_before_wait": "!(c_pc == 8 && f_ppc != 8) || f_pin[2] == 1",
+    "lm_pc8_wpin_1_M0_2_11_program_counter_after_jump": "!(c_pc == 10 && f_ppc == 9) || c_pc == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  },
+  {
+   "mutant": "pc8_wpolflip",
+   "gen_secs": 98.8,
+   "proposed": 10,
+   "invalid": 2,
+   "status": {
+    "lm_pc8_wpolflip_M1_0_1_x_value_after_jump": "BOUNDED",
+    "lm_pc8_wpolflip_M1_0_2_y_value_after_jump": "BOUNDED",
+    "lm_pc8_wpolflip_M1_0_3_dly_reset_after_jump": "PROVED",
+    "lm_pc8_wpolflip_M1_1_4_lb_reset": "PROVED",
+    "lm_pc8_wpolflip_M1_1_5_x_reset": "PROVED",
+    "lm_pc8_wpolflip_M1_1_6_y_reset": "PROVED",
+    "lm_pc8_wpolflip_M1_1_7_lb_stable": "BOUNDED",
+    "lm_pc8_wpolflip_M1_2_9_x_value": "BOUNDED",
+    "lm_pc8_wpolflip_M1_2_10_y_value": "BOUNDED",
+    "lm_pc8_wpolflip_M1_2_11_loop_counter": "BOUNDED"
+   },
+   "exprs": {
+    "lm_pc8_wpolflip_M1_0_1_x_value_after_jump": "!(c_pc == 10 && f_ppc != 10) || c_x == 0",
+    "lm_pc8_wpolflip_M1_0_2_y_value_after_jump": "!(c_pc == 10 && f_ppc != 10) || c_y <= 1",
+    "lm_pc8_wpolflip_M1_0_3_dly_reset_after_jump": "!(c_pc == 10 && f_ppc != 10) || c_dly == 0",
+    "lm_pc8_wpolflip_M1_1_4_lb_reset": "!((c_pc == 10) && (c_lb != f_plb))",
+    "lm_pc8_wpolflip_M1_1_5_x_reset": "!((c_pc == 10) && (c_x != f_px))",
+    "lm_pc8_wpolflip_M1_1_6_y_reset": "!((c_pc == 10) && (c_y != f_py))",
+    "lm_pc8_wpolflip_M1_1_7_lb_stable": "!(c_pc == 6 && c_lb != f_plb)",
+    "lm_pc8_wpolflip_M1_2_9_x_value": "!(c_pc == 10 && f_ppc != 10) || c_x == 7",
+    "lm_pc8_wpolflip_M1_2_10_y_value": "!(c_pc == 3 && f_ppc != 3) || c_y <= 7",
+    "lm_pc8_wpolflip_M1_2_11_loop_counter": "!(c_pc == 9 && f_ppc != 9) || c_x == 0"
+   },
+   "own_kill": false,
+   "own_kill_by": [],
+   "own_step": 79
+  }
+ ]
+}

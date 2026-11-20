@@ -1,0 +1,150 @@
+{
+ "method": "lockstep miter (smtbmc yices, k-induction k=12) as formal/equiv_mut_dead/chk_spi_mode0_v2, M_dead replaced by a case invariant M_inv on the golden core",
+ "date": "2026-11-18",
+ "results": [
+  {
+   "program": "i2c_master",
+   "mutant": "pc10_condsw",
+   "role": "target",
+   "invariant": "(apc != 8 && apc != 9 && apc != 10) || flao",
+   "why": "pc10 `jmp top` -> `jmp lb top`; pc7 `wait 1 SCL` leaves lb=1 and pc8-9 (`set oe`) do not write lb",
+   "word": "0x0002 -> 0x0142",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc17_condsw",
+   "role": "target",
+   "invariant": "(apc != 16 && apc != 17) || flao",
+   "why": "pc17 `jmp top` -> `jmp lb top`; pc15 `wait 1 SCL` leaves lb=1 and pc16 (`set oe`) does not write lb",
+   "word": "0x0002 -> 0x0142",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "uart_rx",
+   "mutant": "pc10_condsw",
+   "role": "target",
+   "invariant": "(apc != 9 && apc != 10) || flao",
+   "why": "pc10 `jmp top` -> `jmp lb top`; pc8 `wait 1 RX` leaves lb=1 and pc9 (`flag 0`) does not write lb",
+   "word": "0x0000 -> 0x0140",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc1_condsw",
+   "role": "target",
+   "invariant": "apc != 1 || flao",
+   "why": "pc1 `jmp start` -> `jmp lb start`; pc0 `wait 1 RX` leaves lb=1",
+   "word": "0x0005 -> 0x0145",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc21_condsw",
+   "role": "target",
+   "invariant": "(apc != 19 && apc != 20 && apc != 21) || flao",
+   "why": "pc21 `jmp top` -> `jmp lb top`; e3 (pc19) is only entered by `jmp lb e3` (lb=1) and pc19-20 (`viol`, `push`) do not write lb",
+   "word": "0x0000 -> 0x0140",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "chk_i2c",
+   "mutant": "pc28_condsw",
+   "role": "target",
+   "invariant": "(apc != 26 && apc != 27 && apc != 28) || flao",
+   "why": "pc28 `jmp idle` -> `jmp lb idle`; rise (pc26) is only entered by pc16 `jmp lb rise` (lb=1) and pc26-27 (`jmp !y`, `viol`) do not write lb",
+   "word": "0x0000 -> 0x0140",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "chk_uart",
+   "mutant": "pc18_condsw",
+   "role": "control",
+   "invariant": "(apc != 17 && apc != 18) || !flao",
+   "why": "control: lb=0 at pc18, so `jmp lb top` falls through into e3 (viol 3) - must FAIL",
+   "word": "0x0000 -> 0x0140",
+   "cls": "FAIL as expected",
+   "basecase": "pass",
+   "induction": "?",
+   "failed": [
+    "M_lock"
+   ]
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc4_condsw",
+   "role": "control",
+   "invariant": "1",
+   "why": "control: killed v2 mutant, must FAIL",
+   "word": "0x008b -> 0x004b",
+   "cls": "FAIL as expected",
+   "basecase": "fail",
+   "induction": "?",
+   "failed": [
+    "M_lock"
+   ]
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc55_condsw",
+   "role": "target",
+   "invariant": "(apc != 53 && apc != 54 && apc != 55) || flao",
+   "why": "pc55 `jmp top` -> `jmp lb top`; pc52 `wait 1 SCL` leaves lb=1 and pc53-54 (`set oe`) do not write lb",
+   "word": "0x0002 -> 0x0142",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc38_xysw",
+   "role": "target",
+   "invariant": "fyao <= 1 && (apc == 37 || (apc >= 39 && apc <= 48) || fyao == 0)",
+   "why": "pc38 `set y 0` -> `set x 0`; y==0 at pc38 (golden write is a no-op) and x is dead until pc41 `set x 7`",
+   "relax": {
+    "x": "apc == 39 || apc == 40 || apc == 41"
+   },
+   "word": "0x8180 -> 0x8100",
+   "cls": "EQUIV-PROVED",
+   "basecase": "pass",
+   "induction": "pass",
+   "failed": []
+  },
+  {
+   "program": "i2c_master",
+   "mutant": "pc36_xysw",
+   "role": "control",
+   "invariant": "fyao <= 1 && (apc == 37 || (apc >= 39 && apc <= 48) || fyao == 0)",
+   "why": "control for the relaxed pc38 miter: killed v2 mutant (`set y 1` -> `set x 1`), same invariant + relaxation - must FAIL",
+   "relax": {
+    "x": "apc == 39 || apc == 40 || apc == 41"
+   },
+   "word": "0x8181 -> 0x8101",
+   "cls": "FAIL as expected",
+   "basecase": "fail",
+   "induction": "?",
+   "failed": [
+    "M_lock"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[tasks]
+prove
+[options]
+prove: mode prove
+prove: depth 12
+[engines]
+smtbmc yices
+[script]
+read_verilog -formal -DFW_HEX="a.hex" -DFW_HEX_B="b.hex" pe_fifo.v pe_core.v pe_core_b.v
+chformal -assert -remove
+chformal -cover -remove
+proc
+flatten
+memory_map
+opt_clean
+expose -dff pe_core pe_core_b
+read_verilog -formal -sv miter.sv
+prep -top miter
+opt -fast
+[files]
+/workspace/asic-competition/src/pe_fifo.v
+/workspace/asic-competition/src/pe_core.v
+pe_core_b.v
+miter.sv
+a.hex
+b.hex

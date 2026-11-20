@@ -42,7 +42,7 @@ AUX = '''  // aux monitor registers (deep_cert): previous pc and whether the pre
 # golden-proof harness = pcprove harness + aux registers (old facts do not use them)
 pcprove.HARNESS = pcprove.HARNESS.replace('`include "fw_common.vh"\n', '`include "fw_common.vh"\n' + AUX)
 OLD = ('scripted', 'trace', 'llm_exp1', 'llm_trace')
-LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100', 'llm_v2', 'llm_v2cex')
+LLM = ('llm_exp1', 'llm_trace', 'llm_surv', 'llm_postset', 'llm_d100', 'llm_v2', 'llm_v2cex', 'llm_multi')
 MUTH = '''`default_nettype none
 `define FW_FREE_VIOL
 module pc_h (input wire clk, rst_n, run, soft_rst, input wire [15:0] clkdiv,
@@ -106,9 +106,15 @@ def bmc(d, words, facts, depth, ref):
     (d / 'h.sv').write_text(MUTH.format(asserts='\n'.join(f'    P_{f["id"]}: assert ({f["expr"]});' for f in facts)))
     (d / 'm.sby').write_text(MSBY.format(depth=depth, root=R, src=os.environ.get('PC_SRC', str(R / 'src'))))
     t = time.time()
-    r = subprocess.run([pcprove.SBY, '-f', 'm.sby'], cwd=d, capture_output=True, text=True, timeout=7200)
-    out = r.stdout
+    # 2026-11-19: a timeout no longer crashes the whole program run (v2d120 chk_uart died on TimeoutExpired after 3/8);
+    # it is recorded as st=TIMEOUT (never a kill; never counts as 'NON-LLM does not kill', see llm_unique below)
+    try:
+        out = subprocess.run([pcprove.SBY, '-f', 'm.sby'], cwd=d, capture_output=True, text=True,
+                             timeout=int(os.environ.get('DC_TIMEOUT', '7200'))).stdout
+    except subprocess.TimeoutExpired as e:
+        out = (e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or '')) + '\nTIMEOUT'
     if 'DONE (PASS' in out: st = 'PASS'
+    elif out.endswith('TIMEOUT'): st = 'TIMEOUT'
     elif 'DONE (FAIL' in out: st = 'FAIL'
     else: st = 'ERROR'
     failed = sorted(set(re.findall(r'P_([A-Za-z0-9_+\-]+)', ' '.join(l for l in out.splitlines() if 'ssert' in l and 'fail' in l.lower()))))
@@ -225,7 +231,8 @@ def main():
                     else:
                         rec[s] = bmc(base / s, mw, sets[s], depth, ref) if sets[s] else dict(st='EMPTY', failed=[])
             rec['killed'] = kill(rec['all'])
-            rec['llm_unique'] = rec['killed'] and not kill(rec.get('nonllm', {'st': 'x'}))
+            # strict: LLM-unique only if the NON-LLM BMC finished with PASS (a TIMEOUT/ERROR there is undecided, not unique)
+            rec['llm_unique'] = rec['killed'] and rec.get('nonllm', {}).get('st') == 'PASS'
             # LLM facts alone also kill, but some non-LLM fact (scripted/hand/postset/cfg) does too
             rec['llm_rediscovered'] = rec['killed'] and kill(rec.get('llm', {'st': 'x'})) and not rec['llm_unique']
             print('  ', p, mid, 'KILLED' if rec['killed'] else rec['all']['st'], 'step', rec['all']['step'],
