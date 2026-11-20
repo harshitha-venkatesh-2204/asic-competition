@@ -1,0 +1,39 @@
+# 1-Wire master (Maxim/Analog Devices, standard speed) on P7, open drain, external 4.7k pull-up.
+# Tick = 1 us: clkdiv = CLK/1 MHz - 1 (47 at 48 MHz).
+# Transaction: host pushes N-1, then N bytes (LSB first on the wire). The engine sends a reset
+# pulse, samples presence and pushes one status byte (0x00 = device present, 0x80 = none, same
+# encoding as the I2C ACK/NACK byte), then runs one 70 us read/write slot per bit and pushes the
+# byte read back for every byte sent. To READ a byte, send 0xFF: a slave that answers '0' holds
+# the line low through the sample point.
+# Timing (AN126 / DS18B20 standard speed): reset low 482 us, presence sampled 70 us after
+# release, next slot 491 us after release (tRSTH >= 480);
+# slot = 6 us low, data, sample at 13 us, release at 60 us, 10 us recovery.
+.pin DQ 7
+        set pin DQ 0          # DQ only ever driven low (open drain)
+top:    pull                  # N-1
+        movy
+        set oe DQ 1           # reset pulse: 1 + 1 + 30 x 16 = 482 us low
+        set x 29
+rst:    jmp x-- rst [15]
+        set oe DQ 0 [15]      # release, then sample presence 70 us later
+        nop [15]
+        nop [15]
+        nop [15]
+        nop [4]
+        clrisr
+        in DQ                 # ISR = DQ << 7: 0x00 = presence pulse seen
+        push
+        set x 25              # rest of the reset recovery: 491 us after release (>= 480)
+rrec:   jmp x-- rrec [15]
+byte:   pull
+        set x 7
+bit:    set oe DQ 1 [5]       # t0..5    slot start: 6 us low
+        out DQ od [6]         # t6..12   bit 1: release; bit 0: keep low
+        in DQ [15]            # t13      sample (slave's bit when we sent 1)
+        nop [15]              # t29..44
+        nop [14]              # t45..59
+        set oe DQ 0 [8]       # t60..68  release (end of a write-0 low)
+        jmp x-- bit           # t69      70 us slot
+        push                  # byte read back (LSB first)
+        jmp y-- byte
+        jmp top

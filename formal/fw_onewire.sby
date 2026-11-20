@@ -1,0 +1,27 @@
+[tasks]
+prove
+
+[options]
+prove: mode prove
+prove: depth 4
+# no cover task: the first slot is ~1000 clocks deep; all three pulse kinds are covered in
+# simulation (test_protocols checks reset 482, write-0 60 and write-1 6 us pulses)
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -DFW_HEX="onewire.hex" pe_fifo.v pe_core.v
+read_verilog -formal -sv fw_onewire.sv
+prep -top fw_onewire
+memory_map
+opt -fast
+
+[files]
+../src/pe_fifo.v
+../src/pe_core.v
+fw_onewire.sv
+fw_common.vh
+fw/onewire.hex
+fw/onewire_xinv.vh
+fw/onewire_labels.vh

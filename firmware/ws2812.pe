@@ -1,0 +1,21 @@
+# WS2812 / WS2812B / SK6812 ("NeoPixel") LED-chain driver on P0. One wire, no clock:
+# every bit is a 10-tick period, high 3 ticks then low 7 ('0') or high 6 then low 4 ('1').
+# Tick = 125 ns at 48 MHz with clkdiv = 5 (CLK/(8 MHz) - 1), so 1 bit = 1.25 us (800 kbit/s):
+#   T0H 375 ns, T0L 875 ns, T1H 750 ns, T1L 500 ns  (WS2812B datasheet: 400/850/800/450 +-150 ns).
+# Host pushes bytes in wire order (G, R, B per LED, MSB first). Every byte boundary keeps the
+# exact 10-tick bit period (bit 7 is unrolled so pull + set x hide inside its low phase).
+# When the host stops pushing, PULL stalls with DIN low: a gap >= 50 us (>= 280 us for
+# WS2812B v5) is the latch/reset that makes the chain display the frame.
+.pin DIN 0
+        set pin DIN 0
+        set oe DIN 1
+top:    pull                  # low tick 3 of the previous bit (stalls low = reset/latch)
+        set x 6               # low tick 4
+bit:    set pin DIN 1 [2]     # 3 ticks high
+        out DIN msb [2]       # 3 ticks: data bit (high = '1', low = '0')
+        set pin DIN 0 [1]     # 2 ticks low
+        jmp x-- bit [1]       # 2 ticks low  -> bits 0..6: 3 + 3 + 4 = 10 ticks
+        set pin DIN 1 [2]     # bit 7 (last of the byte), unrolled
+        out DIN msb [2]
+        set pin DIN 0         # 1 tick low
+        jmp top               # 1 tick low (+ pull + set x = 4 ticks low)
