@@ -1,0 +1,47 @@
+# PS/2 device -> host (keyboard / mouse side): sends each byte the host MCU pushes as one PS/2
+# frame: start 0, 8 data bits LSB first, ODD parity, stop 1. The device drives the clock.
+# CLK = P6, DATA = P7, both open drain (the PS/2 host has the pull-ups).
+# Tick = 10 us: clkdiv = CLK/100 kHz - 1 (479 at 48 MHz). CLK = 8 ticks = 80 us (12.5 kHz;
+# spec 10-16.7 kHz), 40 us high / 40 us low (spec 30-50). DATA changes only in the middle of a
+# CLK-high phase (20 us after the rising edge, 20 us before the falling edge; spec >= 5 us).
+# The host samples DATA on the falling edge of CLK.
+# Before each frame the device waits for CLK released (the host is not inhibiting).
+# Odd parity uses the program counter (like uart_tx_8e1.pe): an "even so far" and an "odd so
+# far" copy of the bit loop; each bit reads DATA back (in DATA -> LB) to pick the path.
+.pin CLK 6
+.pin DATA 7
+        set pin CLK 0
+        set pin DATA 0
+top:    pull
+        wait 1 CLK            # host inhibit: wait until CLK is released
+        set oe DATA 1 [1]     # start bit 0, set while CLK is high
+        set oe CLK 1 [2]      # CLK falls: host samples start bit; 4 ticks low
+        set x 7
+bitE:   set oe CLK 0 [1]      # CLK rises; 2 ticks high
+        out DATA od           # mid-high: data bit (release = 1)
+        in DATA               # read back -> LB
+        set oe CLK 1 [1]      # CLK falls: host samples; low = 2 + jmp + jmp = 4 ticks
+        jmp lb oE             # a 1: ones so far become odd
+eE:     jmp x-- bitE
+parE:   set oe CLK 0 [1]      # even number of ones: parity bit 1
+        set oe DATA 0
+        nop
+        set oe CLK 1 [2]
+        jmp stop
+bitO:   set oe CLK 0 [1]
+        out DATA od
+        in DATA
+        set oe CLK 1 [1]
+        jmp lb eE             # a 1: back to even
+oE:     jmp x-- bitO
+parO:   set oe CLK 0 [1]      # odd number of ones: parity bit 0
+        set oe DATA 1
+        nop
+        set oe CLK 1 [2]
+        jmp stop
+stop:   set oe CLK 0 [1]
+        set oe DATA 0         # stop bit 1
+        nop
+        set oe CLK 1 [3]      # last falling edge; 4 ticks low
+        set oe CLK 0          # release CLK: bus idle (both lines high)
+        jmp top

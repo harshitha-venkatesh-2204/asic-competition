@@ -16,7 +16,7 @@ which is an independent second check of the same claims.
            every tick is one clock (the harness assumes run=1, clkdiv=0)
 usage: fwinv.py <hex> [coarse | exact <monitor> [args]] -> <hex-stem>_inv.vh
 """
-import sys
+import os, sys
 hexf = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else 'coarse'
 words = [int(l, 16) for l in open(hexf) if l.strip()]
 N = len(words)
@@ -69,6 +69,81 @@ class SpiMon:             # SCK=2 MOSI=3 CS=5, mode m
         if not cs and not pcs and mosi != pmosi:
             assert sck == (1 - idle if self.cpha else idle), 'MOSI changed in wrong phase'
 
+class Ws2812Mon:          # WS2812 bit-timing checker on pins_out[0], 1 tick per clock
+    fields = [('m_p', 1), ('m_h', 3), ('m_l', 4), ('m_hl', 3), ('m_bi', 3)]
+    loop = set()
+    init = (0, 0, 0, 0, 0)
+    def step(self, m, out, oe):
+        p, h, l, hl, bi = m; d = out & 1
+        if p and not d: hl, l, bi = h, 1, (bi + 1) % 8
+        elif not p and d: h = 1
+        elif d: h = min(h + 1, 7)
+        else: l = min(l + 1, 15)
+        return (d, h, l, hl, bi)
+    def check(self, m, out, oe):
+        p, h, l, hl, bi = m; d = out & 1
+        if p and not d: assert h in (3, 6), f'high pulse {h} ticks'
+        if not p and d and hl:
+            if bi: assert hl + l == 10, f'bit period {hl + l} inside a byte'
+            else: assert hl + l >= 10, f'bit period {hl + l} at a byte boundary'
+
+class OneWireMon:         # 1-Wire master timing checker on P7 (open drain: driven low iff oe[7])
+    # m_c counts the current low (exact, to 511) or release (saturates at the bound it is checked
+    # against: 480 after a reset pulse, 10 after a slot); m_k = the last low was the reset pulse.
+    # Scope: RX FIFO never full (assume !rx_full): a PUSH stall only lengthens a release.
+    fields = [('m_p', 1), ('m_c', 9), ('m_k', 1)]
+    loop = set()
+    init = (0, 480, 1)              # after reset the line has been released 'forever'
+    no_rx_full = True
+    def step(self, m, out, oe):
+        p, c, k = m; d = (oe >> 7) & 1
+        if p != d:
+            if p: k = 1 if c == 482 else 0
+            c = 1
+        elif d: c = min(c + 1, 511)
+        else: c = min(c + 1, 480 if k else 10)
+        return (d, c, k)
+    def check(self, m, out, oe):
+        p, c, k = m; d = (oe >> 7) & 1
+        assert not (out >> 7) & 1, 'DQ driven high'
+        if p and not d: assert c in (6, 60, 482), f'low pulse {c} ticks'
+        if not p and d:
+            assert c >= (480 if k else 10), f'release {c} ticks before the next low (after reset: {k})'
+
+class Ps2Mon:             # PS/2 device->host frame checker; CLK = P6, DATA = P7, open drain
+    # Observes what the device drives (line = 0 iff oe); the host never inhibits or drives DATA
+    # (harness assumption), so both pins read back as !oe (od_loop).
+    fields = [('m_pc', 1), ('m_pd', 1), ('m_t', 3), ('m_sd', 2), ('m_n', 4), ('m_par', 1)]
+    loop = set()
+    od_loop = {6, 7}
+    init = (1, 1, 7, 3, 0, 0)
+    @staticmethod
+    def lines(oe):
+        return 1 - ((oe >> 6) & 1), 1 - ((oe >> 7) & 1)
+    def step(self, m, out, oe):
+        pc, pd, t, sd, n, par = m; c, d = self.lines(oe)
+        sd = 0 if d != pd else min(sd + 1, 3)
+        if c != pc:
+            t = 0
+            if not c:                      # falling: host samples d
+                if 1 <= n <= 8: par ^= d
+                if n == 0: par = 0
+                n = n + 1
+            elif n == 11: n = 0
+        else: t = min(t + 1, 7)
+        return (c, d, t, sd, n, par)
+    def check(self, m, out, oe):
+        pc, pd, t, sd, n, par = m; c, d = self.lines(oe)
+        assert not (out >> 6) & 1 and not (out >> 7) & 1, 'line driven high'
+        if d != pd: assert c and pc and t >= 1, 'DATA changed outside mid-CLK-high'
+        if pc and not c:
+            assert sd >= 1, 'DATA changed in the tick before CLK fell'
+            if 1 <= n <= 10: assert t + 1 == 4, f'CLK high {t + 1} ticks'
+            if n == 0: assert d == 0, 'start bit'
+            if n == 9: assert par ^ d == 1, 'odd parity'
+            if n == 10: assert d == 1, 'stop bit'
+        if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
+
 # ---------------- core step ----------------
 def core_succ(c, exact, loop):
     pc, dly, out, oe, x, y, lb = c
@@ -76,6 +151,8 @@ def core_succ(c, exact, loop):
     w = words[pc]; op, idl, arg = w >> 13, (w >> 9) & 15, w & 511
     nx = (pc + 1) % N; pin = arg & 7; b = 1 << pin
     pv = ((out >> pin) & 1) if (exact and pin in loop) else U
+    if exact and pin in getattr(mon, 'od_loop', ()):  # open-drain read-back: low iff driven
+        pv = 0 if (oe >> pin) & 1 else 1
     R = []
     def go(p=nx, o=out, e=oe, xx=x, yy=y, l=lb): R.append((p, idl, o, e, xx, yy, l))
     def both(v): return [0, 1] if v == U else [v]
@@ -86,6 +163,8 @@ def core_succ(c, exact, loop):
             if cond: go()
             return R
         if cond == 0: go(addr)
+        elif cond in (1, 2) and x == U: go(addr); go()
+        elif cond in (3, 4) and y == U: go(addr); go()
         elif cond == 1: go(addr) if x == 0 else go()
         elif cond == 2: go(addr, xx=x - 1) if x != 0 else go()
         elif cond == 3: go(addr) if y == 0 else go()
@@ -110,9 +189,10 @@ def core_succ(c, exact, loop):
         else: go(yy=(arg & 127) if exact else U)
     elif op == 5:
         sub = arg >> 6
-        if exact and sub in (4, 5): raise SystemExit('exact mode cannot track movx/movy')
-        go()
-        if sub in (0, 1): R.append(c)
+        if exact and sub == 4: go(xx=U)          # X/Y loaded from host data: not tracked (sound)
+        elif exact and sub == 5: go(yy=U)
+        else: go()
+        if sub == 0 or (sub == 1 and not getattr(mon, 'no_rx_full', False)): R.append(c)
     elif op == 6:                   # CHK: EXPECT/TST (sub1), WITHIN (sub2), VIOL/FUZZ (sub3)
         sub, lvl = arg >> 7, (arg >> 6) & 1
         if sub in (1, 2):
@@ -129,14 +209,15 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4]))}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())
 seen = {s0}; todo = [s0]; halt = False
 while todo:
     c, m = todo.pop()
-    if mon: mon.check(m, c[2], c[3])
+    if mon and not os.environ.get('FWINV_NOCHECK'):   # NOCHECK: reachable set only (negative controls)
+        mon.check(m, c[2], c[3])
     for c2 in core_succ(c, exact, loop):
         if c2 == 'HALT': halt = True; continue
         s2 = (c2, mon.step(m, c[2], c[3]) if mon else ())
@@ -152,7 +233,7 @@ with open(outf, 'w') as f:
         pc, d, o, e, x, y, l = c
         t = [f'c_pc == {pc}', f'c_dly == {d}', f"c_out == 8'h{o:02x}", f"c_oe == 8'h{e:02x}"]
         if exact:
-            t += [f'c_x == {x}', f'c_y == {y}']
+            t += [f'c_{n} == {v}' for n, v in (('x', x), ('y', y)) if v != U]
             if l != U: t.append(f'c_lb == {l}')
             t += [f'{n} == {v}' for (n, _), v in zip(mon.fields, m)]
         f.write('  || (!c_halted && ' + ' && '.join(t) + ')\n')

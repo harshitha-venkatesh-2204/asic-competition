@@ -24,6 +24,8 @@ if os.environ.get('VCD'):                     # VCD=path -> plain VCD dump (for 
 simname = os.environ.get('SIM', 'icarus')     # SIM=verilator RTL_COV=yes -> line/toggle coverage
 cov = os.environ.get('RTL_COV') == 'yes'
 bd = here / ('sim_build/gl' if gl else ('sim_build/vcd' if os.environ.get('VCD') else 'sim_build/rtl')) if simname == 'icarus' else here / 'sim_build/vl'
+if os.environ.get('SIM_BUILD'):              # separate build dir: lets runs go in parallel
+    bd = Path(os.environ['SIM_BUILD'])
 r = get_runner(simname)
 if os.environ.get('VCD') and simname == 'icarus':   # cocotb passes vvp '-none' when waves are off; ask for VCD instead
     _tc = r._test_command
@@ -35,7 +37,7 @@ if simname == 'verilator':
 r.build(sources=sources + [here / 'tb.v'], hdl_toplevel='tb', includes=[src], defines=defines,
         build_dir=bd, always=True, timescale=('1ns', '1ps'), **extra)
 r.test(hdl_toplevel='tb', test_module=os.environ.get('TESTMOD', 'test'), test_dir=here, build_dir=bd,
-       results_xml=str(here / 'results.xml'))
+       results_xml=os.environ.get('RESULTS_XML', str(here / 'results.xml')))
 if os.environ.get('VCD'):
     import shutil
     for c in (bd / 'waves.vcd', here / 'waves.vcd'):

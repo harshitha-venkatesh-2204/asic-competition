@@ -12,6 +12,21 @@ ProtoEmu is two things on one die:
    pipe that enumerates (GET_DESCRIPTOR, SET_ADDRESS, SET_CONFIGURATION). It was written with an AI agent and
    checked by independent models, mutation testing and formal proofs. See [`docs/AI_USB.md`](docs/AI_USB.md).
 
+## Protocols this chip runs (all firmware on the same, unchanged RTL)
+The RTL was frozen on 2026-11-02. WS2812, 1-Wire and PS/2 were added on 2026-11-20 as programs only, which shows
+the chip can be reprogrammed for protocols it was not designed for. Details and evidence: [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md).
+
+| protocol | firmware | far-end model in sim | RTL / gate-level | formal | firmware mutants killed |
+|---|---|---|---|---|---|
+| UART TX/RX 8N1, 8E1, echo | `uart_*.pe` | UART decoder/driver | PASS / PASS | 8E1 frame, unbounded | see `docs/DEEP_CERT.md` |
+| SPI master, modes 0–3 | `spi_*.pe` | SPI slave | PASS / PASS | modes 0–3, unbounded | see `docs/DEEP_CERT.md` |
+| I2C master (write, repeated-start read, clock stretching, multi-master arbitration) | `i2c_*.pe` | I2C slave | PASS / PASS | unbounded | see `docs/DEEP_CERT.md` |
+| Bus monitors (UART, I2C, SPI 0–3 checkers) | `chk_*.pe` | protocol + fault injection | PASS / PASS | monitor never drives, unbounded | see `docs/COMBINED_CERT.md` |
+| **WS2812 / NeoPixel** *(new)* | `ws2812.pe` (12 words) | 8-LED chain, datasheet windows on every pulse | PASS / PASS | bit timing W1–W4, unbounded k-induction | 42/44 (2 argued equivalent) |
+| **1-Wire master** *(new)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8, sample-point probes | PASS / PASS | pulse widths + recovery O1–O5, unbounded k-induction | 76/84 (8 idle-latency survivors, argued equivalent) |
+| **PS/2 device → host** *(new)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, CLK/DATA timing, inhibit | PASS / PASS | frame + parity + CLK phases P1–P4, unbounded k-induction | 104/117 (13 survivors, not yet triaged) |
+| USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter-9 | PASS / PASS | FSM invariants, 0–2 byte loopback | 488/509 RTL mutants |
+
 ## Architecture
 ```mermaid
 flowchart LR
@@ -82,13 +97,14 @@ Full report: [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Skeptical self-revi
 | area (post-route) | 13,233 std cells (3,615 hold buffers), **27.3 % utilization** of the 6x4 core |
 | timing (OpenROAD STA, all corners) | 20.8 ns clock: setup WNS **+6.62 ns**, hold WNS **+0.27 ns** (fast corner), 0 violations |
 
-**Not yet verified:** GDS, DRC/LVS and signoff STA. These need the Tiny Tapeout GitHub Action
-(see [`docs/GITHUB_ACTION.md`](docs/GITHUB_ACTION.md)). There has been no hardware or FPGA run.
+GDS, precheck and post-PnR GL last ran green in the Tiny Tapeout GitHub Action on 2026-11-09 (6x4). The RTL has not
+changed since 2026-11-02. There has been no hardware or FPGA run.
 
 ## Quick start
 ```
 pip install cocotb==2.* ; # plus Icarus Verilog >= 12 (oss-cad-suite)
-cd test && python run_cocotb.py                 # 22 engine tests
+cd test && python run_cocotb.py                 # 23 engine tests
+TESTMOD=test_protocols python run_cocotb.py     # WS2812, 1-Wire, PS/2 (firmware-only protocols)
 TESTMOD=test_usb python run_cocotb.py           # 7 USB tests
 cd ../formal && sby -f fw_uart.sby              # a firmware proof
 python3 tools/peasm.py firmware/uart_tx.pe      # assemble

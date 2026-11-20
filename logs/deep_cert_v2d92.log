@@ -1,0 +1,8 @@
+chk_uart facts {'all': 175, 'nonllm': 102, 'scripted': 20, 'old': 56}
+   chk_uart GOLDEN control (must PASS): PASS [] 453.5 s dropped 0
+   chk_uart pc15_elvlflip KILLED step 80  ['isa_pc15_viol'] 506.7 s
+   chk_uart pc3_elvlflip KILLED step 81  ['isa_pc3_viol'] 592.9 s
+   chk_uart pc16_jmp-1 KILLED step 81  ['cfg_edges', 'isa_pc16_br'] 577.1 s
+   chk_uart pc2_elvlflip KILLED step 80  ['isa_pc2_viol'] 564.4 s
+chk_uart {'program': 'chk_uart', 'depth': 92, 'golden_control': 'PASS', 'facts': {'all': 175, 'nonllm': 102, 'scripted': 20, 'old': 56, 'llm': 73}, 'mutants': 4, 'killed': 4, 'killed_nonllm': 4, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 14736.1}
+SUMMARY {'mutants': 4, 'killed': 4, 'killed_nonllm': 4, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'errors': 0}

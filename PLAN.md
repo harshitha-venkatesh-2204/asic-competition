@@ -210,3 +210,44 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - Thresholds: ≥3 strict LLM-unique: **NOT met (0)**; ≥ half of v2 killed or EQUIV-PROVED: **met (218/222)**.
 - ⏭ Next: LLM-unique has almost no room left on v2. Every killable v2 mutant so far is also killed by the NON-LLM per-instruction isa template. A non-zero strict count would need a held-out set v3 built from mutations that isa cannot see: multi-word or paired mutations, swapped instruction order, or loop-bound changes that only show up across iterations. The LLM would propose on v3 before any new non-LLM template is written.
 - ⛔ **Not published.** Harshitha decides.
+
+## FIRST PRINCIPLE (Harshitha, 2026-11-20, verbatim)
+> "Past winners share three traits: a complete, working design; documentation that a judge can follow; and one clear idea told well."
+
+**The one idea:** a small programmable I/O core that can be reprogrammed for protocols it was not designed for, proven correct with mutation testing and formal proofs (AI proposes properties, formal proof decides). Every task below is checked against the three traits.
+
+## Status 2026-11-20 (afternoon session: rules check, 8x4 plan, new firmware protocols)
+### Official rules re-checked (2026-11-20, from the source)
+- Source: Jane Street blog post, "Update November 9th" banner (https://blog.janestreet.com/protocol-emulator-asic-competition/), and the template repo `TinyTapeout/ttihp-verilog-template` main @ `4b1204a` (2026-10-28).
+- **8x4 is confirmed**: "The maximum area is 8x4 tiles per design. This is confirmed for the March 2027 shuttle, and Tiny Tapeout says the tile sizes are final." Rules say "Set the tile size in `info.yaml` to 8x4". FAQ: no planned 8x4 pin/power-grid/floorplan changes that would force a re-harden.
+- **Template main targets CMOS5L**: "Its main branch now targets CMOS5L, so you no longer need the `cmos5l` branch." Template main's `gds.yaml` uses `TinyTapeout/tt-gds-action@ttihp27a` with `pdk: ihp-sg13cmos5l`. **Our `.github/workflows/gds.yaml` is already identical** (only difference: Pages viewer is `continue-on-error`, since the repo is private). `test.yaml` is identical. Our `src/config.json` differs only in deliberate settings (CLOCK_PERIOD 20.8, hold margins, max-cap margins).
+- Template `info.yaml` lists the valid sizes: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4, 8x4. 8x4 = 32 tiles ≈ 1.0 mm² nominal, about 1K logic cells per tile.
+- Other FAQ points that matter to us: a 60 MHz clock is confirmed OK (we use 48 MHz). Pad I/O is about 66 MHz max, which is not measured on CMOS5L silicon yet. **Judging: "Flexibility is the main thing: can the chip be reprogrammed to support protocols it wasn't designed for?"**, then the protocols demonstrated, unique architecture, design and verification, and the write-up "weighed heavily". Submit a public repo with RTL, tests and a passing GDS/precheck, plus docs of the architecture and ISA, the toolchain and examples, and the verification write-up. Gate-level sim is strongly recommended. AI use must be described. The repo may stay private until submission.
+
+### ⛔ Blocker found: GitHub Actions have not run since Nov 10
+- Every workflow run since 2026-11-10 fails in 2–4 s without starting: *"The job was not started because recent account payments have failed or your spending limit needs to be increased."* The **last green GDS was 2026-11-09** (6x4). No GDS, precheck or GL-in-CI can run until Harshitha fixes the account's billing or spending limit. That's her decision. We don't spend, and we don't make the repo public to get free minutes.
+- The RTL has not changed since 2026-11-02, so the Nov 9 GDS/precheck still matches the current RTL. Firmware-only work (like today's) doesn't need a new GDS.
+
+### 8x4 migration plan (NOT executed this session: it can't be verified without the GDS Action)
+1. **Baseline (one line):** `info.yaml` `tiles: "6x4"` → `"8x4"`; nothing else in the template changes. Run GDS + precheck + gl_test through the Action. Expect utilization to fall from about 27 % (6x4) to about 21 % (8x4) with the same RTL. Update `docs/GDS_SIGNOFF.md`, the README area/timing rows and `docs/info.md`. **Blocked by Actions billing.** A local LibreLane/OpenROAD flow was not installable on the box before (no root), and the custom-GDS action route still needs Actions.
+2. **Gate:** merge 8x4 only when gds, precheck (0 errors) and post-PnR GL all pass, and the local RTL and GL suites are green.
+3. **Use the area for the one idea**, in order of judging value. Each step is a separate PR and keeps every suite green:
+   a. **Second engine** (concurrent protocols, which the FAQ calls a plus; for example WS2812 + UART at once), with its own pins mask and a shared host port.
+   b. **Bigger program memory** (128 words, flops; or an IHP SRAM macro per Ken Pettit's walkthrough), so multi-mode firmware fits.
+   c. **Deeper FIFOs** (4 → 16), which give more host-underrun margin for WS2812 and 1-Wire.
+   d. **Smallest ISA additions** found while writing new protocols (see `docs/PROTOCOLS.md`, last table), for example a JMP condition "pin != last OUT bit" for CAN arbitration.
+4. Every RTL change re-runs: cocotb RTL (all modules), gate-level, coverage, formal (core/FIFO/firmware), and the USB mutation set. It also needs a fresh GDS, so **3a–3d are blocked behind the same Actions blocker.**
+
+### New protocols (firmware only, no RTL change)
+- ✅ **WS2812 / NeoPixel** (`firmware/ws2812.pe`, 12 words): cycle-exact 10-tick bits. Measured 375/750/875/500 ns, inside the datasheet ±150 ns windows. `test_protocols` RTL + GL PASS (strict datasheet windows on every pulse, 8-LED chain model). Formal `fw_ws2812.sby` k-induction PASS (W1 high = 3 or 6 ticks, W2 period exactly 10 inside a byte, W3 ≥ 10 at boundaries, W4). The negative control fails as expected. Firmware mutation 42/44 killed, with 2 survivors argued equivalent (not proven).
+- ✅ **1-Wire master** (`firmware/onewire.pe`, 28 words): reset/presence and 70 µs read/write slots. Tested against a DS18B20-style slave model (READ/MATCH/SKIP ROM, write and read scratchpad, CRC-8, worst-case 15 µs read hold) with datasheet timing checks, exact documented timing, and sample-point probes (13 µs / 70 µs). RTL + GL PASS. Formal `fw_onewire.sby` k-induction PASS (O1–O5: lows exactly 6/60/482, tRSTH ≥ 480, slot recovery ≥ 10; assumes the RX FIFO is never full). The negative control fails as expected. Mutation **76/84**; the 8 survivors are idle-latency only, argued equivalent.
+- ✅ **PS/2 device → host** (`firmware/ps2_device.pe`, 35 words): odd parity through PC path duplication, `wait 1 CLK` inhibit before each frame. Tested against a host model (framing, parity, 40/40 µs CLK phases, DATA-change rules, inhibit). RTL + GL PASS. Formal `fw_ps2.sby` k-induction PASS (P1–P4) plus cover. The negative control (broken parity) fails on P1. Mutation **104/117**; 13 survivors not yet triaged. See `docs/fw_mutants_ps2_device.md`.
+- New: `tools/fw_mutants.py` (firmware mutation runner, `JOBS=n` parallel), the `Ws2812Mon` monitor in `tools/fwinv.py`, `SIM_BUILD`/`RESULTS_XML` overrides in `test/run_cocotb.py` (for parallel runs), and `test_protocols` added to `logs/suites.sh`.
+- Also recorded: the v2d92 depth-92 recheck **killed the last 4 chk_uart survivors** (all by NON-LLM isa facts). v2 is now **212 killed + 10 EQUIV-PROVED = 222/222**, and strict LLM-unique is still 0.
+
+### ⏭ For the nightly run (continue, don't duplicate)
+1. **Next protocol: SWD** (host computes the data parity; turnaround + ACK in firmware), then **JTAG** (half rate, host packs TMS/TDI pairs), then PS/2 host → device commands. Same recipe as WS2812/1-Wire/PS/2: firmware, a far-end model in `test/test_protocols.py`, RTL + GL, `tools/fw_mutants.py` (`JOBS=5 COCOTB_TEST_FILTER=<proto>`), a `tools/fwinv.py` monitor + `formal/fw_<proto>.sby` with a negative control (`FWINV_NOCHECK=1`), a docs/PROTOCOLS.md section, and a README table row. CAN needs the ISA change in docs/PROTOCOLS.md, so document it and don't hack it.
+2. ~~1-Wire formal proof~~ done (`fw_onewire.sby`). ~~PS/2 device~~ done.
+3. Optional: formally prove the WS2812 survivors (2) and the 1-Wire idle-latency survivors (8) equivalent (lockstep miter as in `tools/equiv_lbdead.py`).
+4. **Write-up (trait 2):** rewrite the README top as a judge-facing story around the one idea, with the protocol table first and the verification summary second, and move the long research history to `docs/`.
+5. 8x4: blocked until Actions billing is fixed (Harshitha). When it is, do step 1 of the plan above first.
