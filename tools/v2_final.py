@@ -25,18 +25,23 @@ reattr = {}
 for p in PROGS:
     r, _ = load('v2reattr', p); reattr.update({(p, k): v for k, v in r.items()})
 dead = {}
-DR = R / 'formal/equiv_mut_dead/chk_spi_mode0_v2/results.json'
-if DR.exists():
-    for r in json.load(open(DR))['results']:
-        if r.get('cls') == 'EQUIV-PROVED': dead[(r['program'], r['mutant'])] = 'EQUIV-PROVED'
+# 2026-11-18: + full-state lockstep miters for condsw survivors decided by an lb invariant (tools/equiv_lbdead.py)
+for DR in (R / 'formal/equiv_mut_dead/chk_spi_mode0_v2/results.json', R / 'formal/equiv_mut_dead/v2_lb/results.json'):
+    if DR.exists():
+        for r in json.load(open(DR))['results']:
+            if r.get('cls') == 'EQUIV-PROVED' and r.get('role', 'target') == 'target': dead[(r['program'], r['mutant'])] = 'EQUIV-PROVED'
 keys = ['mutants', 'killed', 'llm_unique', 'llm_unique_pre_isa', 'surv', 'EQUIV-PROVED', 'EQUIV-BOUNDED', 'UNKNOWN', 'DISTINGUISHABLE', 'pending']
 rows, tot, detail, partial = [], collections.Counter(), {}, []
 for p in PROGS:
     c = collections.Counter()
     later = {}
-    for tag in ('v2d80c', 'v2d80i'):
+    # v2d120 (2026-11-18): depth-120 recheck of EQUIV-BOUNDED survivors; chk_uart crashed on a 7200 s sby timeout after 3/8
+    # v2d92 (2026-11-19): depth-92 recheck of the last 4 chk_uart survivors (timeouts recorded, not fatal)
+    for tag in ('v2d80c', 'v2d80i', 'v2d120', 'v2d92'):
         m, done = load(tag, p)
         if p == 'i2c_master' and tag == 'v2d80i' and not done: partial.append(f'{p} v2d80i ({len(m)}/34 rechecked)')
+        if tag == 'v2d120' and not done and m: partial.append(f'{p} v2d120 (crashed after {len(m)} rechecked)')
+        if tag == 'v2d92' and not done: partial.append(f'{p} v2d92 ({len(m)} rechecked so far)' if m else f'{p} v2d92 (running, 0 done)') if (D / tag).exists() and p == 'chk_uart' else None
         later.update({k: v for k, v in m.items() if v['killed']} | {k: later.get(k, v) for k, v in m.items() if not v['killed']})
     ids = sorted(k.split('/', 1)[1] for k in merged if k.startswith(p + '/'))
     for mid in ids:

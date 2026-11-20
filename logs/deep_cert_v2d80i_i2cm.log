@@ -1,0 +1,40 @@
+i2c_master facts {'all': 253, 'nonllm': 185, 'scripted': 15, 'old': 114}
+   i2c_master GOLDEN control (must PASS): PASS [] 163.0 s dropped 0
+i2c_master facts {'all': 253, 'nonllm': 185, 'scripted': 15, 'old': 114}
+   i2c_master GOLDEN control (must PASS): PASS [] 195.7 s dropped 0
+   i2c_master pc4_condsw KILLED step 6  ['isa_pc4_br'] 2.2 s
+   i2c_master pc7_wpolflip KILLED step 10  ['isa_pc7_wexit', 'isa_pc7_wstall'] 3.7 s
+   i2c_master pc5_dly-1 KILLED step 7  ['isa_pc5_dly'] 2.6 s
+   i2c_master pc7_wpin+1 KILLED step 10  ['isa_pc7_wexit', 'isa_pc7_wstall'] 3.7 s
+   i2c_master pc10_condsw PASS step 79  [] 131.4 s
+   i2c_master pc8_dly-1 KILLED step 12  ['isa_pc8_dly'] 4.3 s
+   i2c_master pc7_dly-1 KILLED step 10  ['isa_pc7_dly'] 5.4 s
+   i2c_master pc11_condsw KILLED step 7  ['isa_pc11_br', 'isa_pc11_xdec'] 1.9 s
+   i2c_master pc15_wpolflip KILLED step 12  ['isa_pc15_wexit', 'isa_pc15_wstall'] 4.1 s
+   i2c_master pc13_dly-1 KILLED step 9  ['isa_pc13_dly'] 5.4 s
+   i2c_master pc15_wpin+1 KILLED step 12  ['isa_pc15_wexit', 'isa_pc15_wstall'] 4.0 s
+   i2c_master pc17_condsw PASS step 79  [] 189.5 s
+   i2c_master pc15_dly-1 KILLED step 12  ['isa_pc15_dly'] 6.8 s
+   i2c_master pc18_condsw KILLED step 8  ['isa_pc18_br'] 2.7 s
+   i2c_master pc16_dly-1 KILLED step 14  ['isa_pc16_dly'] 6.3 s
+   i2c_master pc24_wpolflip KILLED step 14  ['isa_pc24_wexit', 'isa_pc24_wstall'] 7.1 s
+   i2c_master pc24_wpin+1 KILLED step 14  ['isa_pc24_wexit', 'isa_pc24_wstall'] 6.2 s
+   i2c_master pc24_dly-1 KILLED step 14  ['isa_pc24_dly'] 7.2 s
+   i2c_master pc29_wpolflip KILLED step 62  ['isa_pc29_wexit', 'isa_pc29_wstall'] 208.0 s
+   i2c_master pc29_wpin+1 KILLED step 62  ['isa_pc29_wexit', 'isa_pc29_wstall'] 233.3 s
+   i2c_master pc26_condsw KILLED step 17  ['isa_pc26_br', 'isa_pc26_xdec'] 11.1 s
+   i2c_master pc38_xysw PASS step 79  [] 3530.7 s
+   i2c_master pc35_condsw KILLED step 9  ['isa_pc35_br'] 2.8 s
+   i2c_master pc43_wpolflip KILLED step 15  ['isa_pc43_wexit', 'isa_pc43_wstall'] 6.6 s
+   i2c_master pc43_wpin+1 KILLED step 15  ['isa_pc43_wexit', 'isa_pc43_wstall'] 6.5 s
+   i2c_master pc43_dly-1 KILLED step 15  ['isa_pc43_dly'] 6.0 s
+   i2c_master pc45_dly-1 KILLED step 18  ['isa_pc45_dly'] 9.7 s
+   i2c_master pc46_condsw KILLED step 20  ['isa_pc46_br', 'isa_pc46_xdec'] 11.8 s
+   i2c_master pc48_condsw KILLED step 71  ['isa_pc48_br'] 3408.7 s
+   i2c_master pc48_jmp-1 KILLED step 72  ['isa_pc48_br'] 314.6 s
+   i2c_master pc52_wpolflip KILLED step 74  ['isa_pc52_wexit', 'isa_pc52_wstall'] 344.2 s
+   i2c_master pc55_condsw PASS step 79  [] 207.6 s
+   i2c_master pc52_wpin+1 KILLED step 74  ['isa_pc52_wexit', 'isa_pc52_wstall'] 583.2 s
+   i2c_master pc52_dly-1 KILLED step 74  ['isa_pc52_dly'] 1707.2 s
+i2c_master {'program': 'i2c_master', 'depth': 80, 'golden_control': 'PASS', 'facts': {'all': 253, 'nonllm': 185, 'scripted': 15, 'old': 114, 'llm': 68}, 'mutants': 34, 'killed': 30, 'killed_nonllm': 30, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 90530.7}
+SUMMARY {'mutants': 103, 'killed': 83, 'killed_nonllm': 83, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'errors': 0}

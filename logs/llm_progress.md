@@ -116,3 +116,17 @@
 - 2026-11-16 21:26 CST (Nov 16 run) reattr16 final 16/16 also NON-LLM -> strict LLM-unique 0; v2d80i chk_spi_mode0 18/20 + pc35 x2 EQUIV-PROVED -> v2 172/222 killed + 2 EQUIV-PROVED (i2c_master pending, restarted with checkpoints)
 - 2026-11-17 21:20 CST (Nov 17 run) i2cm_v2d80i found dead: box restarted 08:12 CST; log stopped after golden PASS at 22:32 Nov 16; 0 mutants checkpointed. Relaunching with --jobs 3.
 - 2026-11-17 21:20 CST i2cm_v2d80i START (i2c_master only-surv v2d80l, depth 80, all facts incl isa, strict, checkpointed)
+- 2026-11-18 21:21 CST v2d120 START (14 EQUIV-BOUNDED survivors, depth 120, all facts incl isa, strict, checkpointed)
+- 2026-11-18 21:23 CST llm_multi START (i2c_master uart_rx chk_uart uart_tx chk_i2c; v2 survivors from v2_final.json)
+- 2026-11-18 21:55 CST llm_multi STOPPED after 4 i2c_master targets: proposals used 3-digit pcs like 'f_ppc == 638' (copied from sized literal 6'd38 in the prompt) -> vacuous; 0 own-kills. Fixed prompt + literal filter; restarting.
+- 2026-11-18 21:55 CST llm_multi START (i2c_master uart_rx chk_uart uart_tx chk_i2c; v2 survivors from v2_final.json)
+- 2026-11-18 22:28 CST i2cm_v2d80i END rc=0
+- 2026-11-19 00:46 CST llm_multi i2c_master done: i2c_master {'targeted': 5, 'proposed': 57, 'invalid': 3, 'proved': 29, 'own_kills': 1, 'secs': 10226.7, 'src': 'llm_multi'}
+- 2026-11-19 02:17 CST llm_multi uart_rx done: uart_rx {'targeted': 2, 'proposed': 21, 'invalid': 3, 'proved': 7, 'own_kills': 0, 'secs': 5467.2, 'src': 'llm_multi'}
+- 2026-11-19 04:11 CST llm_multi chk_uart done: chk_uart {'targeted': 6, 'proposed': 66, 'invalid': 3, 'proved': 23, 'own_kills': 0, 'secs': 6827.1, 'src': 'llm_multi'}
+- 2026-11-19 04:52 CST llm_multi uart_tx done: uart_tx {'targeted': 2, 'proposed': 21, 'invalid': 3, 'proved': 5, 'own_kills': 0, 'secs': 2418.2, 'src': 'llm_multi'}
+- 2026-11-19 04:57 CST llm_multi chk_i2c done: chk_i2c {'targeted': 1, 'proposed': 11, 'invalid': 1, 'proved': 5, 'own_kills': 0, 'secs': 262.3, 'src': 'llm_multi'}
+- 2026-11-19 04:57 CST llm_multi END
+- 2026-11-19 09:54 CST v2d120 END rc=0
+- 2026-11-19 21:27 CST v2d92 START (4 chk_uart EQUIV-BOUNDED survivors, depth 92, all facts incl isa+llm_multi, strict, checkpointed)
+- 2026-11-19 21:42 CST (Nov 19 run) merged i2cm_v2d80i (30/34, NON-LLM) + v2d120 (+6; chk_uart crashed on sby timeout after 3/8) + 8 lockstep EQUIV-PROVED (6 Nov 18 re-run, + i2c_master pc55_condsw, pc38_xysw tonight) -> v2 208/222 killed + 10 EQUIV-PROVED = 218/222; llm_multi own-kill i2c_master pc52_wpolflip reproduced (PROVED on golden, kill @74) but also NON-LLM isa_pc52_wexit -> strict LLM-unique 0; v2d92 running for last 4 chk_uart survivors

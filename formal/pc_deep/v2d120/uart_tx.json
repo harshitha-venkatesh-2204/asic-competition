@@ -1,0 +1,134 @@
+{
+ "summary": {
+  "program": "uart_tx",
+  "depth": 120,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 70,
+   "nonllm": 37,
+   "scripted": 16,
+   "old": 28,
+   "llm": 33
+  },
+  "mutants": 2,
+  "killed": 2,
+  "killed_nonllm": 2,
+  "killed_scripted": 2,
+  "killed_old": 2,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 1179.6
+ },
+ "mutants": [
+  {
+   "id": "pc8_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "isa_pc8_br",
+     "scripted_0",
+     "scripted_12"
+    ],
+    "step": 84,
+    "secs": 265.6,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "isa_pc8_br",
+     "scripted_0",
+     "scripted_12"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_0",
+     "scripted_12"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_0",
+     "scripted_12"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 824.3,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  },
+  {
+   "id": "pc8_jmp-1",
+   "desc": "jump target -1",
+   "all": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "isa_pc8_br",
+     "scripted_12"
+    ],
+    "step": 84,
+    "secs": 104.2,
+    "tail": ""
+   },
+   "nonllm": {
+    "st": "FAIL",
+    "failed": [
+     "cfg_edges",
+     "isa_pc8_br",
+     "scripted_12"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "scripted": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "old": {
+    "st": "FAIL",
+    "failed": [
+     "scripted_12"
+    ],
+    "step": 84,
+    "via": "same-trace"
+   },
+   "llm": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 805.4,
+    "tail": ""
+   },
+   "killed": true,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

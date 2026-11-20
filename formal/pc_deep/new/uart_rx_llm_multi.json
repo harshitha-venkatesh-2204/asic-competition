@@ -1,0 +1,51 @@
+[
+ {
+  "id": "lm_pc8_wpin_1_M0_0_0_lb_stable",
+  "expr": "!(c_pc == 8 && f_ppc != 8) || c_lb == f_plb",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpin+1"
+ },
+ {
+  "id": "lm_pc8_wpin_1_M0_1_4_1",
+  "expr": "!(c_pc == 8 && f_ppc != 8) || c_lb == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpin+1"
+ },
+ {
+  "id": "lm_pc8_wpin_1_M0_1_5_2",
+  "expr": "!(c_pc == 9 && f_ppc != 9) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpin+1"
+ },
+ {
+  "id": "lm_pc8_wpolflip_M1_0_3_dly_reset_after_jump",
+  "expr": "!(c_pc == 10 && f_ppc != 10) || c_dly == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpolflip"
+ },
+ {
+  "id": "lm_pc8_wpolflip_M1_1_4_lb_reset",
+  "expr": "!((c_pc == 10) && (c_lb != f_plb))",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpolflip"
+ },
+ {
+  "id": "lm_pc8_wpolflip_M1_1_5_x_reset",
+  "expr": "!((c_pc == 10) && (c_x != f_px))",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpolflip"
+ },
+ {
+  "id": "lm_pc8_wpolflip_M1_1_6_y_reset",
+  "expr": "!((c_pc == 10) && (c_y != f_py))",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_wpolflip"
+ }
+]

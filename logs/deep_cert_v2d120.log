@@ -1,0 +1,57 @@
+uart_tx facts {'all': 70, 'nonllm': 37, 'scripted': 16, 'old': 28}
+   uart_tx GOLDEN control (must PASS): PASS [] 89.7 s dropped 0
+   uart_tx pc8_jmp-1 KILLED step 84  ['cfg_edges', 'isa_pc8_br', 'scripted_12'] 104.2 s
+   uart_tx pc8_condsw KILLED step 84  ['cfg_edges', 'isa_pc8_br', 'scripted_0', 'scripted_12'] 265.6 s
+uart_tx {'program': 'uart_tx', 'depth': 120, 'golden_control': 'PASS', 'facts': {'all': 70, 'nonllm': 37, 'scripted': 16, 'old': 28, 'llm': 33}, 'mutants': 2, 'killed': 2, 'killed_nonllm': 2, 'killed_scripted': 2, 'killed_old': 2, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 1179.6}
+uart_rx facts {'all': 54, 'nonllm': 41, 'scripted': 17, 'old': 21}
+   uart_rx GOLDEN control (must PASS): PASS [] 702.4 s dropped 0
+   uart_rx pc8_wpolflip KILLED step 81  ['isa_pc8_wexit', 'isa_pc8_wstall', 'llm_exp1_20', 'ls_pc0_wpin_1_S0_1_6_3'] 908.7 s
+   uart_rx pc10_condsw PASS step 119  [] 1542.9 s
+   uart_rx pc8_wpin+1 KILLED step 81  ['isa_pc8_wexit', 'isa_pc8_wstall'] 931.9 s
+uart_rx {'program': 'uart_rx', 'depth': 120, 'golden_control': 'PASS', 'facts': {'all': 54, 'nonllm': 41, 'scripted': 17, 'old': 21, 'llm': 13}, 'mutants': 3, 'killed': 2, 'killed_nonllm': 2, 'killed_scripted': 0, 'killed_old': 1, 'killed_llm': 1, 'llm_unique': 0, 'llm_rediscovered': 1, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 7521.7}
+chk_i2c facts {'all': 246, 'nonllm': 163, 'scripted': 21, 'old': 108}
+   chk_i2c GOLDEN control (must PASS): PASS [] 2820.6 s dropped 0
+   chk_i2c pc28_condsw PASS step 119  [] 9142.6 s
+chk_i2c {'program': 'chk_i2c', 'depth': 120, 'golden_control': 'PASS', 'facts': {'all': 246, 'nonllm': 163, 'scripted': 21, 'old': 108, 'llm': 83}, 'mutants': 1, 'killed': 0, 'killed_nonllm': 0, 'killed_scripted': 0, 'killed_old': 0, 'killed_llm': 0, 'llm_unique': 0, 'llm_rediscovered': 0, 'golden_dropped': [], 'excluded_src': [], 'errors': 0, 'secs': 11963.3}
+chk_uart facts {'all': 152, 'nonllm': 102, 'scripted': 20, 'old': 56}
+   chk_uart GOLDEN control (must PASS): PASS [] 1780.3 s dropped 0
+   chk_uart pc1_condsw PASS step 119  [] 4413.4 s
+   chk_uart pc16_condsw KILLED step 81  ['isa_pc16_br', 'llm_exp1_51'] 443.2 s
+   chk_uart pc18_condsw KILLED step 83  ['cfg_edges', 'isa_pc18_br', 'llm_exp1_51', 'ls_pc12_dly_1_S11_0_3_4'] 2443.7 s
+Traceback (most recent call last):
+  File "/workspace/asic-competition/tools/deep_cert.py", line 261, in <module>
+    main()
+  File "/workspace/asic-competition/tools/deep_cert.py", line 247, in main
+    M = done + list(ex.map(one, [m for m in ML if m[0] not in dids]))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/box/oss-cad-suite/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/asic-competition/tools/deep_cert.py", line 226, in one
+    rec[s] = bmc(base / s, mw, sets[s], depth, ref) if sets[s] else dict(st='EMPTY', failed=[])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/asic-competition/tools/deep_cert.py", line 109, in bmc
+    r = subprocess.run([pcprove.SBY, '-f', 'm.sby'], cwd=d, capture_output=True, text=True, timeout=7200)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/box/oss-cad-suite/lib/python3.11/subprocess.py", line 2109, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/box/oss-cad-suite/lib/python3.11/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/home/box/oss-cad-suite/bin/sby', '-f', 'm.sby']' timed out after 7200 seconds

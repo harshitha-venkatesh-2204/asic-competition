@@ -1,0 +1,37 @@
+[
+ {
+  "id": "lm_pc8_condsw_M0_0_3_pin_state",
+  "expr": "!(c_pc == 3 && f_ppc != 3) || c_out[5] == 0",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_condsw"
+ },
+ {
+  "id": "lm_pc8_condsw_M0_1_4_lb_stable",
+  "expr": "!(c_pc == 8 && f_ppc != 8) || c_lb == f_plb",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_condsw"
+ },
+ {
+  "id": "lm_pc8_condsw_M0_2_8_1",
+  "expr": "!(c_pc == 9 && f_ppc == 8) || c_lb == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_condsw"
+ },
+ {
+  "id": "lm_pc8_jmp_1_M1_1_7_4",
+  "expr": "!(c_pc == 9 && f_ppc != 9) || c_oe[0] == 1",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_jmp-1"
+ },
+ {
+  "id": "lm_pc8_jmp_1_M1_2_11_4",
+  "expr": "!(c_pc == 2 && f_ppc != 2) || (c_x == f_px && c_y == f_py)",
+  "src": "llm_multi",
+  "status": "PROVED",
+  "target": "pc8_jmp-1"
+ }
+]

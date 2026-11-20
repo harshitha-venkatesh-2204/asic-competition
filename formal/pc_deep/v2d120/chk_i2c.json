@@ -1,0 +1,42 @@
+{
+ "summary": {
+  "program": "chk_i2c",
+  "depth": 120,
+  "golden_control": "PASS",
+  "facts": {
+   "all": 246,
+   "nonllm": 163,
+   "scripted": 21,
+   "old": 108,
+   "llm": 83
+  },
+  "mutants": 1,
+  "killed": 0,
+  "killed_nonllm": 0,
+  "killed_scripted": 0,
+  "killed_old": 0,
+  "killed_llm": 0,
+  "llm_unique": 0,
+  "llm_rediscovered": 0,
+  "golden_dropped": [],
+  "excluded_src": [],
+  "errors": 0,
+  "secs": 11963.3
+ },
+ "mutants": [
+  {
+   "id": "pc28_condsw",
+   "desc": "jump condition swapped",
+   "all": {
+    "st": "PASS",
+    "failed": [],
+    "step": 119,
+    "secs": 9142.6,
+    "tail": ""
+   },
+   "killed": false,
+   "llm_unique": false,
+   "llm_rediscovered": false
+  }
+ ]
+}

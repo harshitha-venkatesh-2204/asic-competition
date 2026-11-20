@@ -201,3 +201,12 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - Thresholds: ≥3 LLM-unique: **NOT met (0)**; ≥ half of v2 killed or EQUIV-PROVED: **met**. i2c_master can't change either verdict.
 - ⏭ Next: gap 1: have the LLM propose multi-instruction/path facts that the per-pc isa template can't express, scored only on mutants that isa doesn't kill; gap 2: k-induction on the 14 EQUIV-BOUNDED survivors.
 - ⛔ **Not published.** Harshitha decides.
+
+## Status 2026-11-19 (Nov 18 leftovers merged; equivalence proofs)
+- ✅ i2c_master v2d80i finished: 30/34 killed, all NON-LLM (isa). v2d120: +6 kills (uart_tx 2, uart_rx 2, chk_uart 2), all NON-LLM; its chk_uart part crashed on a sby timeout after 3/8, and deep_cert now records timeouts instead of crashing.
+- ✅ +8 EQUIV-PROVED by full-state lockstep k-induction with an `lb` / `y` state invariant (`tools/equiv_lbdead.py`): 6 condsw survivors from Nov 18, plus i2c_master `pc55_condsw` and `pc38_xysw` (relaxed x-lock) on Nov 19; the controls fail as expected.
+- ⚠️ llm_multi: 1 reproducible LLM own-kill (i2c_master `pc52_wpolflip`, `!(c_pc == 53) || c_lb == 1`, PROVED on golden, kills at step 74). The NON-LLM isa wait facts kill it too, so it is **not LLM-unique**. Strict LLM-unique stays **0**.
+- v2: **208/222 killed + 10 EQUIV-PROVED = 218/222 (98 %)**; 4 chk_uart EQUIV-BOUNDED survivors (pc2/pc3/pc15 elvlflip, pc16 jmp-1) being rechecked at depth 92 (`logs/v2d92.sh`, partial).
+- Thresholds: ≥3 strict LLM-unique: **NOT met (0)**; ≥ half of v2 killed or EQUIV-PROVED: **met (218/222)**.
+- ⏭ Next: LLM-unique has almost no room left on v2. Every killable v2 mutant so far is also killed by the NON-LLM per-instruction isa template. A non-zero strict count would need a held-out set v3 built from mutations that isa cannot see: multi-word or paired mutations, swapped instruction order, or loop-bound changes that only show up across iterations. The LLM would propose on v3 before any new non-LLM template is written.
+- ⛔ **Not published.** Harshitha decides.
