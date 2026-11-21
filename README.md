@@ -6,7 +6,7 @@ entry for the [Jane Street protocol-emulator ASIC competition](https://blog.jane
 
 **The one idea.** ProtoEmu is a tiny programmable I/O core (8 opcodes, 64 instructions, 8 pins, 4-deep FIFOs).
 Protocols are *programs*, not hardware. The RTL was frozen on 2026-11-02. Since then it has been reprogrammed for
-**WS2812, 1-Wire, PS/2 and ARM SWD**, none of which it was designed for, with no change to the silicon.
+**WS2812, 1-Wire, PS/2, ARM SWD and JTAG**, none of which it was designed for, with no change to the silicon.
 Every protocol carries the same evidence: an independent far-end model written from the datasheet, RTL **and**
 gate-level simulation, firmware mutation testing, and an unbounded formal proof on the real core. AI proposes
 properties; the formal tool decides.
@@ -54,6 +54,7 @@ Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](d
 | **1-Wire master** *(added after freeze)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8 | PASS / PASS | pulse widths + recovery O1–O5 | 76/84 (8 idle-latency, argued equivalent) |
 | **PS/2 device → host** *(added after freeze)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, timing, inhibit | PASS / PASS | frame + parity + CLK P1–P4 | 104/117 (13 not yet triaged) |
 | **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | {SWD_MUT} |
+| **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | {JTAG_RTLGL} | TMS/TDI setup + TCK timing J1–J3 | {JTAG_MUT} |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |
 
 Every formal row has a **negative control**: a one-instruction firmware bug that the same proof must reject, and does.
@@ -129,9 +130,9 @@ The project clock is **48 MHz**, which full-speed USB requires. UART baud rates 
 ```
 pip install cocotb==2.* ; # plus Icarus Verilog >= 12 (oss-cad-suite)
 cd test && python run_cocotb.py                 # engine tests
-TESTMOD=test_protocols python run_cocotb.py     # WS2812, 1-Wire, PS/2, SWD
+TESTMOD=test_protocols python run_cocotb.py     # WS2812, 1-Wire, PS/2, SWD, JTAG
 TESTMOD=test_usb python run_cocotb.py           # USB
-cd ../formal && sby -f fw_swd.sby prove         # a protocol proof; ./negctl_swd.sh is its negative control
+cd ../formal && sby -f fw_swd.sby prove         # a protocol proof; formal/negctl.sh reruns its negative control
 python3 tools/peasm.py firmware/swd.pe          # assemble
 ```
 Demo on the TT demo board: `python3 demo/make_fw.py`, then copy `demo/tt_demo.py` and `demo/fw_words.py` to the RP2040

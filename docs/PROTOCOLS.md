@@ -19,8 +19,8 @@ Reproduce:
 ```
 cd test && TESTMOD=test_protocols python run_cocotb.py                    # RTL
 GATES=yes PDK=ihp-sg13g2 PDK_ROOT=... TESTMOD=test_protocols python run_cocotb.py   # gate level
-cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_swd.sby   # proofs
-./negctl_swd.sh                                                           # SWD negative control
+cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby   # proofs
+formal/negctl.sh swd swd "s.replace('        jmp trn               # X = 0', '        jmp top')"   # SWD negative control
 JOBS=4 python3 tools/fw_mutants.py firmware/ws2812.pe test_protocols WS2812_FW docs/fw_mutants_ws2812.md
 ```
 
@@ -137,11 +137,42 @@ each rising edge, SWCLK phases ≥ 100 ns.
 | `test_swd_connect_and_memory`: line reset + JTAG-to-SWD + line reset; DPIDR; ABORT; power-up (CTRL/STAT acks read back); AP IDR through SELECT + posted read + RDBUFF; CSW 32-bit auto-increment; write 4 words of target RAM (0xDEADBEEF, 0, 0xFFFFFFFF, 0x12345678) and read them back with posted DRW reads + RDBUFF; documented SWCLK timing | **PASS RTL, PASS gate level** |
 | `test_swd_wait_fault_protocol_error`: a non-DPIDR first access gets no answer and locks out until a line reset; AP access before power-up → FAULT + STICKYERR, cleared by ABORT; WAIT twice then OK on retry; a write with bad data parity is dropped, then FAULT (WDATAERR) until ABORT WDERRCLR; a bus error shows up as FAULT on the next AP access (posted); a request with bad parity → no answer (ACK 111), locked out, recovered by a line reset | **PASS RTL, PASS gate level** |
 | formal `fw_swd.sby` (k-induction, unbounded, any host commands and data, any target answers on SWDIO, any FIFO timing, any soft reset): S1 only P0/P1 driven, SWCLK stays driven, never halts; S2 SWDIO changes only while SWCLK is low; S3 SWCLK low exactly 2 ticks, high ≥ 3; S4 turnaround discipline: after a release SWDIO stays released for the next 5 rising edges (turnaround + 3 ACK + turnaround), and if still released at the 6th (a read) through the 38th (32 data + parity + turnaround) | **PASS** (3,667-state generated invariant; the Python mirror of the monitor passes too). {SWD_COVER} |
-| formal negative control (`formal/negctl_swd.sh`): the read path skips its final turnaround (`jmp trn` → `jmp top`); invariant regenerated as the plain reachable set | **FAILS as expected** on S4 (read phase, edge 38). The Python mirror reports "SWDIO driven in the read phase (edge 38)" |
+| formal negative control (`formal/negctl.sh`, command in its header): the read path skips its final turnaround (`jmp trn` → `jmp top`); invariant regenerated as the plain reachable set | **FAILS as expected** on S4 (read phase, edge 38). The Python mirror reports "SWDIO driven in the read phase (edge 38)" |
 | firmware mutation (`docs/fw_mutants_swd.md`) | {SWD_MUT_DETAIL} |
 | not covered | JTAG-to-dormant / dormant wake-up (ADIv6 selection alert); multi-drop SWD (TARGETSEL); overrun detection (ORUNDETECT); a turnaround period other than 1 |
 
-## Why these four
+## JTAG probe (`firmware/jtag.pe`, 12 words)
+
+| | |
+|---|---|
+| pins | P0 = TCK, P1 = TMS, P2 = TDI (push-pull), P3 = TDO (input; the probe never drives it) |
+| clock | `clkdiv = 5` at 48 MHz, so 1 tick = 125 ns; one TCK = 7 ticks inside a byte (low 5, high 2) = **1.14 MHz** |
+| host use | push one byte per 4 TCK cycles: bit 2i = TDI and bit 2i+1 = TMS of cycle i (LSB first). Pop one byte per byte: TDO of cycles 0..3 in bits 4..7. The host walks the TAP state machine in software, as OpenOCD's bit-bang driver does |
+| measured | TCK high **250 ns** on every cycle, low ≥ 625 ns, 875 ns period inside a byte; TMS set 250 ns and TDI 375 ns before the rising edge, both held ≥ 500 ns after it |
+
+**How it works.** The ISA has one output shift register, but JTAG needs two serial streams (TMS and TDI). The host
+interleaves them, and each TCK does `out TDI`, `out TMS`, `in TDO`, `set pin TCK 1 [1]`, `set pin TCK 0`. TDO is
+sampled while TCK is low, just before the rising edge, so it has been stable since the target changed it on the
+previous falling edge. Four cycles fill the top nibble of the ISR, and `push` returns it. This is the "half rate"
+cost of a single OSR: 2 bits of host data per TCK.
+
+**Far-end model.** An IEEE 1149.1 TAP written from the standard: the 16-state TAP controller, a 4-bit IR whose
+Capture-IR value is 0b0001 (the mandatory '01'), IDCODE (selected by Test-Logic-Reset, 32-bit ID 0x4BA00477), BYPASS
+(1 bit, captures 0) and a 32-bit USER register (Capture-DR loads it, Update-DR stores the shifted value). TDO changes
+on falling edges and is driven only in Shift-IR/Shift-DR. On every clock it checks: TMS/TDI change only while TCK
+is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns, and the probe never drives TDO.
+
+**Evidence**
+| check | result |
+|---|---|
+| `test_jtag_idcode_bypass_user`: TAP reset (5 × TMS=1); IDCODE read; IR capture = 0b0001; BYPASS delays a 17-bit pattern by exactly one bit; USER written (0xC0FFEE42), old value (0x0BADF00D) shifted out, then read back while writing 0x12345678; Test-Logic-Reset selects IDCODE again; documented TCK timing | {JTAG_RTL_GL} |
+| `test_jtag_tap_walk`: one 28-cycle TMS walk that visits all 16 TAP states (Pause-DR/IR, Exit2-DR/IR, Update and Test-Logic-Reset included) and ends in Run-Test/Idle, with zero timing errors | {JTAG_RTL_GL} |
+| formal `fw_jtag.sby` (k-induction, unbounded, any TMS/TDI stream, any TDO, any FIFO timing, any soft reset): J1 only TCK/TMS/TDI driven, never TDO, TCK stays driven, never halts; J2 TMS/TDI change only while TCK is low; J3 TMS/TDI stable ≥ 2 ticks before every rising edge, TCK high exactly 2 ticks, low ≥ 3 | **PASS** (604-state generated invariant; Python mirror passes; cover reaches rising edges with TMS=1 and TDI=1) |
+| formal negative control (`formal/negctl.sh`, command in its header): `out TMS` moved after `in TDO` (TMS set only 1 tick before the rising edge) | **FAILS as expected** on J3 (setup). The Python mirror reports "TMS/TDI setup < 2 ticks" |
+| firmware mutation (`docs/fw_mutants_jtag.md`) | {JTAG_MUT_DETAIL} |
+| not covered | TRST; adaptive clocking (RTCK); a TDO stream that is not read (the host must pop every byte, or the engine stalls with TCK low) |
+
+## Why these five
 
 - **WS2812** has no clock line, and the bit value is encoded in pulse *width* at a 125 ns
   resolution. That tests the engine's cycle-exact timing, which a UART-style block can't do.
@@ -152,8 +183,9 @@ each rising edge, SWCLK phases ≥ 100 ns.
   open-drain lines, odd parity computed with no XOR instruction, and a host that can inhibit.
 - **SWD** is a bidirectional half-duplex bus with turnarounds, a 3-bit handshake, and variable-length packets
   that depend on the handshake. It makes the chip a debug probe that can read and write a microcontroller's memory.
+- **JTAG** needs two serial output streams from an engine that has one shift register; the host interleaves them.
 
-None of the four was a design target when the ISA was frozen. All fit in the 64-word program
+None of the five was a design target when the ISA was frozen. All fit in the 64-word program
 memory.
 
 ## Next candidates and what the ISA allows (assessed 2026-11-20)
@@ -162,5 +194,5 @@ memory.
 |---|---|---|
 | PS/2 host → device commands, PS/2 host role | yes | done for device → host (above). Next: host → device (the device clocks while the host drives DATA) |
 | SWD | **done** (above) | the host computes the parities and decides the data phase after the ACK (no compare instruction) |
-| JTAG | yes, at half rate | TMS and TDI are both per-bit data streams, but there is only one OSR. The host packs TMS/TDI pairs into each byte and the firmware does `out TDI`, `out TMS` per TCK |
+| JTAG | **done** (above), at half rate | the host packs TMS/TDI pairs, 4 TCK cycles per byte |
 | CAN | partly | bit timing and arbitration readback work. Bit stuffing and CRC-15 would have to be precomputed by the host. Detecting lost arbitration needs "pin ≠ last OUT bit" as a JMP condition. **Smallest ISA change:** add JMP cond "IN pin != last OUT bit" (replaces one of the 8 conditions, or uses a spare MISC slot) |

@@ -1,6 +1,6 @@
 ## How it works
 
-ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI, I2C, WS2812, 1-Wire, PS/2 (device side) and an ARM SWD debug probe on the 8 `uio` pins. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
+ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI, I2C, WS2812, 1-Wire, PS/2 (device side), an ARM SWD debug probe and a JTAG probe on the 8 `uio` pins. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
 
 - **Timing:** each instruction takes one *tick*, plus an optional 0–15 tick delay. One tick is `clkdiv+1` system clocks.
 - **Registers:**
@@ -57,6 +57,7 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
    - **1-Wire master:** `onewire.pe` uses P7 (open drain, 4.7k pull-up). Set `clkdiv = 47` at 48 MHz (1 µs tick), then push N-1 and N bytes (send 0xFF to read). RX returns the presence byte (0x00 present, 0x80 none), then one byte per byte sent.
    - **PS/2 device (keyboard/mouse side):** `ps2_device.pe`, with CLK on P6 and DATA on P7 (open drain; the PS/2 host has the pull-ups). Set `clkdiv = 479` at 48 MHz (10 µs tick) and push one byte per frame. CLK runs at 12.5 kHz. Use a level shifter for 5 V PS/2 hosts.
    - **ARM SWD probe:** `swd.pe`, with SWCLK on P0 and SWDIO on P1. Set `clkdiv = 5` at 48 MHz (SWCLK 1.6 MHz). Push `0x00, N-1, bytes` for raw bit sequences (line reset, JTAG-to-SWD `0x9E 0xE7`), or a request byte: pop the ACK (`0x20` OK), then push `1` (read: pop 4 data bytes + parity byte), `2` (write: push 4 data bytes + parity byte) or `0` (no data phase). See `docs/PROTOCOLS.md`.
+   - **JTAG probe:** `jtag.pe`, with TCK on P0, TMS on P1, TDI on P2 and TDO on P3. Set `clkdiv = 5` (TCK 1.14 MHz). Push one byte per 4 TCK cycles (bit 2i = TDI, bit 2i+1 = TMS); pop one byte back per byte, TDO in bits 4..7.
 4. USB: set ui[3]=1 (and ui[4]=1 for low speed), wire D+/D-/pull-up to a USB connector, plug into a PC: it should enumerate as 1209:0001. Read command 0x06 to see the assigned address.
 5. A MicroPython demo is in `demo/tt_demo.py` (untested on hardware).
 

@@ -543,6 +543,8 @@ class SwdTarget:
         self.wait_n = 0                      # answer WAIT to the next n AP accesses
         self.bad_addr = 0xE00FF000           # a DRW access here is a bus error (STICKYERR)
         self.rises = 0
+        self.trn = False                     # this edge is a turnaround: nobody need drive
+        self.rel_ok = True                   # line handed back to the probe, no clock since
         self.periods = set()
         self.highs, self.lows = set(), set()
 
@@ -594,6 +596,11 @@ class SwdTarget:
                 self._pc = 1
                 self.rises += 1
                 b = (v >> SWDIO_PIN) & 1
+                oe = (int(self.dut.uio_oe.value) >> SWDIO_PIN) & 1
+                if oe:
+                    self.rel_ok = False
+                elif self.drive is None and not self.trn and not self.rel_ok and self.state != 'error':
+                    self.errors.append(f'SWDIO not driven by the probe at rising edge {self.rises}')
                 if self.drive is None:
                     self.hist = (self.hist >> 1) | (b << 15)
                     self.ones = self.ones + 1 if b else 0
@@ -601,6 +608,13 @@ class SwdTarget:
                         raise SwdLineReset()
                 return b
             self._pc = v & 1
+
+    async def turnaround(self):
+        self.trn = True
+        try:
+            return await self.rise()
+        finally:
+            self.trn = False
 
     def _sticky(self):
         return self.ctrl & ((1 << 5) | (1 << 7))
@@ -713,7 +727,7 @@ class SwdTarget:
                 self.state = 'error'
                 self.log.append(('silent', apndp, rnw, a))
                 continue
-            await self.rise()                                   # turnaround
+            await self.turnaround()
             code = {'OK': 1, 'WAIT': 2, 'FAULT': 4}[ack]
             for i in range(3):
                 self._set((code >> i) & 1)
@@ -721,7 +735,8 @@ class SwdTarget:
             if ack != 'OK':
                 self._set(None)
                 self.log.append((ack, apndp, rnw, a))
-                await self.rise()                               # turnaround
+                await self.turnaround()
+                self.rel_ok = True
                 continue
             if rnw:
                 d = self._read(apndp, a)
@@ -731,11 +746,13 @@ class SwdTarget:
                 self._set(swd_even(d))
                 await self.rise()
                 self._set(None)
-                await self.rise()                               # turnaround
+                await self.turnaround()
                 self.log.append(('R', apndp, a, d))
+                self.rel_ok = True                              # may stay released until the
+                                                                # probe's next packet
             else:
                 self._set(None)
-                await self.rise()                               # turnaround
+                await self.turnaround()
                 bits = [await self.rise() for _ in range(33)]
                 w = sum(v << i for i, v in enumerate(bits[:32]))
                 if bits[32] != swd_even(w):
