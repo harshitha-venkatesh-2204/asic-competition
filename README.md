@@ -52,7 +52,7 @@ Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](d
 | Bus monitors (UART, I2C, SPI 0–3 checkers) | `chk_*.pe` | protocol + fault injection | PASS / PASS | monitor never drives | certificate (below) |
 | **WS2812 / NeoPixel** *(added after freeze)* | `ws2812.pe` (12 words) | 8-LED chain, datasheet window on every pulse | PASS / PASS | bit timing W1–W4 | 42/44 (2 argued equivalent) |
 | **1-Wire master** *(added after freeze)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8 | PASS / PASS | pulse widths + recovery O1–O5 | 76/84 (8 idle-latency, argued equivalent) |
-| **PS/2 device → host** *(added after freeze)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, timing, inhibit | PASS / PASS | frame + parity + CLK P1–P4 | 104/117 (13 not yet triaged) |
+| **PS/2 device → host** *(added after freeze)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, timing, inhibit | PASS / PASS | frame + parity + CLK P1–P4 | 107/117 (10 argued equivalent: idle time, start-up writes) |
 | **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | 130/173 (43 only stretch or trim SWCLK high, argued equivalent) |
 | **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | {JTAG_RTLGL} | TMS/TDI setup + TCK timing J1–J3 | {JTAG_MUT} |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |

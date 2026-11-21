@@ -16,6 +16,13 @@ CLK_PS = 20834                      # 48 MHz, the project clock (info.yaml clock
 CLK_NS = CLK_PS / 1000.0
 
 
+def halt_fill(words):
+    """Program memory has no reset: fill the unused words with HALT, as a host should, so a
+    program that runs off its end halts instead of executing power-up garbage (in simulation
+    the words are X, which Icarus would execute as no-ops)."""
+    return list(words) + [0xE000] * (64 - len(words))
+
+
 # ---------------------------------------------------------------- WS2812
 # WS2812B datasheet (Worldsemi, rev. V5): T0H 0.4 us, T1H 0.8 us, T0L 0.85 us, T1L 0.45 us, each
 # +-150 ns; RES (latch) low >= 50 us (>= 280 us on WS2812B-V5). The model below is a chain of LEDs:
@@ -85,7 +92,7 @@ async def ws_setup(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('WS2812_FW', 'ws2812.pe')))   # override: mutation runs
+    await h.load(halt_fill(fw(os.environ.get('WS2812_FW', 'ws2812.pe'))))   # override: mutation runs
     await h.clkdiv(5)                # 48 MHz / 6 = 8 MHz tick = 125 ns
     await h.ctrl(run=1)
     return h
@@ -301,7 +308,7 @@ async def ow_setup(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('ONEWIRE_FW', 'onewire.pe')))
+    await h.load(halt_fill(fw(os.environ.get('ONEWIRE_FW', 'onewire.pe'))))
     await h.clkdiv(47)               # 48 MHz / 48 = 1 us tick
     await h.ctrl(run=1)
     return h
@@ -451,7 +458,7 @@ async def ps2_setup(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('PS2_FW', 'ps2_device.pe')))
+    await h.load(halt_fill(fw(os.environ.get('PS2_FW', 'ps2_device.pe'))))
     await h.clkdiv(479)              # 48 MHz / 480 = 10 us tick
     await h.ctrl(run=1)
     return h
@@ -838,7 +845,7 @@ async def swd_setup(dut, div=5):
     h = await setup(dut, None, 0, clock=False)
     from test import fw
     words = fw(os.environ.get('SWD_FW', 'swd.pe'))
-    await h.load(words + [0xE000] * (64 - len(words)))      # unused words = HALT (imem has no reset)
+    await h.load(halt_fill(words))
     await h.clkdiv(div)              # 48 MHz / 6 = 8 MHz tick = 125 ns; SWCLK = 5 ticks
     await h.ctrl(run=1)
     tgt = SwdTarget(dut)
@@ -1098,7 +1105,7 @@ async def jtag_setup(dut, div=5):
     h = await setup(dut, None, 0, clock=False)
     from test import fw
     words = fw(os.environ.get('JTAG_FW', 'jtag.pe'))
-    await h.load(words + [0xE000] * (64 - len(words)))      # unused words = HALT (imem has no reset)
+    await h.load(halt_fill(words))
     await h.clkdiv(div)
     await h.ctrl(run=1)
     tap = JtagTap(dut)

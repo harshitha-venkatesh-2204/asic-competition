@@ -48,7 +48,7 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 ## How to test
 
 1. Drive ui[2:0] from a microcontroller (for example the RP2040 on the TT demo board) as an SPI master.
-2. Load a program from `firmware/`, set `clkdiv`, then write `0x02 0x01` to start it.
+2. Load a program from `firmware/`, set `clkdiv`, then write `0x02 0x01` to start it. Program memory has no reset, so also write HALT (`0xE000`) to every unused word (a mutation run on 2026-11-20 showed why: a program that runs off its end would execute whatever the memory powered up with).
 3. Choose the firmware:
    - **UART:** `uart_tx.pe` uses one tick per 1/8 bit; set `clkdiv = clk/(8*baud) - 1`.
    - **SPI master:** `spi_master.pe` uses P2–P5.
