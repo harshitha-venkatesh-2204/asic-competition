@@ -144,6 +144,36 @@ class Ps2Mon:             # PS/2 device->host frame checker; CLK = P6, DATA = P7
             if n == 10: assert d == 1, 'stop bit'
         if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
 
+class SwdMon:             # SWD probe: SWCLK = P0, SWDIO = P1 (push-pull or released)
+    # m_pd = SWDIO drive state {oe, out}; m_t = ticks in the current SWCLK phase (saturates at 3);
+    # m_r = k means the next SWCLK rising edge is the k-th since the probe released SWDIO (0 = not
+    # counting); m_rd = the 6th was still released (a read data phase); m_cd = SWCLK was driven.
+    fields = [('m_pc', 1), ('m_pd', 2), ('m_t', 2), ('m_r', 6), ('m_rd', 1), ('m_cd', 1)]
+    loop = set()
+    init = (1, 0, 3, 0, 0, 0)
+    @staticmethod
+    def sig(out, oe):
+        return ((out & 1) if oe & 1 else 1), (((oe >> 1) & 1) << 1) | ((out >> 1) & 1)
+    def step(self, m, out, oe):
+        pc, pd, t, r, rd, cd = m; c, d = self.sig(out, oe)
+        t = 0 if c != pc else min(t + 1, 3)
+        if pd >> 1 and not d >> 1: r, rd = 1, 0             # release: start counting
+        elif not pc and c and r:                          # r-th rising edge since the release
+            if r == 6: rd = 1 - (d >> 1); r = 7 if rd else 0
+            elif r < 38: r += 1
+            else: r = 0
+        return (c, d, t, r, rd, cd | (oe & 1))
+    def check(self, m, out, oe):
+        pc, pd, t, r, rd, cd = m; c, d = self.sig(out, oe)
+        assert not oe & 0xFC, 'only P0/P1 driven'
+        assert not cd or oe & 1, 'SWCLK released after start-up'
+        if d != pd: assert not c and not pc, 'SWDIO changed while SWCLK high'
+        if pc and not c: assert t >= 2, f'SWCLK high {t + 1} ticks'
+        if not pc and c:
+            assert t == 1, f'SWCLK low {t + 1} ticks'
+            if 1 <= r <= 5: assert not d >> 1, f'SWDIO driven at rising edge {r} after release'
+            if 7 <= r <= 38 and rd: assert not d >> 1, f'SWDIO driven in the read phase (edge {r})'
+
 # ---------------- core step ----------------
 def core_succ(c, exact, loop):
     pc, dly, out, oe, x, y, lb = c
@@ -209,7 +239,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())

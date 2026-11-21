@@ -1,0 +1,30 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 120
+
+
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -DFW_HEX="swd.hex" pe_fifo.v pe_core.v
+read_verilog -formal -sv fw_swd.sv
+prep -top fw_swd
+memory_map
+opt -fast
+
+[files]
+../src/pe_fifo.v
+../src/pe_core.v
+fw_swd.sv
+fw_common.vh
+fw/swd.hex
+fw/swd_xinv.vh
+fw/swd_labels.vh

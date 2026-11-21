@@ -19,7 +19,8 @@ Reproduce:
 ```
 cd test && TESTMOD=test_protocols python run_cocotb.py                    # RTL
 GATES=yes PDK=ihp-sg13g2 PDK_ROOT=... TESTMOD=test_protocols python run_cocotb.py   # gate level
-cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby   # timing proofs
+cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_swd.sby   # proofs
+./negctl_swd.sh                                                           # SWD negative control
 JOBS=4 python3 tools/fw_mutants.py firmware/ws2812.pe test_protocols WS2812_FW docs/fw_mutants_ws2812.md
 ```
 
@@ -102,7 +103,45 @@ so a host holding CLK low (inhibit) holds the frame back.
 | firmware mutation (`docs/fw_mutants_ps2_device.md`) | **104/117 killed**. 13 survivors remain and have not been triaged or proved equivalent. The run was taken just before the host model also checked the CLK low after the stop bit |
 | not covered | host → device commands (for example LED set and reset). Real devices also check for inhibit before every bit; this firmware checks only before each frame |
 
-## Why these three
+## ARM SWD probe (`firmware/swd.pe`, 54 words)
+
+| | |
+|---|---|
+| pins | P0 = SWCLK (push-pull), P1 = SWDIO (push-pull while the probe drives it, released for the target; the target side has the usual pull-up) |
+| clock | `clkdiv = 5` at 48 MHz, so 1 tick = 125 ns; one bit = 5 ticks (SWCLK low 2, high 3) = **1.6 MHz** |
+| host use | raw bits: push `0x00, N-1`, then N bytes (LSB first): line reset `7 x 0xFF`, JTAG-to-SWD `0x9E 0xE7`, idle `0x00`. Transfer: push the 8-bit request; pop the ACK byte (`0x20` OK, `0x40` WAIT, `0x80` FAULT, `0xE0` no answer); push one control byte: `0` no data phase, `1` read (pop 4 data bytes LSB first + 1 byte with the parity in bit 7), `2` write (push 4 data bytes + 1 byte with the parity in bit 0; its 7 zero bits are idle cycles) |
+| measured | SWCLK low **250 ns** on every bit, high ≥ 375 ns; 625 ns bit period inside a byte; SWCLK stretches high (stops) at byte and phase boundaries and while the host decides after the ACK |
+
+**How it works.** The request, the raw bit sequences and the write data all use the same 4-instruction bit loop
+(`set pin SWCLK 0`, `out SWDIO`, `set pin SWCLK 1 [1]`, `jmp x--`). The probe changes SWDIO only while SWCLK is low;
+the target samples on the rising edge. For the turnaround the probe releases SWDIO (`set oe SWDIO 0`) while SWCLK is
+low, then reads the 3 ACK bits with `in` one tick after each falling edge. The read loop is the same with `in`
+instead of `out`. The request byte is never 0 (its start bit is 1), so `movx` + `jmp !x` tells a request from a raw
+header. The ISA has no compare instruction, so the firmware does not decode the ACK itself. It pushes the ACK and
+waits for one control byte from the host, which decodes `0`, `1` and `2` with `jmp !x` and one `jmp x--`. That
+puts the ACK policy (retry on WAIT, ABORT on FAULT, line reset after a protocol error) in host software, where
+CMSIS-DAP also keeps it. SWD is synchronous, so stopping SWCLK while the host decides is allowed.
+
+**Far-end model.** An ARM SW-DP + MEM-AP target written from ADIv5.2 (IHI 0031), not from the firmware: line reset
+(≥ 50 ones), JTAG-to-SWD select (0xE79E between line resets), "first access after a line reset must be a DPIDR read",
+request parity/stop/park checks (a bad request makes the target go silent until the next line reset), DPIDR
+0x2BA01477, CTRL/STAT with power-up request→ack, SELECT, RDBUFF, ABORT, a MEM-AP (CSW, TAR with auto-increment,
+DRW, IDR 0x24770011) with **posted reads**, WAIT injection, STICKYERR on a bus error or an AP access before power-up,
+and WDATAERR on a write with bad data parity (the write is dropped). On every clock it also checks: no contention
+(the probe never drives SWDIO while the target does), SWDIO changes only while SWCLK is low, ≥ 100 ns setup before
+each rising edge, SWCLK phases ≥ 100 ns.
+
+**Evidence**
+| check | result |
+|---|---|
+| `test_swd_connect_and_memory`: line reset + JTAG-to-SWD + line reset; DPIDR; ABORT; power-up (CTRL/STAT acks read back); AP IDR through SELECT + posted read + RDBUFF; CSW 32-bit auto-increment; write 4 words of target RAM (0xDEADBEEF, 0, 0xFFFFFFFF, 0x12345678) and read them back with posted DRW reads + RDBUFF; documented SWCLK timing | **PASS RTL, PASS gate level** |
+| `test_swd_wait_fault_protocol_error`: a non-DPIDR first access gets no answer and locks out until a line reset; AP access before power-up → FAULT + STICKYERR, cleared by ABORT; WAIT twice then OK on retry; a write with bad data parity is dropped, then FAULT (WDATAERR) until ABORT WDERRCLR; a bus error shows up as FAULT on the next AP access (posted); a request with bad parity → no answer (ACK 111), locked out, recovered by a line reset | **PASS RTL, PASS gate level** |
+| formal `fw_swd.sby` (k-induction, unbounded, any host commands and data, any target answers on SWDIO, any FIFO timing, any soft reset): S1 only P0/P1 driven, SWCLK stays driven, never halts; S2 SWDIO changes only while SWCLK is low; S3 SWCLK low exactly 2 ticks, high ≥ 3; S4 turnaround discipline: after a release SWDIO stays released for the next 5 rising edges (turnaround + 3 ACK + turnaround), and if still released at the 6th (a read) through the 38th (32 data + parity + turnaround) | **PASS** (3,667-state generated invariant; the Python mirror of the monitor passes too). {SWD_COVER} |
+| formal negative control (`formal/negctl_swd.sh`): the read path skips its final turnaround (`jmp trn` → `jmp top`); invariant regenerated as the plain reachable set | **FAILS as expected** on S4 (read phase, edge 38). The Python mirror reports "SWDIO driven in the read phase (edge 38)" |
+| firmware mutation (`docs/fw_mutants_swd.md`) | {SWD_MUT_DETAIL} |
+| not covered | JTAG-to-dormant / dormant wake-up (ADIv6 selection alert); multi-drop SWD (TARGETSEL); overrun detection (ORUNDETECT); a turnaround period other than 1 |
+
+## Why these four
 
 - **WS2812** has no clock line, and the bit value is encoded in pulse *width* at a 125 ns
   resolution. That tests the engine's cycle-exact timing, which a UART-style block can't do.
@@ -111,8 +150,10 @@ so a host holding CLK low (inhibit) holds the frame back.
   open-drain OUT, IN sampling and long counted delays together.
 - **PS/2** flips the usual roles: the chip is the *device* and drives the clock, with
   open-drain lines, odd parity computed with no XOR instruction, and a host that can inhibit.
+- **SWD** is a bidirectional half-duplex bus with turnarounds, a 3-bit handshake, and variable-length packets
+  that depend on the handshake. It makes the chip a debug probe that can read and write a microcontroller's memory.
 
-None of the three was a design target when the ISA was frozen. All fit in the 64-word program
+None of the four was a design target when the ISA was frozen. All fit in the 64-word program
 memory.
 
 ## Next candidates and what the ISA allows (assessed 2026-11-20)
@@ -120,6 +161,6 @@ memory.
 | protocol | fits the current ISA? | notes |
 |---|---|---|
 | PS/2 host → device commands, PS/2 host role | yes | done for device → host (above). Next: host → device (the device clocks while the host drives DATA) |
-| SWD | yes, with host help | turnaround and the 3-bit ACK fit; the 32-bit data parity is cheapest to compute on the host; 8-bit OSR means 4 pulls per word |
+| SWD | **done** (above) | the host computes the parities and decides the data phase after the ACK (no compare instruction) |
 | JTAG | yes, at half rate | TMS and TDI are both per-bit data streams, but there is only one OSR. The host packs TMS/TDI pairs into each byte and the firmware does `out TDI`, `out TMS` per TCK |
 | CAN | partly | bit timing and arbitration readback work. Bit stuffing and CRC-15 would have to be precomputed by the host. Detecting lost arbitration needs "pin ≠ last OUT bit" as a JMP condition. **Smallest ISA change:** add JMP cond "IN pin != last OUT bit" (replaces one of the 8 conditions, or uses a spare MISC slot) |

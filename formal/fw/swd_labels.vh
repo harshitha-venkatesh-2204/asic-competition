@@ -1,0 +1,11 @@
+`define FW_TOP 2
+`define FW_RQ 6
+`define FW_ACK 15
+`define FW_DEC 24
+`define FW_TRN 25
+`define FW_READ 31
+`define FW_RDB 32
+`define FW_RDI 33
+`define FW_RAW 44
+`define FW_RAWB 46
+`define FW_RAWI 48
