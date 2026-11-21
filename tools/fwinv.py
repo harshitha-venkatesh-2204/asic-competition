@@ -144,6 +144,30 @@ class Ps2Mon:             # PS/2 device->host frame checker; CLK = P6, DATA = P7
             if n == 10: assert d == 1, 'stop bit'
         if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
 
+class JtagMon:            # JTAG probe: TCK = P0, TMS = P1, TDI = P2 (push-pull), TDO = P3 (input)
+    # m_pd = {oe, out} of TMS and TDI; m_t = ticks in the current TCK phase (saturates at 3);
+    # m_sd = ticks since TMS/TDI last changed (saturates at 3); m_cd = TCK was driven.
+    fields = [('m_pc', 1), ('m_pd', 4), ('m_t', 2), ('m_sd', 2), ('m_cd', 1)]
+    loop = set()
+    init = (0, 0, 3, 3, 0)
+    @staticmethod
+    def sig(out, oe):
+        return (out & 1) if oe & 1 else 0, (((oe >> 1) & 3) << 2) | ((out >> 1) & 3)
+    def step(self, m, out, oe):
+        pc, pd, t, sd, cd = m; c, d = self.sig(out, oe)
+        t = 0 if c != pc else min(t + 1, 3)
+        sd = 0 if d != pd else min(sd + 1, 3)
+        return (c, d, t, sd, cd | (oe & 1))
+    def check(self, m, out, oe):
+        pc, pd, t, sd, cd = m; c, d = self.sig(out, oe)
+        assert not oe & 0xF8, 'only TCK/TMS/TDI driven (never TDO)'
+        assert not cd or oe & 1, 'TCK released after start-up'
+        if d != pd: assert not c and not pc, 'TMS/TDI changed while TCK high'
+        if not pc and c:
+            assert sd >= 1 and d == pd, 'TMS/TDI setup < 2 ticks'
+            assert t >= 2, f'TCK low {t + 1} ticks'
+        if pc and not c: assert t == 1, f'TCK high {t + 1} ticks'
+
 class SwdMon:             # SWD probe: SWCLK = P0, SWDIO = P1 (push-pull or released)
     # m_pd = SWDIO drive state {oe, out}; m_t = ticks in the current SWCLK phase (saturates at 3);
     # m_r = k means the next SWCLK rising edge is the k-th since the probe released SWDIO (0 = not
@@ -239,7 +263,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())

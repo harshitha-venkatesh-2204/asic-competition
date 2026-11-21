@@ -1,0 +1,27 @@
+# JTAG (IEEE 1149.1) probe: TCK = P0, TMS = P1, TDI = P2 (push-pull), TDO = P3 (input).
+# Tick = 125 ns at clkdiv 5 (48 MHz). One TCK = 7 ticks inside a byte: low 5, high 2 (1.14 MHz);
+# TMS is set 2 ticks and TDI 3 ticks before the rising edge, both held 4 ticks after it.
+# TMS and TDI float (the target's pull-ups hold them high) until the first byte.
+# TCK rests LOW. TMS and TDI change only while TCK is low; the target samples them on the
+# rising edge of TCK and changes TDO on the falling edge; the probe samples TDO while TCK is low,
+# just before the rising edge (so TDO has been stable since the previous falling edge).
+# There is one OSR, so the host packs 4 TCK cycles per byte, LSB first:
+#   bit 2i = TDI for cycle i, bit 2i+1 = TMS for cycle i   (i = 0..3)
+# and gets one byte back per byte: TDO of cycles 0..3 in bits 4..7 (sampled before each rising
+# edge). The host's software walks the TAP state machine (as OpenOCD's bit-bang driver does).
+.pin TCK 0
+.pin TMS 1
+.pin TDI 2
+.pin TDO 3
+        set pin TCK 0
+        set oe TCK 1          # TCK driven, resting low
+top:    pull                  # 4 (TDI, TMS) pairs
+        set x 3
+bit:    out TDI               # TCK low: set TDI ...
+        out TMS               # ... and TMS
+        in TDO                # sample TDO (changed at the last falling edge)
+        set pin TCK 1 [1]     # rising edge: the TAP samples TMS/TDI; 2 ticks high
+        set pin TCK 0         # falling edge: the TAP updates TDO
+        jmp x-- bit
+        push                  # TDO bits 7:4
+        jmp top

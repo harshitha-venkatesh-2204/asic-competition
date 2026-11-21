@@ -752,25 +752,39 @@ class SwdProbe:
     def __init__(self, h):
         self.h = h
 
+    # Every wait has a budget well above the longest legal one (a 46-bit read phase is about
+    # 1,500 clocks), so a stuck firmware fails in about 1 ms of simulated time.
+    BUDGET = 200
+
     async def _push(self, data):
         for b in data:
-            while (await self.h.status()) & ST_TX_FULL:
-                pass
+            for _ in range(self.BUDGET):
+                if not (await self.h.status()) & ST_TX_FULL:
+                    break
+                await ClockCycles(self.h.dut.clk, 200)
+            else:
+                raise AssertionError('SWD: TX FIFO stuck full')
             await self.h.push([b])
 
     async def _pop(self, n):
         got = []
-        for _ in range(20000):
+        for _ in range(self.BUDGET):
             if len(got) == n:
                 return got
             if not (await self.h.status()) & ST_RX_EMPTY:
                 got.append(await self.h.pop())
+            else:
+                await ClockCycles(self.h.dut.clk, 200)
         raise AssertionError(f'SWD: RX timeout, got {got}')
 
     async def sync(self):
         """Writes are posted (the host does not wait for the bits): wait until they are out."""
-        while not (await self.h.status()) & ST_TX_EMPTY:
-            pass
+        for _ in range(self.BUDGET):
+            if (await self.h.status()) & ST_TX_EMPTY:
+                break
+            await ClockCycles(self.h.dut.clk, 200)
+        else:
+            raise AssertionError('SWD: TX FIFO never drained')
         await ClockCycles(self.h.dut.clk, 2000)
 
     async def raw(self, data):
@@ -818,7 +832,7 @@ async def swd_setup(dut, div=5):
 OK, WAIT, FAULT, NOACK = 1, 2, 4, 7
 
 
-@cocotb.test(timeout_time=80, timeout_unit="ms")
+@cocotb.test(timeout_time=20, timeout_unit="ms")
 async def test_swd_connect_and_memory(dut):
     """Line reset + JTAG-to-SWD, DPIDR, power-up, AP IDR, then write 4 words of target RAM through
     the MEM-AP (auto-increment) and read them back (posted reads + RDBUFF)."""
@@ -858,7 +872,7 @@ async def test_swd_connect_and_memory(dut):
                   f'highs {sorted(tgt.highs)} ns, {tgt.rises} rising edges')
 
 
-@cocotb.test(timeout_time=80, timeout_unit="ms")
+@cocotb.test(timeout_time=20, timeout_unit="ms")
 async def test_swd_wait_fault_protocol_error(dut):
     """WAIT (retry), FAULT after a write with bad data parity (WDATAERR, cleared by ABORT), sticky
     bus error, a request with bad parity (silent target, ACK reads 111) and recovery by line reset."""
@@ -898,3 +912,219 @@ async def test_swd_wait_fault_protocol_error(dut):
     await p.raw([0xFF] * 7 + [0x00])                                 # line reset + idle
     assert await p.xfer(0, 1, 0x0) == (OK, SWD_DPIDR)
     assert not tgt.errors, tgt.errors[:5]
+
+
+# ---------------------------------------------------------------- JTAG (the chip is the probe)
+# Far-end model: an IEEE 1149.1 TAP written from the standard, not from the firmware: the 16-state
+# TAP controller advanced by TMS on every TCK rising edge; TDI shifted in on rising edges in
+# Shift-IR / Shift-DR; TDO changes on falling edges and is driven only in Shift-IR / Shift-DR
+# (released, i.e. pulled up, otherwise). IR is 4 bits, Capture-IR loads 0b0001 (the mandatory
+# '01' in the LSBs); instructions: IDCODE 0b1110 (selected by Test-Logic-Reset, 32-bit ID),
+# BYPASS 0b1111 (1 bit, captures 0), USER 0b1010 (a 32-bit register: Capture-DR loads it,
+# Update-DR stores what was shifted in). Checked on every clock: TMS/TDI change only while TCK is
+# low, with >= 100 ns setup before and >= 100 ns hold after each rising edge, TCK phases >= 100 ns,
+# and the probe never drives TDO.
+TCK_PIN, TMS_PIN, TDI_PIN, TDO_PIN = 0, 1, 2, 3
+JTAG_IDCODE = 0x4BA00477               # ARM JTAG-DP
+TAP_NEXT = {   # state: (next if TMS=0, next if TMS=1)
+    'TLR': ('RTI', 'TLR'), 'RTI': ('RTI', 'SDS'),
+    'SDS': ('CDR', 'SIS'), 'CDR': ('SDR', 'E1D'), 'SDR': ('SDR', 'E1D'), 'E1D': ('PDR', 'UDR'),
+    'PDR': ('PDR', 'E2D'), 'E2D': ('SDR', 'UDR'), 'UDR': ('RTI', 'SDS'),
+    'SIS': ('CIR', 'TLR'), 'CIR': ('SIR', 'E1I'), 'SIR': ('SIR', 'E1I'), 'E1I': ('PIR', 'UIR'),
+    'PIR': ('PIR', 'E2I'), 'E2I': ('SIR', 'UIR'), 'UIR': ('RTI', 'SDS'),
+}
+
+
+class JtagTap:
+    IR_LEN = 4
+    IDCODE, BYPASS, USER = 0b1110, 0b1111, 0b1010
+
+    def __init__(self, dut):
+        self.dut = dut
+        self.state = 'TLR'
+        self.ir, self.ir_sh = self.IDCODE, 0
+        self.dr_sh, self.dr_len = 0, 32
+        self.user = 0x0BADF00D
+        self.errors, self.states = [], []
+        self.rises = 0
+        self.periods, self.highs, self.lows = set(), set(), set()
+        self.tdo = None
+        set_ext(dut, TDO_PIN, 1)
+
+    def _capture_dr(self):
+        if self.ir == self.IDCODE:
+            return JTAG_IDCODE, 32
+        if self.ir == self.USER:
+            return self.user, 32
+        return 0, 1                                    # BYPASS (and any other code)
+
+    def _rise(self, tms, tdi):
+        st = self.state
+        if st == 'SIR':
+            self.ir_sh = (self.ir_sh >> 1) | (tdi << (self.IR_LEN - 1))
+        elif st == 'SDR':
+            self.dr_sh = (self.dr_sh >> 1) | (tdi << (self.dr_len - 1))
+        nxt = TAP_NEXT[st][tms]
+        if nxt == 'TLR':
+            self.ir = self.IDCODE
+        elif nxt == 'CIR':
+            self.ir_sh = 0b0001
+        elif nxt == 'CDR':
+            self.dr_sh, self.dr_len = self._capture_dr()
+        elif nxt == 'UIR':
+            self.ir = self.ir_sh
+        elif nxt == 'UDR' and self.ir == self.USER:
+            self.user = self.dr_sh
+        self.state = nxt
+        self.states.append(nxt)
+
+    def _fall(self):
+        if self.state == 'SIR':
+            self.tdo = self.ir_sh & 1
+        elif self.state == 'SDR':
+            self.tdo = self.dr_sh & 1
+        else:
+            self.tdo = None
+        set_ext(self.dut, TDO_PIN, 1 if self.tdo is None else self.tdo)
+
+    async def run(self):
+        dut = self.dut
+        cyc, t_edge, t_rise, t_chg = 0, 0, None, -10**9
+        pclk, pdata = 0, None
+        while True:
+            await RisingEdge(dut.clk)
+            cyc += 1
+            v, oe = bus(dut), int(dut.uio_oe.value)
+            clk = v & 1
+            data = (v >> TMS_PIN) & 3                  # TMS, TDI
+            ns = lambda c: c * CLK_NS
+            if (oe >> TDO_PIN) & 1:
+                self.errors.append('probe drives TDO')
+            if data != pdata and pdata is not None:
+                if clk:
+                    self.errors.append(f'TMS/TDI changed while TCK high (rise {self.rises})')
+                t_chg = cyc
+                if t_rise is not None and ns(cyc - t_rise) < 100:
+                    self.errors.append(f'TMS/TDI hold {ns(cyc - t_rise):.0f} ns < 100')
+            if clk != pclk:
+                ph = ns(cyc - t_edge)
+                if self.rises:
+                    (self.highs if pclk else self.lows).add(round(ph))
+                if ph < 100:
+                    self.errors.append(f'TCK {"high" if pclk else "low"} {ph:.0f} ns < 100')
+                if clk:
+                    if ns(cyc - t_chg) < 100:
+                        self.errors.append(f'TMS/TDI setup {ns(cyc - t_chg):.0f} ns < 100')
+                    if t_rise is not None and ns(cyc - t_rise) < 2000:
+                        self.periods.add(round(ns(cyc - t_rise)))
+                    t_rise = cyc
+                    self.rises += 1
+                    self._rise((v >> TMS_PIN) & 1, (v >> TDI_PIN) & 1)
+                else:
+                    self._fall()
+                t_edge = cyc
+            pclk, pdata = clk, data
+
+
+class JtagProbe:
+    """Host-side driver: packs (TMS, TDI) pairs 4 per byte and unpacks TDO."""
+
+    def __init__(self, h):
+        self.h = h
+
+    async def clock(self, tms_bits, tdi_bits):
+        """Clock len(tms_bits) TCK cycles (a multiple of 4: one byte per 4 cycles); returns the
+        TDO bit sampled before each rising edge."""
+        assert len(tms_bits) == len(tdi_bits) and len(tms_bits) % 4 == 0
+        out, tdo = [], []
+        for i in range(0, len(tms_bits), 4):
+            b = 0
+            for k in range(4):
+                b |= tdi_bits[i + k] << (2 * k) | tms_bits[i + k] << (2 * k + 1)
+            out.append(b)
+        todo, got = list(out), []
+        for _ in range(200 + 4 * len(out)):          # budget: a stuck firmware fails fast
+            if len(got) == len(out):
+                break
+            st = await self.h.status()
+            if todo and not st & ST_TX_FULL:
+                await self.h.push([todo.pop(0)])
+            elif not st & ST_RX_EMPTY:
+                got.append(await self.h.pop())
+            else:
+                await ClockCycles(self.h.dut.clk, 100)
+        assert len(got) == len(out), f'JTAG: RX timeout {got}'
+        for r in got:
+            tdo += [(r >> (4 + k)) & 1 for k in range(4)]
+        return tdo
+
+    async def reset(self):
+        await self.clock([1] * 5 + [0] * 3, [0] * 8)               # TLR, then RTI
+
+    async def shift(self, ir, value, n, pad_tail=True):
+        """From Run-Test/Idle: shift n bits of value through IR (ir=True) or DR, return to RTI.
+        Returns the n bits shifted out (LSB first) as an int."""
+        head = [1, 1, 0, 0] if ir else [1, 0, 0]                  # to Shift-IR / Shift-DR
+        tms = head + [0] * (n - 1) + [1, 1, 0]                    # last bit with TMS=1, Update, RTI
+        tdi = [0] * len(head) + [(value >> i) & 1 for i in range(n)] + [0, 0]
+        pad = (-len(tms)) % 4
+        tms += [0] * pad                                          # extra RTI cycles
+        tdi += [0] * pad
+        tdo = await self.clock(tms, tdi)
+        bits = tdo[len(head):len(head) + n]
+        return sum(b << i for i, b in enumerate(bits))
+
+
+async def jtag_setup(dut, div=5):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+    h = await setup(dut, None, 0, clock=False)
+    from test import fw
+    await h.load(fw(os.environ.get('JTAG_FW', 'jtag.pe')))
+    await h.clkdiv(div)
+    await h.ctrl(run=1)
+    tap = JtagTap(dut)
+    cocotb.start_soon(tap.run())
+    return h, tap, JtagProbe(h)
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_jtag_idcode_bypass_user(dut):
+    """TAP reset; IDCODE read through DR (selected by Test-Logic-Reset); IR capture 0b0001; BYPASS
+    delays by exactly one bit; a USER register written and read back; TAP state walk checked."""
+    h, tap, p = await jtag_setup(dut)
+    await p.reset()
+    assert tap.state == 'RTI', tap.state
+    assert await p.shift(False, 0, 32) == JTAG_IDCODE
+    assert tap.state == 'RTI'
+    cap = await p.shift(True, JtagTap.BYPASS, 4)                    # IR capture shows 0b0001
+    assert cap == 0b0001 and tap.ir == JtagTap.BYPASS, (cap, tap.ir)
+    pat = 0b1011_0010_1110_0001
+    got = await p.shift(False, pat, 17)                              # 1-bit bypass register
+    assert got == ((pat << 1) & 0x1FFFF), (hex(got), hex(pat))
+    await p.shift(True, JtagTap.USER, 4)
+    old = await p.shift(False, 0xC0FFEE42, 32)
+    assert old == 0x0BADF00D and tap.user == 0xC0FFEE42, (hex(old), hex(tap.user))
+    assert await p.shift(False, 0x12345678, 32) == 0xC0FFEE42
+    assert tap.user == 0x12345678
+    await p.reset()                                                  # TLR selects IDCODE again
+    assert tap.ir == JtagTap.IDCODE and await p.shift(False, 0, 32) == JTAG_IDCODE
+    assert not tap.errors, tap.errors[:5]
+    assert tap.lows and min(tap.periods) == 875 and tap.highs == {250}, (tap.periods, tap.lows, tap.highs)
+    dut._log.info(f'JTAG TCK periods {sorted(tap.periods)} ns, highs {sorted(tap.highs)} ns, '
+                  f'lows {sorted(tap.lows)} ns, {tap.rises} rising edges')
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_jtag_tap_walk(dut):
+    """Every TAP state is reached, including Pause-DR/IR and Exit2 paths, and the state after
+    each TCK matches the IEEE 1149.1 table (the model applies the table; the test drives a walk
+    that must end where the standard says)."""
+    h, tap, p = await jtag_setup(dut)
+    await p.reset()
+    # RTI -> SDS -> CDR -> E1D -> PDR -> PDR -> E2D -> SDR -> E1D -> UDR -> SDS -> SIS -> CIR -> E1I
+    #     -> PIR -> E2I -> SIR -> E1I -> UIR -> RTI, then TMS=1 x5 -> TLR, then RTI
+    tms = [1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+    await p.clock(tms, [1] * len(tms))
+    seen = set(tap.states)
+    assert seen == set(TAP_NEXT), set(TAP_NEXT) - seen
+    assert tap.state == 'RTI' and not tap.errors, (tap.state, tap.errors[:3])
