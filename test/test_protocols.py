@@ -837,7 +837,8 @@ async def swd_setup(dut, div=5):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('SWD_FW', 'swd.pe')))
+    words = fw(os.environ.get('SWD_FW', 'swd.pe'))
+    await h.load(words + [0xE000] * (64 - len(words)))      # unused words = HALT (imem has no reset)
     await h.clkdiv(div)              # 48 MHz / 6 = 8 MHz tick = 125 ns; SWCLK = 5 ticks
     await h.ctrl(run=1)
     tgt = SwdTarget(dut)
@@ -1096,7 +1097,8 @@ async def jtag_setup(dut, div=5):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('JTAG_FW', 'jtag.pe')))
+    words = fw(os.environ.get('JTAG_FW', 'jtag.pe'))
+    await h.load(words + [0xE000] * (64 - len(words)))      # unused words = HALT (imem has no reset)
     await h.clkdiv(div)
     await h.ctrl(run=1)
     tap = JtagTap(dut)
