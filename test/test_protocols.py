@@ -10,10 +10,17 @@ import random
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, RisingEdge
-from test import setup, bus, set_ext, ST_TX_FULL, ST_RX_EMPTY
+from test import setup, bus, set_ext, ST_TX_FULL, ST_RX_EMPTY, ST_TX_EMPTY
 
 CLK_PS = 20834                      # 48 MHz, the project clock (info.yaml clock_hz)
 CLK_NS = CLK_PS / 1000.0
+
+
+def halt_fill(words):
+    """Program memory has no reset: fill the unused words with HALT, as a host should, so a
+    program that runs off its end halts instead of executing power-up garbage (in simulation
+    the words are X, which Icarus would execute as no-ops)."""
+    return list(words) + [0xE000] * (64 - len(words))
 
 
 # ---------------------------------------------------------------- WS2812
@@ -85,7 +92,7 @@ async def ws_setup(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('WS2812_FW', 'ws2812.pe')))   # override: mutation runs
+    await h.load(halt_fill(fw(os.environ.get('WS2812_FW', 'ws2812.pe'))))   # override: mutation runs
     await h.clkdiv(5)                # 48 MHz / 6 = 8 MHz tick = 125 ns
     await h.ctrl(run=1)
     return h
@@ -301,7 +308,7 @@ async def ow_setup(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('ONEWIRE_FW', 'onewire.pe')))
+    await h.load(halt_fill(fw(os.environ.get('ONEWIRE_FW', 'onewire.pe'))))
     await h.clkdiv(47)               # 48 MHz / 48 = 1 us tick
     await h.ctrl(run=1)
     return h
@@ -451,7 +458,7 @@ async def ps2_setup(dut):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(fw(os.environ.get('PS2_FW', 'ps2_device.pe')))
+    await h.load(halt_fill(fw(os.environ.get('PS2_FW', 'ps2_device.pe'))))
     await h.clkdiv(479)              # 48 MHz / 480 = 10 us tick
     await h.ctrl(run=1)
     return h
@@ -496,3 +503,656 @@ async def test_ps2_device_host_inhibit(dut):
     set_ext(dut, PS2_CLK, 1)                      # release
     await ClockCycles(dut.clk, round(1_500_000 / CLK_NS))
     assert host.bytes == [0x5A] and not host.errors, (host.bytes, host.errors[:3])
+
+
+# ---------------------------------------------------------------- SWD (the chip is the probe)
+# Far-end model: an ARM SW-DP + MEM-AP target written from the ARM Debug Interface v5.2
+# specification (IHI 0031), not from the firmware:
+#   * the target samples SWDIO on SWCLK rising edges and changes it right after a rising edge;
+#   * line reset = >= 50 cycles with SWDIO high; JTAG-to-SWD select = 0xE79E (LSB first) between
+#     two line resets; after a line reset the first transfer must be a DPIDR read;
+#   * packet = request (start, APnDP, RnW, A[2:3], even parity, stop 0, park 1), turnaround,
+#     3-bit ACK (OK 001, WAIT 010, FAULT 100, LSB first), then for OK reads 32 data bits + even
+#     parity and a turnaround, for writes a turnaround and 32 data bits + parity;
+#   * a bad request (parity, stop, park) is a protocol error: the target stays silent (the probe
+#     reads ACK 111) until the next line reset;
+#   * sticky errors (STICKYERR, WDATAERR) make every access FAULT except DPIDR/CTRL-STAT reads and
+#     ABORT writes; a write with bad data parity sets WDATAERR; ABORT clears them;
+#   * MEM-AP reads are posted (the data comes back on the next AP read or a DP RDBUFF read).
+# Checked on every clock: the probe never drives SWDIO while the target does (no contention), the
+# probe changes SWDIO only while SWCLK is low, with >= 100 ns setup before the rising edge, and
+# SWCLK high and low phases are >= 100 ns.
+SWCLK_PIN, SWDIO_PIN = 0, 1
+SWD_DPIDR = 0x2BA01477               # Cortex-M3/M4 SW-DP
+SWD_AP_IDR = 0x24770011              # AHB-AP
+
+
+class SwdLineReset(Exception):
+    pass
+
+
+def swd_even(v):
+    return bin(v).count('1') & 1
+
+
+class SwdTarget:
+    def __init__(self, dut):
+        self.dut = dut
+        self.errors, self.log = [], []
+        self.drive = None                    # bit the target drives on SWDIO, or None
+        self.state = 'dormant'               # dormant -> (select) -> reset -> idle/active
+        self.need_id = True
+        self.ctrl = 0
+        self.select = 0
+        self.rdbuff = 0
+        self.csw, self.tar = 0x03000040, 0
+        self.mem = {}
+        self.wait_n = 0                      # answer WAIT to the next n AP accesses
+        self.bad_addr = 0xE00FF000           # a DRW access here is a bus error (STICKYERR)
+        self.rises = 0
+        self.trn = False                     # this edge is a turnaround: nobody need drive
+        self.rel_ok = True                   # line handed back to the probe, no clock since
+        self.periods = set()
+        self.highs, self.lows = set(), set()
+
+    def _set(self, v):
+        self.drive = v
+        set_ext(self.dut, SWDIO_PIN, 1 if v is None else v)
+
+    async def watch(self):
+        """Electrical / timing checks on every clock."""
+        dut = self.dut
+        pclk, pdrv = 1, None
+        t_edge, t_chg, t_rise = 0, -10**9, None
+        cyc = 0
+        while True:
+            await RisingEdge(dut.clk)
+            cyc += 1
+            v, oe, out = bus(dut), int(dut.uio_oe.value), int(dut.uio_out.value)
+            clk = v & 1
+            drv = ((out >> SWDIO_PIN) & 1) if (oe >> SWDIO_PIN) & 1 else None
+            ns = lambda c: c * CLK_NS
+            if drv is not None and self.drive is not None:
+                self.errors.append(f'contention: probe drives SWDIO while the target does (rise {self.rises})')
+            if drv != pdrv:
+                if clk:
+                    self.errors.append(f'probe changed SWDIO while SWCLK high (rise {self.rises})')
+                t_chg = cyc
+            if clk != pclk:
+                ph = ns(cyc - t_edge)
+                if self.rises:
+                    (self.highs if pclk else self.lows).add(round(ph))
+                if ph < 100:
+                    self.errors.append(f'SWCLK {"high" if pclk else "low"} {ph:.0f} ns < 100')
+                if clk:
+                    if drv is not None and ns(cyc - t_chg) < 100:
+                        self.errors.append(f'SWDIO setup {ns(cyc - t_chg):.0f} ns < 100')
+                    if t_rise is not None and ns(cyc - t_rise) < 2000:
+                        self.periods.add(round(ns(cyc - t_rise)))
+                    t_rise = cyc
+                t_edge = cyc
+            pclk, pdrv = clk, drv
+
+    async def rise(self):
+        """Wait for the next SWCLK rising edge; return SWDIO as the target samples it. Raises
+        SwdLineReset on the 50th consecutive probe-driven 1 (a line reset, whatever the state)."""
+        while True:
+            await RisingEdge(self.dut.clk)
+            v = bus(self.dut)
+            if v & 1 and not self._pc:
+                self._pc = 1
+                self.rises += 1
+                b = (v >> SWDIO_PIN) & 1
+                oe = (int(self.dut.uio_oe.value) >> SWDIO_PIN) & 1
+                if oe:
+                    self.rel_ok = False
+                elif self.drive is None and not self.trn and not self.rel_ok and self.state != 'error':
+                    self.errors.append(f'SWDIO not driven by the probe at rising edge {self.rises}')
+                if self.drive is None:
+                    self.hist = (self.hist >> 1) | (b << 15)
+                    self.ones = self.ones + 1 if b else 0
+                    if self.ones == 50:
+                        raise SwdLineReset()
+                return b
+            self._pc = v & 1
+
+    async def turnaround(self):
+        self.trn = True
+        try:
+            return await self.rise()
+        finally:
+            self.trn = False
+
+    def _sticky(self):
+        return self.ctrl & ((1 << 5) | (1 << 7))
+
+    def _access(self, apndp, rnw, a, wdata=None):
+        """Returns (ack, rdata) for a read, ack for the decision of a write (applied later)."""
+        if self.need_id and not (apndp == 0 and rnw and a == 0):
+            return None                                        # not DPIDR after reset: silent
+        allowed = apndp == 0 and ((rnw and a in (0, 4)) or (not rnw and a == 0))
+        if self._sticky() and not allowed:
+            return 'FAULT'
+        if apndp:
+            if not self.ctrl & (1 << 28):                      # debug domain not powered
+                self.ctrl |= 1 << 5
+                return 'FAULT'
+            if self.wait_n:
+                self.wait_n -= 1
+                return 'WAIT'
+        return 'OK'
+
+    def _ap_addr(self, a):
+        return (self.select & 0xF0) | a
+
+    def _read(self, apndp, a):
+        if not apndp:
+            if a == 0:
+                self.need_id = False
+                return SWD_DPIDR
+            if a == 4:
+                c = self.ctrl
+                return c | ((c >> 28 & 1) << 29) | ((c >> 30 & 1) << 31)
+            if a == 8:
+                return self.rdbuff                              # RESEND
+            return self.rdbuff                                  # RDBUFF
+        r = self.rdbuff                                         # posted
+        ad = self._ap_addr(a)
+        if ad == 0x00: self.rdbuff = self.csw
+        elif ad == 0x04: self.rdbuff = self.tar
+        elif ad == 0x0C: self.rdbuff = self._drw(None)
+        elif ad == 0xFC: self.rdbuff = SWD_AP_IDR
+        else: self.rdbuff = 0
+        return r
+
+    def _drw(self, w):
+        addr = self.tar & ~3
+        r = 0
+        if addr == self.bad_addr:
+            self.ctrl |= 1 << 5
+        elif w is None:
+            r = self.mem.get(addr, 0)
+        else:
+            self.mem[addr] = w
+        if (self.csw >> 4) & 3 == 1:
+            self.tar = (self.tar + 4) & 0xFFFFFFFF
+        return r
+
+    def _write(self, apndp, a, w):
+        if not apndp:
+            if a == 0:                                          # ABORT
+                if w & (1 << 2): self.ctrl &= ~(1 << 5)
+                if w & (1 << 3): self.ctrl &= ~(1 << 7)
+            elif a == 4:
+                self.ctrl = (self.ctrl & ((1 << 5) | (1 << 7))) | (w & 0x50000000)
+            elif a == 8:
+                self.select = w
+            return
+        ad = self._ap_addr(a)
+        if ad == 0x00: self.csw = w
+        elif ad == 0x04: self.tar = w
+        elif ad == 0x0C: self._drw(w)
+
+    async def run(self):
+        self._pc = bus(self.dut) & 1
+        self.ones, self.hist, lr = 0, 0, False
+        while True:
+            try:
+                await self.packets(lr)
+            except SwdLineReset:
+                self._set(None)
+                lr = True
+                if self.state != 'dormant':
+                    self.state, self.need_id = 'reset', True
+                    self.log.append('line reset')
+
+    async def packets(self, lr):
+        while True:
+            b = await self.rise()
+            if self.state == 'dormant':
+                if lr and self.hist == 0xE79E:
+                    self.state = 'selected'
+                    self.log.append('JTAG-to-SWD')
+                continue
+            if self.state in ('selected', 'error'):
+                continue                                        # wait for a line reset
+            if self.state == 'reset':
+                if b == 0:
+                    self.state = 'idle'
+                continue
+            if b == 0:
+                continue                                        # idle cycle
+            req = [1] + [await self.rise() for _ in range(7)]  # start bit already seen
+            _, apndp, rnw, a2, a3, par, stop, park = req
+            if par != (apndp ^ rnw ^ a2 ^ a3) or stop != 0 or park != 1:
+                self.state = 'error'                            # silent until a line reset
+                self.log.append(('protocol error', req))
+                continue
+            a = a2 << 2 | a3 << 3
+            ack = self._access(apndp, rnw, a)
+            if ack is None:                                     # not DPIDR after a line reset
+                self.state = 'error'
+                self.log.append(('silent', apndp, rnw, a))
+                continue
+            await self.turnaround()
+            code = {'OK': 1, 'WAIT': 2, 'FAULT': 4}[ack]
+            for i in range(3):
+                self._set((code >> i) & 1)
+                await self.rise()
+            if ack != 'OK':
+                self._set(None)
+                self.log.append((ack, apndp, rnw, a))
+                await self.turnaround()
+                self.rel_ok = True
+                continue
+            if rnw:
+                d = self._read(apndp, a)
+                for i in range(32):
+                    self._set((d >> i) & 1)
+                    await self.rise()
+                self._set(swd_even(d))
+                await self.rise()
+                self._set(None)
+                await self.turnaround()
+                self.log.append(('R', apndp, a, d))
+                self.rel_ok = True                              # may stay released until the
+                                                                # probe's next packet
+            else:
+                self._set(None)
+                await self.turnaround()
+                bits = [await self.rise() for _ in range(33)]
+                w = sum(v << i for i, v in enumerate(bits[:32]))
+                if bits[32] != swd_even(w):
+                    self.ctrl |= 1 << 7                         # WDATAERR, write dropped
+                    self.log.append(('W parity error', apndp, a, w))
+                else:
+                    self._write(apndp, a, w)
+                    self.log.append(('W', apndp, a, w))
+
+
+class SwdProbe:
+    """Host-side driver: what an MCU would run on top of the engine (CMSIS-DAP-like)."""
+
+    def __init__(self, h):
+        self.h = h
+
+    # Every wait has a budget well above the longest legal one (a 46-bit read phase is about
+    # 1,500 clocks), so a stuck firmware fails in about 1 ms of simulated time.
+    BUDGET = 200
+
+    async def _push(self, data):
+        for b in data:
+            for _ in range(self.BUDGET):
+                if not (await self.h.status()) & ST_TX_FULL:
+                    break
+                await ClockCycles(self.h.dut.clk, 200)
+            else:
+                raise AssertionError('SWD: TX FIFO stuck full')
+            await self.h.push([b])
+
+    async def _pop(self, n):
+        got = []
+        for _ in range(self.BUDGET):
+            if len(got) == n:
+                return got
+            if not (await self.h.status()) & ST_RX_EMPTY:
+                got.append(await self.h.pop())
+            else:
+                await ClockCycles(self.h.dut.clk, 200)
+        raise AssertionError(f'SWD: RX timeout, got {got}')
+
+    async def sync(self):
+        """Writes are posted (the host does not wait for the bits): wait until they are out."""
+        for _ in range(self.BUDGET):
+            if (await self.h.status()) & ST_TX_EMPTY:
+                break
+            await ClockCycles(self.h.dut.clk, 200)
+        else:
+            raise AssertionError('SWD: TX FIFO never drained')
+        await ClockCycles(self.h.dut.clk, 2000)
+
+    async def raw(self, data):
+        await self._push([0x00, len(data) - 1] + list(data))
+
+    async def connect(self):
+        await self.raw([0xFF] * 7 + [0x9E, 0xE7] + [0xFF] * 7 + [0x00, 0x00])
+
+    async def xfer(self, apndp, rnw, a, w=0, bad_req=False, bad_data=False):
+        a2, a3 = (a >> 2) & 1, (a >> 3) & 1
+        par = apndp ^ rnw ^ a2 ^ a3 ^ (1 if bad_req else 0)
+        req = 1 | apndp << 1 | rnw << 2 | a2 << 3 | a3 << 4 | par << 5 | 1 << 7
+        await self._push([req])
+        ack = (await self._pop(1))[0]
+        assert ack & 0x1F == 0, f'ACK byte {ack:#x}'
+        ack >>= 5
+        if ack != 1:
+            await self._push([0])
+            return ack, None
+        if rnw:
+            await self._push([1])
+            r = await self._pop(5)
+            d = r[0] | r[1] << 8 | r[2] << 16 | r[3] << 24
+            p = r[4] >> 7
+            assert p == swd_even(d), f'read data parity {r}'
+            return ack, d
+        await self._push([2, w & 0xFF, (w >> 8) & 0xFF, (w >> 16) & 0xFF, w >> 24,
+                          swd_even(w) ^ (1 if bad_data else 0)])
+        return ack, None
+
+
+async def swd_setup(dut, div=5):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+    h = await setup(dut, None, 0, clock=False)
+    from test import fw
+    words = fw(os.environ.get('SWD_FW', 'swd.pe'))
+    await h.load(halt_fill(words))
+    await h.clkdiv(div)              # 48 MHz / 6 = 8 MHz tick = 125 ns; SWCLK = 5 ticks
+    await h.ctrl(run=1)
+    tgt = SwdTarget(dut)
+    cocotb.start_soon(tgt.watch())
+    cocotb.start_soon(tgt.run())
+    return h, tgt, SwdProbe(h)
+
+
+OK, WAIT, FAULT, NOACK = 1, 2, 4, 7
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_swd_connect_and_memory(dut):
+    """Line reset + JTAG-to-SWD, DPIDR, power-up, AP IDR, then write 4 words of target RAM through
+    the MEM-AP (auto-increment) and read them back (posted reads + RDBUFF)."""
+    h, tgt, p = await swd_setup(dut)
+    await p.connect()
+    assert await p.xfer(0, 1, 0x0) == (OK, SWD_DPIDR)
+    assert await p.xfer(0, 0, 0x0, 0x1E) == (OK, None)               # ABORT: clear sticky flags
+    assert await p.xfer(0, 0, 0x4, 0x50000000) == (OK, None)         # CSYSPWRUPREQ | CDBGPWRUPREQ
+    ack, cs = await p.xfer(0, 1, 0x4)
+    assert ack == OK and cs & 0xF0000000 == 0xF0000000, hex(cs)
+    assert await p.xfer(0, 0, 0x8, 0xF0) == (OK, None)               # SELECT bank 0xF
+    assert (await p.xfer(1, 1, 0xC))[0] == OK                        # IDR (posted)
+    assert await p.xfer(0, 1, 0xC) == (OK, SWD_AP_IDR)               # RDBUFF
+    assert await p.xfer(0, 0, 0x8, 0x00) == (OK, None)
+    assert await p.xfer(1, 0, 0x0, 0x23000012) == (OK, None)         # CSW: 32-bit, auto-increment
+    words = [0xDEADBEEF, 0x00000000, 0xFFFFFFFF, 0x12345678]
+    assert await p.xfer(1, 0, 0x4, 0x20000000) == (OK, None)         # TAR
+    for w in words:
+        assert await p.xfer(1, 0, 0xC, w) == (OK, None)              # DRW
+    await p.sync()
+    assert all(tgt.mem.get(0x20000000 + 4 * i) == w for i, w in enumerate(words)), tgt.mem
+    assert await p.xfer(1, 0, 0x4, 0x20000000) == (OK, None)
+    got = []
+    for i in range(4):
+        ack, d = await p.xfer(1, 1, 0xC)
+        assert ack == OK
+        if i:
+            got.append(d)
+    got.append((await p.xfer(0, 1, 0xC))[1])                         # last one from RDBUFF
+    assert got == words, [hex(g) for g in got]
+    assert not tgt.errors, tgt.errors[:5]
+    # documented timing: 5-tick bits (625 ns, 1.6 MHz) inside a byte, SWCLK low exactly 2 ticks
+    # (250 ns) on every bit; byte/phase boundaries only stretch SWCLK high (allowed: SWD is static)
+    assert min(tgt.periods) == 625 and tgt.lows == {250} and min(tgt.highs) == 375, \
+        (tgt.periods, tgt.lows, tgt.highs)
+    dut._log.info(f'SWD SWCLK periods {sorted(tgt.periods)} ns, lows {sorted(tgt.lows)} ns, '
+                  f'highs {sorted(tgt.highs)} ns, {tgt.rises} rising edges')
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_swd_wait_fault_protocol_error(dut):
+    """WAIT (retry), FAULT after a write with bad data parity (WDATAERR, cleared by ABORT), sticky
+    bus error, a request with bad parity (silent target, ACK reads 111) and recovery by line reset."""
+    h, tgt, p = await swd_setup(dut)
+    await p.connect()
+    assert await p.xfer(0, 0, 0x4, 0x50000000) == (NOACK, None)      # first access must be DPIDR
+    assert await p.xfer(0, 1, 0x0) == (NOACK, None)                  # locked out until line reset
+    await p.raw([0xFF] * 7 + [0x00])
+    assert await p.xfer(0, 1, 0x0) == (OK, SWD_DPIDR)
+    assert await p.xfer(1, 0, 0x4, 0x20000000) == (FAULT, None)      # AP before power-up
+    ack, cs = await p.xfer(0, 1, 0x4)
+    assert ack == OK and cs & (1 << 5), hex(cs)                      # STICKYERR
+    assert await p.xfer(0, 0, 0x0, 0x04) == (OK, None)               # ABORT STKERRCLR
+    assert await p.xfer(0, 0, 0x4, 0x50000000) == (OK, None)
+    tgt.wait_n = 2
+    assert await p.xfer(1, 0, 0x4, 0x20000040) == (WAIT, None)
+    assert await p.xfer(1, 0, 0x4, 0x20000040) == (WAIT, None)
+    assert await p.xfer(1, 0, 0x4, 0x20000040) == (OK, None)         # retry succeeds
+    await p.sync()
+    assert tgt.tar == 0x20000040
+    assert await p.xfer(1, 0, 0xC, 0xCAFEF00D, bad_data=True) == (OK, None)
+    await p.sync()
+    assert 0x20000040 not in tgt.mem, 'write with bad parity must be dropped'
+    assert await p.xfer(1, 0, 0xC, 0x11111111) == (FAULT, None)      # WDATAERR is sticky
+    ack, cs = await p.xfer(0, 1, 0x4)
+    assert ack == OK and cs & (1 << 7), hex(cs)
+    assert await p.xfer(0, 0, 0x0, 0x08) == (OK, None)               # ABORT WDERRCLR
+    assert await p.xfer(1, 0, 0xC, 0x11111111) == (OK, None)
+    await p.sync()
+    assert tgt.mem[0x20000040] == 0x11111111
+    assert await p.xfer(1, 0, 0x4, tgt.bad_addr) == (OK, None)       # bus error -> STICKYERR
+    assert await p.xfer(1, 1, 0xC) == (OK, 0)                        # posted: error shows later
+    assert await p.xfer(1, 1, 0xC) == (FAULT, None)
+    assert await p.xfer(0, 0, 0x0, 0x04) == (OK, None)
+    assert await p.xfer(0, 1, 0x0, bad_req=True) == (NOACK, None)    # protocol error
+    assert await p.xfer(0, 1, 0x0) == (NOACK, None)                  # still locked out
+    await p.raw([0xFF] * 7 + [0x00])                                 # line reset + idle
+    assert await p.xfer(0, 1, 0x0) == (OK, SWD_DPIDR)
+    assert not tgt.errors, tgt.errors[:5]
+
+
+# ---------------------------------------------------------------- JTAG (the chip is the probe)
+# Far-end model: an IEEE 1149.1 TAP written from the standard, not from the firmware: the 16-state
+# TAP controller advanced by TMS on every TCK rising edge; TDI shifted in on rising edges in
+# Shift-IR / Shift-DR; TDO changes on falling edges and is driven only in Shift-IR / Shift-DR
+# (released, i.e. pulled up, otherwise). IR is 4 bits, Capture-IR loads 0b0001 (the mandatory
+# '01' in the LSBs); instructions: IDCODE 0b1110 (selected by Test-Logic-Reset, 32-bit ID),
+# BYPASS 0b1111 (1 bit, captures 0), USER 0b1010 (a 32-bit register: Capture-DR loads it,
+# Update-DR stores what was shifted in). Checked on every clock: TMS/TDI change only while TCK is
+# low, with >= 100 ns setup before and >= 100 ns hold after each rising edge, TCK phases >= 100 ns,
+# the probe drives TMS and TDI at every rising edge, and it never drives TDO.
+TCK_PIN, TMS_PIN, TDI_PIN, TDO_PIN = 0, 1, 2, 3
+JTAG_IDCODE = 0x4BA00477               # ARM JTAG-DP
+TAP_NEXT = {   # state: (next if TMS=0, next if TMS=1)
+    'TLR': ('RTI', 'TLR'), 'RTI': ('RTI', 'SDS'),
+    'SDS': ('CDR', 'SIS'), 'CDR': ('SDR', 'E1D'), 'SDR': ('SDR', 'E1D'), 'E1D': ('PDR', 'UDR'),
+    'PDR': ('PDR', 'E2D'), 'E2D': ('SDR', 'UDR'), 'UDR': ('RTI', 'SDS'),
+    'SIS': ('CIR', 'TLR'), 'CIR': ('SIR', 'E1I'), 'SIR': ('SIR', 'E1I'), 'E1I': ('PIR', 'UIR'),
+    'PIR': ('PIR', 'E2I'), 'E2I': ('SIR', 'UIR'), 'UIR': ('RTI', 'SDS'),
+}
+
+
+class JtagTap:
+    IR_LEN = 4
+    IDCODE, BYPASS, USER = 0b1110, 0b1111, 0b1010
+
+    def __init__(self, dut):
+        self.dut = dut
+        self.state = 'TLR'
+        self.ir, self.ir_sh = self.IDCODE, 0
+        self.dr_sh, self.dr_len = 0, 32
+        self.user = 0x0BADF00D
+        self.errors, self.states = [], []
+        self.rises = 0
+        self.periods, self.highs, self.lows = set(), set(), set()
+        self.tdo = None
+        set_ext(dut, TDO_PIN, 1)
+
+    def _capture_dr(self):
+        if self.ir == self.IDCODE:
+            return JTAG_IDCODE, 32
+        if self.ir == self.USER:
+            return self.user, 32
+        return 0, 1                                    # BYPASS (and any other code)
+
+    def _rise(self, tms, tdi):
+        st = self.state
+        if st == 'SIR':
+            self.ir_sh = (self.ir_sh >> 1) | (tdi << (self.IR_LEN - 1))
+        elif st == 'SDR':
+            self.dr_sh = (self.dr_sh >> 1) | (tdi << (self.dr_len - 1))
+        nxt = TAP_NEXT[st][tms]
+        if nxt == 'TLR':
+            self.ir = self.IDCODE
+        elif nxt == 'CIR':
+            self.ir_sh = 0b0001
+        elif nxt == 'CDR':
+            self.dr_sh, self.dr_len = self._capture_dr()
+        elif nxt == 'UIR':
+            self.ir = self.ir_sh
+        elif nxt == 'UDR' and self.ir == self.USER:
+            self.user = self.dr_sh
+        self.state = nxt
+        self.states.append(nxt)
+
+    def _fall(self):
+        if self.state == 'SIR':
+            self.tdo = self.ir_sh & 1
+        elif self.state == 'SDR':
+            self.tdo = self.dr_sh & 1
+        else:
+            self.tdo = None
+        set_ext(self.dut, TDO_PIN, 1 if self.tdo is None else self.tdo)
+
+    async def run(self):
+        dut = self.dut
+        cyc, t_edge, t_rise, t_chg = 0, 0, None, -10**9
+        pclk, pdata = 0, None
+        while True:
+            await RisingEdge(dut.clk)
+            cyc += 1
+            v, oe = bus(dut), int(dut.uio_oe.value)
+            clk = v & 1
+            data = (v >> TMS_PIN) & 3                  # TMS, TDI
+            ns = lambda c: c * CLK_NS
+            if (oe >> TDO_PIN) & 1:
+                self.errors.append('probe drives TDO')
+            if data != pdata and pdata is not None:
+                if clk:
+                    self.errors.append(f'TMS/TDI changed while TCK high (rise {self.rises})')
+                t_chg = cyc
+                if t_rise is not None and ns(cyc - t_rise) < 100:
+                    self.errors.append(f'TMS/TDI hold {ns(cyc - t_rise):.0f} ns < 100')
+            if clk != pclk:
+                ph = ns(cyc - t_edge)
+                if self.rises:
+                    (self.highs if pclk else self.lows).add(round(ph))
+                if ph < 100:
+                    self.errors.append(f'TCK {"high" if pclk else "low"} {ph:.0f} ns < 100')
+                if clk:
+                    if ns(cyc - t_chg) < 100:
+                        self.errors.append(f'TMS/TDI setup {ns(cyc - t_chg):.0f} ns < 100')
+                    if t_rise is not None and ns(cyc - t_rise) < 2000:
+                        self.periods.add(round(ns(cyc - t_rise)))
+                    t_rise = cyc
+                    self.rises += 1
+                    if ((oe >> TMS_PIN) & 3) != 3:
+                        self.errors.append(f'TMS/TDI not driven by the probe at rising edge {self.rises}')
+                    self._rise((v >> TMS_PIN) & 1, (v >> TDI_PIN) & 1)
+                else:
+                    self._fall()
+                t_edge = cyc
+            pclk, pdata = clk, data
+
+
+class JtagProbe:
+    """Host-side driver: packs (TMS, TDI) pairs 4 per byte and unpacks TDO."""
+
+    def __init__(self, h):
+        self.h = h
+
+    async def clock(self, tms_bits, tdi_bits):
+        """Clock len(tms_bits) TCK cycles (a multiple of 4: one byte per 4 cycles); returns the
+        TDO bit sampled before each rising edge."""
+        assert len(tms_bits) == len(tdi_bits) and len(tms_bits) % 4 == 0
+        out, tdo = [], []
+        for i in range(0, len(tms_bits), 4):
+            b = 0
+            for k in range(4):
+                b |= tdi_bits[i + k] << (2 * k) | tms_bits[i + k] << (2 * k + 1)
+            out.append(b)
+        todo, got = list(out), []
+        for _ in range(200 + 4 * len(out)):          # budget: a stuck firmware fails fast
+            if len(got) == len(out):
+                break
+            st = await self.h.status()
+            if todo and not st & ST_TX_FULL:
+                await self.h.push([todo.pop(0)])
+            elif not st & ST_RX_EMPTY:
+                got.append(await self.h.pop())
+            else:
+                await ClockCycles(self.h.dut.clk, 100)
+        assert len(got) == len(out), f'JTAG: RX timeout {got}'
+        for r in got:
+            tdo += [(r >> (4 + k)) & 1 for k in range(4)]
+        return tdo
+
+    async def reset(self):
+        await self.clock([1] * 5 + [0] * 3, [0] * 8)               # TLR, then RTI
+
+    async def shift(self, ir, value, n, pad_tail=True):
+        """From Run-Test/Idle: shift n bits of value through IR (ir=True) or DR, return to RTI.
+        Returns the n bits shifted out (LSB first) as an int."""
+        head = [1, 1, 0, 0] if ir else [1, 0, 0]                  # to Shift-IR / Shift-DR
+        tms = head + [0] * (n - 1) + [1, 1, 0]                    # last bit with TMS=1, Update, RTI
+        tdi = [0] * len(head) + [(value >> i) & 1 for i in range(n)] + [0, 0]
+        pad = (-len(tms)) % 4
+        tms += [0] * pad                                          # extra RTI cycles
+        tdi += [0] * pad
+        tdo = await self.clock(tms, tdi)
+        bits = tdo[len(head):len(head) + n]
+        return sum(b << i for i, b in enumerate(bits))
+
+
+async def jtag_setup(dut, div=5):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+    h = await setup(dut, None, 0, clock=False)
+    from test import fw
+    words = fw(os.environ.get('JTAG_FW', 'jtag.pe'))
+    await h.load(halt_fill(words))
+    await h.clkdiv(div)
+    await h.ctrl(run=1)
+    tap = JtagTap(dut)
+    cocotb.start_soon(tap.run())
+    return h, tap, JtagProbe(h)
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_jtag_idcode_bypass_user(dut):
+    """TAP reset; IDCODE read through DR (selected by Test-Logic-Reset); IR capture 0b0001; BYPASS
+    delays by exactly one bit; a USER register written and read back; TAP state walk checked."""
+    h, tap, p = await jtag_setup(dut)
+    await p.reset()
+    assert tap.state == 'RTI', tap.state
+    assert await p.shift(False, 0, 32) == JTAG_IDCODE
+    assert tap.state == 'RTI'
+    cap = await p.shift(True, JtagTap.BYPASS, 4)                    # IR capture shows 0b0001
+    assert cap == 0b0001 and tap.ir == JtagTap.BYPASS, (cap, tap.ir)
+    pat = 0b1011_0010_1110_0001
+    got = await p.shift(False, pat, 17)                              # 1-bit bypass register
+    assert got == ((pat << 1) & 0x1FFFF), (hex(got), hex(pat))
+    await p.shift(True, JtagTap.USER, 4)
+    old = await p.shift(False, 0xC0FFEE42, 32)
+    assert old == 0x0BADF00D and tap.user == 0xC0FFEE42, (hex(old), hex(tap.user))
+    assert await p.shift(False, 0x12345678, 32) == 0xC0FFEE42
+    assert tap.user == 0x12345678
+    await p.reset()                                                  # TLR selects IDCODE again
+    assert tap.ir == JtagTap.IDCODE and await p.shift(False, 0, 32) == JTAG_IDCODE
+    assert not tap.errors, tap.errors[:5]
+    assert tap.lows and min(tap.periods) == 875 and tap.highs == {250}, (tap.periods, tap.lows, tap.highs)
+    dut._log.info(f'JTAG TCK periods {sorted(tap.periods)} ns, highs {sorted(tap.highs)} ns, '
+                  f'lows {sorted(tap.lows)} ns, {tap.rises} rising edges')
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_jtag_tap_walk(dut):
+    """Every TAP state is reached, including Pause-DR/IR and Exit2 paths, and the state after
+    each TCK matches the IEEE 1149.1 table (the model applies the table; the test drives a walk
+    that must end where the standard says)."""
+    h, tap, p = await jtag_setup(dut)
+    await p.reset()
+    # RTI -> SDS -> CDR -> E1D -> PDR -> PDR -> E2D -> SDR -> E1D -> UDR -> SDS -> SIS -> CIR -> E1I
+    #     -> PIR -> E2I -> SIR -> E1I -> UIR -> RTI, then TMS=1 x5 -> TLR, then RTI
+    tms = [1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+    await p.clock(tms, [1] * len(tms))
+    seen = set(tap.states)
+    assert seen == set(TAP_NEXT), set(TAP_NEXT) - seen
+    assert tap.state == 'RTI' and not tap.errors, (tap.state, tap.errors[:3])

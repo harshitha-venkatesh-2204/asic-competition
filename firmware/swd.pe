@@ -1,0 +1,76 @@
+# SWD host (ARM Serial Wire Debug, ADIv5): the chip is the debug probe. SWCLK = P0 (push-pull),
+# SWDIO = P1 (push-pull while the probe drives it, released for the target; SWDIO has a pull-up).
+# Tick = 125 ns at clkdiv 5 (48 MHz). One bit = 5 ticks: SWCLK low 2, high 3 (1.6 MHz).
+# The probe changes SWDIO only while SWCLK is low; the target samples on the rising edge.
+# The probe samples the target 1 tick after SWCLK falls (the target changed it on the rising edge).
+# SWCLK rests HIGH between packets (as CMSIS-DAP does).
+#
+# Host protocol (bytes pushed to the TX FIFO, read back from the RX FIFO):
+#   raw bits : 0x00, N-1, then N bytes driven LSB first (line reset = 7 x 0xFF + 0x00 ...,
+#              JTAG-to-SWD = 0x9E 0xE7, idle cycles = 0x00).
+#   transfer : the 8-bit request (start=1, APnDP, RnW, A[2:3], parity, stop=0, park=1; it is never
+#              0, so it cannot be mistaken for a raw header). The engine sends it, does the
+#              turnaround, reads the 3-bit ACK and pushes it: 0x20 OK, 0x40 WAIT, 0x80 FAULT,
+#              0xE0 no answer (ACK in bits 7:5). SWCLK then stops (high) until the host answers
+#              with ONE control byte: 0 = no data phase (after WAIT/FAULT/no answer),
+#              1 = read: 4 data bytes (LSB first) + 1 byte with the parity bit in bit 7 come back,
+#              then turnaround; 2 = write: turnaround, then the host pushes 4 data bytes + 1 byte
+#              whose bit 0 is the parity bit (bits 7:1 = 0 are 7 idle cycles).
+# The ACK policy (retry on WAIT, ABORT on FAULT, parity checks) lives in host software, as it
+# does in CMSIS-DAP; SWD is synchronous, so stopping SWCLK while the host decides is allowed.
+.pin SWCLK 0
+.pin SWDIO 1
+        set pin SWCLK 1
+        set oe SWCLK 1        # SWCLK driven, resting high
+top:    pull
+        movx
+        jmp !x raw            # 0x00: raw bit sequence
+        set x 7               # request: 8 bits, LSB first
+rq:     set pin SWCLK 0
+        out SWDIO             # probe drives SWDIO
+        set pin SWCLK 1 [1]   # target samples
+        jmp x-- rq
+        set pin SWCLK 0       # turnaround: probe releases SWDIO while SWCLK is low
+        set oe SWDIO 0
+        set pin SWCLK 1 [1]   # target drives ACK[0] after this edge
+        clrisr
+        set x 2
+ack:    set pin SWCLK 0
+        in SWDIO              # ACK bit (LSB first) -> ISR[7:5]
+        set pin SWCLK 1 [1]
+        jmp x-- ack
+        push                  # ACK status byte
+        pull                  # host's control byte: 0 none, 1 read, 2 write
+        movx
+        jmp !x trn
+        jmp x-- dec           # X >= 1: X-1 (always taken)
+dec:    jmp !x read           # control 1
+trn:    set pin SWCLK 0       # turnaround (write, no data phase, end of read)
+        nop
+        set pin SWCLK 1 [1]   # target has released SWDIO
+        jmp !x top            # X = 0: done; X = 1: write data
+        set y 4               # write: 4 data bytes + parity/idle byte
+        jmp rawb
+read:   set y 3
+rdb:    set x 7
+rdi:    set pin SWCLK 0
+        in SWDIO              # target's data bit, LSB first
+        set pin SWCLK 1 [1]
+        jmp x-- rdi
+        push
+        jmp y-- rdb
+        set pin SWCLK 0       # parity bit -> ISR[7]
+        in SWDIO
+        set pin SWCLK 1 [1]   # target releases SWDIO after this edge
+        push
+        jmp trn               # X = 0
+raw:    pull                  # N-1
+        movy
+rawb:   pull
+        set x 7
+rawi:   set pin SWCLK 0
+        out SWDIO
+        set pin SWCLK 1 [1]
+        jmp x-- rawi
+        jmp y-- rawb
+        jmp top
