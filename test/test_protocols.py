@@ -948,7 +948,7 @@ async def test_swd_wait_fault_protocol_error(dut):
 # BYPASS 0b1111 (1 bit, captures 0), USER 0b1010 (a 32-bit register: Capture-DR loads it,
 # Update-DR stores what was shifted in). Checked on every clock: TMS/TDI change only while TCK is
 # low, with >= 100 ns setup before and >= 100 ns hold after each rising edge, TCK phases >= 100 ns,
-# and the probe never drives TDO.
+# the probe drives TMS and TDI at every rising edge, and it never drives TDO.
 TCK_PIN, TMS_PIN, TDI_PIN, TDO_PIN = 0, 1, 2, 3
 JTAG_IDCODE = 0x4BA00477               # ARM JTAG-DP
 TAP_NEXT = {   # state: (next if TMS=0, next if TMS=1)
@@ -1044,6 +1044,8 @@ class JtagTap:
                         self.periods.add(round(ns(cyc - t_rise)))
                     t_rise = cyc
                     self.rises += 1
+                    if ((oe >> TMS_PIN) & 3) != 3:
+                        self.errors.append(f'TMS/TDI not driven by the probe at rising edge {self.rises}')
                     self._rise((v >> TMS_PIN) & 1, (v >> TDI_PIN) & 1)
                 else:
                     self._fall()
