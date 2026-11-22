@@ -251,3 +251,13 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 3. Optional: formally prove the WS2812 survivors (2) and the 1-Wire idle-latency survivors (8) equivalent (lockstep miter as in `tools/equiv_lbdead.py`).
 4. **Write-up (trait 2):** rewrite the README top as a judge-facing story around the one idea, with the protocol table first and the verification summary second, and move the long research history to `docs/`.
 5. 8x4: blocked until Actions billing is fixed (Harshitha). When it is, do step 1 of the plan above first.
+
+## Status 2026-11-21 (nightly: SWD + JTAG merged, local 8x4 hardening checked)
+- ✅ **ARM SWD probe** (`firmware/swd.pe`, 54 words) against an ADIv5 SW-DP + MEM-AP target model: RTL + GL PASS (2 tests). Formal `fw_swd.sby` S1–S4 unbounded PASS + negative control. Firmware mutation 129/173 recorded, 130/173 after the HALT-fill test-bench fix; 43 survivors argued equivalent (SWCLK-high stretching / trimming), none proven.
+- ✅ **JTAG probe** (`firmware/jtag.pe`, 12 words) against an IEEE 1149.1 TAP model: RTL + GL PASS (2 tests). Formal `fw_jtag.sby` J1–J3 unbounded PASS + negative control. Firmware mutation **32/38** (run 2026-11-20 22:09 CST); 6 survivors argued equivalent (TCK-low stretching, reset value), none proven.
+- ✅ PS/2 device survivors triaged: 107/117 with the HALT-fill fix, 10 argued equivalent.
+- ✅ Full suites on `feat/nov21-swd` (`logs/suites_1121_2125.log`): RTL engine 23/23, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11; gate level (synth netlist) 22/23 + 1 skipped by design, 9/9, 14/14, 1/1, 11/11.
+- ✅ README judge-facing rewrite: all WIP placeholders filled with measured numbers.
+- Protocols as firmware after the RTL freeze: 5 (WS2812, 1-Wire, PS/2 device→host, SWD, JTAG), 11 protocol tests, all RTL + GL green.
+- ⏳ 8x4: local LibreLane GDS done (EXIT 0, DRC/LVS/antenna clean, timing met; see `docs/LOCAL_HARDENING.md`); local TT precheck and post-PnR GL on the 8x4 netlist running. `info.yaml` changes only in a separate PR once both are green.
+- ⏭ Next: PS/2 host→device (WIP branch `feat/nov22-ps2-host2dev`: bidirectional device firmware, 59 words), then its formal proof; optional equivalence proofs of the argued survivors.

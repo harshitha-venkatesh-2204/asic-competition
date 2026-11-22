@@ -54,14 +54,14 @@ Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](d
 | **1-Wire master** *(added after freeze)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8 | PASS / PASS | pulse widths + recovery O1–O5 | 76/84 (8 idle-latency, argued equivalent) |
 | **PS/2 device → host** *(added after freeze)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, timing, inhibit | PASS / PASS | frame + parity + CLK P1–P4 | 107/117 (10 argued equivalent: idle time, start-up writes) |
 | **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | 130/173 (43 only stretch or trim SWCLK high, argued equivalent) |
-| **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | {JTAG_RTLGL} | TMS/TDI setup + TCK timing J1–J3 | {JTAG_MUT} |
+| **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | PASS / PASS | TMS/TDI setup + TCK timing J1–J3 | 32/38 (6 only stretch TCK low between bytes or at start-up, argued equivalent) |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |
 
 Every formal row has a **negative control**: a one-instruction firmware bug that the same proof must reject, and does.
 
 ## How it is verified
 * **Simulation.** cocotb 2 + Icarus on the RTL and on the IHP sg13g2 gate-level netlist. Engine 23/23, USB 9/9,
-  monitor 14/14, demo 1/1, protocols {PROTO_TESTS} (full suites, `logs/suites_*.log`). Line/toggle coverage 100 %/100 %.
+  monitor 14/14, demo 1/1, protocols 11/11, on RTL and gate level (full suites, `logs/suites_1121_2125.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
 * **Formal.** SymbiYosys k-induction / PDR: core, FIFO, fuzzer-off equivalence, USB FSM, watchdog, and one proof per
   protocol firmware running on the real `pe_core.v` with any host data and any far-end behaviour.
 * **Program-mutation certificate.** Every firmware is mutated and each mutant must be caught by a *proved* property.

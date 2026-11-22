@@ -165,11 +165,11 @@ is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns
 **Evidence**
 | check | result |
 |---|---|
-| `test_jtag_idcode_bypass_user`: TAP reset (5 × TMS=1); IDCODE read; IR capture = 0b0001; BYPASS delays a 17-bit pattern by exactly one bit; USER written (0xC0FFEE42), old value (0x0BADF00D) shifted out, then read back while writing 0x12345678; Test-Logic-Reset selects IDCODE again; documented TCK timing | {JTAG_RTL_GL} |
-| `test_jtag_tap_walk`: one 28-cycle TMS walk that visits all 16 TAP states (Pause-DR/IR, Exit2-DR/IR, Update and Test-Logic-Reset included) and ends in Run-Test/Idle, with zero timing errors | {JTAG_RTL_GL} |
+| `test_jtag_idcode_bypass_user`: TAP reset (5 × TMS=1); IDCODE read; IR capture = 0b0001; BYPASS delays a 17-bit pattern by exactly one bit; USER written (0xC0FFEE42), old value (0x0BADF00D) shifted out, then read back while writing 0x12345678; Test-Logic-Reset selects IDCODE again; documented TCK timing | **PASS RTL, PASS gate level** |
+| `test_jtag_tap_walk`: one 28-cycle TMS walk that visits all 16 TAP states (Pause-DR/IR, Exit2-DR/IR, Update and Test-Logic-Reset included) and ends in Run-Test/Idle, with zero timing errors | **PASS RTL, PASS gate level** |
 | formal `fw_jtag.sby` (k-induction, unbounded, any TMS/TDI stream, any TDO, any FIFO timing, any soft reset): J1 only TCK/TMS/TDI driven, never TDO, TCK stays driven, never halts; J2 TMS/TDI change only while TCK is low; J3 TMS/TDI stable ≥ 2 ticks before every rising edge, TCK high exactly 2 ticks, low ≥ 3 | **PASS** (604-state generated invariant; Python mirror passes; cover reaches rising edges with TMS=1 and TDI=1) |
 | formal negative control (`formal/negctl.sh`, command in its header): `out TMS` moved after `in TDO` (TMS set only 1 tick before the rising edge) | **FAILS as expected** on J3 (setup). The Python mirror reports "TMS/TDI setup < 2 ticks" |
-| firmware mutation (`docs/fw_mutants_jtag.md`) | {JTAG_MUT_DETAIL} |
+| firmware mutation (`docs/fw_mutants_jtag.md`) | **32/38 killed** (recorded run 2026-11-20 22:09 CST, `logs/fw_mutants_jtag.log`). The two open-drain mutants of `out TDI`/`out TMS` survived an earlier run (30/38) and are now killed, because the TAP model also requires the probe to drive TMS and TDI at every rising edge. The 6 survivors are argued equivalent, none proven: 5 add one tick while TCK rests low (start-up, `pull`, `set x`, `push`, `jmp top`; IEEE 1149.1 is fully static, so a longer TCK-low phase is legal) and 1 deletes the initial `set pin TCK 0`, which is already 0 after reset |
 | not covered | TRST; adaptive clocking (RTCK); a TDO stream that is not read (the host must pop every byte, or the engine stalls with TCK low) |
 
 ## Why these five
