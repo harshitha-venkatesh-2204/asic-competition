@@ -259,5 +259,14 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Full suites on `feat/nov21-swd` (`logs/suites_1121_2125.log`): RTL engine 23/23, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11; gate level (synth netlist) 22/23 + 1 skipped by design, 9/9, 14/14, 1/1, 11/11.
 - ✅ README judge-facing rewrite: all WIP placeholders filled with measured numbers.
 - Protocols as firmware after the RTL freeze: 5 (WS2812, 1-Wire, PS/2 device→host, SWD, JTAG), 11 protocol tests, all RTL + GL green.
-- ⏳ 8x4: local LibreLane GDS done (EXIT 0, DRC/LVS/antenna clean, timing met; see `docs/LOCAL_HARDENING.md`); local TT precheck and post-PnR GL on the 8x4 netlist running. `info.yaml` changes only in a separate PR once both are green.
+- ✅ 8x4 local GDS was already EXIT 0 (DRC/LVS/antenna clean, timing met); see the 2026-11-23 status below for precheck, post-PnR GL and the `info.yaml` switch.
 - ⏭ Next: PS/2 host→device (WIP branch `feat/nov22-ps2-host2dev`: bidirectional device firmware, 59 words), then its formal proof; optional equivalence proofs of the argued survivors.
+
+
+## Status 2026-11-23 (8x4 tile switch, local sign-off complete)
+- ✅ Official TT precheck on the 8x4 GDS: `/workspace/hardening/precheck_8x4_v2.log`, EXIT 0, "Precheck passed", 2026-11-22 21:32–22:15 CST. All 10 checks passed, including KLayout SG13CMOS5L DRC. An earlier run (`precheck_8x4.log`) failed only because `yowasp-yosys` was not on PATH; `tools/precheck_local.sh` now puts the precheck venv on PATH and copies the post-PnR netlist next to the GDS.
+- ✅ Post-PnR gate-level simulation on the 8x4 `pnl` netlist (`/workspace/hardening/gl_8x4.log`): engine 22/23 + 1 skipped by design (`skip=GL`), USB 9/9, monitor 14/14, demo 1/1, protocols 11/11. No failures.
+- ✅ RTL / `src/config.json` in the hardened 8x4 tree are bit-identical to master (RTL unchanged since 2026-11-02).
+- ✅ `info.yaml` `tiles` switched 6x4 → 8x4 on this evidence. Judge-facing numbers are in `README.md`, `docs/GDS_SIGNOFF.md` and `docs/LOCAL_HARDENING.md`.
+- Honest limit: GitHub Actions is still blocked by the account spending limit, so these are local results with the same LibreLane version as the TT action, not a CI run. The 6x4 precheck log was not rerun after the script fix (it still shows the missing-tool failure); the 6x4 LibreLane flow itself was already EXIT 0 and matched the last green CI run.
+- ⏭ Next: PS/2 host→device (WIP branch `feat/nov22-ps2-host2dev`, untouched in this change), then its formal proof; optional equivalence proofs of the argued survivors. Area opened by 8x4 (utilization 20.5 %) is available for a later, separate RTL change (second engine, bigger imem, deeper FIFOs) only after a fresh local GDS/precheck/GL.

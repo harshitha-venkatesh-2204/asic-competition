@@ -1,0 +1,95 @@
+# Local Tiny Tapeout hardening (no GitHub Actions)
+
+GitHub Actions for this repo have been blocked since 2026-11-10 (account spending limit), so the GDS flow was rebuilt
+on the development box with free tools only: the **same LibreLane version the TT action uses** for
+`ihp-sg13cmos5l` (`tt-gds-action@ttihp27a` → LibreLane 3.1.0.dev4, from nix), the same IHP PDK family, and the
+TT `tt-support-tools` precheck. Nothing here is a CI result; every number below comes from the local run's
+`runs/wokwi/final/metrics.json` or log, with the log path given.
+
+## Does the local flow match CI?
+Yes, to the reported precision. The local 6x4 run reproduces the last green CI run (2026-11-09, `phys/hold-maxcap`
+config, `docs/GDS_SIGNOFF.md`) exactly: setup WNS +6.61 ns, hold WNS +0.266 ns, 13,233 std cells, 3,615 hold
+buffers, 27.3 % utilization, 119 max-fanout warnings, 0 max-cap / max-slew violations.
+
+## 6x4 vs 8x4 (same RTL, same `src/config.json`; only `info.yaml` `tiles` differs)
+RTL unchanged since 2026-11-02. Hardened from master `aeee36a`.
+
+| metric | 6x4 (local, 2026-11-20) | 8x4 (local, 2026-11-21) |
+|---|---|---|
+| flow | EXIT 0, 1 h 56 min | EXIT 0, 3 h 33 min (ran alongside the 6x4 run) |
+| core area | 902,417 µm² | 1,208,170 µm² |
+| utilization (std cells) | 27.3 % | **20.5 %** |
+| std cells (excl. fill) / hold buffers | 13,233 / 3,615 | 13,273 / 3,677 |
+| setup WNS, worst corner (slow 1.08 V 125 °C) | +6.61 ns, 0 violations | +6.41 ns, 0 violations |
+| hold WNS, worst corner (fast 1.32 V −40 °C) | +0.266 ns, 0 violations | +0.260 ns, 0 violations |
+| routing DRC / Magic DRC / illegal overlap | 0 / 0 / 0 | 0 / 0 / 0 |
+| LVS | clean (all difference counts 0) | clean (all difference counts 0) |
+| antenna violating nets / pins | 0 / 0 | 0 / 0 |
+| max slew / max cap violations | 0 / 0 | 0 / 0 |
+| max fanout warnings | 119 | 129 |
+| power-grid violations | 0 | 0 |
+
+KLayout DRC inside LibreLane is gated off by the TT config (log: "Gating variable for step 'KLayout.DRC' set to
+'False'"), which is why the flow prints "klayout__drc_error__count not reported". The full IHP KLayout DRC deck is run
+by the TT precheck instead (below), as in CI.
+
+## Precheck and post-PnR gate-level simulation
+
+All numbers in this section come from local development-box logs under `/workspace/hardening` (not committed; they are large). GitHub Actions has been blocked by the account spending limit since 2026-11-10, so there is no CI precheck or post-PnR GL for 8x4. The local flow uses the same LibreLane version as the Tiny Tapeout action (`tt-gds-action@ttihp27a` → LibreLane 3.1.0.dev4) and the official `tt-support-tools` precheck.
+
+### Official TT precheck (8x4 GDS)
+
+Two runs of `tools/precheck_local.sh` on `proj8/runs/wokwi/final/gds/tt_um_hvenkatesh_protoemu.gds` (template `tt_block_8x4_pgvdd.def`):
+
+| run | log | result |
+|---|---|---|
+| first, 2026-11-21 22:19 CST | `/workspace/hardening/precheck_8x4.log` (report also copied to `/workspace/hardening/reports_8x4/results.md`) | EXIT 1. Nine of ten checks passed, including KLayout SG13CMOS5L DRC. The only failure was Verilog syntax check: `[Errno 2] No such file or directory: 'yowasp-yosys'`. |
+| after `tools/precheck_local.sh` put the precheck venv (and yowasp-yosys) on PATH and copied the post-PnR netlist next to the GDS, 2026-11-22 21:32–22:15 CST | `/workspace/hardening/precheck_8x4_v2.log` (report `/workspace/hardening/tt/precheck/reports/results.md`) | EXIT 0, log line `Precheck passed`. All 10 checks passed. |
+
+Green-run check list, copied from `/workspace/hardening/tt/precheck/reports/results.md` (times from `/workspace/hardening/tt/precheck/reports/results.xml` and the v2 log):
+
+| Check | Result |
+|---|---|
+| KLayout pin label overlapping drawing | pass (6.11 s) |
+| KLayout SG13CMOS5L DRC | pass (2528.06 s) |
+| KLayout zero area | pass (5.51 s; log: 0 zero-area objects) |
+| KLayout Checks | pass |
+| Pin check | pass |
+| Boundary check | pass (8x4 power-grid template) |
+| Layer check | pass |
+| Cell name check | pass |
+| Analog pin check | pass |
+| Verilog syntax check | pass (yowasp-yosys 0.71) |
+
+The 6x4 precheck log (`/workspace/hardening/precheck_6x4.log`) still records the same missing-`yowasp-yosys` failure from before the script fix; that run was not repeated. The 6x4 LibreLane flow itself was already EXIT 0 with DRC/LVS clean (table above) and matches the last green CI run.
+
+### Post-PnR gate-level simulation (8x4)
+
+`tools/gl_pnl_local.sh` on the 8x4 `pnl` netlist `proj8/runs/wokwi/final/pnl/tt_um_hvenkatesh_protoemu.pnl.v` with `POWER_PINS=yes`. Summary: `/workspace/hardening/gl_8x4.log` (finished 2026-11-22 00:22 CST). Per-suite outputs `gl_8x4_test*.out` / `.xml`.
+
+| suite | result | log |
+|---|---|---|
+| `test` (engine) | 22/23 pass, 0 fail, 1 skip | `/workspace/hardening/gl_8x4.log`, `/workspace/hardening/gl_8x4_test.out` (2026-11-21 21:34 CST) |
+| `test_usb` | 9/9 | `/workspace/hardening/gl_8x4.log`, `/workspace/hardening/gl_8x4_test_usb.out` (2026-11-21 21:49 CST) |
+| `test_monitor` | 14/14 | `/workspace/hardening/gl_8x4.log`, `/workspace/hardening/gl_8x4_test_monitor.out` (2026-11-21 22:11 CST) |
+| `test_demo` | 1/1 | `/workspace/hardening/gl_8x4.log`, `/workspace/hardening/gl_8x4_test_demo.out` (2026-11-21 22:15 CST) |
+| `test_protocols` | 11/11 | `/workspace/hardening/gl_8x4.log`, `/workspace/hardening/gl_8x4_test_protocols.out` (2026-11-22 00:22 CST) |
+
+The skipped engine test is `test_fuzz_kinds_vs_golden_model`, skipped by design (`@cocotb.test(..., skip=GL)` in `test/test.py`) because it reads internal core state that is not on the post-PnR netlist. Same skip as the synth-netlist gate-level suites. No failures.
+
+
+## Reproduce
+One-time setup and per-run commands are in the header of [`tools/harden_local.sh`](../tools/harden_local.sh). In short:
+```
+# a worktree of this repo with tt -> tt-support-tools, then
+tt/tt_tool.py --create-user-config --pdk ihp-sg13cmos5l ; mkdir -p runs/wokwi
+env -i HOME=$HOME USER=$USER PATH=/usr/bin:/bin nohup tools/harden_local.sh <worktree> > harden.log 2>&1 &
+# precheck (KLayout 0.30.8 + magic from tt/precheck/default.nix):
+tools/precheck_local.sh <worktree> > precheck.log 2>&1
+# post-PnR gate-level sim of runs/wokwi/final/pnl/*.pnl.v (power pins on):
+cp <worktree>/runs/wokwi/final/pnl/tt_um_hvenkatesh_protoemu.pnl.v test/gate_level_netlist.v
+cd test && POWER_PINS=yes GATES=yes PDK=ihp-sg13cmos5l PDK_ROOT=<pdk> TESTMOD=<module> python3 run_cocotb.py
+# or all suites at once: tools/gl_pnl_local.sh <repo checkout> <worktree> <label>
+```
+`POWER_PINS=yes` defines `USE_POWER_PINS`, so the IHP cell models get VDD/VSS ports (the post-PnR netlist connects
+them, including fill cells) and `test/tb.v` ties the design's VPWR/VGND to 1/0, as the TT template testbench does.
