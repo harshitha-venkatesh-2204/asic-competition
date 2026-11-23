@@ -46,3 +46,24 @@ Config change in `src/config.json` (above the template's do-not-edit line): `PL_
 | total power (typ) | 6.25 mW | 6.26 mW |
 
 Trade-off: +1,624 cells (mostly hold buffers) and +2.9 points of utilization buy 2.4x hold margin and clear the only max-cap violation. Still a CI flow signoff, not silicon.
+
+## Local 8x4 signoff (2026-11-20 to 2026-11-22)
+
+GitHub Actions has been blocked by the account spending limit since 2026-11-10, so this signoff was run on the development box with free tools only: the **same LibreLane version the TT action uses** (`tt-gds-action@ttihp27a` → LibreLane 3.1.0.dev4, from nix), the same IHP PDK family (`ihp-sg13cmos5l`), and the official `tt-support-tools` precheck. These are local results, not a CI run. Full tables, log paths and the reproduce commands are in [`docs/LOCAL_HARDENING.md`](LOCAL_HARDENING.md).
+
+RTL and `src/config.json` are unchanged since 2026-11-02 (the hardened 8x4 tree `proj8` is bit-identical to master's `src/*.v` and `src/config.json`). Only `info.yaml` `tiles` changed, 6x4 → 8x4. LibreLane on the 8x4 tree: EXIT 0 (`/workspace/hardening/harden_8x4.log`, Fri Nov 20 22:08 CST to Sat Nov 21 01:41 CST). Metrics from `proj8/runs/wokwi/final/metrics.json`:
+
+| metric | local 6x4 (2026-11-20; matches last green CI, 2026-11-09) | local 8x4 (2026-11-21) |
+|---|---|---|
+| setup WNS, worst corner (slow 1.08 V 125 °C) | +6.61 ns, 0 violations | +6.41 ns, 0 violations |
+| hold WNS, worst corner (fast 1.32 V −40 °C) | +0.266 ns, 0 violations | +0.260 ns, 0 violations |
+| utilization (std cells) | 27.3 % of 902,417 µm² | **20.5 %** of 1,208,170 µm² |
+| std cells (excl. fill) / hold buffers | 13,233 / 3,615 | 13,273 / 3,677 |
+| routing DRC / Magic DRC / LVS / antenna | 0 / 0 / clean / 0 | 0 / 0 / clean / 0 |
+| max slew / max cap violations | 0 / 0 | 0 / 0 |
+
+Official TT precheck on the 8x4 GDS: first run (`/workspace/hardening/precheck_8x4.log`) failed only because `yowasp-yosys` was missing; after the local precheck script fix, `/workspace/hardening/precheck_8x4_v2.log` is EXIT 0, "Precheck passed", 2026-11-22 22:15 CST, all 10 checks including KLayout SG13CMOS5L DRC.
+
+Post-PnR gate-level simulation of the 8x4 `pnl` netlist (`/workspace/hardening/gl_8x4.log`): engine 22/23 pass + 1 skip by design (`test_fuzz_kinds_vs_golden_model`, `skip=GL`), USB 9/9, monitor 14/14, demo 1/1, protocols 11/11. No failures.
+
+Caveat: still a flow signoff on a PDK release, not silicon. No GitHub Actions confirmation until the spending-limit block is lifted.

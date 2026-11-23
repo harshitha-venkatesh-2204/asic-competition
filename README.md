@@ -1,6 +1,6 @@
 # ProtoEmu: one small programmable I/O core, many protocols, each one proven
 
-**Tiny Tapeout · IHP 130 nm · 6x4 tiles · 48 MHz · Apache-2.0** ·
+**Tiny Tapeout · IHP 130 nm · 8x4 tiles · 48 MHz · Apache-2.0** ·
 entry for the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/)
 (deadline 18 Jan 2027).
 
@@ -68,9 +68,12 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
   Set v1: **135/137 killed; both survivors proved equivalent** (k-induction miter). Held-out set v2 (222 mutants from 9
   operators nobody tuned facts to): **222/222 resolved = 212 killed + 10 proved equivalent**
   ([`docs/DEEP_CERT.md`](docs/DEEP_CERT.md), [`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)).
-* **Physical.** TT GDS flow (LibreLane, IHP sg13cmos5l, 6x4): GDS, precheck (0 errors) and post-PnR gate-level PASS;
-  DRC 0, LVS clean; setup WNS +6.6 ns, hold WNS +0.27 ns at 20.8 ns; 27.3 % utilization
-  ([`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md)). Last CI run 2026-11-09; RTL unchanged since 2026-11-02.
+* **Physical.** Local TT GDS flow (LibreLane 3.1.0.dev4, the same version as `tt-gds-action@ttihp27a`, IHP sg13cmos5l, 8x4):
+  GDS, official TT precheck (all 10 checks, including KLayout SG13CMOS5L DRC) and post-PnR gate-level PASS;
+  Magic DRC 0, routing DRC 0, LVS clean, antenna 0; setup WNS +6.41 ns, hold WNS +0.260 ns at 20.8 ns; 20.5 % utilization
+  ([`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md), [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md)).
+  GitHub Actions has been blocked by the account spending limit since 2026-11-10, so these are local results, not a CI run.
+  The last CI GDS (2026-11-09, 6x4) still matches a local 6x4 rebuild exactly. RTL unchanged since 2026-11-02.
 
 ## The honest AI story
 * An LLM agent wrote much of the design (the USB block, harnesses, firmware) under Harshitha's direction. Nothing was
@@ -89,7 +92,7 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
 * The USB tx→rx loopback proof is complete only for 0–2 byte payloads.
 * SWD: the ACK policy (retry on WAIT, ABORT on FAULT) runs in host software, as in CMSIS-DAP; SWCLK stops while the
   host decides. CAN would need one new JMP condition (see `docs/PROTOCOLS.md`).
-* 8x4 tiles are allowed by the rules but not applied yet (local hardening in progress, see `PLAN.md`).
+* GitHub Actions has been blocked by the account spending limit since 2026-11-10. The 8x4 GDS, precheck and post-PnR GL results are from a local rebuild that uses the same LibreLane version as the TT action (see `docs/LOCAL_HARDENING.md`).
 
 ## Architecture
 ```mermaid
