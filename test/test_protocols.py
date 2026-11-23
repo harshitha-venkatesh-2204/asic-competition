@@ -467,7 +467,17 @@ async def ps2_setup(dut, env='PS2_FW', default='ps2_device.pe'):
 @cocotb.test(timeout_time=60, timeout_unit="ms")
 async def test_ps2_device_scancodes(dut):
     """Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes."""
-    h = await ps2_setup(dut)
+    await ps2_scancodes(dut, await ps2_setup(dut))
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_ps2_bidir_device_to_host(dut):
+    """The same device -> host scancode workload (odd and even parity, timing) on the bidirectional
+    firmware, so its transmit path is checked as strictly as ps2_device.pe."""
+    await ps2_scancodes(dut, await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe'))
+
+
+async def ps2_scancodes(dut, h):
     host = Ps2Host(dut)
     cocotb.start_soon(host.run())
     data = [0x1C, 0xF0, 0x1C, 0xE0, 0x74, 0xE0, 0xF0, 0x74, 0x00, 0xFF] + \
@@ -490,7 +500,16 @@ async def test_ps2_device_scancodes(dut):
 async def test_ps2_device_host_inhibit(dut):
     """While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
     after the host releases CLK the queued byte goes out intact."""
-    h = await ps2_setup(dut)
+    await ps2_inhibit(dut, await ps2_setup(dut))
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_ps2_bidir_host_inhibit(dut):
+    """Host inhibit on the bidirectional firmware (CLK low, DATA released: no request-to-send)."""
+    await ps2_inhibit(dut, await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe'))
+
+
+async def ps2_inhibit(dut, h):
     host = Ps2Host(dut)
     set_ext(dut, PS2_CLK, 0)                      # host inhibits
     await ClockCycles(dut.clk, 100)

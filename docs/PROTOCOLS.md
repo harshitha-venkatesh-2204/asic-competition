@@ -19,7 +19,7 @@ Reproduce:
 ```
 cd test && TESTMOD=test_protocols python run_cocotb.py                    # RTL
 GATES=yes PDK=ihp-sg13g2 PDK_ROOT=... TESTMOD=test_protocols python run_cocotb.py   # gate level
-cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby   # proofs
+cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_ps2_device_bidir.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby   # proofs
 formal/negctl.sh swd swd "s.replace('        jmp trn               # X = 0', '        jmp top')"   # SWD negative control
 JOBS=4 python3 tools/fw_mutants.py firmware/ws2812.pe test_protocols WS2812_FW docs/fw_mutants_ws2812.md
 ```
@@ -101,7 +101,34 @@ so a host holding CLK low (inhibit) holds the frame back.
 | formal `fw_ps2.sby` (k-induction, unbounded, any byte, any FIFO timing, any soft reset; host does not inhibit): P1 start 0, odd parity, stop 1; P2 every CLK phase in a frame is exactly 4 ticks; P3 DATA changes only mid-CLK-high; P4 open drain only, P6/P7 only, never halts | **PASS** (prove; cover reaches a complete frame and both parity values) |
 | formal negative control: parity path mutated (`set oe DATA 0` → `1` in the even-parity branch), invariant regenerated as the plain reachable set | **FAILS as expected** on the P1 odd-parity assertion |
 | firmware mutation (`docs/fw_mutants_ps2_device.md`) | **106/117 killed** in the recorded run (earlier docs said 104/117 by mistake), **107/117** after the HALT-fill test-bench fix. The 10 other survivors are triaged as equivalent, argued and not proven: start-up writes, extra idle time, and the start bit set 10 µs earlier or later, still ≥ 5 µs before CLK falls. The run was taken just before the host model also checked the CLK low after the stop bit |
-| not covered | host → device commands (for example LED set and reset). Real devices also check for inhibit before every bit; this firmware checks only before each frame |
+| not covered | host → device commands: done in `ps2_device_bidir.pe` (next section). Real devices also check for inhibit before every bit; this firmware checks only before each frame |
+
+## PS/2 device, both directions (`firmware/ps2_device_bidir.pe`, 59 words)
+
+| | |
+|---|---|
+| pins | P6 = CLK, P7 = DATA, both open drain (as `ps2_device.pe`) |
+| clock | `clkdiv = 479` at 48 MHz, so 1 tick = 10 µs |
+| host use | push a byte to send it (device → host, as `ps2_device.pe`). Every command the PS/2 host sends arrives as **2 bytes** in the RX FIFO: the data byte, then a status byte (bit 7 = stop bit, bit 6 = parity bit, as sampled). The host MCU checks odd parity and answers 0xFE (resend) on an error, as a keyboard does |
+| measured | both directions: CLK **40 µs high / 40 µs low** on every clock (spec 30–50 µs); host → device: DATA sampled 20 µs after each CLK rise; ACK driven 30 µs after the 10th rise, 10 µs before the 11th fall |
+
+**How it works.** Before every frame the engine waits for CLK to be released (`wait 1 CLK`), then reads DATA.
+DATA low with CLK released is the host's *request-to-send*, which takes priority over a queued byte. For a
+host → device frame the engine generates 11 clocks, samples DATA 20 µs after each rising edge (the host changes
+DATA while CLK is low), pushes the data byte, samples parity and stop, then drives DATA low (ACK) through the 11th
+clock and releases both lines. The device → host path is the same parity-in-the-program-counter code as
+`ps2_device.pe`. The ISA has no XOR, so the received parity is reported, not checked, on chip.
+
+**Evidence**
+| check | result |
+|---|---|
+| `test_ps2_host_to_device_commands`: a PS/2 host *sender* model written from the PS/2 protocol description (inhibit ≥ 100 µs, request-to-send, data set while CLK is low). Commands 0xFF reset, 0xED 0x07 set LEDs, 0xF0 0x02, 0xEE echo, 0x00 and 4 random bytes, plus one with a **wrong parity bit**. Each command is ACKed; the host MCU gets the byte and the sampled parity/stop; the bad-parity command is reported as such. CLK phases exactly 40/40 µs; the device never drives DATA before the stop bit; lines released after the ACK | **PASS RTL, PASS gate level** |
+| `test_ps2_bidir_command_then_reply`: a keyboard conversation. Host sends 0xFF, the MCU answers 0xFA 0xAA device → host; then 0xED 0x02, each answered 0xFA | **PASS RTL, PASS gate level** |
+| `test_ps2_bidir_device_to_host`, `test_ps2_bidir_host_inhibit`: the full device → host scancode and inhibit tests of `ps2_device.pe`, run on this firmware (odd and even parity, strict timing) | **PASS RTL, PASS gate level** |
+| formal `fw_ps2_device_bidir.sby` (k-induction, unbounded, any byte, any FIFO timing, any soft reset, **any host DATA behaviour** outside device → host frames; host does not inhibit CLK; RX FIFO never full): B1 device → host frames are start 0, odd parity, stop 1; B2 **every** CLK high and low phase in a frame, both directions, is exactly 4 ticks; B3 DATA changes only while CLK is high (device → host bits ≥ 2 ticks before the fall, the ACK ≥ 1 tick = 10 µs, spec ≥ 5 µs); B4 in a host → device frame the device never drives DATA during clocks 1–10, drives the ACK at the 11th falling edge and holds it through the 11th low phase; B5 open drain, P6/P7 only, never halts | **PASS** (prove, 666-state generated invariant; cover reaches a complete device → host frame, a complete host → device frame with ACK, and the end of a host → device frame) |
+| formal negative controls (`formal/negctl.sh ps2_device_bidir ps2b ...`): ACK instruction replaced by `nop`; even-parity branch `set oe DATA 0` → `1` | both **FAIL as expected** (B4 ACK assertion; B1 odd-parity assertion) |
+| firmware mutation (`docs/fw_mutants_ps2_bidir.md`) | MUTROW |
+| not covered | the sample point of host → device bits is checked in simulation only (the proof sees what the engine drives, not when it samples). Host inhibit *during* a frame (an abort) is not handled: real devices check for inhibit before every bit; this firmware checks before each frame |
 
 ## ARM SWD probe (`firmware/swd.pe`, 54 words)
 
@@ -181,6 +208,7 @@ is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns
   open-drain OUT, IN sampling and long counted delays together.
 - **PS/2** flips the usual roles: the chip is the *device* and drives the clock, with
   open-drain lines, odd parity computed with no XOR instruction, and a host that can inhibit.
+  The bidirectional version also *receives* commands on the same two wires while still generating the clock.
 - **SWD** is a bidirectional half-duplex bus with turnarounds, a 3-bit handshake, and variable-length packets
   that depend on the handshake. It makes the chip a debug probe that can read and write a microcontroller's memory.
 - **JTAG** needs two serial output streams from an engine that has one shift register; the host interleaves them.
@@ -192,7 +220,7 @@ memory.
 
 | protocol | fits the current ISA? | notes |
 |---|---|---|
-| PS/2 host → device commands, PS/2 host role | yes | done for device → host (above). Next: host → device (the device clocks while the host drives DATA) |
+| PS/2 host → device commands, PS/2 host role | yes | **done** both directions (`ps2_device_bidir.pe`, above). PS/2 *host* role not done |
 | SWD | **done** (above) | the host computes the parities and decides the data phase after the ACK (no compare instruction) |
 | JTAG | **done** (above), at half rate | the host packs TMS/TDI pairs, 4 TCK cycles per byte |
 | CAN | partly | bit timing and arbitration readback work. Bit stuffing and CRC-15 would have to be precomputed by the host. Detecting lost arbitration needs "pin ≠ last OUT bit" as a JMP condition. **Smallest ISA change:** add JMP cond "IN pin != last OUT bit" (replaces one of the 8 conditions, or uses a spare MISC slot) |

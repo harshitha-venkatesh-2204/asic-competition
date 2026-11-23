@@ -17,6 +17,7 @@ which is an independent second check of the same claims.
 usage: fwinv.py <hex> [coarse | exact <monitor> [args]] -> <hex-stem>_inv.vh
 """
 import os, sys
+CUR_M = None
 hexf = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else 'coarse'
 words = [int(l, 16) for l in open(hexf) if l.strip()]
 N = len(words)
@@ -144,6 +145,49 @@ class Ps2Mon:             # PS/2 device->host frame checker; CLK = P6, DATA = P7
             if n == 10: assert d == 1, 'stop bit'
         if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
 
+class Ps2BMon:            # PS/2 device, both directions; CLK = P6 (open drain, read back), DATA = P7
+    # Device->host (TX) and host->device (RX) frames share the falling-edge counter m_n; a frame is
+    # RX when the device is not driving DATA at its first falling edge. Environment: the host never
+    # inhibits CLK during the proof (CLK reads back !oe), and may drive DATA low at any time EXCEPT
+    # inside a TX frame (PS/2: the host aborts a device frame only by inhibiting CLK).
+    fields = [('m_pc', 1), ('m_pd', 1), ('m_t', 3), ('m_sd', 2), ('m_n', 4), ('m_par', 1), ('m_rx', 1)]
+    loop = set()
+    od_loop = {6}
+    no_rx_full = True           # harness assumes the RX FIFO is never full (host MCU drains it)
+    init = (1, 1, 7, 3, 0, 0, 0)
+    @staticmethod
+    def lines(oe):              # what the device drives: 0 iff oe
+        return 1 - ((oe >> 6) & 1), 1 - ((oe >> 7) & 1)
+    @staticmethod
+    def pin_free(m, pin):       # may the host drive this pin now? (DATA, outside TX frames)
+        return pin == 7 and not (m[4] >= 1 and m[6] == 0)
+    def step(self, m, out, oe):
+        pc, pd, t, sd, n, par, rx = m; c, d = self.lines(oe)
+        sd = 0 if d != pd else min(sd + 1, 3)
+        if c != pc:
+            t = 0
+            if not c:
+                if 1 <= n <= 8: par ^= d
+                if n == 0: par = 0; rx = d
+                n = n + 1
+            elif n == 11: n = 0
+        else: t = min(t + 1, 7)
+        return (c, d, t, sd, n, par, rx)
+    def check(self, m, out, oe):
+        pc, pd, t, sd, n, par, rx = m; c, d = self.lines(oe)
+        assert not (out >> 6) & 1 and not (out >> 7) & 1, 'line driven high'
+        assert not oe & 0x3F, 'only P6/P7 driven'
+        if d != pd: assert c and pc and t >= 1, 'DATA changed outside mid-CLK-high'
+        if rx and 1 <= n <= 9: assert d, 'device drove DATA during a host->device frame'
+        if rx and n == 11: assert not d, 'ACK not held through the 11th clock'
+        if pc and not c:
+            if not rx or n == 0: assert sd >= 1, 'DATA changed in the tick before CLK fell'
+            if 1 <= n <= 10: assert t + 1 == 4, f'CLK high {t + 1} ticks'
+            if not rx and n == 9: assert par ^ d == 1, 'odd parity'
+            if not rx and n == 10: assert d == 1, 'stop bit'
+            if rx and n == 10: assert d == 0, 'no ACK at the 11th falling edge'
+        if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
+
 class JtagMon:            # JTAG probe: TCK = P0, TMS = P1, TDI = P2 (push-pull), TDO = P3 (input)
     # m_pd = {oe, out} of TMS and TDI; m_t = ticks in the current TCK phase (saturates at 3);
     # m_sd = ticks since TMS/TDI last changed (saturates at 3); m_cd = TCK was driven.
@@ -205,6 +249,8 @@ def core_succ(c, exact, loop):
     w = words[pc]; op, idl, arg = w >> 13, (w >> 9) & 15, w & 511
     nx = (pc + 1) % N; pin = arg & 7; b = 1 << pin
     pv = ((out >> pin) & 1) if (exact and pin in loop) else U
+    if exact and hasattr(mon, 'pin_free') and pin not in mon.od_loop:   # host-shared open-drain pin
+        pv = 0 if (oe >> pin) & 1 else (U if mon.pin_free(CUR_M, pin) else 1)
     if exact and pin in getattr(mon, 'od_loop', ()):  # open-drain read-back: low iff driven
         pv = 0 if (oe >> pin) & 1 else 1
     R = []
@@ -263,7 +309,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())
@@ -272,6 +318,7 @@ while todo:
     c, m = todo.pop()
     if mon and not os.environ.get('FWINV_NOCHECK'):   # NOCHECK: reachable set only (negative controls)
         mon.check(m, c[2], c[3])
+    CUR_M = m
     for c2 in core_succ(c, exact, loop):
         if c2 == 'HALT': halt = True; continue
         s2 = (c2, mon.step(m, c[2], c[3]) if mon else ())

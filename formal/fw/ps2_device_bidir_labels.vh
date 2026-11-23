@@ -1,0 +1,12 @@
+`define FW_TOP 2
+`define FW_CHKTX 6
+`define FW_SEND 8
+`define FW_BITE 13
+`define FW_EE 18
+`define FW_PARE 19
+`define FW_BITO 24
+`define FW_OE 29
+`define FW_PARO 30
+`define FW_STOP 35
+`define FW_RX 41
+`define FW_RBIT 43

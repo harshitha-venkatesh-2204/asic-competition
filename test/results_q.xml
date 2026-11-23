@@ -1,0 +1,38 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1795404923" />
+    <testcase name="test_ws2812_chain" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="109" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_ws2812_idle_low_and_partial_refill" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="129" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_onewire_read_rom_and_scratchpad" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="334" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_onewire_sample_points" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="370" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_onewire_no_device" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="390" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_ps2_device_scancodes" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="467" time="28.3407621383667" sim_time_ns="15030001.778" ratio_time="530331.6016915765" />
+    <testcase name="test_ps2_bidir_device_to_host" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="473" time="29.41173028945923" sim_time_ns="15621374.868" ratio_time="531127.3670151427" />
+    <testcase name="test_ps2_device_host_inhibit" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="499" time="5.579573631286621" sim_time_ns="3046514.151999999" ratio_time="546011.9990024199" />
+    <testcase name="test_ps2_bidir_host_inhibit" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="506" time="5.477818250656128" sim_time_ns="3046514.1520000026" ratio_time="556154.6609610667" />
+    <testcase name="test_ps2_host_to_device_commands" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="613" time="24.817167043685913" sim_time_ns="14124410.299999997" ratio_time="569138.7044756822" />
+    <testcase name="test_ps2_bidir_command_then_reply" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="635" time="14.675811767578125" sim_time_ns="8257222.555999994" ratio_time="562641.6232894108" />
+    <testcase name="test_swd_connect_and_memory" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="1008" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_swd_wait_fault_protocol_error" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="1048" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_jtag_idcode_bypass_user" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="1266" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+    <testcase name="test_jtag_tap_walk" classname="test_protocols" file="/workspace/ps2wt/test/test_protocols.py" lineno="1293" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+  </testsuite>
+</testsuites>
