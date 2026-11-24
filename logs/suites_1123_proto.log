@@ -1,0 +1,5 @@
+Mon Nov 23 21:34:43 CST 2026
+GATES=no test_protocols:                                                         ** TESTS=15 PASS=15 FAIL=0 SKIP=0                                  113761244.42         217.86     522178.98  **
+GATES=yes test_protocols:                                                         ** TESTS=15 PASS=15 FAIL=0 SKIP=0                                  113761244.42        1049.70     108375.20  **
+Mon Nov 23 21:52:14 CST 2026
+DONE

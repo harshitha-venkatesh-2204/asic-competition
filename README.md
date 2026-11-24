@@ -62,7 +62,8 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
 
 ## How it is verified
 * **Simulation.** cocotb 2 + Icarus on the RTL and on the IHP sg13g2 gate-level netlist. Engine 23/23, USB 9/9,
-  monitor 14/14, demo 1/1, protocols 11/11, on RTL and gate level (full suites, `logs/suites_1121_2125.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
+  monitor 14/14, demo 1/1, protocols 15/15, on RTL and gate level (full suites, `logs/suites_1121_2125.log`; the 4 PS/2
+  both-directions tests were added later and pass RTL + GL in `logs/suites_1123_proto.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
 * **Formal.** SymbiYosys k-induction / PDR: core, FIFO, fuzzer-off equivalence, USB FSM, watchdog, and one proof per
   protocol firmware running on the real `pe_core.v` with any host data and any far-end behaviour.
 * **Program-mutation certificate.** Every firmware is mutated and each mutant must be caught by a *proved* property.
