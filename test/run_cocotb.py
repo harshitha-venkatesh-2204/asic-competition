@@ -16,6 +16,8 @@ if gl:
     sources = [p for p in (pdk / f'{pre}_stdcell/verilog/{pre}_udp.v',) if p.exists()]
     sources += [pdk / f'{pre}_stdcell/verilog/{pre}_stdcell.v', here / 'gate_level_netlist.v']
     defines = {'GL_TEST': 1, 'FUNCTIONAL': 1, 'SIM': 1}
+    if os.environ.get('POWER_PINS') == 'yes':   # post-PnR (pnl) netlist with VPWR/VGND ports
+        defines['USE_POWER_PINS'] = 1
 else:
     sources = [src / f for f in ('project.v', 'pe_core.v', 'pe_fifo.v', 'usb_phy.v', 'usb_dev.v')]
     defines = {}
