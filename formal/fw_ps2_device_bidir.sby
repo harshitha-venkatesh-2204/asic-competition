@@ -1,0 +1,28 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 140
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -DFW_HEX="ps2_device_bidir.hex" pe_fifo.v pe_core.v
+read_verilog -formal -sv fw_ps2_device_bidir.sv
+prep -top fw_ps2_device_bidir
+memory_map
+opt -fast
+
+[files]
+../src/pe_fifo.v
+../src/pe_core.v
+fw_ps2_device_bidir.sv
+fw_common.vh
+fw/ps2_device_bidir.hex
+fw/ps2_device_bidir_xinv.vh
+fw/ps2_device_bidir_labels.vh

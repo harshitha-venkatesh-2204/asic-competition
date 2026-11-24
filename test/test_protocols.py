@@ -454,11 +454,11 @@ class Ps2Host:
             pclk, pdat = clk, dat
 
 
-async def ps2_setup(dut):
+async def ps2_setup(dut, env='PS2_FW', default='ps2_device.pe'):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(halt_fill(fw(os.environ.get('PS2_FW', 'ps2_device.pe'))))
+    await h.load(halt_fill(fw(os.environ.get(env, default))))
     await h.clkdiv(479)              # 48 MHz / 480 = 10 us tick
     await h.ctrl(run=1)
     return h
@@ -467,7 +467,17 @@ async def ps2_setup(dut):
 @cocotb.test(timeout_time=60, timeout_unit="ms")
 async def test_ps2_device_scancodes(dut):
     """Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes."""
-    h = await ps2_setup(dut)
+    await ps2_scancodes(dut, await ps2_setup(dut))
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_ps2_bidir_device_to_host(dut):
+    """The same device -> host scancode workload (odd and even parity, timing) on the bidirectional
+    firmware, so its transmit path is checked as strictly as ps2_device.pe."""
+    await ps2_scancodes(dut, await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe'))
+
+
+async def ps2_scancodes(dut, h):
     host = Ps2Host(dut)
     cocotb.start_soon(host.run())
     data = [0x1C, 0xF0, 0x1C, 0xE0, 0x74, 0xE0, 0xF0, 0x74, 0x00, 0xFF] + \
@@ -490,7 +500,16 @@ async def test_ps2_device_scancodes(dut):
 async def test_ps2_device_host_inhibit(dut):
     """While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
     after the host releases CLK the queued byte goes out intact."""
-    h = await ps2_setup(dut)
+    await ps2_inhibit(dut, await ps2_setup(dut))
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_ps2_bidir_host_inhibit(dut):
+    """Host inhibit on the bidirectional firmware (CLK low, DATA released: no request-to-send)."""
+    await ps2_inhibit(dut, await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe'))
+
+
+async def ps2_inhibit(dut, h):
     host = Ps2Host(dut)
     set_ext(dut, PS2_CLK, 0)                      # host inhibits
     await ClockCycles(dut.clk, 100)
@@ -503,6 +522,143 @@ async def test_ps2_device_host_inhibit(dut):
     set_ext(dut, PS2_CLK, 1)                      # release
     await ClockCycles(dut.clk, round(1_500_000 / CLK_NS))
     assert host.bytes == [0x5A] and not host.errors, (host.bytes, host.errors[:3])
+
+
+# ---------------------------------------------------------------- PS/2 host -> device
+# Host side of a host-to-device transfer, from the PS/2 protocol description (IBM PS/2 Hardware
+# Interface Technical Reference; A. Chapweske, "The PS/2 Mouse/Keyboard Protocol"): the host
+# inhibits (CLK low >= 100 us), pulls DATA low (request-to-send), releases CLK, then sets each bit
+# while CLK is low, after every falling edge the device generates: 8 data bits LSB first, odd
+# parity, stop (DATA released). The device then pulls DATA low (ACK) and generates one more clock.
+# Checked on every clock: CLK phases 30-50 us, the device starts clocking within 15 ms, the device
+# never drives DATA from the request-to-send until it has seen the stop bit (rising edge after the
+# 10th falling edge), the ACK is low at the 11th falling edge, and both lines are released after.
+class Ps2HostSender:
+    def __init__(self, dut):
+        self.dut = dut
+        self.errors, self.highs, self.lows = [], set(), set()
+        self.acks = 0
+
+    def lines(self):
+        v = bus(self.dut)
+        return (v >> PS2_CLK) & 1, (v >> PS2_DATA) & 1
+
+    def dev_drives(self, pin):
+        return (int(self.dut.uio_oe.value) >> pin) & 1
+
+    async def send(self, byte, parity=None, stop=1, rts_gap_us=10):
+        """rts_gap_us: how long the host holds DATA low before it releases CLK (the protocol
+        does not bound it; the device must wait for CLK high). stop=0 sends a framing error."""
+        dut = self.dut
+        us = lambda u: round(u * 1000 / CLK_NS)
+        if parity is None:
+            parity = 1 - (bin(byte).count('1') & 1)            # odd parity
+        bits = [(byte >> i) & 1 for i in range(8)] + [parity, stop]
+        set_ext(dut, PS2_CLK, 0)                               # inhibit
+        await ClockCycles(dut.clk, us(110))
+        set_ext(dut, PS2_DATA, 0)                              # request-to-send (start bit)
+        await ClockCycles(dut.clk, us(rts_gap_us))
+        set_ext(dut, PS2_CLK, 1)                               # release CLK
+        cyc, pclk = 0, 1
+        t_edge, falls, rises = 0, 0, 0
+        ack_seen = False
+        while True:
+            await RisingEdge(dut.clk)
+            cyc += 1
+            clk, dat = self.lines()
+            if falls == 0 and cyc > us(15_000):
+                self.errors.append('device did not start clocking within 15 ms')
+                return False
+            if rises < 10 and self.dev_drives(PS2_DATA):
+                self.errors.append(f'device drives DATA during the host data phase (rise {rises})')
+            if clk != pclk:
+                if falls:
+                    ph = (cyc - t_edge) * CLK_NS / 1000
+                    (self.highs if pclk else self.lows).add(round(ph))
+                    if not 30 <= ph <= 50:
+                        self.errors.append(f'CLK {"high" if pclk else "low"} {ph:.1f} us not in 30-50')
+                t_edge = cyc
+                if not clk:
+                    falls += 1
+                    if falls <= 10:                            # set the next bit while CLK is low
+                        await ClockCycles(dut.clk, us(5))
+                        cyc += us(5)
+                        set_ext(dut, PS2_DATA, bits[falls - 1])
+                    elif falls == 11:
+                        set_ext(dut, PS2_DATA, 1)              # host releases DATA (matters if stop=0)
+                        ack_seen = dat == 0
+                        if not ack_seen:
+                            self.errors.append('no ACK (DATA not low at the 11th falling edge)')
+                    else:
+                        self.errors.append(f'extra falling edge {falls}')
+                else:
+                    rises += 1
+                    if rises == 11:
+                        break
+            pclk = clk
+        await ClockCycles(dut.clk, us(100))
+        if self.lines() != (1, 1) or self.dev_drives(PS2_CLK) or self.dev_drives(PS2_DATA):
+            self.errors.append('lines not released after the ACK')
+        self.acks += ack_seen
+        return ack_seen
+
+
+async def ps2_pop2(h):
+    out = []
+    for _ in range(2):
+        for _ in range(100):
+            if not (await h.status()) & ST_RX_EMPTY:
+                break
+        out.append(await h.pop())
+    return out
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_ps2_host_to_device_commands(dut):
+    """Keyboard commands from the host (reset 0xFF, set LEDs 0xED 0x07, scan-code set 0xF0 0x02,
+    echo 0xEE, 0x00, random bytes): each one ACKed, data byte and the sampled parity/stop bits
+    reach the host MCU; one command with a wrong parity bit and one with a wrong stop bit are
+    reported as such. Half the commands hold DATA low for 100 us before releasing CLK, so the
+    device must wait for CLK high, not just DATA low, before it clocks."""
+    h = await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe')
+    host = Ps2HostSender(dut)
+    cmds = [0xFF, 0xED, 0x07, 0xF0, 0x02, 0xEE, 0x00] + [random.Random(5).randrange(256) for _ in range(4)]
+    for i, c in enumerate(cmds):
+        assert await host.send(c, rts_gap_us=100 if i % 2 else 10), host.errors[:3]
+        d, st = await ps2_pop2(h)
+        par = 1 - (bin(c).count('1') & 1)
+        assert d == c, (hex(d), hex(c))
+        assert st >> 6 == (1 << 1) | par, (bin(st), c)        # stop 1, parity as sent
+    assert await host.send(0x55, parity=0)                    # wrong parity (0x55 needs 1)
+    d, st = await ps2_pop2(h)
+    assert d == 0x55 and st >> 6 == 0b10, (hex(d), bin(st))   # host MCU sees parity 0 -> resend
+    assert await host.send(0x33, stop=0, rts_gap_us=100)      # framing error: stop bit 0
+    d, st = await ps2_pop2(h)
+    assert d == 0x33 and st >> 6 == 0b01, (hex(d), bin(st))   # host MCU sees stop 0 -> resend
+    assert not host.errors, host.errors[:5]
+    assert host.highs == {40} and host.lows == {40}, (host.highs, host.lows)
+    dut._log.info(f'PS/2 host->device: {len(cmds) + 2} commands ACKed; CLK high {host.highs} us, low {host.lows} us')
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_ps2_bidir_command_then_reply(dut):
+    """A keyboard conversation: the host sends 0xFF (reset); the MCU answers 0xFA (ACK) and 0xAA
+    (self-test passed) as device -> host frames; then set LEDs 0xED 0x02, answered 0xFA."""
+    h = await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe')
+    for cmd, reply in ((0xFF, [0xFA, 0xAA]), (0xED, [0xFA]), (0x02, [0xFA])):
+        sender = Ps2HostSender(dut)
+        assert await sender.send(cmd) and not sender.errors, sender.errors[:3]
+        assert (await ps2_pop2(h))[0] == cmd
+        rx = Ps2Host(dut)
+        task = cocotb.start_soon(rx.run())
+        await h.push(reply)
+        for _ in range(100):
+            if len(rx.bytes) == len(reply):
+                break
+            await ClockCycles(dut.clk, round(100_000 / CLK_NS))
+        await ClockCycles(dut.clk, round(200_000 / CLK_NS))
+        task.cancel()
+        assert rx.bytes == reply and not rx.errors, (rx.bytes, rx.errors[:3])
 
 
 # ---------------------------------------------------------------- SWD (the chip is the probe)
