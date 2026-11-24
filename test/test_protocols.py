@@ -546,16 +546,18 @@ class Ps2HostSender:
     def dev_drives(self, pin):
         return (int(self.dut.uio_oe.value) >> pin) & 1
 
-    async def send(self, byte, parity=None):
+    async def send(self, byte, parity=None, stop=1, rts_gap_us=10):
+        """rts_gap_us: how long the host holds DATA low before it releases CLK (the protocol
+        does not bound it; the device must wait for CLK high). stop=0 sends a framing error."""
         dut = self.dut
         us = lambda u: round(u * 1000 / CLK_NS)
         if parity is None:
             parity = 1 - (bin(byte).count('1') & 1)            # odd parity
-        bits = [(byte >> i) & 1 for i in range(8)] + [parity, 1]
+        bits = [(byte >> i) & 1 for i in range(8)] + [parity, stop]
         set_ext(dut, PS2_CLK, 0)                               # inhibit
         await ClockCycles(dut.clk, us(110))
         set_ext(dut, PS2_DATA, 0)                              # request-to-send (start bit)
-        await ClockCycles(dut.clk, us(10))
+        await ClockCycles(dut.clk, us(rts_gap_us))
         set_ext(dut, PS2_CLK, 1)                               # release CLK
         cyc, pclk = 0, 1
         t_edge, falls, rises = 0, 0, 0
@@ -583,6 +585,7 @@ class Ps2HostSender:
                         cyc += us(5)
                         set_ext(dut, PS2_DATA, bits[falls - 1])
                     elif falls == 11:
+                        set_ext(dut, PS2_DATA, 1)              # host releases DATA (matters if stop=0)
                         ack_seen = dat == 0
                         if not ack_seen:
                             self.errors.append('no ACK (DATA not low at the 11th falling edge)')
@@ -614,12 +617,14 @@ async def ps2_pop2(h):
 async def test_ps2_host_to_device_commands(dut):
     """Keyboard commands from the host (reset 0xFF, set LEDs 0xED 0x07, scan-code set 0xF0 0x02,
     echo 0xEE, 0x00, random bytes): each one ACKed, data byte and the sampled parity/stop bits
-    reach the host MCU; one command with a wrong parity bit is reported as such."""
+    reach the host MCU; one command with a wrong parity bit and one with a wrong stop bit are
+    reported as such. Half the commands hold DATA low for 100 us before releasing CLK, so the
+    device must wait for CLK high, not just DATA low, before it clocks."""
     h = await ps2_setup(dut, 'PS2B_FW', 'ps2_device_bidir.pe')
     host = Ps2HostSender(dut)
     cmds = [0xFF, 0xED, 0x07, 0xF0, 0x02, 0xEE, 0x00] + [random.Random(5).randrange(256) for _ in range(4)]
-    for c in cmds:
-        assert await host.send(c), host.errors[:3]
+    for i, c in enumerate(cmds):
+        assert await host.send(c, rts_gap_us=100 if i % 2 else 10), host.errors[:3]
         d, st = await ps2_pop2(h)
         par = 1 - (bin(c).count('1') & 1)
         assert d == c, (hex(d), hex(c))
@@ -627,9 +632,12 @@ async def test_ps2_host_to_device_commands(dut):
     assert await host.send(0x55, parity=0)                    # wrong parity (0x55 needs 1)
     d, st = await ps2_pop2(h)
     assert d == 0x55 and st >> 6 == 0b10, (hex(d), bin(st))   # host MCU sees parity 0 -> resend
+    assert await host.send(0x33, stop=0, rts_gap_us=100)      # framing error: stop bit 0
+    d, st = await ps2_pop2(h)
+    assert d == 0x33 and st >> 6 == 0b01, (hex(d), bin(st))   # host MCU sees stop 0 -> resend
     assert not host.errors, host.errors[:5]
     assert host.highs == {40} and host.lows == {40}, (host.highs, host.lows)
-    dut._log.info(f'PS/2 host->device: {len(cmds) + 1} commands ACKed; CLK high {host.highs} us, low {host.lows} us')
+    dut._log.info(f'PS/2 host->device: {len(cmds) + 2} commands ACKed; CLK high {host.highs} us, low {host.lows} us')
 
 
 @cocotb.test(timeout_time=80, timeout_unit="ms")

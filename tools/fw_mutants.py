@@ -19,6 +19,11 @@ lines = open(src_path).read().splitlines()
 golden = assemble('\n'.join(lines))
 PINS = {m.group(1): int(m.group(2)) for m in (re.match(r'^\.pin\s+(\w+)\s+(\d)', l.strip()) for l in lines) if m}
 ONLY = os.environ.get('ONLY_OPS', '').split(',') if os.environ.get('ONLY_OPS') else None
+# RERUN_SURVIVORS=<log of an earlier run>: only re-run the mutants that log reports as SURVIVED
+RERUN = None
+if os.environ.get('RERUN_SURVIVORS'):
+    RERUN = {(int(m.group(1)), m.group(2)) for m in
+             re.finditer(r"^\((\d+), '([^']+)', 'SURVIVED'", open(os.environ['RERUN_SURVIVORS']).read(), re.M)}
 
 
 def code_lines():
@@ -65,6 +70,8 @@ results, jobs = [], []
 for i, lab, ins in code_lines():
     for name, new in variants(ins):
         if ONLY and name not in ONLY:
+            continue
+        if RERUN is not None and (i + 1, name) not in RERUN:
             continue
         ml = list(lines)
         ml[i] = (lab + ' ' + new) if new is not None else (lab + ' nop' if lab else '')
