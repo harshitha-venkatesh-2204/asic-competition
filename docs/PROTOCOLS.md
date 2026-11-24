@@ -223,4 +223,35 @@ memory.
 | PS/2 host → device commands, PS/2 host role | yes | **done** both directions (`ps2_device_bidir.pe`, above). PS/2 *host* role not done |
 | SWD | **done** (above) | the host computes the parities and decides the data phase after the ACK (no compare instruction) |
 | JTAG | **done** (above), at half rate | the host packs TMS/TDI pairs, 4 TCK cycles per byte |
-| CAN | partly | bit timing and arbitration readback work. Bit stuffing and CRC-15 would have to be precomputed by the host. Detecting lost arbitration needs "pin ≠ last OUT bit" as a JMP condition. **Smallest ISA change:** add JMP cond "IN pin != last OUT bit" (replaces one of the 8 conditions, or uses a spare MISC slot) |
+| CAN | transmitter + listen-only receiver: yes; full node with ACK: no | bit timing and arbitration readback work, and arbitration loss is detectable **without** an ISA change (`tst` + PC paths). The host precomputes stuffing and CRC-15. A receiver that ACKs needs real-time CRC-15, which the ISA can't compute. See *CAN scoping* below for the smallest ISA change |
+
+## CAN scoping (2026-11-23, paper analysis only: no firmware written or tested)
+
+The instruction sequences below (`tst`, `within RXD 0 0`, the arbitration branch) assemble with `tools/peasm.py`.
+That is a syntax check only; nothing was simulated.
+
+This corrects the earlier row in the table above. That row said that detecting lost arbitration needs a new JMP
+condition. It does not. The existing `tst PIN` instruction (CHK EXPECT with code 0: `lb <= pin`, no violation, ISR
+untouched) and the PC-path trick used for PS/2 parity are enough. `pins_in` reads the pad, so the engine can read back
+what it drives, as PS/2 already does.
+
+Assumed setup: an external transceiver (TXD output, RXD input, two `uio` pins), 125 kbit/s, `clkdiv = 23`
+(1 tick = 0.5 µs, 16 ticks per bit, sample point at tick 12 = 75 %).
+
+| CAN piece | fits the current ISA? | how (or why not) |
+|---|---|---|
+| bit timing, sample point | yes | fixed 16-tick bit with instruction delays, as in every other firmware |
+| hard sync on SOF | yes | `wait 0 RXD` on the idle bus |
+| soft resync on recessive → dominant edges | likely | after a sampled 1, `within RXD 0` (CHK WITHIN, code 0) waits for the edge with a Y-tick budget, then continues on time if no edge comes. Not yet checked against the 0.5 µs quantization |
+| bit stuffing (TX), CRC-15 (TX) | host | the host sends the stuffed bit stream with CRC already in it (the ISA has no XOR) |
+| arbitration-loss detection | **yes, no ISA change** | per bit: `out TXD`, `tst TXD`, `jmp lb sent1`. On the sent-1 path: `tst RXD`, `jmp lb ok`. Falling through means a recessive 1 was sent and a dominant 0 was read, so arbitration is lost: release TXD and report it (FLAG or a marker byte) |
+| ACK slot check (as transmitter) | yes | at the ACK slot, `tst RXD`; dominant = some node ACKed |
+| receive, listen-only | yes | raw samples shifted into ISR and pushed. The host destuffs and checks CRC. Limit: the RX FIFO is 4 deep (32 bits = 256 µs at 125 kbit/s), so the host must pop continuously or `push` stalls the bit timing |
+| receive **with ACK** (a full CAN node) | **no** | the receiver must drive a dominant ACK in the bit right after the CRC delimiter only if the CRC was correct. That needs CRC-15 in real time on chip. With no XOR, and 2^15 CRC states (too many for PC-path duplication in 64 words), the engine can't compute it. Error frames (stuff/form errors) need consecutive-bit counting that is just as costly |
+
+**Smallest ISA change for a full CAN node:** one 15-bit CRC register (the 8-bit ISR is too small) and three
+variants of the MISC NOP encoding (sub-op 3 has spare argument bits): `crcclr` (CRC <= 0), `crcstep` (shift in LB
+with the CAN polynomial 0x4599) and `crctst` (LB <= CRC == 0, then an ordinary `jmp lb`). No new opcode and no new
+JMP condition. That is an RTL change. It would need the full local 8x4 hardening, precheck and GL again, so it is out of scope
+for the frozen RTL. **Plan without any RTL change:** a CAN *transmitter with arbitration-loss and ACK detection* plus a
+*listen-only receiver*, tested against a two-node CAN bus model (wired-AND, a competing node with a lower ID).
