@@ -57,3 +57,5 @@ formal/equiv_mut_dead/**/m_prove/
 formal/equiv_mut_dead/**/ports.json
 formal/pc/*_repro/
 formal/pc_deep/repro_*/
+test/sim_build_*/
+test/results_*.xml
