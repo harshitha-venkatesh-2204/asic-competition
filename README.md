@@ -95,7 +95,7 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
 * PS/2 bidirectional: the device rechecks host inhibit only before each frame, not before every bit. 2 surviving mutants
   show that a host inhibit in the 3 ticks just before the start bit is neither tested nor proved.
 * SWD: the ACK policy (retry on WAIT, ABORT on FAULT) runs in host software, as in CMSIS-DAP; SWCLK stops while the
-  host decides. CAN would need one new JMP condition (see `docs/PROTOCOLS.md`).
+  host decides. CAN as a transmitter with arbitration-loss detection plus a listen-only receiver fits the current ISA (scoped on paper, not built). A full CAN node that ACKs needs on-chip CRC-15, which is an RTL change (see *CAN scoping* in `docs/PROTOCOLS.md`).
 * GitHub Actions has been blocked by the account spending limit since 2026-11-10. The 8x4 GDS, precheck and post-PnR GL results are from a local rebuild that uses the same LibreLane version as the TT action (see `docs/LOCAL_HARDENING.md`).
 
 ## Architecture
