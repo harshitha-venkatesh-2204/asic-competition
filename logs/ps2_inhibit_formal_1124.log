@@ -1,0 +1,38 @@
+== run_formal2
+prove rc=0 20 s
+SBY 21:26:15 [fw_ps2_device_bidir_inhibit_prove] DONE (PASS, rc=0)
+cover rc=0 20 s
+SBY 21:26:35 [fw_ps2_device_bidir_inhibit_cover] summary:   reached cover statement fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_85_cover_48873 at fw_ps2_device_bidir_inhibit.sv:85.5-85.45 step 10
+SBY 21:26:35 [fw_ps2_device_bidir_inhibit_cover] summary:   reached cover statement fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_86_cover_48878 at fw_ps2_device_bidir_inhibit.sv:86.5-86.39 step 11
+SBY 21:26:35 [fw_ps2_device_bidir_inhibit_cover] summary:   reached cover statement fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_87_cover_48882 at fw_ps2_device_bidir_inhibit.sv:87.5-87.46 step 13
+SBY 21:26:35 [fw_ps2_device_bidir_inhibit_cover] summary:   reached cover statement fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_84_cover_48867 at fw_ps2_device_bidir_inhibit.sv:84.5-84.46 step 13
+SBY 21:26:35 [fw_ps2_device_bidir_inhibit_cover] summary:   reached cover statement fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_88_cover_48888 at fw_ps2_device_bidir_inhibit.sv:88.5-88.58 step 17
+SBY 21:26:35 [fw_ps2_device_bidir_inhibit_cover] DONE (PASS, rc=0)
+cex_tx rc=0 19 s
+SBY 21:26:54 [fw_ps2_device_bidir_inhibit_cex_tx] summary:   failed assertion fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_61_assert_48800 at fw_ps2_device_bidir_inhibit.sv:61.27-61.53 step 12
+SBY 21:26:54 [fw_ps2_device_bidir_inhibit_cex_tx] DONE (FAIL, rc=0)
+cex_rx rc=0 17 s
+SBY 21:27:11 [fw_ps2_device_bidir_inhibit_cex_rx] summary:   failed assertion fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_63_assert_48799 at fw_ps2_device_bidir_inhibit.sv:63.26-63.52 step 9
+SBY 21:27:11 [fw_ps2_device_bidir_inhibit_cex_rx] DONE (FAIL, rc=0)
+ALLDONE
+== run_formal
+prove rc=127
+cover rc=127
+cex_tx rc=127
+cex_rx rc=127
+AssertionError: start bit driven into a 6-tick inhibit
+inhibit age at the first falling edge (max ticks): {}
+/tmp/tmp.jCBhmnSm5m/formal/fw/ps2_device_bidir_inh_xinv.vh 1570 states; HALT unreachable; monitor checks passed
+SBY 21:24:31 [fw_ps2_device_bidir_inhibit_prove] summary:   failed assertion fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_80_assert_54304 at fw_ps2_device_bidir_inhibit.sv:80.25-80.42
+NEGCTL ps2_device_bidir_inhibit FAILED AS EXPECTED (/tmp/tmp.jCBhmnSm5m)
+negctl rc=0
+bidir prove rc=0
+SBY 21:24:38 [fw_ps2_device_bidir_prove] DONE (PASS, rc=0)
+== negctl survivor: 2nd wait deleted
+/tmp/tmp.fGBmhLc4Cc/formal/fw/ps2_device_bidir_inh_xinv.vh 1522 states; HALT unreachable; monitor checks passed
+SBY 21:31:42 [fw_ps2_device_bidir_inhibit_prove] summary:   failed assertion fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_80_assert_52672 at fw_ps2_device_bidir_inhibit.sv:80.25-80.42
+NEGCTL ps2_device_bidir_inhibit FAILED AS EXPECTED (/tmp/tmp.fGBmhLc4Cc)
+== negctl survivor: 2nd wait retargeted to DATA
+/tmp/tmp.sPDknj9hIB/formal/fw/ps2_device_bidir_inh_xinv.vh 1570 states; HALT unreachable; monitor checks passed
+SBY 21:32:16 [fw_ps2_device_bidir_inhibit_prove] summary:   failed assertion fw_ps2_device_bidir_inhibit._witness_.check_fw_ps2_device_bidir_inhibit_sv_80_assert_54304 at fw_ps2_device_bidir_inhibit.sv:80.25-80.42
+NEGCTL ps2_device_bidir_inhibit FAILED AS EXPECTED (/tmp/tmp.sPDknj9hIB)

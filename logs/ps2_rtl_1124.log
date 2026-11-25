@@ -1,0 +1,41 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /home/box/venv312/bin/python
+     -.--ns ERROR    gpi                                ..mbed/gpi_embed.cpp:154  in _embed_init_python              Unexpected sys.executable value (expected '/home/box/venv312/bin/python', got '/home/box/oss-cad-suite/bin/tabbypy3')
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795577112
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/box/venv312/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_scancodes (1/6)
+                                                            Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes.
+15030001.78ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+15030001.78ns INFO     cocotb.regression                  test_protocols.test_ps2_device_scancodes passed
+15030001.78ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_device_to_host (2/6)
+                                                              The same device -> host scancode workload (odd and even parity, timing) on the bidirectional
+30651376.65ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+30651376.65ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_device_to_host passed
+30651376.65ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_host_inhibit (3/6)
+                                                              While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
+33697890.80ns INFO     cocotb.regression                  test_protocols.test_ps2_device_host_inhibit passed
+33697890.80ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_host_inhibit (4/6)
+                                                              Host inhibit on the bidirectional firmware (CLK low, DATA released: no request-to-send).
+36744404.95ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_host_inhibit passed
+36744404.95ns INFO     cocotb.regression                  running test_protocols.test_ps2_host_to_device_commands (5/6)
+                                                              Keyboard commands from the host (reset 0xFF, set LEDs 0xED 0x07, scan-code set 0xF0 0x02,
+52538868.69ns INFO     cocotb.tb                          PS/2 host->device: 13 commands ACKed; CLK high {40} us, low {40} us
+52538868.69ns INFO     cocotb.regression                  test_protocols.test_ps2_host_to_device_commands passed
+52538868.69ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_command_then_reply (6/6)
+                                                              A keyboard conversation: the host sends 0xFF (reset); the MCU answers 0xFA (ACK) and 0xAA
+60796091.25ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_command_then_reply passed
+60796091.25ns INFO     cocotb.regression                  **********************************************************************************************************
+                                                          ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                          **********************************************************************************************************
+                                                          ** test_protocols.test_ps2_device_scancodes           PASS    15030001.78          28.97     518810.47  **
+                                                          ** test_protocols.test_ps2_bidir_device_to_host       PASS    15621374.87          30.10     518999.55  **
+                                                          ** test_protocols.test_ps2_device_host_inhibit        PASS     3046514.15           5.70     534525.53  **
+                                                          ** test_protocols.test_ps2_bidir_host_inhibit         PASS     3046514.15           5.62     542184.80  **
+                                                          ** test_protocols.test_ps2_host_to_device_commands    PASS    15794463.74          30.13     524226.89  **
+                                                          ** test_protocols.test_ps2_bidir_command_then_reply   PASS     8257222.56          15.56     530553.87  **
+                                                          **********************************************************************************************************
+                                                          ** TESTS=6 PASS=6 FAIL=0 SKIP=0                               60796091.25         116.09     523709.94  **
+                                                          **********************************************************************************************************
+VCD info: dumping is suppressed.
