@@ -59,3 +59,4 @@ formal/pc/*_repro/
 formal/pc_deep/repro_*/
 test/sim_build_*/
 test/results_*.xml
+formal/fw_*_cex_*/

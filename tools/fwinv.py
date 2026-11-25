@@ -188,6 +188,43 @@ class Ps2BMon:            # PS/2 device, both directions; CLK = P6 (open drain, 
             if rx and n == 10: assert d == 0, 'no ACK at the 11th falling edge'
         if not pc and c and 1 <= n <= 11: assert t + 1 == 4, f'CLK low {t + 1} ticks'
 
+class Ps2IMon(Ps2BMon):   # Ps2BMon + a host that may INHIBIT CLK (pull it low) outside device frames
+    # h = host is pulling CLK low this tick; it may start, hold or end an inhibit whenever the monitor
+    # sees no frame (m_n == 0) and must let go inside a frame (inhibits inside frames: out of scope).
+    # m_ia = for how many ticks before this one the host has been inhibiting (saturates at 7).
+    # CLK reads low iff the device drives it or h. At a frame's first falling edge (the device starts
+    # driving CLK, m_n == 0) an inhibit in progress must be younger than A_TX / A_RX ticks.
+    fields = Ps2BMon.fields + [('h', 1), ('m_ia', 3)]
+    od_loop = set()
+    init = Ps2BMon.init + (0, 0)
+    suffix = 'inh'
+    A_TX, A_RX, A_ST = 4, 6, 2       # the window bounds proved by formal/fw_ps2_device_bidir_inhibit.sby
+    seen_age = {}
+    @staticmethod
+    def pin_free(m, pin): return Ps2BMon.pin_free(m, pin)
+    @staticmethod
+    def pin_read(m, pin, oe):
+        if pin == 6: return 0 if (oe >> 6) & 1 or m[7] else 1
+        return None
+    def nxt_h(self, m):
+        n, h, ia = m[4], m[7], m[8]
+        return [(hr, min(ia + 1, 7) if h else 0) for hr in ((0, 1) if n == 0 else (0,))]
+    def step_all(self, m, out, oe):
+        b = Ps2BMon.step(self, m[:7], out, oe)
+        return [b + x for x in self.nxt_h(m)]
+    def soft(self, m):           # device soft reset: monitor restarts, the host keeps its own state
+        return [Ps2BMon.init + x for x in self.nxt_h(m)]
+    def check(self, m, out, oe):
+        Ps2BMon.check(self, m[:7], out, oe)
+        pc, pd, t, sd, n, par, rx, h, ia = m; c, d = self.lines(oe)
+        if pc and not c and n == 0 and h:   # first falling edge while the host already holds CLK low
+            k = 'tx' if not d else 'rx'
+            self.seen_age[k] = max(self.seen_age.get(k, 0), ia + 1)
+            assert ia + 1 <= (self.A_TX if k == 'tx' else self.A_RX), f'{k}: device clocked into a {ia + 1}-tick inhibit'
+        if pd and not d and n == 0 and c and h:   # start bit appears while the host holds CLK low
+            self.seen_age['start'] = max(self.seen_age.get('start', 0), ia + 1)
+            assert ia + 1 <= self.A_ST, f'start bit driven into a {ia + 1}-tick inhibit'
+
 class JtagMon:            # JTAG probe: TCK = P0, TMS = P1, TDI = P2 (push-pull), TDO = P3 (input)
     # m_pd = {oe, out} of TMS and TDI; m_t = ticks in the current TCK phase (saturates at 3);
     # m_sd = ticks since TMS/TDI last changed (saturates at 3); m_cd = TCK was driven.
@@ -253,6 +290,8 @@ def core_succ(c, exact, loop):
         pv = 0 if (oe >> pin) & 1 else (U if mon.pin_free(CUR_M, pin) else 1)
     if exact and pin in getattr(mon, 'od_loop', ()):  # open-drain read-back: low iff driven
         pv = 0 if (oe >> pin) & 1 else 1
+    if exact and hasattr(mon, 'pin_read') and mon.pin_read(CUR_M, pin, oe) is not None:  # monitor-modelled host
+        pv = mon.pin_read(CUR_M, pin, oe)
     R = []
     def go(p=nx, o=out, e=oe, xx=x, yy=y, l=lb): R.append((p, idl, o, e, xx, yy, l))
     def both(v): return [0, 1] if v == U else [v]
@@ -309,7 +348,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon(), 'ps2bi': lambda: Ps2IMon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())
@@ -321,12 +360,15 @@ while todo:
     CUR_M = m
     for c2 in core_succ(c, exact, loop):
         if c2 == 'HALT': halt = True; continue
-        s2 = (c2, mon.step(m, c[2], c[3]) if mon else ())
-        if s2 not in seen: seen.add(s2); todo.append(s2)
+        for m2 in (mon.step_all(m, c[2], c[3]) if hasattr(mon, 'step_all') else [mon.step(m, c[2], c[3]) if mon else ()]):
+            s2 = (c2, m2)
+            if s2 not in seen: seen.add(s2); todo.append(s2)
     if exact:                       # soft reset at any clock (monitor resets too)
-        s2 = (c0, mon.init)
-        if s2 not in seen: seen.add(s2); todo.append(s2)
-outf = hexf[:-4] + ('_xinv.vh' if exact else '_inv.vh')
+        for m2 in (mon.soft(m) if hasattr(mon, 'soft') else [mon.init]):
+            s2 = (c0, m2)
+            if s2 not in seen: seen.add(s2); todo.append(s2)
+outf = hexf[:-4] + (('_' + mon.suffix if hasattr(mon, 'suffix') else '') + '_xinv.vh' if exact else '_inv.vh')
+if hasattr(mon, 'seen_age'): print('inhibit age at the first falling edge (max ticks):', mon.seen_age)
 with open(outf, 'w') as f:
     f.write(f'// generated by tools/fwinv.py {" ".join(sys.argv[2:])}: {len(seen)} states, halt reachable: {int(halt)}\n')
     f.write("wire f_inv = (c_halted && 1'b%d)\n" % int(halt))
