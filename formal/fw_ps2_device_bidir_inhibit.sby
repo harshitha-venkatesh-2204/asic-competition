@@ -1,0 +1,44 @@
+# Host inhibit vs the bidirectional PS/2 device (see fw_ps2_device_bidir_inhibit.sv).
+#   prove   : B0-B5 + I2/I3/I4 (window bounds), k-induction       -> PASS
+#   cover   : the bounds 4 / 6 / 2 are reached                     -> all covered
+#   cex_tx  : I1 for device->host frames, BMC (expect fail)        -> FAIL = the documented gap
+#   cex_rx  : I1 for host->device frames, BMC (expect fail)        -> FAIL = the second window
+[tasks]
+prove
+cover
+cex_tx
+cex_rx
+
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 60
+cex_tx: mode bmc
+cex_tx: depth 40
+cex_tx: expect fail
+cex_rx: mode bmc
+cex_rx: depth 40
+cex_rx: expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -DFW_HEX="ps2_device_bidir.hex" pe_fifo.v pe_core.v
+prove: read_verilog -formal -sv fw_ps2_device_bidir_inhibit.sv
+cover: read_verilog -formal -sv fw_ps2_device_bidir_inhibit.sv
+cex_tx: read_verilog -formal -sv -DCEX_TX fw_ps2_device_bidir_inhibit.sv
+cex_rx: read_verilog -formal -sv -DCEX_RX fw_ps2_device_bidir_inhibit.sv
+prep -top fw_ps2_device_bidir_inhibit
+memory_map
+opt -fast
+
+[files]
+../src/pe_fifo.v
+../src/pe_core.v
+fw_ps2_device_bidir_inhibit.sv
+fw_common.vh
+fw/ps2_device_bidir.hex
+fw/ps2_device_bidir_inh_xinv.vh
+fw/ps2_device_bidir_labels.vh

@@ -1,14 +1,15 @@
 #!/bin/bash
-# Negative control for a firmware proof: usage negctl.sh <name> <monitor> <python-expr on the source text s>
+# Negative control for a firmware proof: usage negctl.sh <name> <monitor> <python-expr on the source text s> [harness]
+# (harness defaults to <name>: formal/fw_<harness>.sby/.sv prove the firmware firmware/<name>.pe)
 # The mutated firmware's invariant is regenerated as the plain reachable set (FWINV_NOCHECK=1),
 # then formal/fw_<name>.sby prove must FAIL. Examples (both FAIL as expected, 2026-11-20):
 #   ./negctl.sh swd  swd  "s.replace('        jmp trn               # X = 0', '        jmp top')"
 #   ./negctl.sh jtag jtag "s.replace('        out TMS               # ... and TMS\n        in TDO', '        in TDO\n        out TMS')"
 set -e
 cd "$(dirname "$0")/.."
-N=$1; MON=$2; EXPR=$3
+N=$1; MON=$2; EXPR=$3; H=${4:-$1}
 T=$(mktemp -d); cp -r src "$T"/; mkdir -p "$T/formal/fw"
-cp formal/fw_$N.sv formal/fw_$N.sby formal/fw_common.vh "$T/formal/"
+cp formal/fw_$H.sv formal/fw_$H.sby formal/fw_common.vh "$T/formal/"
 python3 - "$T" "$N" "$EXPR" <<'PY'
 import sys; sys.path.insert(0, 'tools'); from peasm import assemble
 T, N, E = sys.argv[1:4]
@@ -21,5 +22,5 @@ PY
 python3 tools/fwinv.py "$T/formal/fw/$N.hex" exact $MON 2>&1 | tail -1 || true
 FWINV_NOCHECK=1 python3 tools/fwinv.py "$T/formal/fw/$N.hex" exact $MON
 cd "$T/formal"
-if sby -f fw_$N.sby prove > negctl.log 2>&1; then echo "NEGCTL UNEXPECTED PASS"; exit 1; fi
-grep -E "failed assertion" negctl.log | head -2; echo "NEGCTL $N FAILED AS EXPECTED ($T)"
+if sby -f fw_$H.sby prove > negctl.log 2>&1; then echo "NEGCTL UNEXPECTED PASS"; exit 1; fi
+grep -E "failed assertion" negctl.log | head -2; echo "NEGCTL $H FAILED AS EXPECTED ($T)"

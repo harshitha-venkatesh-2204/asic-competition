@@ -53,7 +53,7 @@ Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](d
 | **WS2812 / NeoPixel** *(added after freeze)* | `ws2812.pe` (12 words) | 8-LED chain, datasheet window on every pulse | PASS / PASS | bit timing W1–W4 | 42/44 (2 argued equivalent) |
 | **1-Wire master** *(added after freeze)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8 | PASS / PASS | pulse widths + recovery O1–O5 | 76/84 (8 idle-latency, argued equivalent) |
 | **PS/2 device → host** *(added after freeze)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, timing, inhibit | PASS / PASS | frame + parity + CLK P1–P4 | 107/117 (10 argued equivalent: idle time, start-up writes) |
-| **PS/2 device, both directions** *(added after freeze)* | `ps2_device_bidir.pe` (59 words) | PS/2 host sender: inhibit, request-to-send, ACK; bad parity and bad stop bit reported | PASS / PASS | both directions B1–B5 (frame, CLK phases, ACK) | 173/197 (22 argued equivalent; 2 are a real gap: inhibit recheck before the start bit, untested) |
+| **PS/2 device, both directions** *(added after freeze)* | `ps2_device_bidir.pe` (59 words) | PS/2 host sender: inhibit, request-to-send, ACK; bad parity and bad stop bit reported | PASS / PASS | both directions B1–B5 (frame, CLK phases, ACK); host-inhibit window bounds I2–I4, gap kept as a counterexample | 173/197 (22 argued equivalent; the 2 real-gap survivors are killed by the inhibit proof) |
 | **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | 130/173 (43 only stretch or trim SWCLK high, argued equivalent) |
 | **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | PASS / PASS | TMS/TDI setup + TCK timing J1–J3 | 32/38 (6 only stretch TCK low between bytes or at start-up, argued equivalent) |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |
@@ -92,8 +92,10 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
 * **No hardware test.** No chip or FPGA run; everything is simulation, formal and the GDS flow.
 * USB full speed through Tiny Tapeout pads is electrically unproven; low speed is the safer claim.
 * The USB tx→rx loopback proof is complete only for 0–2 byte payloads.
-* PS/2 bidirectional: the device rechecks host inhibit only before each frame, not before every bit. 2 surviving mutants
-  show that a host inhibit in the 3 ticks just before the start bit is neither tested nor proved.
+* PS/2 bidirectional: the device checks host inhibit before each frame, not before every bit. Formally characterized
+  (`docs/ps2_inhibit_formal.md`): an inhibit that starts 1–3 ticks (10–30 µs) before a device → host frame's first CLK
+  fall, or 1–5 ticks before a host → device frame's, is missed and that byte is lost. Older inhibits are proved honoured;
+  the miss is kept as a reproducible counterexample.
 * SWD: the ACK policy (retry on WAIT, ABORT on FAULT) runs in host software, as in CMSIS-DAP; SWCLK stops while the
   host decides. CAN as a transmitter with arbitration-loss detection plus a listen-only receiver fits the current ISA (scoped on paper, not built). A full CAN node that ACKs needs on-chip CRC-15, which is an RTL change (see *CAN scoping* in `docs/PROTOCOLS.md`).
 * GitHub Actions has been blocked by the account spending limit since 2026-11-10. The 8x4 GDS, precheck and post-PnR GL results are from a local rebuild that uses the same LibreLane version as the TT action (see `docs/LOCAL_HARDENING.md`).
