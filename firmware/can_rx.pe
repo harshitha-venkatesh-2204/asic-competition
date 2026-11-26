@@ -1,0 +1,27 @@
+# CAN 2.0 listen-only receiver. RXD = P1 (from the transceiver). TXD is never driven.
+# Tick = 0.5 us (clkdiv 23 at 48 MHz), one bit = 16 ticks = 8 us (125 kbit/s), sample at tick 12.
+# Hard sync on the SOF edge only (no soft resynchronisation: the receiver's clock must match
+# the sender's to about 0.2 % over a 130-bit frame).
+# RX FIFO: the raw bus bits from SOF on, MSB first, one byte per 8 bits, until 7 recessive bits
+# in a row (end of frame); the last byte is padded with 1s. The host destuffs, parses and checks
+# the CRC-15 (the ISA has no XOR). The host must pop continuously: a full RX FIFO stalls `push`
+# and breaks the bit timing (4 bytes = 256 us of slack at 125 kbit/s).
+# Error frames (6 dominant bits) are received as raw bits like any other.
+.pin RXD 1
+top:    set y 6
+        wait 0 RXD            # SOF: hard sync
+        set x 7 [10]          # first sample 12 ticks after the edge
+bit:    in RXD msb            # T
+        jmp lb one            # T+1
+        set y 6               # T+2: dominant resets the recessive-run counter
+nxt:    jmp x-- wt            # T+3
+        push                  # T+4: byte complete
+        set x 7
+        jmp bit [9]           # T+6..15
+wt:     jmp bit [11]          # T+4..15
+one:    jmp y-- nxt           # T+2: recessive; the 7th in a row ends the frame
+eof:    jmp x-- pad           # fill the byte with 1s (the bus is recessive) and push it
+        push
+        jmp top
+pad:    in RXD msb
+        jmp eof

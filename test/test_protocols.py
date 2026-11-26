@@ -10,7 +10,7 @@ import random
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, RisingEdge
-from test import setup, bus, set_ext, ST_TX_FULL, ST_RX_EMPTY, ST_TX_EMPTY
+from test import setup, bus, set_ext, ST_TX_FULL, ST_RX_EMPTY, ST_TX_EMPTY, ST_FLAG, ST_HALT
 
 CLK_PS = 20834                      # 48 MHz, the project clock (info.yaml clock_hz)
 CLK_NS = CLK_PS / 1000.0
@@ -1312,3 +1312,323 @@ async def test_jtag_tap_walk(dut):
     seen = set(tap.states)
     assert seen == set(TAP_NEXT), set(TAP_NEXT) - seen
     assert tap.state == 'RTI' and not tap.errors, (tap.state, tap.errors[:3])
+
+
+# ---------------------------------------------------------------- CAN (2.0A, 125 kbit/s)
+# ISO 11898-1 base frame: SOF, 11-bit ID, RTR, IDE, r0, DLC, data, CRC-15 (poly 0x4599, checked
+# against the catalogue value CRC-15/CAN("123456789") = 0x059E below), CRC delimiter, ACK slot,
+# ACK delimiter, 7-bit EOF; bit stuffing after 5 equal bits from SOF to the end of the CRC.
+# The bus is wired-AND (dominant 0 wins). The chip drives TXD (P0) into a transceiver; the model
+# below is the transceiver plus one more node, and drives RXD (P1) with TXD AND (the node).
+CAN_TXD, CAN_RXD = 0, 1
+CAN_BIT = 384                       # clocks per bit: 125 kbit/s at 48 MHz (clkdiv 23, 16 ticks)
+CAN_SP = 288                        # the model node samples at 75 %
+
+
+def can_crc15(bits):
+    crc = 0
+    for b in bits:
+        nxt = b ^ ((crc >> 14) & 1)
+        crc = (crc << 1) & 0x7FFF
+        if nxt:
+            crc ^= 0x4599
+    return crc
+
+
+assert can_crc15([(c >> (7 - i)) & 1 for c in b'123456789' for i in range(8)]) == 0x059E
+
+
+def can_frame(ident, data, rtr=0, bad_crc=False):
+    """Unstuffed SOF..CRC bits of a base frame."""
+    bits = [0] + [(ident >> (10 - i)) & 1 for i in range(11)] + [rtr, 0, 0]
+    bits += [(len(data) >> (3 - i)) & 1 for i in range(4)]
+    for d in data:
+        bits += [(d >> (7 - i)) & 1 for i in range(8)]
+    crc = can_crc15(bits) ^ (1 if bad_crc else 0)
+    return bits + [(crc >> (14 - i)) & 1 for i in range(15)]
+
+
+def can_stuff(bits):
+    out, run, last = [], 0, None
+    for b in bits:
+        out.append(b)
+        run = run + 1 if b == last else 1
+        last = b
+        if run == 5:
+            out.append(1 - b)
+            last, run = 1 - b, 1
+    return out
+
+
+def can_parse(raw):
+    """Destuff raw bus bits that start at SOF. Returns None while incomplete, else a dict with
+    the fields, crc_ok and 'end' = raw index of the CRC delimiter."""
+    d, run, last, need = [], 0, None, None
+    for i, b in enumerate(raw):
+        if run == 5:                                   # stuff bit
+            if b == last:
+                return {'error': 'stuff', 'at': i}
+            last, run = b, 1
+            continue
+        d.append(b)
+        run = run + 1 if b == last else 1
+        last = b
+        if len(d) == 19:
+            rtr = d[12]
+            dlc = int(''.join(map(str, d[15:19])), 2)
+            need = 19 + (0 if rtr else 8 * min(dlc, 8)) + 15
+        if need and len(d) == need:
+            val = lambda bs: int(''.join(map(str, bs)), 2) if bs else 0
+            data = [val(d[19 + 8 * k:27 + 8 * k]) for k in range((need - 34) // 8)]
+            return dict(ident=val(d[1:12]), rtr=d[12], dlc=val(d[15:19]), data=data,
+                        crc_ok=can_crc15(d[:need - 15]) == val(d[need - 15:need]),
+                        end=i + 1 + (1 if run == 5 else 0))
+    return None
+
+
+def can_split(bits):
+    """Host side: split the engine's RX stream into frames, mirroring the firmware (a frame
+    starts at the first dominant bit, ends at the 7th recessive bit in a row, padded to a byte)."""
+    frames, pos = [], 0
+    while pos < len(bits):
+        try:
+            s = bits.index(0, pos)
+        except ValueError:
+            break
+        run, i = 0, s
+        while i < len(bits) and run < 7:
+            run = run + 1 if bits[i] else 0
+            i += 1
+        if run < 7:
+            break
+        frames.append(bits[s:i])
+        pos = ((i + 7) // 8) * 8
+    return frames
+
+
+class CanNode:
+    """The far end: a transceiver (RXD = TXD AND node) and one more CAN node, which can transmit
+    a frame (starting with the chip's SOF, or on its own), arbitrates, and ACKs frames whose
+    CRC is correct (when ack=True and it is not the transmitter)."""
+
+    def __init__(self, dut, ack=True):
+        self.dut, self.ack = dut, ack
+        self.drive = 1
+        self.frames, self.errors = [], []
+        self.tx, self.tx_start, self.tx_lost_at, self.tx_done = None, None, None, []
+        self.chip_edges, self.chip_at_sp = set(), []
+        self.state, self.idle_since, self.cyc = 'idle', -10**9, 0
+        set_ext(dut, CAN_RXD, 1)
+
+    def send(self, ident, data, start='with_chip'):
+        """start='with_chip': start on the chip's SOF (both arbitrate); 'now': start when idle."""
+        frame = can_frame(ident, data)
+        raw = can_stuff(frame)
+        # raw index of the RTR bit (destuffed index 12) = end of the arbitration field
+        n, run, last = 0, 0, None
+        for i, b in enumerate(raw):
+            if run == 5:
+                last, run = b, 1
+                continue
+            if n == 12:
+                self.arb_end = i
+                break
+            n += 1
+            run = run + 1 if b == last else 1
+            last = b
+        self.tx = raw + [1, 1, 1] + [1] * 7           # CRC delim, ACK slot (recessive), ACK delim, EOF
+        self.tx_frame = (ident, list(data))
+        self.tx_start, self.tx_lost_at = start, None
+
+    async def run(self):
+        dut = self.dut
+        cyc, prev_chip, sof, raw, info, ack_at = 0, 1, None, [], None, None
+        sending = False
+        while True:
+            await RisingEdge(dut.clk)
+            cyc += 1
+            chip = bus(dut) >> CAN_TXD & 1
+            if self.state == 'idle':
+                start = (self.tx is not None and self.tx_start == 'now'
+                         and cyc - self.idle_since >= 3 * CAN_BIT)   # 3-bit intermission
+                if chip == 0 or start:                 # SOF (hard sync)
+                    sof, raw, info, ack_at = cyc, [], None, None
+                    sending = self.tx is not None
+                    self.state = 'frame'
+            if self.state == 'frame':
+                k, ph = divmod(cyc - sof, CAN_BIT)
+                if chip != prev_chip:
+                    self.chip_edges.add(ph)
+                if sending and self.tx_lost_at is None and k < len(self.tx):
+                    self.drive = self.tx[k]
+                elif ack_at is not None and k == ack_at:
+                    self.drive = 0
+                else:
+                    self.drive = 1
+            canbus = chip & self.drive
+            if canbus != (getattr(dut, '_ext_shadow', 0xFF) >> CAN_RXD & 1):
+                set_ext(dut, CAN_RXD, canbus)
+            if self.state == 'frame' and ph == CAN_SP:
+                raw.append(canbus)
+                self.chip_at_sp.append(chip)
+                if sending and self.tx_lost_at is None and k < len(self.tx) and self.tx[k] != canbus:
+                    if self.tx[k] == 1 and k <= self.arb_end:
+                        self.tx_lost_at = k                # lost arbitration: become a receiver
+                    elif k != len(self.tx) - 9:            # (a dominant ACK slot is expected)
+                        self.errors.append(f'node: bit error at raw bit {k}')
+                if info is None:
+                    info = can_parse(raw)
+                    if info and 'error' in info:
+                        self.errors.append(f'node: stuff error at raw bit {info["at"]}')
+                        self.state, self.idle_since = 'idle', cyc
+                        continue
+                    if info and self.ack and info['crc_ok'] and not (sending and self.tx_lost_at is None):
+                        ack_at = info['end'] + 1
+                if info and len(raw) == info['end'] + 10:   # CRC delim, ACK, ACK delim, EOF
+                    info['acked'] = raw[info['end'] + 1] == 0
+                    info['raw'] = list(raw)
+                    self.frames.append(info)
+                    if sending:
+                        self.tx_done.append(self.tx_lost_at)
+                        self.tx = None
+                    sending = False
+                    self.state, self.idle_since, self.drive = 'idle', cyc, 1
+            prev_chip = chip
+
+
+def can_stream(ident, data, **kw):
+    """Host side: the TX FIFO stream (SOF..CRC delimiter, stuffed, front-padded with 1s)."""
+    bits = can_stuff(can_frame(ident, data, **kw)) + [1]
+    pad = (-len(bits)) % 8
+    bits = [1] * pad + bits
+    return pad, bits, [int(''.join(map(str, bits[i:i + 8])), 2) for i in range(0, len(bits), 8)]
+
+
+def bytes_to_bits(bs):
+    return [(b >> (7 - i)) & 1 for b in bs for i in range(8)]
+
+
+async def can_setup(dut, fwname, ack=True):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+    h = await setup(dut, None, 0, clock=False)
+    from test import fw
+    await h.load(halt_fill(fw(fwname)))
+    await h.clkdiv(23)
+    node = CanNode(dut, ack=ack)
+    cocotb.start_soon(node.run())
+    return h, node
+
+
+async def can_tx(h, ident, data, **kw):
+    """Send one frame with can_tx.pe (the engine halts after the end of frame). Returns
+    (sent bits, readback bits, status)."""
+    await h.ctrl(run=1, rst=1)                         # soft reset: fresh FIFOs, flag, pc
+    await h.ctrl(run=1)
+    pad, bits, stream = can_stream(ident, data, **kw)
+    todo, got = [len(stream) - 1] + stream, []
+    for _ in range(20000):
+        st = await h.status()
+        if todo and not st & ST_TX_FULL:
+            await h.push([todo.pop(0)])
+        elif not st & ST_RX_EMPTY:
+            got.append(await h.pop())
+        elif st & ST_HALT:
+            break
+        else:
+            await ClockCycles(h.dut.clk, 200)
+    else:
+        assert False, f'CAN TX: no end of frame, got {len(got)} bytes'
+    await ClockCycles(h.dut.clk, 12 * CAN_BIT)          # rest of EOF + intermission
+    return pad, bits, bytes_to_bits(got), st
+
+
+@cocotb.test(timeout_time=40, timeout_unit="ms")
+async def test_can_tx_ack_and_crc(dut):
+    """can_tx.pe: frames go out bit-exact at 125 kbit/s, the node decodes them (ID, DLC, data,
+    CRC-15) and ACKs; the ACK slot is read back. A frame with a wrong CRC is not ACKed, and the
+    engine reports that."""
+    h, node = await can_setup(dut, 'can_tx.pe')
+    cases = [(0x123, [0xDE, 0xAD, 0xBE, 0xEF], False), (0x000, [0x00] * 8, False),
+             (0x7F0, [], False), (0x456, [0x55, 0xAA], True)]
+    for ident, data, bad in cases:
+        pad, bits, rb, st = await can_tx(h, ident, data, bad_crc=bad)
+        f = node.frames[-1]
+        assert not st & ST_FLAG, f'{ident:#x}: FLAG (lost) set'
+        assert (f['ident'], f['data'], f['crc_ok']) == (ident, data, not bad), (f, ident, data)
+        assert rb[:len(bits)] == bits, f'{ident:#x}: readback differs from the sent stream'
+        ack = rb[len(bits)]                              # bit 7 of the byte after the stream
+        assert ack == (1 if bad else 0) and f['acked'] == (not bad), (ident, ack, f['acked'])
+        assert len(rb) == len(bits) + 8, (len(rb), len(bits))
+        dut._log.info(f'CAN TX id {ident:#05x} dlc {len(data)}: {len(bits) - pad} bits, '
+                      f'{"NOT " if bad else ""}ACKed, crc_ok {f["crc_ok"]}')
+    assert node.chip_edges == {0}, f'TXD edges off the bit grid: {sorted(node.chip_edges)}'
+    assert not node.errors, node.errors[:5]
+
+
+@cocotb.test(timeout_time=40, timeout_unit="ms")
+async def test_can_tx_arbitration(dut):
+    """Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
+    to 0x122, stops driving, sets FLAG and receives the winner's frame intact; then the chip
+    (0x100) beats the node (0x200) at ID bit 1; the node becomes a receiver and ACKs the chip's frame."""
+    h, node = await can_setup(dut, 'can_tx.pe')
+    # 1) chip 0x123 vs node 0x122: they differ in the last ID bit (chip 1, node 0)
+    node.send(0x122, [0x11, 0x22, 0x33])
+    pad, bits, rb, st = await can_tx(h, 0x123, [0xCA, 0xFE])
+    assert st & ST_FLAG, 'FLAG (arbitration lost) not set'
+    assert node.tx_done == [None], f'node lost? {node.tx_done}'
+    f = node.frames[-1]
+    assert (f['ident'], f['data'], f['crc_ok']) == (0x122, [0x11, 0x22, 0x33], True), f
+    lost = next(i for i, (a, b) in enumerate(zip(bits, rb)) if a != b)
+    assert lost == pad + 11 and bits[lost] == 1 and rb[lost] == 0, (lost, pad)  # ID bit 10
+    sof = pad
+    after = node.chip_at_sp[lost - sof + 1:]
+    assert after and all(after), 'chip drove TXD dominant after losing arbitration'
+    frames = can_split(rb)
+    assert len(frames) == 1, len(frames)
+    rx = can_parse(frames[0])
+    assert (rx['ident'], rx['data'], rx['crc_ok']) == (0x122, [0x11, 0x22, 0x33], True), rx
+    dut._log.info(f'CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit {lost - pad}), '
+                  f'received the winner 0x122 from the readback stream')
+    # 2) chip 0x100 vs node 0x200: the node loses at ID bit 1 (raw bit 2) and ACKs the chip's frame
+    node.send(0x200, [0x99])
+    pad, bits, rb, st = await can_tx(h, 0x100, [0x01, 0x02, 0x03, 0x04, 0x05])
+    assert not st & ST_FLAG, 'chip should win'
+    assert node.tx_done[-1] == 2, f'node should lose at raw bit 2 (ID bit 1), got {node.tx_done}'
+    f = node.frames[-1]
+    assert (f['ident'], f['data'], f['crc_ok'], f['acked']) == (0x100, [1, 2, 3, 4, 5], True, True), f
+    assert rb[:len(bits)] == bits and rb[len(bits)] == 0
+    assert node.chip_edges == {0}, sorted(node.chip_edges)
+    assert not node.errors, node.errors[:5]
+
+
+@cocotb.test(timeout_time=40, timeout_unit="ms")
+async def test_can_rx_listen_only(dut):
+    """can_rx.pe: the node sends frames back to back (3-bit intermission); the engine never
+    drives a pin and the host recovers every frame (destuff, parse, CRC-15) from the raw stream."""
+    h, node = await can_setup(dut, 'can_rx.pe', ack=False)
+    await h.ctrl(run=1)
+    sent = [(0x123, [0xDE, 0xAD, 0xBE, 0xEF]), (0x000, [0x00] * 8), (0x7FF, [0xFF]),
+            (0x555, [])]
+    got, oe_seen = [], 0
+    for ident, data in sent:
+        node.send(ident, data, start='now')
+        for _ in range(4000):
+            oe_seen |= int(dut.uio_oe.value)
+            st = await h.status()
+            if not st & ST_RX_EMPTY:
+                got.append(await h.pop())
+            elif node.tx is None:
+                break
+            else:
+                await ClockCycles(dut.clk, 200)
+    for _ in range(20):
+        if (await h.status()) & ST_RX_EMPTY:
+            await ClockCycles(dut.clk, 400)
+            continue
+        got.append(await h.pop())
+    assert oe_seen == 0, f'listen-only engine drove uio_oe {oe_seen:#x}'
+    frames = [can_parse(f) for f in can_split(bytes_to_bits(got))]
+    rx = [(f['ident'], f['data']) for f in frames if f and f.get('crc_ok')]
+    assert rx == sent, (rx, sent)
+    assert [f['crc_ok'] for f in frames] == [True] * 4
+    dut._log.info(f'CAN RX listen-only: {len(frames)} frames, {len(got)} bytes, all CRC-15 OK')
