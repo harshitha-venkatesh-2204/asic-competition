@@ -55,7 +55,7 @@ lostB:  flag 1                # T+14: LOST on bit 8
         set x 7               # T+17
         jmp bit [9]           # T+18..27
 ok2:    jmp y-- first [1]     # T+14..15: more bytes
-        set pin TXD 1         # T+16: ACK slot starts, recessive (on the bit grid even if the host's
+ackslot: set pin TXD 1        # T+16: ACK slot starts, recessive (on the bit grid even if the host's
         push                  #       last bit was not the recessive CRC delimiter); readback byte
         set x 7
         set y 6               # 7 recessive bits in a row = end of frame

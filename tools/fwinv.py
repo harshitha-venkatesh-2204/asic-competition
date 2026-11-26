@@ -18,6 +18,7 @@ usage: fwinv.py <hex> [coarse | exact <monitor> [args]] -> <hex-stem>_inv.vh
 """
 import os, sys
 CUR_M = None
+CUR_C = None
 hexf = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else 'coarse'
 words = [int(l, 16) for l in open(hexf) if l.strip()]
 N = len(words)
@@ -279,6 +280,42 @@ class SwdMon:             # SWD probe: SWCLK = P0, SWDIO = P1 (push-pull or rele
             if 1 <= r <= 5: assert not d >> 1, f'SWDIO driven at rising edge {r} after release'
             if 7 <= r <= 38 and rd: assert not d >> 1, f'SWDIO driven in the read phase (edge {r})'
 
+class CanTxMon:           # CAN transmitter: TXD = P0 (push-pull, read back), RXD = P1 (free: any bus)
+    # m_ptx = TXD level last tick (released = recessive 1); m_on = a TXD edge has happened since the
+    # (soft) reset; m_t = ticks since the last TXD edge, mod 16; m_lost = the engine has taken an
+    # arbitration-lost branch (pc at label lostA/lostB, read from <hex stem>_labels.vh); m_end = it
+    # has reached the ACK slot as transmitter (label ackslot). Once m_lost or m_end is set, the grid
+    # tracking stops (one tick later) and TXD must stay recessive.
+    # Host assumption (also in the harness): the TX FIFO is not empty at the mid-frame `pull` (label
+    # more) and the RX FIFO is not full at `fpush`: the host keeps both FIFOs serviced.
+    fields = [('m_ptx', 1), ('m_on', 1), ('m_t', 4), ('m_lost', 1), ('m_end', 1)]
+    loop = {0}
+    init = (1, 0, 0, 0, 0)
+    def __init__(self):
+        L = {}
+        for l in open(hexf[:-4] + '_labels.vh'):
+            t = l.split()
+            if len(t) == 3: L[t[1][3:].lower()] = int(t[2])
+        self.lost = {L['losta'], L['lostb']}
+        self.nostall = {L['more'], L['fpush']}
+        self.end = L['ackslot']
+    @staticmethod
+    def lvl(out, oe):
+        return (out & 1) if oe & 1 else 1
+    def step(self, m, out, oe):
+        ptx, on, t, lost, end = m; v = self.lvl(out, oe)
+        if lost or end: on, t = 0, 0
+        elif v != ptx: on, t = 1, 0
+        elif on: t = (t + 1) % 16
+        here = CUR_C[1] == 0
+        return (v, on, t, lost | int(CUR_C[0] in self.lost and here), end | int(CUR_C[0] == self.end and here))
+    def check(self, m, out, oe):
+        ptx, on, t, lost, end = m; v = self.lvl(out, oe)
+        assert not oe & 0xFE, 'only TXD (P0) driven'
+        if v != ptx and on: assert t == 15, f'TXD edge {t + 1} ticks after the previous one (not a multiple of 16)'
+        if lost: assert v == 1, 'TXD dominant after arbitration was lost'
+        if end: assert v == 1, 'TXD dominant after the CRC delimiter'
+
 # ---------------- core step ----------------
 def core_succ(c, exact, loop):
     pc, dly, out, oe, x, y, lb = c
@@ -331,7 +368,8 @@ def core_succ(c, exact, loop):
         if exact and sub == 4: go(xx=U)          # X/Y loaded from host data: not tracked (sound)
         elif exact and sub == 5: go(yy=U)
         else: go()
-        if sub == 0 or (sub == 1 and not getattr(mon, 'no_rx_full', False)): R.append(c)
+        if (sub == 0 or (sub == 1 and not getattr(mon, 'no_rx_full', False))) and pc not in getattr(mon, 'nostall', ()):
+            R.append(c)
     elif op == 6:                   # CHK: EXPECT/TST (sub1), WITHIN (sub2), VIOL/FUZZ (sub3)
         sub, lvl = arg >> 7, (arg >> 6) & 1
         if sub in (1, 2):
@@ -348,7 +386,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon(), 'ps2bi': lambda: Ps2IMon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon(), 'ps2bi': lambda: Ps2IMon(), 'cantx': lambda: CanTxMon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())
@@ -357,7 +395,7 @@ while todo:
     c, m = todo.pop()
     if mon and not os.environ.get('FWINV_NOCHECK'):   # NOCHECK: reachable set only (negative controls)
         mon.check(m, c[2], c[3])
-    CUR_M = m
+    CUR_M = m; CUR_C = c
     for c2 in core_succ(c, exact, loop):
         if c2 == 'HALT': halt = True; continue
         for m2 in (mon.step_all(m, c[2], c[3]) if hasattr(mon, 'step_all') else [mon.step(m, c[2], c[3]) if mon else ()]):

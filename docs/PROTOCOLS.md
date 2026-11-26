@@ -20,7 +20,7 @@ Reproduce:
 cd test && TESTMOD=test_protocols python run_cocotb.py                    # RTL
 GATES=yes PDK=ihp-sg13g2 PDK_ROOT=... TESTMOD=test_protocols python run_cocotb.py   # gate level
 COCOTB_TEST_FILTER=test_can TESTMOD=test_protocols python run_cocotb.py      # CAN only
-cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_ps2_device_bidir.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby   # proofs
+cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_ps2_device_bidir.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby && sby -f fw_can_tx.sby prove   # proofs
 formal/negctl.sh swd swd "s.replace('        jmp trn               # X = 0', '        jmp top')"   # SWD negative control
 JOBS=4 python3 tools/fw_mutants.py firmware/ws2812.pe test_protocols WS2812_FW docs/fw_mutants_ws2812.md
 ```
@@ -238,7 +238,9 @@ arbitration. It records every TXD edge relative to SOF and the TXD level at ever
 | `test_can_tx_arbitration`: chip 0x123 against node 0x122, both starting together. The chip loses at ID bit 10 (sent recessive, read dominant), sets FLAG, never drives dominant again, and its readback stream decodes as the node's frame (0x122, 3 bytes, CRC OK). Then chip 0x100 against node 0x200: the node loses at ID bit 1, ACKs the chip's frame, and the chip sees the ACK | **PASS RTL, PASS gate level** |
 | `test_can_rx_listen_only`: the node sends 4 frames back to back with a 3-bit intermission (0x123 4 bytes, 0x000 8 bytes, 0x7FF 1 byte, 0x555 no data); the engine never drives a pin (`uio_oe` = 0 throughout), there are no bytes outside frames, and the host recovers all 4 frames with correct CRC-15 | **PASS RTL, PASS gate level** |
 | firmware mutation (`docs/fw_mutants_can_tx.md`, `docs/fw_mutants_can_rx.md`) | see *CAN mutation run* in `PLAN.md` (Status 2026-11-25) for the recorded numbers |
-| formal proof | **not done yet** (next step: "after a lost bit TXD is never dominant again until soft reset" and "TXD changes only on the 16-tick grid", with negative controls) |
+| formal `fw_can_tx.sby` (k-induction, unbounded; any header and bit stream, **any RXD** (any bus, any other node), any soft reset; TXD reads back what is driven; the host keeps the TX FIFO non-empty at the mid-frame `pull` and the RX FIFO non-full at the readback `push`): K1 only TXD is driven; K2 every TXD edge is a multiple of 16 ticks after the previous one (one bit grid per frame, including the ACK-slot edge); K3 once an arbitration-lost branch is taken, TXD stays recessive until reset; K4 once the transmitter reaches the ACK slot, TXD stays recessive until reset | **PASS** (2026-11-25, 80 s, 2910-state generated invariant; the Python mirror in `tools/fwinv.py` (`cantx`) passes the same claims). `cover` (depth 160) for "lost, now receiving" and "sent to the end, sampling the ACK slot": see `PLAN.md` Status 2026-11-25 |
+| formal negative controls (`logs/negctl_can_1125.sh`) | NC1 after a lost bit, keep transmitting (K3); NC2 one bit a tick short (K2); NC3 ACK slot not forced recessive (K4): results in `PLAN.md` Status 2026-11-25 |
+| listen-only receiver, formally | `can_rx.pe` contains no instruction that writes a pin (no `out`, no `set pin`/`set oe`), so it cannot drive the bus; the test also checks `uio_oe` = 0. No separate proof |
 | not covered | ACKing other nodes' frames, error frames and fault confinement, automatic retransmission (all need real-time CRC-15 or error counters: see *CAN scoping*); soft resynchronisation (hard sync on SOF only, so the receiver's clock must match the sender's to about 0.2 % over a 130-bit frame); extended (29-bit) IDs were not tested, though the transmitter is format-agnostic (the host builds the bits); a host that does not keep both FIFOs serviced (the engine stalls mid-bit) |
 
 ## Why these protocols

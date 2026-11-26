@@ -15,9 +15,9 @@ import sys; sys.path.insert(0, 'tools'); from peasm import assemble
 T, N, E = sys.argv[1:4]
 s0 = open(f'firmware/{N}.pe').read(); s = s0; s = eval(E)
 assert s != s0, 'mutation did not apply'
-w = assemble(s); w += [0xE000] * (64 - len(w))
+L = {}; w = assemble(s, labels_out=L); w += [0xE000] * (64 - len(w))
 open(f'{T}/formal/fw/{N}.hex', 'w').write('\n'.join(f'{x:04x}' for x in w) + '\n')
-open(f'{T}/formal/fw/{N}_labels.vh', 'w').write('')
+open(f'{T}/formal/fw/{N}_labels.vh', 'w').write(''.join(f'`define FW_{k.upper()} {v}\n' for k, v in L.items()))
 PY
 python3 tools/fwinv.py "$T/formal/fw/$N.hex" exact $MON 2>&1 | tail -1 || true
 FWINV_NOCHECK=1 python3 tools/fwinv.py "$T/formal/fw/$N.hex" exact $MON
