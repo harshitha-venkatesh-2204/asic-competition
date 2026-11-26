@@ -1560,6 +1560,8 @@ async def test_can_tx_ack_and_crc(dut):
         ack = rb[len(bits)]                              # bit 7 of the byte after the stream
         assert ack == (1 if bad else 0) and f['acked'] == (not bad), (ident, ack, f['acked'])
         assert len(rb) == len(bits) + 8, (len(rb), len(bits))
+        # the byte after the stream: ACK slot, then recessive (ACK delimiter, EOF; padded with 1s)
+        assert rb[len(bits):] == [ack] + [1] * 7, rb[len(bits):]
         dut._log.info(f'CAN TX id {ident:#05x} dlc {len(data)}: {len(bits) - pad} bits, '
                       f'{"NOT " if bad else ""}ACKed, crc_ok {f["crc_ok"]}')
     assert node.chip_edges == {0}, f'TXD edges off the bit grid: {sorted(node.chip_edges)}'
@@ -1570,7 +1572,9 @@ async def test_can_tx_ack_and_crc(dut):
 async def test_can_tx_arbitration(dut):
     """Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
     to 0x122, stops driving, sets FLAG and receives the winner's frame intact; then the chip
-    (0x100) beats the node (0x200) at ID bit 1; the node becomes a receiver and ACKs the chip's frame."""
+    (0x100) beats the node (0x200) at ID bit 1; the node becomes a receiver and ACKs the chip's frame.
+    Last, the chip loses on bit 8 of a stream byte (the other copy of the check) and receives an
+    8-byte winner frame."""
     h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
     # 1) chip 0x123 vs node 0x122: they differ in the last ID bit (chip 1, node 0)
     node.send(0x122, [0x11, 0x22, 0x33])
@@ -1597,7 +1601,20 @@ async def test_can_tx_arbitration(dut):
     assert node.tx_done[-1] == 2, f'node should lose at raw bit 2 (ID bit 1), got {node.tx_done}'
     f = node.frames[-1]
     assert (f['ident'], f['data'], f['crc_ok'], f['acked']) == (0x100, [1, 2, 3, 4, 5], True, True), f
-    assert rb[:len(bits)] == bits and rb[len(bits)] == 0
+    assert rb[:len(bits)] == bits and rb[len(bits):] == [0] + [1] * 7, rb[len(bits):]
+    # 3) chip 0x2A5 vs node 0x2A4 (8 data bytes): the chip loses on the LAST bit of a stream byte
+    #    (stream bit 15: the bit-8 copy of the check), then receives a long winner frame
+    node.send(0x2A4, [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88])
+    pad, bits, rb, st = await can_tx(h, 0x2A5, [0x42])
+    lost = next(i for i, (a, b) in enumerate(zip(bits, rb)) if a != b)
+    assert lost == 15 and bits[lost] == 1 and rb[lost] == 0 and st & ST_FLAG, (lost, pad, hex(st))
+    after = node.chip_at_sp[-(len(node.frames[-1]['raw'])) + lost - pad + 1:]
+    assert after and all(after), 'chip drove TXD dominant after losing arbitration (bit 8)'
+    frames = can_split(rb)
+    rx = can_parse(frames[0])
+    assert len(frames) == 1 and (rx['ident'], rx['data'], rx['crc_ok']) == \
+        (0x2A4, [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88], True), rx
+    assert node.tx_done[-1] is None and node.frames[-1]['ident'] == 0x2A4
     assert node.chip_edges == {0}, sorted(node.chip_edges)
     assert not node.errors, node.errors[:5]
 
