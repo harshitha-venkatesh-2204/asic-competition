@@ -1508,11 +1508,11 @@ def bytes_to_bits(bs):
     return [(b >> (7 - i)) & 1 for b in bs for i in range(8)]
 
 
-async def can_setup(dut, fwname, ack=True):
+async def can_setup(dut, fwname, ack=True, env=None):
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
     from test import fw
-    await h.load(halt_fill(fw(fwname)))
+    await h.load(halt_fill(fw(os.environ.get(env, fwname) if env else fwname)))
     await h.clkdiv(23)
     node = CanNode(dut, ack=ack)
     cocotb.start_soon(node.run())
@@ -1547,7 +1547,7 @@ async def test_can_tx_ack_and_crc(dut):
     """can_tx.pe: frames go out bit-exact at 125 kbit/s, the node decodes them (ID, DLC, data,
     CRC-15) and ACKs; the ACK slot is read back. A frame with a wrong CRC is not ACKed, and the
     engine reports that."""
-    h, node = await can_setup(dut, 'can_tx.pe')
+    h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
     cases = [(0x123, [0xDE, 0xAD, 0xBE, 0xEF], False), (0x000, [0x00] * 8, False),
              (0x7F0, [], False), (0x456, [0x55, 0xAA], True)]
     for ident, data, bad in cases:
@@ -1570,7 +1570,7 @@ async def test_can_tx_arbitration(dut):
     """Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
     to 0x122, stops driving, sets FLAG and receives the winner's frame intact; then the chip
     (0x100) beats the node (0x200) at ID bit 1; the node becomes a receiver and ACKs the chip's frame."""
-    h, node = await can_setup(dut, 'can_tx.pe')
+    h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
     # 1) chip 0x123 vs node 0x122: they differ in the last ID bit (chip 1, node 0)
     node.send(0x122, [0x11, 0x22, 0x33])
     pad, bits, rb, st = await can_tx(h, 0x123, [0xCA, 0xFE])
@@ -1605,7 +1605,7 @@ async def test_can_tx_arbitration(dut):
 async def test_can_rx_listen_only(dut):
     """can_rx.pe: the node sends frames back to back (3-bit intermission); the engine never
     drives a pin and the host recovers every frame (destuff, parse, CRC-15) from the raw stream."""
-    h, node = await can_setup(dut, 'can_rx.pe', ack=False)
+    h, node = await can_setup(dut, 'can_rx.pe', ack=False, env='CAN_RX_FW')
     await h.ctrl(run=1)
     sent = [(0x123, [0xDE, 0xAD, 0xBE, 0xEF]), (0x000, [0x00] * 8), (0x7FF, [0xFF]),
             (0x555, [])]
