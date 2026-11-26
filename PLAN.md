@@ -287,3 +287,40 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   - New finding: the host → device path has its own 1–5 tick window (request-to-send, then re-inhibit within 50 µs). Documented, not fixed.
 - ✅ Regression: `fw_ps2_device_bidir.sby` prove PASS, `fw_ps2.sby` prove PASS; PS/2 protocol tests RTL **6/6 PASS** (`test_protocols`, filter `ps2`, 2026-11-24 ~21:27 CST). GL not re-run (no RTL or firmware change). Logs: `logs/ps2_inhibit_formal_1124.log`, `logs/ps2_rtl_1124.log`. The 140-step `fw_ps2_device_bidir.sby cover` re-run was still running at merge time (not a gate; firmware unchanged).
 - ⏭ Next: CAN transmitter (arbitration-loss + ACK detection) + listen-only receiver firmware, no RTL change (see *CAN scoping* in `docs/PROTOCOLS.md`). Optional later: firmware re-check of CLK just before the first fall with a retry of the same byte (shrinks the TX window to 1 tick; needs 2–3 more words, 59/64 used).
+
+## Status 2026-11-25 (nightly: CAN transmitter + listen-only receiver, firmware only)
+- ✅ **CAN 2.0A** as firmware, RTL and ISA unchanged (no CRC-15 instruction): `firmware/can_tx.pe` (59/64 words) = transmitter with
+  arbitration-loss detection (`tst TXD` + two equal-length PC paths) that falls back to receiving the winner, plus ACK-slot readback;
+  `firmware/can_rx.pe` (16 words) = listen-only receiver (hard sync on SOF, end of frame = 7 recessive bits). 125 kbit/s at 48 MHz
+  (clkdiv 23, 16 ticks/bit, sample at 75 %). The host stuffs and puts the CRC-15 in the TX stream, and destuffs/checks CRC on RX, as the
+  *CAN scoping* section planned. Write-up: new CAN section in `docs/PROTOCOLS.md`; README protocol table row.
+- ✅ Far-end model (`test/test_protocols.py`, `CanNode`): two-node wired-AND bus (RXD = TXD AND node, every clock) + an ISO 11898 node that
+  destuffs, parses, checks CRC-15 (catalogue check value 0x059E asserted), ACKs only good frames, and can transmit/arbitrate its own frame.
+  3 new tests: `test_can_tx_ack_and_crc` (5 frames incl. 8 × 0x00 stuffing, SOF-first frame, bad-CRC frame not ACKed),
+  `test_can_tx_arbitration` (chip loses at ID bit 10 and receives the winner; chip wins at ID bit 1 and is ACKed),
+  `test_can_rx_listen_only` (4 back-to-back frames, 3-bit intermission, engine never drives).
+- ✅ Formal `formal/fw_can_tx.sby` prove **PASS** (k-induction, 80 s, 2910-state invariant from `tools/fwinv.py … exact cantx`):
+  K1 only TXD driven; K2 TXD edges on one 16-tick grid; K3 TXD recessive after a lost bit, for any RXD; K4 TXD recessive after the ACK slot.
+  Host assumption (stated in the harness): FIFOs serviced at the mid-frame pull/push. `formal/negctl.sh` now writes the label file for the
+  mutated firmware (it wrote an empty one before; no earlier harness used labels).
+- ✅ Negative controls (`logs/negctl_can_1125.sh`, `logs/negctl_can_1125.log`): NC1 keep transmitting after a lost bit → **FAILS** on K3;
+  NC2 one bit a tick short → **FAILS** on K2; NC3 ACK slot not forced recessive → **FAILS** on K4. The checked Python mirror rejects all 3.
+- ⏳ `fw_can_tx.sby cover` (depth 160) started 21:41 CST under nohup, still running at merge time (step ~125 at 22:07 CST; not a gate).
+  Partial: cover 1 "lost arbitration, now receiving the winner" **reached at step 25** (so K3 is not vacuous under the harness
+  assumptions); cover 2 "transmitted to the end, sampling the ACK slot" needs ≥ ~150 steps, result pending in `logs/fw_can_tx_cover_1125.log`.
+- ✅ Tests (real counts): `test_protocols` **18/18 RTL, 18/18 GL** (synth netlist `test/gate_level_netlist.v`, `logs/suites_1125_proto.log`,
+  commit 66a066a, 21:37–21:58 CST; GL 1242 s). After that one test-only commit (44fd87f: arbitration lost on bit 8 of a byte, post-stream
+  byte check): CAN tests **3/3 RTL and 3/3 GL** (`logs/can_gl_1125.log`). Other suites not re-run (RTL unchanged since 2026-11-02; no
+  firmware they use changed).
+- ✅ Firmware mutation: `can_tx.pe` **136/186 killed** (first pass 127/186, then the 59 survivors re-run against the strengthened tests:
+  9 more killed); `can_rx.pe` **42/52 killed**. Triage of the 50 + 10 survivors in the CAN section of `docs/PROTOCOLS.md` (all argued
+  equivalent, none proven; one more is killed by the proof). Logs: `logs/fw_mutants_can_{tx,tx_rerun,rx}.log`, tables `docs/fw_mutants_can_*.md`.
+- ✅ Nov 24 leftover recorded: the 140-step `fw_ps2_device_bidir.sby cover` finished **PASS** (all 3 covers reached at steps 90 / 93 / 94,
+  11 min 47 s; `logs/ps2_bidir_cover140_1124.log`).
+- Done vs pending for CAN: done = TX with arbitration-loss + ACK readback, listen-only RX, two-node bus model, RTL + GL tests, mutation
+  (both programs), TX proof K1–K4 with 3 negative controls, docs. Pending = cover 2 result; a proof for the receive side (bit timing of the
+  receive loop / end-of-frame rule), soft resynchronisation (needs `within` and the Y register, which the RX loop uses), a test with a
+  clock mismatch or a non-ideal bus that would pin the 75 % sample point (it would kill most of the 22 sample-point survivors).
+  Out of scope without an RTL change: ACKing, error frames (real-time CRC-15, see *CAN scoping*).
+- ⏭ Next: read the cover 2 result; optionally a receive-loop proof (`can_rx.pe`: sample instants exactly 16 ticks apart after SOF, end of
+  frame only after 7 recessive samples) with negative controls. Write-up polish for judges: one paragraph + waveform of an arbitration loss.

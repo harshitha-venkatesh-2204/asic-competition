@@ -1,0 +1,100 @@
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:42: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:44: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:50: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:52: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:66: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:68: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:103: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:105: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:111: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:113: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:127: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:129: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:177: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:179: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:227: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:229: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:274: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:276: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:290: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:292: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:306: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:308: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:322: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:324: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:346: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:348: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:385: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:387: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:393: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:395: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:405: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:407: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:417: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:419: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1786: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1788: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1830: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1832: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1881: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1883: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1901: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1903: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2487: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2489: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2733: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2735: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2743: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2745: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2802: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2804: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2811: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2813: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2866: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2868: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2875: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2877: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2932: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2934: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2990: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2992: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3199: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3201: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3211: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3213: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3250: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3252: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3262: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3264: sorry: ifnone with an edge-sensitive path is not supported.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795665703
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_can_tx_ack_and_crc (1/3)
+                                                            can_tx.pe: frames go out bit-exact at 125 kbit/s, the node decodes them (ID, DLC, data,
+1328896.69ns INFO     cocotb.tb                          CAN TX id 0x123 dlc 4: 69 bits, ACKed, crc_ok True
+2478766.82ns INFO     cocotb.tb                          CAN TX id 0x000 dlc 8: 115 bits, ACKed, crc_ok True
+2992616.59ns INFO     cocotb.tb                          CAN TX id 0x7f0 dlc 0: 39 bits, ACKed, crc_ok True
+3506466.37ns INFO     cocotb.tb                          CAN TX id 0x198 dlc 0: 40 bits, ACKed, crc_ok True
+4137486.56ns INFO     cocotb.tb                          CAN TX id 0x456 dlc 2: 53 bits, NOT ACKed, crc_ok False
+4137486.56ns INFO     cocotb.regression                  test_protocols.test_can_tx_ack_and_crc passed
+4137486.56ns INFO     cocotb.regression                  running test_protocols.test_can_tx_arbitration (2/3)
+                                                            Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
+5370734.36ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+7284128.92ns INFO     cocotb.regression                  test_protocols.test_can_tx_arbitration passed
+7284128.92ns INFO     cocotb.regression                  running test_protocols.test_can_rx_listen_only (3/3)
+                                                            can_rx.pe: the node sends frames back to back (3-bit intermission); the engine never
+10570609.08ns INFO     cocotb.tb                          CAN RX listen-only: 4 frames, 38 bytes, all CRC-15 OK
+10570609.08ns INFO     cocotb.regression                  test_protocols.test_can_rx_listen_only passed
+10570609.08ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_protocols.test_can_tx_ack_and_crc   PASS     4137486.56          49.13      84215.27  **
+                                                        ** test_protocols.test_can_tx_arbitration   PASS     3146642.36          30.03     104767.98  **
+                                                        ** test_protocols.test_can_rx_listen_only   PASS     3286480.16          30.36     108253.37  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                     10570609.08         109.54      96501.45  **
+                                                        ************************************************************************************************
+VCD info: dumping is suppressed.

@@ -1,0 +1,80 @@
+# CAN 2.0A transmitter with arbitration-loss detection, falling back to receiver (no ACK driven).
+# TXD = P0 (push-pull to a CAN transceiver, 1 = recessive), RXD = P1 (from the transceiver: the bus).
+# Tick = 0.5 us (clkdiv 23 at 48 MHz). One bit = 16 ticks = 8 us (125 kbit/s). TXD changes at
+# tick 0 of a bit; RXD is sampled at tick 12 (75 %).
+#
+# Host protocol. TX FIFO: N-1, then N stream bytes, MSB first. The stream is the frame from SOF
+# through the CRC delimiter, bit-stuffed by the host (with the CRC-15 already in it: the ISA has no
+# XOR), padded IN FRONT with recessive 1s to a multiple of 8 bits. The host keeps the TX FIFO fed.
+# RX FIFO: one readback byte per stream byte (the bus as sampled at every sample point, MSB first),
+# then the bits after the CRC delimiter until 7 recessive bits in a row (end of frame), padded with
+# 1s to a byte. Bit 7 of the first byte after the stream is the ACK slot: 0 = some node ACKed.
+# Every sent bit is checked: sent recessive (1) but read dominant (0) = arbitration lost (or a bit
+# error after the arbitration field). The engine then stops driving (TXD stays recessive), sets
+# FLAG and keeps receiving: the readback stream becomes the winner's frame. The host then drops
+# the rest of its frame: the engine HALTs after every end of frame, and the host soft-resets it
+# (which also clears FLAG and both FIFOs) before the next frame.
+# Not done (needs real-time CRC-15, see docs/PROTOCOLS.md "CAN scoping"): ACKing other frames,
+# error frames, retransmission (host software), soft resynchronisation.
+.pin TXD 0
+.pin RXD 1
+top:    set pin TXD 1
+        set oe TXD 1          # drive recessive
+        pull                  # N-1
+        movy
+        pull                  # first stream byte
+        set x 6               # bits 2..7 decrement X, bit 8 finds X == 0
+        out TXD msb [9]       # T = bit start; falls into chk at T+10
+chk:    tst TXD               # T+10: LB <= the bit we sent
+        jmp lb s1             # T+11
+        in RXD msb            # T+12: sent 0, sample the bus
+        jmp txi [2]           # T+13..15
+s1:     in RXD msb            # T+12: sent 1, sample the bus
+        jmp lb ok             # T+13: read 1, fine
+lostA:  set y 6               # T+14: read 0 = LOST. Bits 1..7 of a byte: X already = RX count
+        flag 1
+        jmp bit [11]          # T+16..27 -> RX loop samples the next bit at T+28
+ok:     jmp txi [1]           # T+14..15
+txi:    out TXD msb           # T: next bit
+        jmp x-- mid           # T+1: not the last bit of this byte
+        jmp !y lastb          # T+2: last bit of the last byte
+more:   pull                  # T+3: next stream byte (the host must keep the FIFO fed)
+        set x 6               # T+4
+        jmp chk2 [4]          # T+5..9
+lastb:  jmp chk2 [6]          # T+3..9
+mid:    jmp chk [7]           # T+2..9
+chk2:   tst TXD               # T+10: same check, for bit 8 of a byte
+        jmp lb s12
+        in RXD msb            # T+12
+        jmp ok2               # T+13
+s12:    in RXD msb            # T+12
+        jmp lb ok2            # T+13
+lostB:  flag 1                # T+14: LOST on bit 8
+        set y 6               # T+15
+        push                  # T+16: the full readback byte (RX FIFO; may stall if the host is late)
+        set x 7               # T+17
+        jmp bit [9]           # T+18..27
+ok2:    jmp y-- first [1]     # T+14..15: more bytes
+ackslot: set pin TXD 1        # T+16: ACK slot starts, recessive (on the bit grid even if the host's
+        push                  #       last bit was not the recessive CRC delimiter); readback byte
+        set x 7
+        set y 6               # 7 recessive bits in a row = end of frame
+        jmp bit [7]           # T+20..27: RX loop samples the ACK slot at T+28
+first:  out TXD msb           # T: bit 1 of a new byte
+fpush:  push                  # T+1: readback byte of the previous one
+        jmp chk [7]           # T+2..9
+# ---- receive loop (shared with can_rx.pe): T = sample point
+bit:    in RXD msb            # T
+        jmp lb one            # T+1
+        set y 6               # T+2: dominant resets the recessive-run counter
+nxt:    jmp x-- wt            # T+3
+        push                  # T+4: byte complete
+        set x 7
+        jmp bit [9]           # T+6..15
+wt:     jmp bit [11]          # T+4..15
+one:    jmp y-- nxt           # T+2: recessive; the 7th in a row ends the frame
+eof:    jmp x-- pad           # fill the byte with 1s (the bus is recessive) and push it
+        push
+        halt                  # one frame per start: the host soft-resets to send the next
+pad:    in RXD msb
+        jmp eof

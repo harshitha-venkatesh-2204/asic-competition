@@ -19,7 +19,8 @@ Reproduce:
 ```
 cd test && TESTMOD=test_protocols python run_cocotb.py                    # RTL
 GATES=yes PDK=ihp-sg13g2 PDK_ROOT=... TESTMOD=test_protocols python run_cocotb.py   # gate level
-cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_ps2_device_bidir.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby   # proofs
+COCOTB_TEST_FILTER=test_can TESTMOD=test_protocols python run_cocotb.py      # CAN only
+cd ../formal && sby -f fw_ws2812.sby && sby -f fw_onewire.sby && sby -f fw_ps2.sby && sby -f fw_ps2_device_bidir.sby && sby -f fw_swd.sby && sby -f fw_jtag.sby && sby -f fw_can_tx.sby prove   # proofs
 formal/negctl.sh swd swd "s.replace('        jmp trn               # X = 0', '        jmp top')"   # SWD negative control
 JOBS=4 python3 tools/fw_mutants.py firmware/ws2812.pe test_protocols WS2812_FW docs/fw_mutants_ws2812.md
 ```
@@ -201,7 +202,49 @@ is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns
 | firmware mutation (`docs/fw_mutants_jtag.md`) | **32/38 killed** (recorded run 2026-11-20 22:09 CST, `logs/fw_mutants_jtag.log`). The two open-drain mutants of `out TDI`/`out TMS` survived an earlier run (30/38) and are now killed, because the TAP model also requires the probe to drive TMS and TDI at every rising edge. The 6 survivors are argued equivalent, none proven: 5 add one tick while TCK rests low (start-up, `pull`, `set x`, `push`, `jmp top`; IEEE 1149.1 is fully static, so a longer TCK-low phase is legal) and 1 deletes the initial `set pin TCK 0`, which is already 0 after reset |
 | not covered | TRST; adaptive clocking (RTCK); a TDO stream that is not read (the host must pop every byte, or the engine stalls with TCK low) |
 
-## Why these five
+## CAN transmitter with arbitration (`firmware/can_tx.pe`, 59 words) and listen-only receiver (`firmware/can_rx.pe`, 16 words)
+
+| | |
+|---|---|
+| pins | P0 = TXD (push-pull, to a CAN transceiver; 1 = recessive), P1 = RXD (from the transceiver: the bus as seen by everyone) |
+| clock | `clkdiv = 23` at 48 MHz, so 1 tick = 0.5 µs; one bit = 16 ticks = 8 µs = **125 kbit/s**. TXD changes at tick 0 of a bit; RXD is sampled at tick 12 (**75 %**) |
+| host use (TX) | push N-1, then N bytes: the frame from SOF to the CRC delimiter, bit-stuffed, with the CRC-15 already in it (the host computes both; the ISA has no XOR), padded **in front** with recessive 1s to a whole number of bytes, MSB first. Pop one readback byte per byte sent (the bus at every sample point), then one more byte whose bit 7 is the **ACK slot** (0 = some node ACKed). FLAG set = **arbitration lost**. The engine halts after each frame; the host soft-resets it (`ctrl` rst) before the next one |
+| host use (RX) | pop continuously: raw bus bits from SOF, MSB first, one byte per 8 bits, until 7 recessive bits in a row (end of frame), last byte padded with 1s. The host destuffs, parses and checks the CRC-15 |
+| measured | every TXD edge falls exactly on the 8 µs bit grid (384 clocks from SOF, 0 clocks error); frames of 40–115 bits on the bus |
+
+**How it works.** Arbitration needs no new instruction. Each bit is `out TXD`, then `tst TXD` (LB = the bit we sent)
+and `jmp lb`. On the "sent 0" path the engine just samples RXD with `in`. On the "sent 1" path it samples RXD and
+`jmp lb ok`; falling through means it sent recessive and read dominant: another node with a lower ID is
+transmitting. The engine then stops driving (TXD stays recessive), sets FLAG, and jumps straight into the receive loop
+at the same point in the bit, so the readback stream simply continues with the winner's frame. Both paths take the
+same number of ticks, so the bit grid never moves. Bit 8 of each byte has its own copy of the check, because that is
+where the next byte is pulled and the readback byte is pushed. After the CRC delimiter the transmitter also falls
+into the receive loop: the first bit it samples there is the ACK slot.
+The receive loop counts recessive bits in Y (reset by every dominant bit); the 7th in a row is the end of frame
+(bit stuffing never allows more than 5 inside a frame).
+
+**Far-end model.** A two-node CAN bus written from ISO 11898-1: the transceiver (RXD = TXD AND the other node, every
+clock: wired-AND, dominant wins) plus one more CAN node. The node hard-syncs on SOF, samples at 75 %, destuffs,
+parses the base frame (ID, RTR, DLC, data) and checks the CRC-15 (polynomial 0x4599; the test asserts the catalogue
+check value CRC-15/CAN("123456789") = 0x059E). It ACKs (dominant in the ACK slot) only a frame whose CRC is correct.
+It can also transmit its own frame, either starting together with the chip's SOF (to arbitrate) or on its own after a
+3-bit intermission; while transmitting it checks every bit it reads back, and it drops out when it loses
+arbitration. It records every TXD edge relative to SOF and the TXD level at every sample point.
+
+**Evidence**
+| check | result |
+|---|---|
+| `test_can_tx_ack_and_crc`: 5 frames (ID 0x123 with 4 bytes; 0x000 with 8 × 0x00, heavy stuffing; 0x7F0 and 0x198 with no data, 0x198 needs no padding so its first bit is SOF; 0x456 with a deliberately wrong CRC). The node decodes each one; the 4 good ones are ACKed and the engine reads ACK = 0; the bad one is not ACKed and the engine reads ACK = 1; the readback equals the sent stream; every TXD edge is on the bit grid | **PASS RTL, PASS gate level** |
+| `test_can_tx_arbitration`: chip 0x123 against node 0x122, both starting together. The chip loses at ID bit 10 (sent recessive, read dominant), sets FLAG, never drives dominant again, and its readback stream decodes as the node's frame (0x122, 3 bytes, CRC OK). Then chip 0x100 against node 0x200: the node loses at ID bit 1, ACKs the chip's frame, and the chip sees the ACK. Then chip 0x2A5 against node 0x2A4: the chip loses on the last bit of a stream byte (the second copy of the check) and receives the node's 8-byte frame intact | **PASS RTL, PASS gate level** |
+| `test_can_rx_listen_only`: the node sends 4 frames back to back with a 3-bit intermission (0x123 4 bytes, 0x000 8 bytes, 0x7FF 1 byte, 0x555 no data); the engine never drives a pin (`uio_oe` = 0 throughout), there are no bytes outside frames, and the host recovers all 4 frames with correct CRC-15 | **PASS RTL, PASS gate level** |
+| firmware mutation, transmitter (`docs/fw_mutants_can_tx.md`, `docs/fw_mutants_can_tx_rerun.md`) | **136/186 killed** (2026-11-25 CST). First pass 127/186 (`logs/fw_mutants_can_tx.log`). Two of its survivors showed a real test gap: losing arbitration on bit 8 of a stream byte (the second copy of the check) was never exercised. A third arbitration case was added (loss at stream bit 15, then an 8-byte winner frame), plus a check of the whole byte after the stream; re-running the 59 survivors against the new tests killed 9 more (`logs/fw_mutants_can_tx_rerun.log`; tests only gained cases and assertions). The 50 survivors are argued equivalent, none proven: 19 move a sample point or one bit's end by one tick (69–81 % stays inside the bit with an ideal bus and a matched clock); 10 change the end-of-frame threshold Y (6–8 recessive bits are all valid; bit stuffing caps runs at 5, and the RTR/IDE bits after a lost ID bit are dominant); 9 change only the padding after the end of frame (the host never reads pad bits); 8 only delay start-up or drop the `set oe` that the first `out` makes redundant; 3 make an `out` open-drain (same bus level with the pull-up on TXD); 1 (`set pin TXD 1` at the ACK slot deleted) survives the tests but **fails the proof** (negative control NC3 below) |
+| firmware mutation, listen-only receiver (`docs/fw_mutants_can_rx.md`) | **42/52 killed** (2026-11-25 CST, `logs/fw_mutants_can_rx.log`). Two first-draft weaknesses were fixed before this run: a redundant `set y 6` was removed, and the test now rejects bytes outside frames (that kills "`wait 0 RXD` deleted"). The 10 survivors are argued equivalent: 3 move the sample point by one tick, 1 sets the end-of-frame threshold to 8, 6 change only the padding |
+| formal `fw_can_tx.sby` (k-induction, unbounded; any header and bit stream, **any RXD** (any bus, any other node), any soft reset; TXD reads back what is driven; the host keeps the TX FIFO non-empty at the mid-frame `pull` and the RX FIFO non-full at the readback `push`): K1 only TXD is driven; K2 every TXD edge is a multiple of 16 ticks after the previous one (one bit grid per frame, including the ACK-slot edge); K3 once an arbitration-lost branch is taken, TXD stays recessive until reset; K4 once the transmitter reaches the ACK slot, TXD stays recessive until reset | **PASS** (2026-11-25, 80 s, 2910-state generated invariant; the Python mirror in `tools/fwinv.py` (`cantx`) passes the same claims). `cover` (depth 160) for "lost, now receiving" and "sent to the end, sampling the ACK slot": see `PLAN.md` Status 2026-11-25 |
+| formal negative controls (`logs/negctl_can_1125.sh`, results `logs/negctl_can_1125.log`) | NC1 after a lost bit, keep transmitting (`jmp bit [11]` → `jmp txi`): **FAILS as expected** on K3. NC2 one bit a tick short (`mid: jmp chk [7]` → `[6]`): **FAILS as expected** on K2. NC3 ACK slot not forced recessive (`set pin TXD 1` → `nop`): **FAILS as expected** on K4. The Python mirror rejects all three too ("TXD dominant after arbitration was lost", "TXD edge 10 ticks after the previous one", "TXD dominant after the CRC delimiter") |
+| listen-only receiver, formally | `can_rx.pe` contains no instruction that writes a pin (no `out`, no `set pin`/`set oe`), so it cannot drive the bus; the test also checks `uio_oe` = 0. No separate proof |
+| not covered | ACKing other nodes' frames, error frames and fault confinement, automatic retransmission (all need real-time CRC-15 or error counters: see *CAN scoping*); soft resynchronisation (hard sync on SOF only, so the receiver's clock must match the sender's to about 0.2 % over a 130-bit frame); extended (29-bit) IDs were not tested, though the transmitter is format-agnostic (the host builds the bits); a host that does not keep both FIFOs serviced (the engine stalls mid-bit) |
+
+## Why these protocols
 
 - **WS2812** has no clock line, and the bit value is encoded in pulse *width* at a 125 ns
   resolution. That tests the engine's cycle-exact timing, which a UART-style block can't do.
@@ -214,8 +257,11 @@ is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns
 - **SWD** is a bidirectional half-duplex bus with turnarounds, a 3-bit handshake, and variable-length packets
   that depend on the handshake. It makes the chip a debug probe that can read and write a microcontroller's memory.
 - **JTAG** needs two serial output streams from an engine that has one shift register; the host interleaves them.
+- **CAN** is a multi-master bus: every transmitter reads back each bit it sends, and the one that sends recessive
+  while the bus is dominant must stop at once, mid-frame. The engine does this with `tst` and two equal-length
+  branch paths, and keeps listening to the winner.
 
-None of the five was a design target when the ISA was frozen. All fit in the 64-word program
+None of them was a design target when the ISA was frozen. All fit in the 64-word program
 memory.
 
 ## Next candidates and what the ISA allows (assessed 2026-11-20)
@@ -225,9 +271,9 @@ memory.
 | PS/2 host → device commands, PS/2 host role | yes | **done** both directions (`ps2_device_bidir.pe`, above). PS/2 *host* role not done |
 | SWD | **done** (above) | the host computes the parities and decides the data phase after the ACK (no compare instruction) |
 | JTAG | **done** (above), at half rate | the host packs TMS/TDI pairs, 4 TCK cycles per byte |
-| CAN | transmitter + listen-only receiver: yes; full node with ACK: no | bit timing and arbitration readback work, and arbitration loss is detectable **without** an ISA change (`tst` + PC paths). The host precomputes stuffing and CRC-15. A receiver that ACKs needs real-time CRC-15, which the ISA can't compute. See *CAN scoping* below for the smallest ISA change |
+| CAN | **done** (above): transmitter with arbitration-loss and ACK detection + listen-only receiver; full node with ACK: no | bit timing and arbitration readback work, and arbitration loss is detectable **without** an ISA change (`tst` + PC paths). The host precomputes stuffing and CRC-15. A receiver that ACKs needs real-time CRC-15, which the ISA can't compute. See *CAN scoping* below for the smallest ISA change |
 
-## CAN scoping (2026-11-23, paper analysis only: no firmware written or tested)
+## CAN scoping (2026-11-23, paper analysis; implemented and tested 2026-11-25, see the CAN section above)
 
 The instruction sequences below (`tst`, `within RXD 0 0`, the arbitration branch) assemble with `tools/peasm.py`.
 That is a syntax check only; nothing was simulated.
