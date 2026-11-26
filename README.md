@@ -6,7 +6,7 @@ entry for the [Jane Street protocol-emulator ASIC competition](https://blog.jane
 
 **The one idea.** ProtoEmu is a tiny programmable I/O core (8 opcodes, 64 instructions, 8 pins, 4-deep FIFOs).
 Protocols are *programs*, not hardware. The RTL was frozen on 2026-11-02. Since then it has been reprogrammed for
-**WS2812, 1-Wire, PS/2 (both directions), ARM SWD and JTAG**, none of which it was designed for, with no change to the silicon.
+**WS2812, 1-Wire, PS/2 (both directions), ARM SWD, JTAG and CAN** (transmitter with arbitration + listen-only receiver), none of which it was designed for, with no change to the silicon.
 Every protocol carries the same evidence: an independent far-end model written from the datasheet, RTL **and**
 gate-level simulation, firmware mutation testing, and an unbounded formal proof on the real core. AI proposes
 properties; the formal tool decides.
@@ -56,6 +56,7 @@ Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](d
 | **PS/2 device, both directions** *(added after freeze)* | `ps2_device_bidir.pe` (59 words) | PS/2 host sender: inhibit, request-to-send, ACK; bad parity and bad stop bit reported | PASS / PASS | both directions B1–B5 (frame, CLK phases, ACK); host-inhibit window bounds I2–I4, gap kept as a counterexample | 173/197 (22 argued equivalent; the 2 real-gap survivors are killed by the inhibit proof) |
 | **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | 130/173 (43 only stretch or trim SWCLK high, argued equivalent) |
 | **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | PASS / PASS | TMS/TDI setup + TCK timing J1–J3 | 32/38 (6 only stretch TCK low between bytes or at start-up, argued equivalent) |
+| **CAN 2.0A transmitter + listen-only receiver** *(added after freeze)* | `can_tx.pe` (59 words), `can_rx.pe` (16 words) | two-node wired-AND bus + ISO 11898 node: destuff, CRC-15, ACK only good frames, arbitrates with its own frame | PASS / PASS | **not yet** (next) | MUTROW |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |
 
 Every formal row has a **negative control**: a one-instruction firmware bug that the same proof must reject, and does.
@@ -63,7 +64,8 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
 ## How it is verified
 * **Simulation.** cocotb 2 + Icarus on the RTL and on the IHP sg13g2 gate-level netlist. Engine 23/23, USB 9/9,
   monitor 14/14, demo 1/1, protocols 15/15, on RTL and gate level (full suites, `logs/suites_1121_2125.log`; the 4 PS/2
-  both-directions tests were added later and pass RTL + GL in `logs/suites_1123_proto.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
+  both-directions tests were added later and pass RTL + GL in `logs/suites_1123_proto.log`; the protocol suite is now
+  PROTOCOUNT with the 3 CAN tests, `logs/suites_1125_proto.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
 * **Formal.** SymbiYosys k-induction / PDR: core, FIFO, fuzzer-off equivalence, USB FSM, watchdog, and one proof per
   protocol firmware running on the real `pe_core.v` with any host data and any far-end behaviour.
 * **Program-mutation certificate.** Every firmware is mutated and each mutant must be caught by a *proved* property.
@@ -139,7 +141,7 @@ The project clock is **48 MHz**, which full-speed USB requires. UART baud rates 
 ```
 pip install cocotb==2.* ; # plus Icarus Verilog >= 12 (oss-cad-suite)
 cd test && python run_cocotb.py                 # engine tests
-TESTMOD=test_protocols python run_cocotb.py     # WS2812, 1-Wire, PS/2, SWD, JTAG
+TESTMOD=test_protocols python run_cocotb.py     # WS2812, 1-Wire, PS/2, SWD, JTAG, CAN
 TESTMOD=test_usb python run_cocotb.py           # USB
 cd ../formal && sby -f fw_swd.sby prove         # a protocol proof; formal/negctl.sh reruns its negative control
 python3 tools/peasm.py firmware/swd.pe          # assemble

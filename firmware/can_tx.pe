@@ -31,14 +31,14 @@ chk:    tst TXD               # T+10: LB <= the bit we sent
         jmp txi [2]           # T+13..15
 s1:     in RXD msb            # T+12: sent 1, sample the bus
         jmp lb ok             # T+13: read 1, fine
-        set y 6               # T+14: read 0 = LOST. Bits 1..7 of a byte: X already = RX count
+lostA:  set y 6               # T+14: read 0 = LOST. Bits 1..7 of a byte: X already = RX count
         flag 1
         jmp bit [11]          # T+16..27 -> RX loop samples the next bit at T+28
 ok:     jmp txi [1]           # T+14..15
 txi:    out TXD msb           # T: next bit
         jmp x-- mid           # T+1: not the last bit of this byte
         jmp !y lastb          # T+2: last bit of the last byte
-        pull                  # T+3: next stream byte (the host must keep the FIFO fed)
+more:   pull                  # T+3: next stream byte (the host must keep the FIFO fed)
         set x 6               # T+4
         jmp chk2 [4]          # T+5..9
 lastb:  jmp chk2 [6]          # T+3..9
@@ -49,19 +49,19 @@ chk2:   tst TXD               # T+10: same check, for bit 8 of a byte
         jmp ok2               # T+13
 s12:    in RXD msb            # T+12
         jmp lb ok2            # T+13
-        flag 1                # T+14: LOST on bit 8
+lostB:  flag 1                # T+14: LOST on bit 8
         set y 6               # T+15
         push                  # T+16: the full readback byte (RX FIFO; may stall if the host is late)
         set x 7               # T+17
         jmp bit [9]           # T+18..27
 ok2:    jmp y-- first [1]     # T+14..15: more bytes
-        push                  # T+16: readback of the last stream byte; ACK slot starts now
-        set pin TXD 1         # T+17 (already recessive: the stream ends with the CRC delimiter)
+        set pin TXD 1         # T+16: ACK slot starts, recessive (on the bit grid even if the host's
+        push                  #       last bit was not the recessive CRC delimiter); readback byte
         set x 7
         set y 6               # 7 recessive bits in a row = end of frame
         jmp bit [7]           # T+20..27: RX loop samples the ACK slot at T+28
 first:  out TXD msb           # T: bit 1 of a new byte
-        push                  # T+1: readback byte of the previous one
+fpush:  push                  # T+1: readback byte of the previous one
         jmp chk [7]           # T+2..9
 # ---- receive loop (shared with can_rx.pe): T = sample point
 bit:    in RXD msb            # T
