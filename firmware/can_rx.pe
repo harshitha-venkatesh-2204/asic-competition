@@ -8,8 +8,7 @@
 # and breaks the bit timing (4 bytes = 256 us of slack at 125 kbit/s).
 # Error frames (6 dominant bits) are received as raw bits like any other.
 .pin RXD 1
-top:    set y 6
-        wait 0 RXD            # SOF: hard sync
+top:    wait 0 RXD            # SOF: hard sync (SOF is dominant, so the loop sets Y)
         set x 7 [10]          # first sample 12 ticks after the edge
 bit:    in RXD msb            # T
         jmp lb one            # T+1

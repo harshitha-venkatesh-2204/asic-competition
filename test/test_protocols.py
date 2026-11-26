@@ -1549,7 +1549,8 @@ async def test_can_tx_ack_and_crc(dut):
     engine reports that."""
     h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
     cases = [(0x123, [0xDE, 0xAD, 0xBE, 0xEF], False), (0x000, [0x00] * 8, False),
-             (0x7F0, [], False), (0x456, [0x55, 0xAA], True)]
+             (0x7F0, [], False), (0x198, [], False), (0x456, [0x55, 0xAA], True)]
+    # (0x198, no data: 48 bits, no front padding, so the first bit sent is SOF itself)
     for ident, data, bad in cases:
         pad, bits, rb, st = await can_tx(h, ident, data, bad_crc=bad)
         f = node.frames[-1]
@@ -1627,7 +1628,11 @@ async def test_can_rx_listen_only(dut):
             continue
         got.append(await h.pop())
     assert oe_seen == 0, f'listen-only engine drove uio_oe {oe_seen:#x}'
-    frames = [can_parse(f) for f in can_split(bytes_to_bits(got))]
+    bits = bytes_to_bits(got)
+    split = can_split(bits)
+    assert bits[0] == 0, 'bytes before the first SOF (the receiver did not wait for SOF)'
+    assert sum((len(f) + 7) // 8 for f in split) == len(got), 'stray bytes between frames'
+    frames = [can_parse(f) for f in split]
     rx = [(f['ident'], f['data']) for f in frames if f and f.get('crc_ok')]
     assert rx == sent, (rx, sent)
     assert [f['crc_ok'] for f in frames] == [True] * 4
