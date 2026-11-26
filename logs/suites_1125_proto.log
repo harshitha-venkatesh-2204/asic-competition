@@ -1,0 +1,19 @@
+Wed Nov 25 21:37:15 CST 2026
+GATES=no test_protocols:                                                         ** TESTS=18 PASS=18 FAIL=0 SKIP=0                                  123312508.39         299.75     411390.97  **
+GATES=no 115090161.95ns INFO     cocotb.tb                          CAN TX id 0x123 dlc 4: 69 bits, ACKed, crc_ok True
+GATES=no 116240032.08ns INFO     cocotb.tb                          CAN TX id 0x000 dlc 8: 115 bits, ACKed, crc_ok True
+GATES=no 116753881.85ns INFO     cocotb.tb                          CAN TX id 0x7f0 dlc 0: 39 bits, ACKed, crc_ok True
+GATES=no 117267731.63ns INFO     cocotb.tb                          CAN TX id 0x198 dlc 0: 40 bits, ACKed, crc_ok True
+GATES=no 117898751.82ns INFO     cocotb.tb                          CAN TX id 0x456 dlc 2: 53 bits, NOT ACKed, crc_ok False
+GATES=no 119131999.62ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+GATES=no 123312508.39ns INFO     cocotb.tb                          CAN RX listen-only: 4 frames, 38 bytes, all CRC-15 OK
+GATES=yes test_protocols:                                                         ** TESTS=18 PASS=18 FAIL=0 SKIP=0                                  123312508.39        1242.45      99249.30  **
+GATES=yes 115090161.95ns INFO     cocotb.tb                          CAN TX id 0x123 dlc 4: 69 bits, ACKed, crc_ok True
+GATES=yes 116240032.08ns INFO     cocotb.tb                          CAN TX id 0x000 dlc 8: 115 bits, ACKed, crc_ok True
+GATES=yes 116753881.85ns INFO     cocotb.tb                          CAN TX id 0x7f0 dlc 0: 39 bits, ACKed, crc_ok True
+GATES=yes 117267731.63ns INFO     cocotb.tb                          CAN TX id 0x198 dlc 0: 40 bits, ACKed, crc_ok True
+GATES=yes 117898751.82ns INFO     cocotb.tb                          CAN TX id 0x456 dlc 2: 53 bits, NOT ACKed, crc_ok False
+GATES=yes 119131999.62ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+GATES=yes 123312508.39ns INFO     cocotb.tb                          CAN RX listen-only: 4 frames, 38 bytes, all CRC-15 OK
+Wed Nov 25 21:57:59 CST 2026
+DONE
