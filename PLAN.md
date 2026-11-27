@@ -345,12 +345,14 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Receiver mutation survivors vs. the new claims (`logs/canrx_survivors_mirror_1126.log`, checked Python mirror only, not SBY): the 3
   survivors that move the sample point by one tick are rejected (R2); the other 7 (end-of-frame threshold 8, padding/idle timing) are accepted,
   as the spec allows. The README mutation counts are unchanged (42/52 is the test-suite score).
-- ⏳ `fw_can_rx.sby cover` (depth 200: a frame byte pushed; a real frame ended after 7 recessive samples) started 21:24 CST under nohup,
-  still running at merge time; not a gate. Log: `logs/fw_can_rx_cover_1126.log`.
+- ✅ `fw_can_rx.sby cover` (depth 200) **PASS** (`logs/fw_can_rx_cover_1126.log`, 11 min 54 s): "a real frame ended after 7 recessive
+  samples" reached at step 129, "a byte of a frame pushed" at step 130. So R2–R4 are not vacuous under the harness assumption.
 - ✅ Waveform for the write-up: `docs/img/can_arbitration_loss.png` (+ `.svg`), drawn by `tools/wave_can_arb.py` from the VCD of
   `test_can_tx_arbitration` (RTL sim, `logs/can_arb_vcd_1126.log`): chip 0x123 vs node 0x122, lost at bus bit 11 (the last ID bit), TXD
   released for the rest of the frame. Linked from the README and the CAN section of `docs/PROTOCOLS.md`.
-- Tests: see the PR / `logs/suites_1126_proto.log` (test_protocols RTL + GL on this branch; no RTL change, so 8x4 hardening not re-run).
-- ⏭ Next: read the receiver cover result; a CAN test with a clock mismatch or a slow bus edge (pins the 75 % sample point in simulation,
+- ✅ Tests (real counts): `test_protocols` **18/18 RTL, 18/18 GL** (synth netlist `test/gate_level_netlist.v`, `logs/suites_1126_proto.log`,
+  21:18–21:39 CST on this branch; RTL 435 s, GL 1254 s; same CAN results as 2026-11-25). Other suites not re-run (RTL unchanged since
+  2026-11-02; no firmware changed). No RTL change, so the 8x4 hardening was not re-run.
+- ⏭ Next: a CAN test with a clock mismatch or a slow bus edge (pins the 75 % sample point in simulation,
   not only in the proof); keep the CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred as planned. Judge-facing polish: one short
   CAN paragraph in `docs/JANE_STREET_SUBMISSION.md` pointing at the waveform and the R1–R4 / K1–K4 proofs.
