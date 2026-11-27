@@ -1,0 +1,30 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 200
+
+
+
+[engines]
+smtbmc yices
+
+[script]
+read_verilog -formal -DFW_HEX="can_rx.hex" pe_fifo.v pe_core.v
+read_verilog -formal -sv fw_can_rx.sv
+prep -top fw_can_rx
+memory_map
+opt -fast
+
+[files]
+../src/pe_fifo.v
+../src/pe_core.v
+fw_can_rx.sv
+fw_common.vh
+fw/can_rx.hex
+fw/can_rx_xinv.vh
+fw/can_rx_labels.vh

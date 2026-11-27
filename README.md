@@ -56,10 +56,13 @@ Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](d
 | **PS/2 device, both directions** *(added after freeze)* | `ps2_device_bidir.pe` (59 words) | PS/2 host sender: inhibit, request-to-send, ACK; bad parity and bad stop bit reported | PASS / PASS | both directions B1–B5 (frame, CLK phases, ACK); host-inhibit window bounds I2–I4, gap kept as a counterexample | 173/197 (22 argued equivalent; the 2 real-gap survivors are killed by the inhibit proof) |
 | **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | 130/173 (43 only stretch or trim SWCLK high, argued equivalent) |
 | **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | PASS / PASS | TMS/TDI setup + TCK timing J1–J3 | 32/38 (6 only stretch TCK low between bytes or at start-up, argued equivalent) |
-| **CAN 2.0A transmitter + listen-only receiver** *(added after freeze)* | `can_tx.pe` (59 words), `can_rx.pe` (16 words) | two-node wired-AND bus + ISO 11898 node: destuff, CRC-15, ACK only good frames, arbitrates with its own frame | PASS / PASS | bit grid + arbitration K1–K4 (TXD recessive after a lost bit, any bus) | 136/186 TX + 42/52 RX (60 argued equivalent: sample point ±1 tick, end-of-frame threshold, padding, start-up; 1 more killed by the proof) |
+| **CAN 2.0A transmitter + listen-only receiver** *(added after freeze)* | `can_tx.pe` (59 words), `can_rx.pe` (16 words) | two-node wired-AND bus + ISO 11898 node: destuff, CRC-15, ACK only good frames, arbitrates with its own frame | PASS / PASS | TX: bit grid + arbitration K1–K4 (TXD recessive after a lost bit, any bus); RX: R1–R4 (never drives a pin, samples at 75 % on a 16-tick grid, end of frame only after 7 recessive bits, 8-bit bytes) | 136/186 TX + 42/52 RX (60 argued equivalent: sample point ±1 tick, end-of-frame threshold, padding, start-up; 1 more killed by the proof) |
 | USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |
 
 Every formal row has a **negative control**: a one-instruction firmware bug that the same proof must reject, and does.
+
+What a CAN arbitration loss looks like on the chip's pins (drawn from the RTL simulation's VCD, not by hand):
+[`docs/img/can_arbitration_loss.png`](docs/img/can_arbitration_loss.png), explained in the CAN section of [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md).
 
 ## How it is verified
 * **Simulation.** cocotb 2 + Icarus on the RTL and on the IHP sg13g2 gate-level netlist. Engine 23/23, USB 9/9,
@@ -99,7 +102,8 @@ Every formal row has a **negative control**: a one-instruction firmware bug that
   fall, or 1–5 ticks before a host → device frame's, is missed and that byte is lost. Older inhibits are proved honoured;
   the miss is kept as a reproducible counterexample.
 * SWD: the ACK policy (retry on WAIT, ABORT on FAULT) runs in host software, as in CMSIS-DAP; SWCLK stops while the
-  host decides. CAN as a transmitter with arbitration-loss detection plus a listen-only receiver fits the current ISA (scoped on paper, not built). A full CAN node that ACKs needs on-chip CRC-15, which is an RTL change (see *CAN scoping* in `docs/PROTOCOLS.md`).
+  host decides.
+* CAN is a transmitter with arbitration-loss detection plus a listen-only receiver (built, tested and proved, above); the host does bit stuffing and CRC-15. A full CAN node that ACKs needs on-chip CRC-15, which is an RTL change (see *CAN scoping* in `docs/PROTOCOLS.md`).
 * GitHub Actions has been blocked by the account spending limit since 2026-11-10. The 8x4 GDS, precheck and post-PnR GL results are from a local rebuild that uses the same LibreLane version as the TT action (see `docs/LOCAL_HARDENING.md`).
 
 ## Architecture

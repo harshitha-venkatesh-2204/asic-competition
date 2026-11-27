@@ -23,4 +23,6 @@ python3 tools/fwinv.py "$T/formal/fw/$N.hex" exact $MON 2>&1 | tail -1 || true
 FWINV_NOCHECK=1 python3 tools/fwinv.py "$T/formal/fw/$N.hex" exact $MON
 cd "$T/formal"
 if sby -f fw_$H.sby prove > negctl.log 2>&1; then echo "NEGCTL UNEXPECTED PASS"; exit 1; fi
+# a tool ERROR (e.g. yosys giving up on a huge invariant) is not a failed proof: require a failed assertion
+if ! grep -qE "failed assertion" negctl.log; then grep -E "DONE|ERROR" negctl.log | tail -2; echo "NEGCTL $H INCONCLUSIVE: no failed assertion ($T)"; exit 2; fi
 grep -E "failed assertion" negctl.log | head -2; echo "NEGCTL $H FAILED AS EXPECTED ($T)"
