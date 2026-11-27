@@ -324,3 +324,33 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   Out of scope without an RTL change: ACKing, error frames (real-time CRC-15, see *CAN scoping*).
 - ⏭ Next: read the cover 2 result; optionally a receive-loop proof (`can_rx.pe`: sample instants exactly 16 ticks apart after SOF, end of
   frame only after 7 recessive samples) with negative controls. Write-up polish for judges: one paragraph + waveform of an arbitration loss.
+
+## Status 2026-11-26 (nightly: CAN receiver proof, arbitration waveform; formal/docs only, no RTL or firmware change)
+- ✅ Nov 25 leftover: `fw_can_tx.sby cover` (depth 160) finished **PASS** (`logs/fw_can_tx_cover_1125.log`, 42 min 30 s): cover 1 "lost
+  arbitration, now receiving the winner" at step 25, cover 2 "transmitted to the end, sampling the ACK slot" at **step 141**. K3 and K4 are
+  therefore not vacuous under the harness assumptions.
+- ✅ New proof `formal/fw_can_rx.sby` (`fw_can_rx.sv`) for the 16-word listen-only receiver `firmware/can_rx.pe`, prove **PASS by k-induction**
+  (about 20 s, 1302-state generated invariant from `tools/fwinv.py … exact canrx`; `logs/fw_can_rx_prove_1126.log`). Any RXD (any bus, any
+  glitch), any soft reset; one host assumption: the RX FIFO is not full when a `push` executes. Claims: R1 no pin is ever driven (listen-only);
+  R2 every bus sample is 12 ticks (75 %) after the SOF edge mod 16, and consecutive samples of a frame are exactly 16 ticks apart; R3 the
+  frame ends only after ≥ 7 recessive samples in a row, or right after a false SOF (the SOF sample itself recessive); R4 every pushed byte
+  holds exactly 8 bits. The checked Python mirror (`canrx` monitor in `tools/fwinv.py`) passes the same claims.
+- ✅ Negative controls (`logs/negctl_canrx_1126.sh`, `logs/negctl_canrx_1126.log`), each **FAILS as expected** on its own assertion line:
+  NC1 drive TXD at the end of each frame → R1; NC2 first sample a tick early → R2 (phase); NC3 skip one bit after every byte (32-tick gap,
+  same phase) → R2 (gap); NC4 end of frame after 6 recessive bits → R3; NC5 9-bit bytes → R4. The checked Python mirror rejects all five.
+  NC3b (17-tick bits) is **inconclusive in SBY**: its reachable set is 20417 states and Yosys stops with an error on the invariant
+  ("Deep recursion in AST simplifier"); the Python mirror does reject it. Found because the first NC run counted that tool ERROR as a
+  "fail": `formal/negctl.sh` now requires a failed assertion in the log and prints INCONCLUSIVE otherwise (the 3 CAN TX and earlier
+  negative controls did report failed assertions, so they stand).
+- ✅ Receiver mutation survivors vs. the new claims (`logs/canrx_survivors_mirror_1126.log`, checked Python mirror only, not SBY): the 3
+  survivors that move the sample point by one tick are rejected (R2); the other 7 (end-of-frame threshold 8, padding/idle timing) are accepted,
+  as the spec allows. The README mutation counts are unchanged (42/52 is the test-suite score).
+- ⏳ `fw_can_rx.sby cover` (depth 200: a frame byte pushed; a real frame ended after 7 recessive samples) started 21:24 CST under nohup,
+  still running at merge time; not a gate. Log: `logs/fw_can_rx_cover_1126.log`.
+- ✅ Waveform for the write-up: `docs/img/can_arbitration_loss.png` (+ `.svg`), drawn by `tools/wave_can_arb.py` from the VCD of
+  `test_can_tx_arbitration` (RTL sim, `logs/can_arb_vcd_1126.log`): chip 0x123 vs node 0x122, lost at bus bit 11 (the last ID bit), TXD
+  released for the rest of the frame. Linked from the README and the CAN section of `docs/PROTOCOLS.md`.
+- Tests: see the PR / `logs/suites_1126_proto.log` (test_protocols RTL + GL on this branch; no RTL change, so 8x4 hardening not re-run).
+- ⏭ Next: read the receiver cover result; a CAN test with a clock mismatch or a slow bus edge (pins the 75 % sample point in simulation,
+  not only in the proof); keep the CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred as planned. Judge-facing polish: one short
+  CAN paragraph in `docs/JANE_STREET_SUBMISSION.md` pointing at the waveform and the R1–R4 / K1–K4 proofs.

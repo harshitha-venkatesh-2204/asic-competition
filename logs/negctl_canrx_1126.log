@@ -1,0 +1,25 @@
+== NC1 (R1): drive TXD dominant at the end of every frame (listen-only broken)
+/tmp/tmp.zqUKovfK3X/formal/fw/can_rx_xinv.vh 2603 states; HALT unreachable; monitor checks passed
+SBY 21:30:56 [fw_can_rx_prove] summary:   failed assertion fw_can_rx._witness_.check_fw_can_rx_sv_44_assert_73732 at fw_can_rx.sv:44.5-44.22
+NEGCTL can_rx FAILED AS EXPECTED (/tmp/tmp.zqUKovfK3X)
+== NC2 (R2): first sample 1 tick early (set x 7 [10] -> [9])
+/tmp/tmp.oVhmLJToEO/formal/fw/can_rx_xinv.vh 1301 states; HALT unreachable; monitor checks passed
+SBY 21:31:12 [fw_can_rx_prove] summary:   failed assertion fw_can_rx._witness_.check_fw_can_rx_sv_45_assert_37278 at fw_can_rx.sv:45.15-45.69
+NEGCTL can_rx FAILED AS EXPECTED (/tmp/tmp.oVhmLJToEO)
+== NC3 (R2 gap): skip one bit after every byte (16 extra ticks: 32-tick gap, same phase)
+/tmp/tmp.dSn486dTgX/formal/fw/can_rx_xinv.vh 1414 states; HALT unreachable; monitor checks passed
+SBY 21:31:31 [fw_can_rx_prove] summary:   failed assertion fw_can_rx._witness_.check_fw_can_rx_sv_45_assert_40442 at fw_can_rx.sv:45.15-45.69
+NEGCTL can_rx FAILED AS EXPECTED (/tmp/tmp.dSn486dTgX)
+== NC3b (R2): 17-tick bits (wt: jmp bit [11] -> [12]); kept to show the tool-error case is now reported as INCONCLUSIVE, not FAIL
+SBY 21:31:33 [fw_can_rx_prove] base: task failed. ERROR.
+SBY 21:31:33 [fw_can_rx_prove] DONE (ERROR, rc=16)
+NEGCTL can_rx INCONCLUSIVE: no failed assertion (/tmp/tmp.YD3kEtHn5j)
+== NC4 (R3): end of frame after 6 recessive bits (set y 6 -> set y 5)
+/tmp/tmp.Tyjozdnw66/formal/fw/can_rx_xinv.vh 1158 states; HALT unreachable; monitor checks passed
+SBY 21:31:46 [fw_can_rx_prove] summary:   failed assertion fw_can_rx._witness_.check_fw_can_rx_sv_46_assert_33283 at fw_can_rx.sv:46.26-46.71
+NEGCTL can_rx FAILED AS EXPECTED (/tmp/tmp.Tyjozdnw66)
+== NC5 (R4): 9-bit bytes (set x 7 after push -> set x 8)
+/tmp/tmp.fEh1pkm20k/formal/fw/can_rx_xinv.vh 1988 states; HALT unreachable; monitor checks passed
+SBY 21:32:18 [fw_can_rx_prove] summary:   failed assertion fw_can_rx._witness_.check_fw_can_rx_sv_47_assert_56530 at fw_can_rx.sv:47.25-47.42
+NEGCTL can_rx FAILED AS EXPECTED (/tmp/tmp.fEh1pkm20k)
+DONE
