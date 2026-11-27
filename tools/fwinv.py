@@ -316,6 +316,47 @@ class CanTxMon:           # CAN transmitter: TXD = P0 (push-pull, read back), RX
         if lost: assert v == 1, 'TXD dominant after arbitration was lost'
         if end: assert v == 1, 'TXD dominant after the CRC delimiter'
 
+class CanRxMon:           # CAN listen-only receiver: RXD = P1 (free: any bus), no pin may be driven
+    # Labels from <hex stem>_labels.vh: top (hard-sync WAIT), bit (the bus sample `in RXD`), eof, pad.
+    # sync = the first tick after the WAIT completed (pc == top+1, m_on still 0); samp = the `in` at label bit executes;
+    # got = the tick after it (lb = the sampled level); push = a PUSH instruction executes.
+    # m_on = synced to a SOF edge in this frame; m_ph = ticks since the SOF edge was seen, mod 16;
+    # m_k = bus samples since the sync (saturates at 2); m_g = ticks since the last bus sample
+    # (saturates at 31); m_rc = consecutive recessive bus samples (saturates at 7); m_n = bits
+    # (bus samples + pad fills) since the last push (saturates at 15). All clear while idle at top.
+    # Host assumption (also in the harness): the RX FIFO is never full at a PUSH (the host pops).
+    fields = [('m_on', 1), ('m_ph', 4), ('m_k', 2), ('m_g', 5), ('m_rc', 3), ('m_n', 4)]
+    loop = set()
+    init = (0, 0, 0, 0, 0, 0)
+    def __init__(self):
+        L = {}
+        for l in open(hexf[:-4] + '_labels.vh'):
+            t = l.split()
+            if len(t) == 3: L[t[1][3:].lower()] = int(t[2])
+        self.top, self.bit, self.eof, self.pad = L['top'], L['bit'], L['eof'], L['pad']
+        self.pushes = {i for i, w in enumerate(words) if w >> 13 == 5 and (w >> 6) & 7 == 1}
+        self.nostall = self.pushes
+    def step(self, m, out, oe):
+        on, ph, k, g, rc, n = m; pc, d, lb = CUR_C[0], CUR_C[1], CUR_C[6]
+        if not os.environ.get('FWINV_NOCHECK'):
+            assert oe == 0, 'a pin is driven (listen-only)'
+            if pc == self.bit and d == 0:
+                assert on and ph == 12, f'bus sample at phase {ph} (not 12 ticks after the SOF edge, mod 16)'
+                assert k == 0 or g == 16, f'bus samples {g} ticks apart'
+            if pc == self.eof and d == 0:
+                assert rc == 7 or (k == 1 and rc == 1), f'end of frame after {rc} recessive samples'
+            if pc in self.pushes and d == 0:
+                assert n == 8, f'pushed a byte of {n} bits'
+        if pc == self.top: return self.init
+        if pc == self.top + 1 and not on: return (1, 2, 0, min(g + 1, 31), 0, 0)   # first tick after the WAIT
+        ph = (ph + 1) % 16; g2 = min(g + 1, 31)
+        if pc == self.bit and d == 0: k, g2, n = min(k + 1, 2), 1, min(n + 1, 15)
+        if pc == self.bit + 1 and d == 0: rc = min(rc + 1, 7) if lb == 1 else 0
+        if pc == self.pad and d == 0: n = min(n + 1, 15)
+        if pc in self.pushes and d == 0: n = 0
+        return (on, ph, k, g2, rc, n)
+    def check(self, m, out, oe): pass
+
 # ---------------- core step ----------------
 def core_succ(c, exact, loop):
     pc, dly, out, oe, x, y, lb = c
@@ -386,7 +427,7 @@ def core_succ(c, exact, loop):
 exact = mode == 'exact'
 mon = None
 if exact:
-    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon(), 'ps2bi': lambda: Ps2IMon(), 'cantx': lambda: CanTxMon()}[sys.argv[3]]()
+    mon = {'uart8e1': lambda: UartMon(), 'spi': lambda: SpiMon(int(sys.argv[4])), 'ws2812': lambda: Ws2812Mon(), 'onewire': lambda: OneWireMon(), 'ps2': lambda: Ps2Mon(), 'swd': lambda: SwdMon(), 'jtag': lambda: JtagMon(), 'ps2b': lambda: Ps2BMon(), 'ps2bi': lambda: Ps2IMon(), 'cantx': lambda: CanTxMon(), 'canrx': lambda: CanRxMon()}[sys.argv[3]]()
 loop = mon.loop if mon else set()
 c0 = (0, 0, 0, 0, 0 if exact else U, 0 if exact else U, 0 if exact else U)
 s0 = (c0, mon.init if mon else ())
