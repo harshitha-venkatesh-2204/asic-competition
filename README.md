@@ -69,8 +69,8 @@ What a CAN arbitration loss looks like on the chip's pins (drawn from the RTL si
 ## How it is verified
 * **Simulation.** cocotb 2 + Icarus on the RTL and on the IHP sg13g2 gate-level netlist. Engine 23/23, USB 9/9,
   monitor 14/14, demo 1/1, protocols 15/15, on RTL and gate level (full suites, `logs/suites_1121_2125.log`; the 4 PS/2
-  both-directions tests were added later and pass RTL + GL in `logs/suites_1123_proto.log`; the protocol suite with the 3 CAN tests
-  is 18/18 on RTL and 18/18 on gate level, `logs/suites_1125_proto.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
+  both-directions tests were added later and pass RTL + GL in `logs/suites_1123_proto.log`; the protocol suite with the 4 CAN tests
+  is 19/19 on RTL (`logs/test_protocols_rtl_1127.log`; gate level 18/18 before the 4th CAN test was added, `logs/suites_1126_proto.log`; the 19-test GL run is recorded in PLAN.md); at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
 * **Formal.** SymbiYosys k-induction / PDR: core, FIFO, fuzzer-off equivalence, USB FSM, watchdog, and one proof per
   protocol firmware running on the real `pe_core.v` with any host data and any far-end behaviour.
 * **Program-mutation certificate.** Every firmware is mutated and each mutant must be caught by a *proved* property.

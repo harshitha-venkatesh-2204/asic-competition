@@ -81,3 +81,13 @@
 2276052.00ns INFO     cocotb.regression                  test_protocols.test_ws2812_idle_low_and_partial_refill passed
 2276052.00ns INFO     cocotb.regression                  running test_protocols.test_onewire_read_rom_and_scratchpad (3/19)
                                                             READ ROM (CRC-8 checked), SKIP ROM + WRITE/READ SCRATCHPAD, MATCH ROM hit and miss.
+35480322.84ns INFO     cocotb.tb                          1-Wire master lows (kind, us): [('reset', 482), ('w0', 60), ('w1', 6)], slot periods {70}, reset recovery {491}
+35480322.84ns INFO     cocotb.regression                  test_protocols.test_onewire_read_rom_and_scratchpad passed
+35480322.84ns INFO     cocotb.regression                  running test_protocols.test_onewire_sample_points (4/19)
+                                                            Pins the master's two sample instants with a slave that answers at the edge of them:
+44558821.67ns INFO     cocotb.regression                  test_protocols.test_onewire_sample_points passed
+44558821.67ns INFO     cocotb.regression                  running test_protocols.test_onewire_no_device (5/19)
+                                                            No slave on the bus: presence status 0x80, read bytes come back as 0xFF (line pulled up).
+47250116.13ns INFO     cocotb.regression                  test_protocols.test_onewire_no_device passed
+47250116.13ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_scancodes (6/19)
+                                                            Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes.
