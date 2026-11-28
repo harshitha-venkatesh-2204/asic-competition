@@ -1,6 +1,6 @@
 # ProtoEmu
 
-ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The hardware design was frozen on 2 November 2026. Since then I've run WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG and CAN (Controller Area Network, the bus in cars) on it, none of which it was built for. Every one has a formal proof and a firmware mutation test behind it.
+ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The hardware design was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG and CAN (Controller Area Network, the bus in cars). Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it.
 
 It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
@@ -68,7 +68,7 @@ The first two rows and USB are the original design. Everything below them was ad
 | [CAN 2.0A](docs/WALKTHROUGH_CAN.md): transmitter with arbitration, listen-only receiver | 59 and 16 | two-node wired-AND bus, ACKs only good CRCs | [`fw_can_tx.sby`](formal/fw_can_tx.sby), [`fw_can_rx.sby`](formal/fw_can_rx.sby) | [136/186](docs/fw_mutants_can_tx_rerun.md) and [45/52](docs/fw_mutants_can_rx.md) |
 | USB 1.1 device (fixed hardware) | `src/usb_*.v` | host model plus chapter 9 requests | [`usb_dev.sby`](formal/usb_dev.sby), loopback for 0 to 2 byte packets | [488/509](docs/usb_mutants_auto.md) RTL mutants |
 
-The mutation scores are the recorded runs. SWD and PS/2 device-to-host each gain one kill (130/173 and 107/117) after a test-bench fix. The CAN and PS/2 two-way scores include a re-run after I added test cases for a gap the first run exposed. Each doc has the history. Every survivor is listed with the reason I think it's harmless. Those reasons are arguments, not proofs, and the docs say which is which.
+The mutation scores are the recorded runs. SWD and PS/2 device-to-host each gain one kill (130/173 and 107/117) after a test-bench fix. The CAN and PS/2 two-way scores include a re-run after test cases were added for a gap the first run exposed. Each doc has the history. Every survivor is listed, with the reason it's judged harmless. Those reasons are arguments, not proofs, and the docs say which is which.
 
 Every proof has at least one negative control: a one-instruction firmware bug that the same proof has to reject, and does.
 
@@ -76,9 +76,9 @@ Every proof has at least one negative control: a one-instruction firmware bug th
 
 **Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 19. The protocol suite passes 19/19 on RTL and 19/19 on that gate-level netlist ([RTL log](logs/test_protocols_rtl_1127.log), [gate-level log](logs/test_protocols_gl_1127.log)). One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
 
-**Formal.** SymbiYosys proofs run each firmware on the real `pe_core.v`, with any host data, any FIFO timing and any far-end behaviour. They use k-induction, so they hold for all time and not just for the first N cycles. The core, the FIFOs, the USB state machine and the watchdog have their own proofs. For protocols where a claim could pass vacuously, a cover run shows the interesting state is actually reachable.
+**Formal.** SymbiYosys proofs run each firmware on the real `pe_core.v`, with any host data, any FIFO timing and any far-end behaviour. They use k-induction, so the result holds for all time. A plain bounded check covers only a fixed number of cycles. The core, the FIFOs, the USB state machine and the watchdog have their own proofs. For protocols where a claim could pass vacuously, a cover run shows the interesting state is actually reachable.
 
-**Mutation testing.** For each firmware I make small changes, one at a time (a delay off by one, a flipped bit order, a deleted instruction) and check that the tests, or a proof, notice. A mutant that nothing notices is either a gap in my checking or a change that doesn't matter, and I look at each one to decide which. For the original UART, SPI, I2C and monitor firmware the bar is higher: each mutant has to be caught by a proved property, or proved equivalent to the original program. The first set of 137 mutants ended at 135 killed plus 2 proved equivalent. A second set of 222 mutants from nine operators that nobody tuned the checks against ended at 212 killed plus 10 proved equivalent ([`docs/DEEP_CERT.md`](docs/DEEP_CERT.md), [`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)).
+**Mutation testing.** For each firmware, a script makes small changes one at a time (a delay off by one, a flipped bit order, a deleted instruction) and checks that the tests, or a proof, notice. A mutant that nothing notices is either a gap in the checking or a change that doesn't matter, and each survivor gets triaged to decide which. For the original UART, SPI, I2C and monitor firmware the bar is higher: each mutant has to be caught by a proved property, or proved equivalent to the original program. The first set of 137 mutants ended at 135 killed plus 2 proved equivalent. A second set of 222 mutants from nine operators that nobody tuned the checks against ended at 212 killed plus 10 proved equivalent ([`docs/DEEP_CERT.md`](docs/DEEP_CERT.md), [`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)).
 
 ## 8x4 sign-off
 
@@ -97,7 +97,7 @@ The design is the same RTL that passed on 6x4. Only the tile count in `info.yaml
 
 The placed-and-routed netlist was simulated with the 11 protocol tests that existed at the time. The later PS/2 and CAN tests ran on the earlier synthesized netlist only. The hardware didn't change in between, and firmware is loaded at run time, so I expect the same result, but I haven't run it.
 
-I ran this sign-off locally, with the same LibreLane version as the Tiny Tapeout GitHub action, because the action wasn't available to me. Tables and commands: [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md) and [`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md). A rebuild of the 6x4 version matches the last green CI run on every number I compared.
+This sign-off was run locally, with the same LibreLane version as the Tiny Tapeout GitHub action, because the action wasn't available. Tables and commands: [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md) and [`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md). A rebuild of the 6x4 version matches the last green CI run on every number I compared.
 
 ## Known limits
 
@@ -106,7 +106,7 @@ I ran this sign-off locally, with the same LibreLane version as the Tiny Tapeout
 * CAN can't acknowledge other nodes' frames or send error frames. That needs a CRC-15 unit on chip, which means changing the hardware, and I chose not to reopen it. The host does bit stuffing and the CRC. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
 * PS/2 in both directions checks whether the host is inhibiting the clock before each frame, not before each bit. A host that starts inhibiting 1 to 3 ticks (10 to 30 µs) before a device-to-host frame, or 1 to 5 ticks before a host-to-device frame, is missed and that byte is lost. Older inhibits are proved to be honoured. The exact windows are in [`docs/ps2_inhibit_formal.md`](docs/ps2_inhibit_formal.md).
 * SWD retries on WAIT and aborts on FAULT in host software, as CMSIS-DAP does.
-* The mutation survivors I call harmless are arguments. Only the ones marked "proved" are proofs.
+* The mutation survivors listed as harmless are arguments. Only the ones marked "proved" are proofs.
 
 ## How this was built: what the AI did and what I did
 

@@ -1,12 +1,14 @@
 # Walk-through: putting CAN on a chip that was never designed for it
 
-This page follows one protocol from start to finish. I picked CAN because it's the hardest one I've put on the core, and it shows each step of the method: decide what the chip can do, write the firmware, test it against a model of the other end, prove the properties that matter, and break the firmware on purpose to see whether the checks notice.
+This page follows one protocol from start to finish. CAN is the hardest one on the core, and it shows each step of the method: decide what the chip can do, write the firmware, test it against a model of the other end, prove the properties that matter, and break the firmware on purpose to see whether the checks notice.
+
+The firmware, test bench and proofs on this page were written by Grok Bot, the AI assistant I worked with. The README says who did what.
 
 CAN (Controller Area Network) is the bus in cars. Every node can talk, and when two start at the same moment the one with the lower ID wins, with no collision and no lost frame. The chip never had CAN in mind. The core has eight opcodes and four-deep FIFOs, and nothing in it computes a CRC.
 
 ## 1. What the chip can and can't do
 
-A CAN node has to hold an exact bit time, read back what it's sending to detect arbitration loss, insert stuff bits, compute a 15-bit CRC and drive an acknowledge. The instruction set has no XOR, so the CRC can't be computed on the chip. I split the job. The host builds the whole frame, stuffing and CRC included, and the chip sends it on a fixed bit grid and watches the bus the entire time. That gives a transmitter that can lose arbitration cleanly, and a receiver that listens without ever driving a pin.
+A CAN node has to hold an exact bit time, read back what it's sending to detect arbitration loss, insert stuff bits, compute a 15-bit CRC and drive an acknowledge. The instruction set has no XOR, so the CRC can't be computed on the chip. The job splits instead. The host builds the whole frame, stuffing and CRC included, and the chip sends it on a fixed bit grid and watches the bus the entire time. That gives a transmitter that can lose arbitration cleanly, and a receiver that listens without ever driving a pin.
 
 The clock divider is 23 at 48 MHz, so a tick is 0.5 µs and a bit is 16 ticks, 8 µs, which is 125 kbit/s. The chip changes its output at tick 0 and reads the bus at tick 12, three quarters of the way through the bit.
 
@@ -29,12 +31,12 @@ If the chip sends a 1 and reads a 0, someone with a lower ID is talking. The chi
 
 ## 3. The other end of the bus
 
-The test bench has a two-node bus I wrote from ISO 11898-1. The bus is wired-AND, so a dominant 0 from either node wins. The second node syncs on the start of frame, samples at 75%, removes stuff bits, parses the frame and checks the CRC-15. I check the CRC code against the catalogue value (CRC-15/CAN of "123456789" is 0x059E). The node acknowledges a frame only if its CRC is good. It can also transmit, either together with the chip to force an arbitration, or by itself.
+The test bench has a two-node bus written from ISO 11898-1. The bus is wired-AND, so a dominant 0 from either node wins. The second node syncs on the start of frame, samples at 75%, removes stuff bits, parses the frame and checks the CRC-15. The test checks the CRC code against the catalogue value (CRC-15/CAN of "123456789" is 0x059E). The node acknowledges a frame only if its CRC is good. It can also transmit, either together with the chip to force an arbitration, or by itself.
 
 The tests, in [`test/test_protocols.py`](../test/test_protocols.py):
 
 * `test_can_tx_ack_and_crc` sends five frames. The four with good CRCs are acknowledged. The fifth has a wrong CRC on purpose and isn't.
-* `test_can_tx_arbitration` has the chip lose to a node with a lower ID in three cases, including a loss on the last bit of a byte, then reads back the winner's frame intact.
+* `test_can_tx_arbitration` runs three cases. The chip loses to a node with a lower ID and reads back the winner's frame intact. The chip beats a node with a higher ID, and that node acknowledges the chip's frame. And the chip loses on the last bit of a stream byte, where the firmware has its own copy of the check.
 * `test_can_rx_listen_only` sends four back-to-back frames and checks that the chip drives nothing and the host recovers every frame.
 * `test_can_rx_clock_mismatch` is described in section 6.
 
@@ -46,12 +48,12 @@ That picture is drawn from the simulation's waveform file, with no hand-drawn ed
 
 ## 4. Proofs
 
-Simulation shows the cases I thought of. The proofs cover every input. Both run the real firmware on the real `pe_core.v` with a free RXD, so any bus, any other node and any glitch.
+Simulation shows the cases someone thought to write. The proofs cover every input. Both run the real firmware on the real `pe_core.v` with a free RXD, so any bus, any other node and any glitch. The assumptions are that the host keeps the FIFOs serviced and that TXD reads back what the chip drives.
 
 For the transmitter ([`formal/fw_can_tx.sby`](../formal/fw_can_tx.sby)):
 
 * K1: only TXD is ever driven.
-* K2: TXD changes only on multiples of 16 ticks, so there's one bit grid for the whole frame.
+* K2: every TXD edge comes a whole number of 16-tick bits after the previous one, so there's one bit grid for the whole frame.
 * K3: after a lost arbitration, TXD stays recessive until reset.
 * K4: once the transmitter reaches the acknowledge slot, TXD stays recessive until reset.
 
@@ -62,23 +64,23 @@ For the receiver ([`formal/fw_can_rx.sby`](../formal/fw_can_rx.sby)):
 * R3: it ends a frame only after seven recessive samples in a row (or right after a false start).
 * R4: every byte it pushes holds exactly eight bits.
 
-A proof can pass because its assumptions leave nothing to check, so I do two things to guard against that. A cover run shows the states the claims are about can be reached. For the transmitter, a lost arbitration is reached at step 25 and the acknowledge slot at step 141. For the receiver, a frame ends after seven recessive samples at step 129 ([TX](../logs/fw_can_tx_cover_1125.log), [RX](../logs/fw_can_rx_cover_1126.log)). And each property has a negative control, a one-instruction bug the same proof must reject. The transmitter has three: keep transmitting after a lost bit, make a bit one tick short, leave the acknowledge slot undriven. All fail as they should. The receiver has five, including driving TXD at the end of a frame and sampling one tick early, and all fail on the right rule. A sixth, with 17-tick bits, made the proof tool crash, so I report it as inconclusive. A Python checker does reject it ([log](../logs/negctl_canrx_1126.log)).
+A proof can pass because its assumptions leave nothing to check, so there are two guards. A cover run shows the states the claims are about can be reached. For the transmitter, a lost arbitration is reached at step 25 and the acknowledge slot at step 141. For the receiver, a frame ends after seven recessive samples at step 129 ([TX](../logs/fw_can_tx_cover_1125.log), [RX](../logs/fw_can_rx_cover_1126.log)). And each property has a negative control, a one-instruction bug the same proof must reject. The transmitter has three: keep transmitting after a lost bit, make a bit one tick short, leave the acknowledge slot undriven. All fail as they should. The receiver has five, including driving TXD at the end of a frame and sampling one tick early, and all fail on the right rule. A sixth, with 17-tick bits, made the proof tool crash, so it's reported as inconclusive. A Python checker does reject it ([log](../logs/negctl_canrx_1126.log)).
 
 ## 5. Mutation testing
 
-I made 186 single-instruction changes to the transmitter and ran each against the tests. 127 were caught on the first pass. Two of the survivors pointed at a real hole in my tests: nothing made the chip lose arbitration on the eighth bit of a byte, where the firmware has its own copy of the check. I added that case. A re-run of the 59 survivors killed 9 more, so **136 of 186** are caught.
+A script made 186 single-instruction changes to the transmitter and ran each against the tests. 127 were caught on the first pass. Two of the survivors pointed at a real hole in the tests: nothing made the chip lose arbitration on the eighth bit of a byte, where the firmware has its own copy of the check. A test case for it was added. A re-run of the 59 survivors killed 9 more, so **136 of 186** are caught.
 
-Of the 50 that remain, one (an undriven acknowledge slot) escapes the tests but fails the proof. The other 49 I argue are harmless, and I haven't proved them. 19 move a sample point or the end of a bit by one tick, 10 change the end-of-frame count, 9 only change padding after the frame, 8 only touch start-up, and 3 make an output open-drain, which gives the same bus level.
+Of the 50 that remain, one (an undriven acknowledge slot) escapes the tests but fails the proof. The other 49 are argued to be harmless, not proved. 19 move a sample point or the end of a bit by one tick, 10 change the end-of-frame count, 9 only change padding after the frame, 8 only touch start-up, and 3 make an output open-drain, which gives the same bus level.
 
 For the receiver, **45 of 52** are caught. The last 7 are one that sets the end-of-frame count to 8, which R3 allows, and six that change only padding or the return to idle. The 3 that changed the sample point survived the first run, and I'll come back to them.
 
 The tests, mutation scores and survivor lists: [`docs/fw_mutants_can_tx_rerun.md`](fw_mutants_can_tx_rerun.md), [`docs/fw_mutants_can_rx.md`](fw_mutants_can_rx.md).
 
-## 6. Does the 75% sample point survive a wrong clock?
+## 6. The 75% sample point against a wrong clock
 
-The 3 receiver mutants that moved the sample point by one tick passed every test, and I'd argued they were harmless. With a matched clock they are. So I added `test_can_rx_clock_mismatch`, where the other node's clock is a little off and its rising edges arrive late. It passes with the node 0.4% fast, 1.7% slow, with every recessive edge a quarter of a bit late (4 ticks), and with 0.3% slow plus a 2-tick delay. A late sample point fails the 0.4% fast case and an early one fails the 1.7% slow case, so all three mutants are now killed. They weren't equivalent after all.
+The 3 receiver mutants that moved the sample point by one tick passed every test, and the first triage called them harmless. With a matched clock they are. So `test_can_rx_clock_mismatch` was added, where the other node's clock is a little off and its rising edges arrive late. It passes with the node 0.4% fast, 1.7% slow, with every recessive edge a quarter of a bit late (4 ticks), and with 0.3% slow plus a 2-tick delay. A late sample point fails the 0.4% fast case and an early one fails the 1.7% slow case, so all three mutants are now killed. They weren't equivalent after all.
 
-I swept the clock ratio on the unmodified firmware ([`logs/can_mismatch_sweep_1127.log`](../logs/can_mismatch_sweep_1127.log)). It decodes every frame from 0.4% fast to 1.7% slow. At 2.0% slow, one of three frames comes through with a good CRC. These numbers are for short frames of about 50 to 60 bits. The receiver syncs on the start of the frame only, so a longer frame has less room. I started the sweep at 0.4% fast and never went faster, so the fast-side limit is not measured.
+A sweep of the clock ratio on the unmodified firmware ([`logs/can_mismatch_sweep_1127.log`](../logs/can_mismatch_sweep_1127.log)) decodes every frame from 0.4% fast to 1.7% slow. At 2.0% slow, one of three frames comes through with a good CRC. These numbers are for short frames of about 50 to 60 bits. The receiver syncs on the start of the frame only, so a longer frame has less room. The sweep starts at 0.4% fast and never goes faster, so the fast-side limit is not measured.
 
 ## 7. What it can't do
 
