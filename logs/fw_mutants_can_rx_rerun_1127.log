@@ -1,0 +1,11 @@
+(12, 'dly+1', 'KILLED', 'set x 7 [10]  ->  set x 7 [11]')
+(11, 'dly+1', 'KILLED', 'wait 0 RXD  ->  wait 0 RXD [1]')
+(12, 'dly-1', 'KILLED', 'set x 7 [10]  ->  set x 7 [9]')
+(15, 'set+1', 'SURVIVED', 'set y 6  ->  set y 7')
+(23, 'dly+1', 'SURVIVED', 'push  ->  push [1]')
+(22, 'dly+1', 'SURVIVED', 'jmp x-- pad  ->  jmp x-- pad [1]')
+(24, 'dly+1', 'SURVIVED', 'jmp top  ->  jmp top [1]')
+(25, 'dly+1', 'SURVIVED', 'in RXD msb  ->  in RXD msb [1]')
+(25, 'pin+1', 'SURVIVED', 'in RXD msb  ->  in 2 msb')
+(26, 'dly+1', 'SURVIVED', 'jmp eof  ->  jmp eof [1]')
+can_rx.pe vs test_protocols [test_can_rx]: 3/10 mutants killed

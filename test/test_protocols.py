@@ -1418,6 +1418,11 @@ class CanNode:
         self.tx, self.tx_start, self.tx_lost_at, self.tx_done = None, None, None, []
         self.chip_edges, self.chip_at_sp = set(), []
         self.state, self.idle_since, self.cyc = 'idle', -10**9, 0
+        # Clock mismatch / slow edge (default: none, so the older CAN tests are unchanged): the node's bit
+        # time in clocks (float, the chip's is CAN_BIT), where it samples (75 % of its own bit), and how many
+        # clocks every recessive (rising) bus edge is late (a slow, RC-limited edge).
+        self.bit, self.sp, self.rise_late = CAN_BIT, CAN_SP, 0
+        self._out, self._rise_t = 1, 0
         set_ext(dut, CAN_RXD, 1)
 
     def send(self, ident, data, start='with_chip'):
@@ -1456,7 +1461,8 @@ class CanNode:
                     sending = self.tx is not None
                     self.state = 'frame'
             if self.state == 'frame':
-                k, ph = divmod(cyc - sof, CAN_BIT)
+                k = int((cyc - sof) / self.bit)
+                ph = int((cyc - sof) - k * self.bit)
                 if chip != prev_chip:
                     self.chip_edges.add(ph)
                 if sending and self.tx_lost_at is None and k < len(self.tx):
@@ -1466,9 +1472,20 @@ class CanNode:
                 else:
                     self.drive = 1
             canbus = chip & self.drive
+            if self.rise_late:                         # slow rising edge: hold dominant a bit longer
+                if canbus and not self._out:
+                    if self._rise_t == 0:
+                        self._rise_t = cyc + self.rise_late
+                    if cyc < self._rise_t:
+                        canbus = 0
+                    else:
+                        self._rise_t = 0
+                else:
+                    self._rise_t = 0
+                self._out = canbus
             if canbus != (getattr(dut, '_ext_shadow', 0xFF) >> CAN_RXD & 1):
                 set_ext(dut, CAN_RXD, canbus)
-            if self.state == 'frame' and ph == CAN_SP:
+            if self.state == 'frame' and ph == self.sp:
                 raw.append(canbus)
                 self.chip_at_sp.append(chip)
                 if sending and self.tx_lost_at is None and k < len(self.tx) and self.tx[k] != canbus:
@@ -1654,3 +1671,61 @@ async def test_can_rx_listen_only(dut):
     assert rx == sent, (rx, sent)
     assert [f['crc_ok'] for f in frames] == [True] * 4
     dut._log.info(f'CAN RX listen-only: {len(frames)} frames, {len(got)} bytes, all CRC-15 OK')
+
+
+# (node bit time as a ratio of the chip's, rising-edge delay in clocks, [(id, data)...])
+# Chip sample point = 75 % of 16 ticks; frames are hard-synchronised on SOF only (no resync), so the
+# window is 25 % of a bit on the node-FAST side and 75 % on the node-SLOW side, spread over the frame length
+# (measured for these ~50-60-bit frames: golden tolerates -0.4 % .. +1.7 %; a +1-tick sample point fails at -0.4 %,
+# a -1-tick one at +1.7 %).
+CAN_MM_SHORT = [(0x123, []), (0x555, [0xA5]), (0x7F0, [0x00])]
+CAN_MM_CASES = [(1.0000, 0, CAN_MM_SHORT),            # control
+                (0.9960, 0, CAN_MM_SHORT),            # node 0.4 % fast (kills a sample point 1 tick late)
+                (1.0170, 0, CAN_MM_SHORT),            # node 1.7 % slow (kills a sample point 1 tick early)
+                (1.0000, 96, CAN_MM_SHORT),           # every recessive edge 96 clocks (25 % bit, 4 ticks) late
+                (1.0030, 48, CAN_MM_SHORT)]           # slow clock and slow edges together
+
+
+async def can_rx_mismatch(h, node, bit_ratio, rise_late, sent):
+    """Node transmits `sent` back to back at bit_ratio x the chip's bit time with late rising edges;
+    returns the frames the host recovers from the chip's RX stream (listen-only firmware)."""
+    node.bit, node.sp, node.rise_late = CAN_BIT * bit_ratio, int(0.75 * CAN_BIT * bit_ratio), rise_late
+    got = []
+    for ident, data in sent:
+        node.send(ident, data, start='now')
+        for _ in range(4000):
+            st = await h.status()
+            if not st & ST_RX_EMPTY:
+                got.append(await h.pop())
+            elif node.tx is None:
+                break
+            else:
+                await ClockCycles(h.dut.clk, 200)
+    for _ in range(20):
+        if (await h.status()) & ST_RX_EMPTY:
+            await ClockCycles(h.dut.clk, 400)
+            continue
+        got.append(await h.pop())
+    frames = [can_parse(f) for f in can_split(bytes_to_bits(got))]
+    return [(f['ident'], f['data']) for f in frames if f and f.get('crc_ok')], len(frames)
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_can_rx_clock_mismatch(dut):
+    """can_rx.pe samples at 75 % of the bit (tick 12 of 16 after the SOF edge). Here the far node's clock
+    is off by a fraction of a percent and/or every recessive edge is up to 25 % of a bit late; the chip must
+    still recover every frame with a good CRC-15 (the 75 % sample point is checked in simulation, not only in
+    fw_can_rx.sby). The two outer cases sit just inside the golden firmware's window, so a sample
+    point one tick (24 clocks) early or late fails them (see docs/PROTOCOLS.md)."""
+    import json
+    cases = json.loads(os.environ['CAN_MM_JSON']) if os.environ.get('CAN_MM_JSON') else CAN_MM_CASES
+    h, node = await can_setup(dut, 'can_rx.pe', ack=False, env='CAN_RX_FW')
+    await h.ctrl(run=1)
+    for ratio, late, sent in cases:
+        sent = [tuple(x) for x in sent]
+        rx, nfr = await can_rx_mismatch(h, node, ratio, late, sent)
+        dut._log.info(f'CAN RX mismatch: node bit x{ratio:.4f}, rising edges +{late} clk: '
+                      f'{len(rx)}/{len(sent)} frames CRC-OK ({nfr} seen)')
+        if not os.environ.get('CAN_MM_SWEEP'):
+            assert rx == sent, (ratio, late, rx, sent)
+    assert not node.errors, node.errors[:5]

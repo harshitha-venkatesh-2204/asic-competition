@@ -52,6 +52,9 @@ in one session (2026-10-30). Acceptance was gated on checks the generated code c
 
 `docs/AI_USB.md` lists the bugs caught this way. One of them was in the AI's own checker.
 
+## CAN, for a judge (added 2026-11-27)
+The core runs a CAN 2.0A transmitter with arbitration-loss detection and a listen-only receiver, a protocol it was never designed for, with no silicon change. See the waveform [`img/can_arbitration_loss.png`](img/can_arbitration_loss.png) (from the RTL simulation), the unbounded transmitter proof K1-K4 (`formal/fw_can_tx.sby`) and receiver proof R1-R4 (`formal/fw_can_rx.sby`), and `test_can_rx_clock_mismatch` (far node 0.4 % fast / 1.7 % slow / rising edges up to 25 % of a bit late; the 75 % sample point is checked in simulation and a one-tick-shifted sample point is caught: 3/3 mutants killed). Limits: no ACK or error frames (needs on-chip CRC-15), stuffing and CRC-15 done by the host, hard sync on SOF only, no hardware test, local runs rather than CI sign-off. Details: `docs/PROTOCOLS.md`.
+
 ## Honest weaknesses
 See `docs/COMPETITIVE_REVIEW.md`. The biggest is that nothing has run on hardware. Status: **NO-GO for publish** until Harshitha says otherwise.
 

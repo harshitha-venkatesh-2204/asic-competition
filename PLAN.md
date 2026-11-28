@@ -356,3 +356,21 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏭ Next: a CAN test with a clock mismatch or a slow bus edge (pins the 75 % sample point in simulation,
   not only in the proof); keep the CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred as planned. Judge-facing polish: one short
   CAN paragraph in `docs/JANE_STREET_SUBMISSION.md` pointing at the waveform and the R1–R4 / K1–K4 proofs.
+
+
+## Status 2026-11-27
+- ✅ New test `test_can_rx_clock_mismatch` (`test/test_protocols.py`, test-only; the far-end `CanNode` got an optional bit time, sample
+  point and rising-edge delay, defaults unchanged). The node sends 3 short frames per case to `can_rx.pe` (listen-only, 75 % sample, hard
+  sync on SOF only): matched clock; node 0.4 % fast; node 1.7 % slow; every recessive edge 96 clocks (4 ticks, 25 % of a bit) late;
+  0.3 % slow + edges 48 clocks late. **PASS RTL** (all frames CRC-15 OK). Golden sweep (`logs/can_mismatch_sweep_1127.log`): passes
+  -0.4 % .. +1.7 %, 1/3 frames at +2.0 %. Honest limit: this is ~50-60-bit frames; a 130-bit frame tolerates ~0.2 % fast (as already stated).
+- ✅ Real mutation re-run of the 10 `can_rx.pe` survivors against the new test (`logs/fw_mutants_can_rx_rerun_1127.log`): **3 killed, 7
+  survived**. The 3 killed are exactly the sample-point survivors (`wait 0 RXD [1]` and `set x 7 [11]` fail the fast case, `set x 7 [9]` the
+  slow case), so `can_rx.pe` is **45/52** (was 42/52). The 7 survivors (end-of-frame threshold 8, padding timing) are unchanged.
+  The TX sample-point survivors (19) were not re-run (the new test only drives the receiver firmware).
+- ✅ Tests (real counts, test-only change, no RTL/firmware change): `test_protocols` **19/19 RTL** (`logs/test_protocols_rtl_1127.log`, 258 s) and **19/19 GL** (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1127.log`, 1078 s; the clock-mismatch test also passes at gate level).
+- ✅ Docs: README (CAN paragraph, mutation numbers), `docs/JANE_STREET_SUBMISSION.md` (CAN section), `docs/PROTOCOLS.md` (CAN evidence rows,
+  limits). Limits stated: no ACK / error frames without on-chip CRC-15, stuffing and CRC by the host, hard sync only, no hardware test, local
+  runs not CI sign-off (CI blocked by the account spending limit; billing untouched).
+- ⏭ Next: judge-facing 1-page "idea → proof → mutation" walk-through using CAN as the worked example; or re-run TX sample-point
+  survivors with a TX-side clock mismatch (node as a slow ACKer); keep CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred.
