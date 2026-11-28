@@ -368,8 +368,7 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   survived**. The 3 killed are exactly the sample-point survivors (`wait 0 RXD [1]` and `set x 7 [11]` fail the fast case, `set x 7 [9]` the
   slow case), so `can_rx.pe` is **45/52** (was 42/52). The 7 survivors (end-of-frame threshold 8, padding timing) are unchanged.
   The TX sample-point survivors (19) were not re-run (the new test only drives the receiver firmware).
-- ✅ Tests (real counts, test-only change, no RTL/firmware change): `test_protocols` **19/19 RTL** (`logs/test_protocols_rtl_1127.log`, 258 s).
-  GL: see the line at the end of this section.
+- ✅ Tests (real counts, test-only change, no RTL/firmware change): `test_protocols` **19/19 RTL** (`logs/test_protocols_rtl_1127.log`, 258 s) and **19/19 GL** (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1127.log`, 1078 s; the clock-mismatch test also passes at gate level).
 - ✅ Docs: README (CAN paragraph, mutation numbers), `docs/JANE_STREET_SUBMISSION.md` (CAN section), `docs/PROTOCOLS.md` (CAN evidence rows,
   limits). Limits stated: no ACK / error frames without on-chip CRC-15, stuffing and CRC by the host, hard sync only, no hardware test, local
   runs not CI sign-off (CI blocked by the account spending limit; billing untouched).
