@@ -1,162 +1,142 @@
-# ProtoEmu: one small programmable I/O core, many protocols, each one proven
+# ProtoEmu
 
-**Tiny Tapeout · IHP 130 nm · 8x4 tiles · 48 MHz · Apache-2.0** ·
-entry for the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/)
-(deadline 18 Jan 2027).
+ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The hardware design was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG and CAN (Controller Area Network, the bus in cars). Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it.
 
-**The one idea.** ProtoEmu is a tiny programmable I/O core (8 opcodes, 64 instructions, 8 pins, 4-deep FIFOs).
-Protocols are *programs*, not hardware. The RTL was frozen on 2026-11-02. Since then it has been reprogrammed for
-**WS2812, 1-Wire, PS/2 (both directions), ARM SWD, JTAG and CAN** (transmitter with arbitration + listen-only receiver), none of which it was designed for, with no change to the silicon.
-Every protocol carries the same evidence: an independent far-end model written from the datasheet, RTL **and**
-gate-level simulation, firmware mutation testing, and an unbounded formal proof on the real core. AI proposes
-properties; the formal tool decides.
+It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
-## What is on the die
-1. **The engine** (`src/pe_core.v`): a PIO-style bit-banging CPU. Its instructions are SET/OUT/IN a pin, WAIT for a
-   pin, JMP on X/Y/last bit/FIFO state, PULL/PUSH, and a 0–15 tick delay on every instruction, plus a 16-bit clock divider.
-2. **A hardware USB 1.1 device** (LS/FS, endpoint-0 enumeration), written with an AI agent and checked independently
-   ([`docs/AI_USB.md`](docs/AI_USB.md)).
-3. **A bus monitor / fault injector** mode: the same engine checks a live bus (CHK instructions) or corrupts its own
-   output with a seeded fault model ([`docs/MONITOR_FUZZ_PCF.md`](docs/MONITOR_FUZZ_PCF.md)).
+**If you read one thing besides this page:** [`docs/WALKTHROUGH_CAN.md`](docs/WALKTHROUGH_CAN.md) follows CAN bus from "the chip has no idea what CAN is" to firmware, proofs and mutation testing, on one page.
 
-## How you reprogram it
-A host MCU (the TT demo board's RP2040) talks to the chip over a 3-wire SPI port:
-`0x80|a` writes program word *a*, `0x01` sets the clock divider, `0x02` runs/resets, `0x03`/`0x04` push/pop the FIFOs.
-A whole protocol is one small text file, assembled by `tools/peasm.py`. For example, this is the complete
-WS2812 LED driver (12 words, cycle-exact 1.25 µs bits):
-```
-.pin DIN 0
-        set pin DIN 0
-        set oe DIN 1
-top:    pull                  # next byte from the host (stalls low = LED latch)
-        set x 6
-bit:    set pin DIN 1 [2]     # 3 ticks high
-        out DIN msb [2]       # 3 ticks of the data bit
-        set pin DIN 0 [1]     # 2 ticks low
-        jmp x-- bit [1]       # 2 ticks low: 10-tick bit
-        set pin DIN 1 [2]     # bit 7, unrolled so the byte boundary keeps 10 ticks
-        out DIN msb [2]
-        set pin DIN 0
-        jmp top
-```
-(full file with comments: [`firmware/ws2812.pe`](firmware/ws2812.pe)).
+## The chip
 
-## Protocols, with evidence
-Details, timing and reproduction commands for every row: [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md).
+The core is a bit-banging processor in the style of the RP2040's PIO (programmable I/O). It has eight opcodes, a 64-word program memory, eight pins and a 4-deep FIFO in each direction. Every instruction carries a 0 to 15 tick delay, and a 16-bit divider sets how long a tick is. That's all the timing there is, and it's enough to land a UART bit, a 1.25 µs WS2812 pulse or an 8 µs CAN bit exactly on its time slot.
 
-| protocol | firmware | far-end model in sim | RTL / gate level | formal (unbounded) | firmware mutants killed |
-|---|---|---|---|---|---|
-| UART TX/RX 8N1, 8E1, echo | `uart_*.pe` | UART decoder/driver | PASS / PASS | 8E1 frame | program-mutation certificate (below) |
-| SPI master, modes 0–3 | `spi_*.pe` | SPI slave | PASS / PASS | modes 0–3 | certificate (below) |
-| I2C master (write, repeated-start read, clock stretching, arbitration) | `i2c_*.pe` | I2C slave | PASS / PASS | yes | certificate (below) |
-| Bus monitors (UART, I2C, SPI 0–3 checkers) | `chk_*.pe` | protocol + fault injection | PASS / PASS | monitor never drives | certificate (below) |
-| **WS2812 / NeoPixel** *(added after freeze)* | `ws2812.pe` (12 words) | 8-LED chain, datasheet window on every pulse | PASS / PASS | bit timing W1–W4 | 42/44 (2 argued equivalent) |
-| **1-Wire master** *(added after freeze)* | `onewire.pe` (28 words) | DS18B20-style slave, ROM + scratchpad, CRC-8 | PASS / PASS | pulse widths + recovery O1–O5 | 76/84 (8 idle-latency, argued equivalent) |
-| **PS/2 device → host** *(added after freeze)* | `ps2_device.pe` (35 words) | PS/2 host: framing, odd parity, timing, inhibit | PASS / PASS | frame + parity + CLK P1–P4 | 107/117 (10 argued equivalent: idle time, start-up writes) |
-| **PS/2 device, both directions** *(added after freeze)* | `ps2_device_bidir.pe` (59 words) | PS/2 host sender: inhibit, request-to-send, ACK; bad parity and bad stop bit reported | PASS / PASS | both directions B1–B5 (frame, CLK phases, ACK); host-inhibit window bounds I2–I4, gap kept as a counterexample | 173/197 (22 argued equivalent; the 2 real-gap survivors are killed by the inhibit proof) |
-| **ARM SWD probe** *(added after freeze)* | `swd.pe` (54 words) | ADIv5 SW-DP + MEM-AP target: line reset, JTAG-to-SWD, DPIDR, posted AP reads, WAIT/FAULT/sticky errors, parity | PASS / PASS | turnaround + SWCLK timing S1–S4 | 130/173 (43 only stretch or trim SWCLK high, argued equivalent) |
-| **JTAG probe** *(added after freeze)* | `jtag.pe` (12 words) | IEEE 1149.1 TAP: all 16 states, IDCODE, BYPASS, 32-bit USER register | PASS / PASS | TMS/TDI setup + TCK timing J1–J3 | 32/38 (6 only stretch TCK low between bytes or at start-up, argued equivalent) |
-| **CAN 2.0A transmitter + listen-only receiver** *(added after freeze)* | `can_tx.pe` (59 words), `can_rx.pe` (16 words) | two-node wired-AND bus + ISO 11898 node: destuff, CRC-15, ACK only good frames, arbitrates with its own frame | PASS / PASS | TX: bit grid + arbitration K1–K4 (TXD recessive after a lost bit, any bus); RX: R1–R4 (never drives a pin, samples at 75 % on a 16-tick grid, end of frame only after 7 recessive bits, 8-bit bytes) | 136/186 TX + 45/52 RX (the 3 RX sample-point survivors are killed by a clock-mismatch simulation; 57 others argued equivalent: end-of-frame threshold, padding, start-up, TX sample point ±1 tick; 1 more killed by the proof) |
-| USB 1.1 device LS/FS | fixed RTL (`usb_*.v`) | host model + chapter 9 | PASS / PASS | FSM invariants D1–D15; loopback 0–2 bytes | 488/509 RTL mutants |
+Two other blocks share the die. One is a hardware USB 1.1 device (low or full speed, endpoint 0 only). The other is a monitor mode, where the same core watches a live bus and records the first rule it breaks. The USB block is the most AI-written part of the chip; [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) says how it was checked.
 
-Every formal row has a **negative control**: a one-instruction firmware bug that the same proof must reject, and does.
-
-What a CAN arbitration loss looks like on the chip's pins (drawn from the RTL simulation's VCD, not by hand):
-[`docs/img/can_arbitration_loss.png`](docs/img/can_arbitration_loss.png), explained in the CAN section of [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md).
-
-**CAN in one paragraph.** The same small programmable I/O core also runs a CAN 2.0A transmitter with arbitration-loss detection and a listen-only receiver, a protocol it was not designed for, with no silicon change. Evidence: the waveform [`docs/img/can_arbitration_loss.png`](docs/img/can_arbitration_loss.png) (drawn from the RTL simulation's VCD); unbounded proofs for the transmitter (K1-K4, `formal/fw_can_tx.sby`: one bit grid, TXD recessive after a lost bit and after the ACK slot) and the receiver (R1-R4, `formal/fw_can_rx.sby`: listen-only, 75 % sample point on a 16-tick grid, end of frame after 7 recessive bits, 8-bit bytes), both with negative controls; and `test_can_rx_clock_mismatch`, which checks the 75 % sample point in simulation against a far node whose clock is -0.4 % / +1.7 % off and whose rising edges are up to 25 % of a bit late (it kills the 3 one-tick sample-point mutants the earlier tests missed). Limits, stated plainly: the chip cannot ACK or send error frames (that needs on-chip CRC-15, an RTL change); bit stuffing and CRC-15 are done by the host; hard sync on SOF only, so tolerance is a fraction of a percent; no hardware test; checks were run locally, not in CI.
-
-## How it is verified
-* **Simulation.** cocotb 2 + Icarus on the RTL and on the IHP sg13g2 gate-level netlist. Engine 23/23, USB 9/9,
-  monitor 14/14, demo 1/1, protocols 15/15, on RTL and gate level (full suites, `logs/suites_1121_2125.log`; the 4 PS/2
-  both-directions tests were added later and pass RTL + GL in `logs/suites_1123_proto.log`; the protocol suite with the 4 CAN tests
-  is 19/19 on RTL and 19/19 on gate level, `logs/test_protocols_rtl_1127.log` / `logs/test_protocols_gl_1127.log`; at gate level the fuzzer-vs-golden-model random test is skipped by design (`skip=GL`) because it reads internal core state). Line/toggle coverage 100 %/100 %.
-* **Formal.** SymbiYosys k-induction / PDR: core, FIFO, fuzzer-off equivalence, USB FSM, watchdog, and one proof per
-  protocol firmware running on the real `pe_core.v` with any host data and any far-end behaviour.
-* **Program-mutation certificate.** Every firmware is mutated and each mutant must be caught by a *proved* property.
-  Set v1: **135/137 killed; both survivors proved equivalent** (k-induction miter). Held-out set v2 (222 mutants from 9
-  operators nobody tuned facts to): **222/222 resolved = 212 killed + 10 proved equivalent**
-  ([`docs/DEEP_CERT.md`](docs/DEEP_CERT.md), [`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)).
-* **Physical.** Local TT GDS flow (LibreLane 3.1.0.dev4, the same version as `tt-gds-action@ttihp27a`, IHP sg13cmos5l, 8x4):
-  GDS, official TT precheck (all 10 checks, including KLayout SG13CMOS5L DRC) and post-PnR gate-level PASS;
-  Magic DRC 0, routing DRC 0, LVS clean, antenna 0; setup WNS +6.41 ns, hold WNS +0.260 ns at 20.8 ns; 20.5 % utilization
-  ([`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md), [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md)).
-  GitHub Actions has been blocked by the account spending limit since 2026-11-10, so these are local results, not a CI run.
-  The last CI GDS (2026-11-09, 6x4) still matches a local 6x4 rebuild exactly. RTL unchanged since 2026-11-02.
-
-## The honest AI story
-* An LLM agent wrote much of the design (the USB block, harnesses, firmware) under Harshitha's direction. Nothing was
-  accepted on trust: independent models, known-answer vectors, mutation testing and proofs found real bugs, including
-  a receiver resync bug in the AI-written USB block, a watchdog missed-fire bug and a CRC5 bit-order bug in the AI's
-  own checker.
-* **AI proposes, formal decides.** LLM-proposed firmware properties are kept only if SymbiYosys proves them; the
-  formal tool rejected every false proposal.
-* **Measured against a rule-based control.** `tools/isa_mine.py` mines per-instruction ISA facts with no AI. Under
-  strict attribution (a kill counts for the LLM only if no non-LLM fact also makes it), **LLM-unique kills = 0**. The
-  LLM rediscovers kills; it has not yet found one the rule-based miner misses. That is reported, not hidden.
-
-## Known limits
-* **No hardware test.** No chip or FPGA run; everything is simulation, formal and the GDS flow.
-* USB full speed through Tiny Tapeout pads is electrically unproven; low speed is the safer claim.
-* The USB tx→rx loopback proof is complete only for 0–2 byte payloads.
-* PS/2 bidirectional: the device checks host inhibit before each frame, not before every bit. Formally characterized
-  (`docs/ps2_inhibit_formal.md`): an inhibit that starts 1–3 ticks (10–30 µs) before a device → host frame's first CLK
-  fall, or 1–5 ticks before a host → device frame's, is missed and that byte is lost. Older inhibits are proved honoured;
-  the miss is kept as a reproducible counterexample.
-* SWD: the ACK policy (retry on WAIT, ABORT on FAULT) runs in host software, as in CMSIS-DAP; SWCLK stops while the
-  host decides.
-* CAN is a transmitter with arbitration-loss detection plus a listen-only receiver (built, tested and proved, above); the host does bit stuffing and CRC-15. A full CAN node that ACKs needs on-chip CRC-15, which is an RTL change (see *CAN scoping* in `docs/PROTOCOLS.md`).
-* GitHub Actions has been blocked by the account spending limit since 2026-11-10. The 8x4 GDS, precheck and post-PnR GL results are from a local rebuild that uses the same LibreLane version as the TT action (see `docs/LOCAL_HARDENING.md`).
-
-## Architecture
 ```mermaid
 flowchart LR
-  host["Host MCU (RP2040)\nSPI master"] -- "ui[0..2] SCK/CS/MOSI" --> spi["Host SPI slave\n+ command decoder"]
+  host["Host MCU (RP2040)\nSPI master"] -- "ui[0..2]" --> spi["Host SPI slave\n+ command decoder"]
   spi -- "uo[0] MISO" --> host
   spi --> imem["Program memory\n64 x 16 bit"]
   spi <--> fifo["TX / RX FIFOs\n4 deep each"]
   imem --> core["Engine core\nX, Y, OSR, ISR, LB, FLAG\nclock divider"]
   fifo <--> core
   core <--> mux{"uio pin mux"}
-  usb["USB 1.1 device\nusb_rx / usb_tx / EP0"] <--> mux
-  mux <--> pins["uio[0..7]\nUART / SPI / I2C pins\nor USB D+, D-, pull-up"]
-  spi -- "0x06..0x08 USB status" --- usb
-  sel["ui[3] USB enable\nui[4] low speed"] --> mux
+  usb["USB 1.1 device"] <--> mux
+  mux <--> pins["uio[0..7]"]
 ```
 
-| block | file | notes |
-|---|---|---|
-| top level, host SPI, synchronizers, pin mux | `src/project.v` | commands are listed in `docs/info.md` |
-| engine | `src/pe_core.v`, `src/pe_fifo.v` | 8-opcode ISA, 0–15 tick delays, open-drain outputs |
-| USB PHY and device | `src/usb_phy.v`, `src/usb_dev.v` | 48 MHz clock, 4 clocks/bit at FS, 32 at LS |
-| assembler | `tools/peasm.py` | `firmware/*.pe` → 16-bit words |
+Pinout and the SPI command list are in [`docs/info.md`](docs/info.md).
 
-## Pins (summary)
-| pin | function |
+## How you reprogram it
+
+A host microcontroller (the RP2040 on the Tiny Tapeout demo board) talks to the chip over a 3-wire SPI port. Writing `0x80|a` followed by two bytes loads program word *a*. `0x01` sets the clock divider, `0x02` runs or resets the core, and `0x03` and `0x04` push and pop the FIFOs. A protocol is one small text file that `tools/peasm.py` turns into those words.
+
+This is the whole WS2812 driver, 12 words ([`firmware/ws2812.pe`](firmware/ws2812.pe), comments trimmed):
+
+```
+.pin DIN 0
+        set pin DIN 0
+        set oe DIN 1
+top:    pull                  # next byte from the host; stalls low = LED latch
+        set x 6
+bit:    set pin DIN 1 [2]     # 3 ticks high
+        out DIN msb [2]       # 3 ticks of data bit
+        set pin DIN 0 [1]     # 2 ticks low
+        jmp x-- bit [1]       # 2 ticks low, 10 ticks per bit
+        set pin DIN 1 [2]     # bit 7 unrolled, so byte boundaries keep 10 ticks
+        out DIN msb [2]
+        set pin DIN 0
+        jmp top
+```
+
+At 48 MHz with a divider of 5, a tick is 125 ns and a bit is 1.25 µs. The measured pulses are 375 ns and 750 ns high for a 0 and a 1, and the simulation checks every pulse in a frame against the datasheet window.
+
+## Protocols
+
+The first two rows and USB are the original design. Everything below them was added as firmware after the hardware froze. Timing, host usage and the exact tests for every row are in [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md).
+
+| protocol | words | far-end model in simulation | formal proof (unbounded) | firmware mutants killed |
+|---|---|---|---|---|
+| UART TX/RX (8N1, 8E1, echo), SPI master modes 0 to 3, I2C master with clock stretching and arbitration | `firmware/uart_*.pe`, `spi_*.pe`, `i2c_*.pe` | matching decoders, slaves and an I2C slave | `formal/fw_uart.sby`, `fw_spi.sby`, `fw_i2c.sby` | see the certificate below |
+| Bus monitors for UART, I2C, SPI | `firmware/chk_*.pe` | protocol models plus fault injection | monitor never drives a pin | see the certificate below |
+| [WS2812](docs/PROTOCOLS.md#ws2812--neopixel-led-chains-firmwarews2812pe-12-words) | 12 | 8-LED chain, datasheet window on every pulse | [`fw_ws2812.sby`](formal/fw_ws2812.sby) | [42/44](docs/fw_mutants_ws2812.md) |
+| [1-Wire master](docs/PROTOCOLS.md#1-wire-master-firmwareonewirepe-28-words) | 28 | DS18B20-style slave with ROM and CRC-8 | [`fw_onewire.sby`](formal/fw_onewire.sby) | [76/84](docs/fw_mutants_onewire.md) |
+| [PS/2 device to host](docs/PROTOCOLS.md#ps2-device--host-firmwareps2_devicepe-35-words) | 35 | PS/2 host: framing, parity, timing, inhibit | [`fw_ps2.sby`](formal/fw_ps2.sby) | [106/117](docs/fw_mutants_ps2_device.md) |
+| [PS/2 both directions](docs/PROTOCOLS.md#ps2-device-both-directions-firmwareps2_device_bidirpe-59-words) | 59 | PS/2 host that sends commands and checks ACK | [`fw_ps2_device_bidir.sby`](formal/fw_ps2_device_bidir.sby), [inhibit windows](docs/ps2_inhibit_formal.md) | [173/197](docs/fw_mutants_ps2_bidir.md) |
+| [ARM SWD probe](docs/PROTOCOLS.md#arm-swd-probe-firmwareswdpe-54-words) | 54 | ADIv5 debug port with memory access, WAIT and FAULT | [`fw_swd.sby`](formal/fw_swd.sby) | [129/173](docs/fw_mutants_swd.md) |
+| [JTAG probe](docs/PROTOCOLS.md#jtag-probe-firmwarejtagpe-12-words) | 12 | IEEE 1149.1 TAP, all 16 states | [`fw_jtag.sby`](formal/fw_jtag.sby) | [32/38](docs/fw_mutants_jtag.md) |
+| [CAN 2.0A](docs/WALKTHROUGH_CAN.md): transmitter with arbitration, listen-only receiver | 59 and 16 | two-node wired-AND bus, ACKs only good CRCs | [`fw_can_tx.sby`](formal/fw_can_tx.sby), [`fw_can_rx.sby`](formal/fw_can_rx.sby) | [136/186](docs/fw_mutants_can_tx_rerun.md) and [45/52](docs/fw_mutants_can_rx.md) |
+| USB 1.1 device (fixed hardware) | `src/usb_*.v` | host model plus chapter 9 requests | [`usb_dev.sby`](formal/usb_dev.sby), loopback for 0 to 2 byte packets | [488/509](docs/usb_mutants_auto.md) RTL mutants |
+
+The mutation scores are the recorded runs. SWD and PS/2 device-to-host each gain one kill (130/173 and 107/117) after a test-bench fix. The CAN and PS/2 two-way scores include a re-run after test cases were added for a gap the first run exposed. Each doc has the history. Every survivor is listed, with the reason it's judged harmless. Those reasons are arguments, not proofs, and the docs say which is which.
+
+Every proof has at least one negative control: a one-instruction firmware bug that the same proof has to reject, and does.
+
+## How it's verified
+
+**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 19. The protocol suite passes 19/19 on RTL and 19/19 on that gate-level netlist ([RTL log](logs/test_protocols_rtl_1127.log), [gate-level log](logs/test_protocols_gl_1127.log)). One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
+
+**Formal.** SymbiYosys proofs run each firmware on the real `pe_core.v`, with any host data, any FIFO timing and any far-end behaviour. They use k-induction, so the result holds for all time. A plain bounded check covers only a fixed number of cycles. The core, the FIFOs, the USB state machine and the watchdog have their own proofs. For protocols where a claim could pass vacuously, a cover run shows the interesting state is actually reachable.
+
+**Mutation testing.** For each firmware, a script makes small changes one at a time (a delay off by one, a flipped bit order, a deleted instruction) and checks that the tests, or a proof, notice. A mutant that nothing notices is either a gap in the checking or a change that doesn't matter, and each survivor gets triaged to decide which. For the original UART, SPI, I2C and monitor firmware the bar is higher: each mutant has to be caught by a proved property, or proved equivalent to the original program. The first set of 137 mutants ended at 135 killed plus 2 proved equivalent. A second set of 222 mutants from nine operators that nobody tuned the checks against ended at 212 killed plus 10 proved equivalent ([`docs/DEEP_CERT.md`](docs/DEEP_CERT.md), [`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)).
+
+## 8x4 sign-off
+
+The design is the same RTL that passed on 6x4. Only the tile count in `info.yaml` changed to 8x4, and the logic fills about a fifth of the bigger area.
+
+| check | result |
 |---|---|
-| ui[0..2] | host SPI SCK, CS_N, MOSI |
-| ui[3] | USB enable |
-| ui[4] | USB low speed |
-| uo[0] | host MISO |
-| uo[1..7] | status: RX not empty, TX full, FLAG, HALTED, PC[2:0] |
-| uio[0..7] | engine pins P0–P7. With USB enabled: uio[0]=D+, uio[1]=D−, uio[2]=1.5 kΩ pull-up drive |
+| LibreLane flow (IHP sg13cmos5l) | finished, exit 0 |
+| design-rule violations (Magic DRC, routing DRC), antenna violations | 0, 0, 0 |
+| LVS (layout matches the netlist) | clean |
+| setup slack, worst corner, 20.8 ns clock | +6.41 ns |
+| hold slack, worst corner | +0.260 ns |
+| utilization | 20.5% of 1,208,170 µm² |
+| Tiny Tapeout precheck (KLayout DRC and 9 other checks) | all 10 pass |
+| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 |
 
-The project clock is **48 MHz**, which full-speed USB requires. UART baud rates come from the 16-bit divider.
+The placed-and-routed netlist was simulated with the 11 protocol tests that existed at the time. The later PS/2 and CAN tests ran on the earlier synthesized netlist only. The hardware didn't change in between, and firmware is loaded at run time, so I expect the same result, but I haven't run it.
 
-## Quick start
+This sign-off was run locally, with the same LibreLane version as the Tiny Tapeout GitHub action, because the action wasn't available. Tables and commands: [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md) and [`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md). A rebuild of the 6x4 version matches the last green CI run on every number I compared.
+
+## Known limits
+
+* No chip or FPGA has run any of this. Everything is simulation, formal proof and the layout flow.
+* USB at full speed through Tiny Tapeout's pads is electrically unproven. Low speed is the safer claim. The loopback proof covers packets of 0 to 2 bytes.
+* CAN can't acknowledge other nodes' frames or send error frames. That needs a CRC-15 unit on chip, which means changing the hardware, and I chose not to reopen it. The host does bit stuffing and the CRC. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
+* PS/2 in both directions checks whether the host is inhibiting the clock before each frame, not before each bit. A host that starts inhibiting 1 to 3 ticks (10 to 30 µs) before a device-to-host frame, or 1 to 5 ticks before a host-to-device frame, is missed and that byte is lost. Older inhibits are proved to be honoured. The exact windows are in [`docs/ps2_inhibit_formal.md`](docs/ps2_inhibit_formal.md).
+* SWD retries on WAIT and aborts on FAULT in host software, as CMSIS-DAP does.
+* The mutation survivors listed as harmless are arguments. Only the ones marked "proved" are proofs.
+
+## How this was built: what the AI did and what I did
+
+The goal and the decisions are mine. Most of the typing wasn't.
+
+I chose the contest and the idea: one engine that takes on protocols it wasn't designed for. I set the rules the work runs under. The repository stays private until I say otherwise, nothing is submitted, spent or sent without my approval, and results are reported as measured. I made the calls that changed direction. In November I moved the effort away from hunting for checks only an AI could write, and onto new firmware protocols, the 8x4 tile size and this write-up. I set the standard the write-up follows: a complete working design, documentation a judge can follow, and one clear idea told well. And I decided against adding a CRC-15 unit to the RTL, which would have given CAN full acknowledge support, because it would have reopened a design that was already signed off.
+
+An AI assistant, Grok Bot, did most of the building under that direction. It wrote the RTL (including the USB block), the firmware, the cocotb test benches and far-end models, the formal properties, the mutation tooling and the documentation. It also ran the daily loop of simulating, proving, mutating, hardening and reporting back to me what passed and what didn't, and I decided what came next.
+
+Because the same assistant wrote much of the design and many of the checks, I didn't want its say-so to be the evidence. The checks that count don't care who wrote the code: far-end models written from datasheets, known-answer vectors from published captures, formal proofs, and mutation testing. They found real mistakes in the AI's own work: a USB receiver that re-synchronised twice on a skewed edge, a watchdog that could miss a fire, and a CRC5 bit-order error in the AI's own checker ([`docs/AI_USB.md`](docs/AI_USB.md)). The USB block is the most AI-written part of the chip. The line-by-line review recorded there was done by the assistant, and as of that document I hadn't yet read the RTL line by line myself.
+
+I also tested whether AI-written checks could find bugs that rule-based ones can't. A local 7B open-weights model (Qwen2.5-Coder-7B) proposed properties about each firmware, and the formal tool kept only the ones it could prove. It rejected every false proposal. The properties that survived did catch planted bugs. But `tools/isa_mine.py`, which derives per-instruction facts by fixed rules with no AI at all, caught every one of those bugs too. Counting a kill for the AI only when no rule-based fact also makes it, the AI-unique kills are zero ([`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)). An earlier count showed 16 AI-unique kills, but each of them turned out to be caught by a rule-based fact once those were added to the control.
+
+So I don't claim the AI finds things the rules miss. The fair reading is that AI-written checks independently agree with the rule-based verification. What decides whether firmware is correct is the proof, and it doesn't matter who suggested the property.
+
+## Reproduce
+
+You need cocotb 2, Icarus Verilog 12 or later, and SymbiYosys (the OSS CAD Suite has all three).
+
 ```
-pip install cocotb==2.* ; # plus Icarus Verilog >= 12 (oss-cad-suite)
-cd test && python run_cocotb.py                 # engine tests
-TESTMOD=test_protocols python run_cocotb.py     # WS2812, 1-Wire, PS/2, SWD, JTAG, CAN
-TESTMOD=test_usb python run_cocotb.py           # USB
-cd ../formal && sby -f fw_swd.sby prove         # a protocol proof; formal/negctl.sh reruns its negative control
-python3 tools/peasm.py firmware/swd.pe          # assemble
+cd test && python run_cocotb.py                       # engine tests
+TESTMOD=test_protocols python run_cocotb.py           # all protocol tests
+COCOTB_TEST_FILTER=test_can TESTMOD=test_protocols python run_cocotb.py   # CAN only
+TESTMOD=test_usb python run_cocotb.py                 # USB
+cd ../formal && sby -f fw_can_tx.sby prove            # one protocol proof
+python3 ../tools/peasm.py ../firmware/swd.pe          # assemble a firmware
 ```
-Demo on the TT demo board: `python3 demo/make_fw.py`, then copy `demo/tt_demo.py` and `demo/fw_words.py` to the RP2040
-(simulated unmodified in `TESTMOD=test_demo`; not run on hardware, because no chip exists yet).
 
-## Repo map
-* `src/` RTL · `firmware/` protocol programs · `test/` cocotb tests and far-end models · `formal/` SymbiYosys proofs
-* `tools/` assembler, mutation, invariant synthesis, certificate scripts · `docs/` datasheet and evidence
-* [`docs/HISTORY.md`](docs/HISTORY.md): earlier README sections (research history, local-LLM experiments, NumGate)
-* `PLAN.md`: plan and nightly status
+The mutation commands are in [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) and the layout commands in [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md). The demo-board script is `demo/tt_demo.py`. It runs unmodified in simulation, but it hasn't run on a board because no chip exists yet.
+
+## Where things are
+
+`src/` RTL. `firmware/` the protocol programs. `test/` cocotb tests and far-end models. `formal/` SymbiYosys proofs. `tools/` assembler, mutation and certificate scripts. `docs/` the evidence. [`docs/HISTORY.md`](docs/HISTORY.md) keeps the older README sections, including the local-LLM experiments. [`PLAN.md`](PLAN.md) is the working log.
