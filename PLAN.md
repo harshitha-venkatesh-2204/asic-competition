@@ -374,3 +374,15 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   runs not CI sign-off (CI blocked by the account spending limit; billing untouched).
 - ⏭ Next: judge-facing 1-page "idea → proof → mutation" walk-through using CAN as the worked example; or re-run TX sample-point
   survivors with a TX-side clock mismatch (node as a slow ACKer); keep CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred.
+
+## Status 2026-11-28 (docs only, no RTL or firmware change)
+- ✅ Judge-facing one-page CAN walk-through `docs/WALKTHROUGH_CAN.md` (first merged in PR #38): idea → firmware → two-node bus model →
+  proofs K1-K4 / R1-R4 with covers and negative controls → mutation (TX 136/186, RX 45/52, survivors explained) → clock-mismatch test
+  (0.4 % fast, 1.7 % slow, edges 25 % late pass; sweep 1/3 at 2.0 % slow; short frames only; fast-side limit not measured). Tonight: links
+  to the raw proof, test and mutation logs added; limits now also state local-not-CI sign-off and the untested TX sample-point survivors.
+  README now opens with "Start here: a one-page worked example"; `docs/JANE_STREET_SUBMISSION.md` links it.
+- ✅ Every number in the walk-through checked against `logs/` (mutation tallies, cover steps 25/141/129, sweep table, 19/19 test lines).
+- ✅ 8x4 sign-off still applies (no RTL change). Tests unchanged: `test_protocols` 19/19 RTL and 19/19 GL (`logs/test_protocols_*_1127.log`),
+  not re-run since no code changed.
+- ⏭ Next: TX-side timing-mismatch / slow-edge test (far node as a slow or late-edged ACKer) aimed at the 19 TX sample-point survivors;
+  CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.

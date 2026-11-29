@@ -40,7 +40,7 @@ The tests, in [`test/test_protocols.py`](../test/test_protocols.py):
 * `test_can_rx_listen_only` sends four back-to-back frames and checks that the chip drives nothing and the host recovers every frame.
 * `test_can_rx_clock_mismatch` is described in section 6.
 
-All four pass on the RTL and on the gate-level netlist ([logs](../logs/test_protocols_gl_1127.log)).
+All four pass on the RTL and on the gate-level netlist (whole suite 19/19 each: [RTL log](../logs/test_protocols_rtl_1127.log), [gate-level log](../logs/test_protocols_gl_1127.log)).
 
 ![The chip losing arbitration](img/can_arbitration_loss.png)
 
@@ -48,7 +48,7 @@ That picture is drawn from the simulation's waveform file, with no hand-drawn ed
 
 ## 4. Proofs
 
-Simulation shows the cases someone thought to write. The proofs cover every input. Both run the real firmware on the real `pe_core.v` with a free RXD, so any bus, any other node and any glitch. The assumptions are that the host keeps the FIFOs serviced and that TXD reads back what the chip drives.
+Both proofs pass ([TX log](../logs/fw_can_tx_prove_1125.log), [RX log](../logs/fw_can_rx_prove_1126.log)). Simulation shows the cases someone thought to write. The proofs cover every input. Both run the real firmware on the real `pe_core.v` with a free RXD, so any bus, any other node and any glitch. The assumptions are that the host keeps the FIFOs serviced and that TXD reads back what the chip drives.
 
 For the transmitter ([`formal/fw_can_tx.sby`](../formal/fw_can_tx.sby)):
 
@@ -74,7 +74,7 @@ Of the 50 that remain, one (an undriven acknowledge slot) escapes the tests but 
 
 For the receiver, **45 of 52** are caught. The last 7 are one that sets the end-of-frame count to 8, which R3 allows, and six that change only padding or the return to idle. The 3 that changed the sample point survived the first run, and I'll come back to them.
 
-The tests, mutation scores and survivor lists: [`docs/fw_mutants_can_tx_rerun.md`](fw_mutants_can_tx_rerun.md), [`docs/fw_mutants_can_rx.md`](fw_mutants_can_rx.md).
+The tests, mutation scores and survivor lists: [`docs/fw_mutants_can_tx_rerun.md`](fw_mutants_can_tx_rerun.md), [`docs/fw_mutants_can_rx.md`](fw_mutants_can_rx.md). Raw logs: [TX first pass](../logs/fw_mutants_can_tx.log), [TX re-run](../logs/fw_mutants_can_tx_rerun.log), [RX first pass](../logs/fw_mutants_can_rx.log), [RX re-run](../logs/fw_mutants_can_rx_rerun_1127.log).
 
 ## 6. The 75% sample point against a wrong clock
 
@@ -89,6 +89,8 @@ A sweep of the clock ratio on the unmodified firmware ([`logs/can_mismatch_sweep
 * Hard sync on the start of frame only, so the clock has to match the sender to a fraction of a percent.
 * Extended 29-bit IDs weren't tested. The transmitter doesn't care, since the host builds the bits.
 * No hardware test.
+* Sign-off and test runs are local, not CI. The GitHub Actions runs are blocked by the account's spending limit, so the same tools were run by hand ([`docs/LOCAL_HARDENING.md`](LOCAL_HARDENING.md)).
+* The transmitter's 19 sample-point survivors haven't been tested against a mismatched clock yet; the clock-mismatch test only drives the receiver.
 
 ## Reproduce
 
