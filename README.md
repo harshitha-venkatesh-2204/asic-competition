@@ -4,7 +4,7 @@ ProtoEmu is a small programmable I/O core that picks up a new protocol when you 
 
 It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
-**If you read one thing besides this page:** [`docs/WALKTHROUGH_CAN.md`](docs/WALKTHROUGH_CAN.md) follows CAN bus from "the chip has no idea what CAN is" to firmware, proofs and mutation testing, on one page.
+**Start here: a one-page worked example.** [`docs/WALKTHROUGH_CAN.md`](docs/WALKTHROUGH_CAN.md) follows CAN bus from "the chip has no idea what CAN is" to firmware, proofs and mutation testing, on one page.
 
 ## The chip
 
