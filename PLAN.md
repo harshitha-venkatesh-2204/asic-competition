@@ -386,3 +386,20 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   not re-run since no code changed.
 - ⏭ Next: TX-side timing-mismatch / slow-edge test (far node as a slow or late-edged ACKer) aimed at the 19 TX sample-point survivors;
   CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-11-29 (test-only change, no RTL or firmware change)
+- ✅ New test `test_can_tx_clock_mismatch` (`test/test_protocols.py`; reuses the `CanNode` bit time / sample point / rising-edge
+  delay knobs from 2026-11-27, defaults unchanged). The chip transmits with `can_tx.pe`. ACK cases (chip 0x123): matched; ACKer
+  0.4 % fast; ACK released 276 clocks (72 % of a bit) late. Arbitration-loss cases: chip 0x123 vs winner 0x122 (loss on bits 1..7
+  of a byte) and 0x2A5 vs 0x2A4 (loss on bit 8), each matched, winner 0.4 % fast, winner 1.2 % slow. **PASS RTL.** Golden sweep and
+  probe mutants: `logs/can_tx_mismatch_sweep_1129.log` (ACK OK from 0.9955x and up to 282 clk late; winner OK up to 1.2 % slow,
+  fails at 1.3 %). The 72 %-late and 1.2 %-slow cases are boundary cases, stated as such.
+- ✅ Real re-run of the 50 `can_tx.pe` survivors (`logs/fw_mutants_can_tx_rerun_1129.log`, `docs/fw_mutants_can_tx_rerun_1129.md`):
+  **21/50 killed**: all 19 sample-point survivors, plus `set y 6` deleted on lines 53 and 61 (that deletion also moves the next
+  sample one tick early). **can_tx.pe is 157/186** (was 136/186). 29 left: 8 end-of-frame count, 9 padding, 8 start-up,
+  3 open-drain, 1 undriven ACK slot (fails the proof, NC3).
+- ⚠ The first launch of the re-run and of the suite inherited a sweep env var (`CAN_TXMM_JSON`) from the shell and was invalid
+  (every mutant "killed"); it was stopped, discarded and re-run with the env cleared (the scripts now `unset` it).
+- ✅ Tests: `test_protocols` **20/20 RTL** (`logs/test_protocols_rtl_1129.log`, 359 s). GL run in progress (`logs/test_protocols_gl_1129.log`, synth netlist `test/gate_level_netlist.v`).
+- ⏭ Next: the 8 end-of-frame-count survivors (a test where a 6- vs 7-recessive end of frame differs, e.g. an error/overload flag
+  right after EOF, or a proof that Y = 6..8 is equivalent); keep CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred.
