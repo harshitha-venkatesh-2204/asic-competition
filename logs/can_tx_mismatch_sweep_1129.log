@@ -1,0 +1,227 @@
+# 2026-11-29 golden/mutant sweep for test_can_tx_clock_mismatch (RTL, CAN_TXMM_SWEEP=1, firmware variants in /tmp/txmm)
+# ack_late = line 62 jmp bit [8]; ack_early = line 62 jmp bit [6]; lA_* = line 36 jmp bit [12]/[10]; lB_* = line 56 jmp bit [10]/[8]; rx73 = line 73 jmp bit [8]
+## ack_early.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: FAIL ACK byte read back as [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+ack_early:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## ack_late.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+ack_late:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## gold.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+gold:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## lA_early.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+lA_early:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## lA_late.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'e
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'e
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'e
+lA_late:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## lB_early.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+lB_early:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## lB_late.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'e
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'e
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'e
+lB_late:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## rx73.sum
+CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 25], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0150, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 25], 'crc_ok': False, 'end'
+rx73:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## gold.sum2
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+gold:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## lA_early.sum2
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, '
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 16}
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+lA_early:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## lB_early.sum2
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 15}
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+lB_early:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## rx73.sum2
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0040, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+CAN TX mismatch lose: node bit x1.0060, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0080, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0090, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0100, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0110, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 49], 'crc_ok': False, 'end'
+CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 25], 'crc_ok': False, 'end
+CAN TX mismatch lose: node bit x1.0130, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'ident': 676, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 51], 'crc_ok': False, 'end
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'ident': 290, 'rtr': 0, 'dlc': 3, 'data': [17, 34, 17], 'crc_ok': False, 'e
+CAN TX mismatch lose: node bit x1.0000, rising edges +192 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 54}
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 33}
+CAN TX mismatch lose: node bit x1.0000, rising edges +216 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 54}
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 25}
+CAN TX mismatch lose: node bit x1.0000, rising edges +240 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 33}
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 16}
+CAN TX mismatch lose: node bit x1.0000, rising edges +264 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 25}
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x123 vs node 0x122: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+CAN TX mismatch lose: node bit x1.0000, rising edges +288 clk, chip 0x2a5 vs node 0x2a4: FAIL chip received 1 frame(s): {'error': 'stuff', 'at': 5}
+rx73:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## ack_early.sum3
+CAN TX mismatch ack: node bit x1.0000, rising edges +252 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +264 clk, chip 0x123: FAIL ACK byte read back as [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: FAIL ACK byte read back as [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x1.0000, rising edges +282 clk, chip 0x123: FAIL ACK byte read back as [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x0.9950, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9955, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9962, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9966, rising edges +0 clk, chip 0x123: PASS
+ack_early:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## ack_late.sum3
+CAN TX mismatch ack: node bit x1.0000, rising edges +252 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +264 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +282 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9950, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x0.9955, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x0.9962, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x0.9966, rising edges +0 clk, chip 0x123: PASS
+ack_late:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0
+## gold.sum3
+CAN TX mismatch ack: node bit x1.0000, rising edges +252 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +264 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x1.0000, rising edges +282 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9950, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [1, 1, 1, 1, 1, 1, 1, 1]
+CAN TX mismatch ack: node bit x0.9955, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9958, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9962, rising edges +0 clk, chip 0x123: PASS
+CAN TX mismatch ack: node bit x0.9966, rising edges +0 clk, chip 0x123: PASS
+gold:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0

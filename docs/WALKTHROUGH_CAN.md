@@ -38,9 +38,9 @@ The tests, in [`test/test_protocols.py`](../test/test_protocols.py):
 * `test_can_tx_ack_and_crc` sends five frames. The four with good CRCs are acknowledged. The fifth has a wrong CRC on purpose and isn't.
 * `test_can_tx_arbitration` runs three cases. The chip loses to a node with a lower ID and reads back the winner's frame intact. The chip beats a node with a higher ID, and that node acknowledges the chip's frame. And the chip loses on the last bit of a stream byte, where the firmware has its own copy of the check.
 * `test_can_rx_listen_only` sends four back-to-back frames and checks that the chip drives nothing and the host recovers every frame.
-* `test_can_rx_clock_mismatch` is described in section 6.
+* `test_can_rx_clock_mismatch` and `test_can_tx_clock_mismatch` are described in section 6.
 
-All four pass on the RTL and on the gate-level netlist (whole suite 19/19 each: [RTL log](../logs/test_protocols_rtl_1127.log), [gate-level log](../logs/test_protocols_gl_1127.log)).
+All five pass on the RTL (whole suite 20/20: [RTL log](../logs/test_protocols_rtl_1129.log)). The first four also pass on the gate-level netlist (suite 19/19 before the TX clock-mismatch test: [gate-level log](../logs/test_protocols_gl_1127.log)); the 20-test gate-level run was still in progress when this was merged ([log](../logs/test_protocols_gl_1129.log)).
 
 ![The chip losing arbitration](img/can_arbitration_loss.png)
 
@@ -68,19 +68,21 @@ A proof can pass because its assumptions leave nothing to check, so there are tw
 
 ## 5. Mutation testing
 
-A script made 186 single-instruction changes to the transmitter and ran each against the tests. 127 were caught on the first pass. Two of the survivors pointed at a real hole in the tests: nothing made the chip lose arbitration on the eighth bit of a byte, where the firmware has its own copy of the check. A test case for it was added. A re-run of the 59 survivors killed 9 more, so **136 of 186** are caught.
+A script made 186 single-instruction changes to the transmitter and ran each against the tests. 127 were caught on the first pass. Two of the survivors pointed at a real hole in the tests: nothing made the chip lose arbitration on the eighth bit of a byte, where the firmware has its own copy of the check. A test case for it was added. A re-run of the 59 survivors killed 9 more (136 of 186). Of those 50 survivors, 19 moved a sample point by one tick. The clock-mismatch test in section 6 killed all 19, plus 2 more, so **157 of 186** are caught now.
 
-Of the 50 that remain, one (an undriven acknowledge slot) escapes the tests but fails the proof. The other 49 are argued to be harmless, not proved. 19 move a sample point or the end of a bit by one tick, 10 change the end-of-frame count, 9 only change padding after the frame, 8 only touch start-up, and 3 make an output open-drain, which gives the same bus level.
+Of the 29 that remain, one (an undriven acknowledge slot) escapes the tests but fails the proof. The other 28 are argued to be harmless, not proved. 8 change the end-of-frame count, 9 only change padding after the frame, 8 only touch start-up, and 3 make an output open-drain, which gives the same bus level.
 
 For the receiver, **45 of 52** are caught. The last 7 are one that sets the end-of-frame count to 8, which R3 allows, and six that change only padding or the return to idle. The 3 that changed the sample point survived the first run, and I'll come back to them.
 
-The tests, mutation scores and survivor lists: [`docs/fw_mutants_can_tx_rerun.md`](fw_mutants_can_tx_rerun.md), [`docs/fw_mutants_can_rx.md`](fw_mutants_can_rx.md). Raw logs: [TX first pass](../logs/fw_mutants_can_tx.log), [TX re-run](../logs/fw_mutants_can_tx_rerun.log), [RX first pass](../logs/fw_mutants_can_rx.log), [RX re-run](../logs/fw_mutants_can_rx_rerun_1127.log).
+The tests, mutation scores and survivor lists: [`docs/fw_mutants_can_tx_rerun_1129.md`](fw_mutants_can_tx_rerun_1129.md) (latest TX), [`docs/fw_mutants_can_tx_rerun.md`](fw_mutants_can_tx_rerun.md), [`docs/fw_mutants_can_rx.md`](fw_mutants_can_rx.md). Raw logs: [TX first pass](../logs/fw_mutants_can_tx.log), [TX re-run](../logs/fw_mutants_can_tx_rerun.log), [RX first pass](../logs/fw_mutants_can_rx.log), [RX re-run](../logs/fw_mutants_can_rx_rerun_1127.log), [TX re-run 2](../logs/fw_mutants_can_tx_rerun_1129.log).
 
 ## 6. The 75% sample point against a wrong clock
 
 The 3 receiver mutants that moved the sample point by one tick passed every test, and the first triage called them harmless. With a matched clock they are. So `test_can_rx_clock_mismatch` was added, where the other node's clock is a little off and its rising edges arrive late. It passes with the node 0.4% fast, 1.7% slow, with every recessive edge a quarter of a bit late (4 ticks), and with 0.3% slow plus a 2-tick delay. A late sample point fails the 0.4% fast case and an early one fails the 1.7% slow case, so all three mutants are now killed. They weren't equivalent after all.
 
 A sweep of the clock ratio on the unmodified firmware ([`logs/can_mismatch_sweep_1127.log`](../logs/can_mismatch_sweep_1127.log)) decodes every frame from 0.4% fast to 1.7% slow. At 2.0% slow, one of three frames comes through with a good CRC. These numbers are for short frames of about 50 to 60 bits. The receiver syncs on the start of the frame only, so a longer frame has less room. The sweep starts at 0.4% fast and never goes faster, so the fast-side limit is not measured.
+
+The transmitter had 19 survivors of the same kind. It reads every bit back at 75%, and two of those reads depend on another node's clock: the acknowledge slot, which the other node drives, and the winner's frame after a lost arbitration. `test_can_tx_clock_mismatch` covers both. The chip's frame is still acknowledged and read back correctly when the acknowledging node is 0.4% fast, or when it releases the acknowledge 276 clocks (72% of a bit) late. After losing arbitration, the chip still receives a winner that is 0.4% fast or 1.2% slow with a good CRC, whether it lost on bits 1 to 7 of a byte or on bit 8. A sample point one tick late fails a fast case. One tick early fails the late-release or the slow case. The re-run killed all 19 ([log](../logs/fw_mutants_can_tx_rerun_1129.log)). The 72%-late release and the 1.2%-slow winner are boundary cases chosen to pin the sample point to the tick. They aren't typical bus conditions. On the unmodified firmware the winner fails at 1.3% slow ([sweep](../logs/can_tx_mismatch_sweep_1129.log)).
 
 ## 7. What it can't do
 
@@ -90,7 +92,7 @@ A sweep of the clock ratio on the unmodified firmware ([`logs/can_mismatch_sweep
 * Extended 29-bit IDs weren't tested. The transmitter doesn't care, since the host builds the bits.
 * No hardware test.
 * Sign-off and test runs are local, not CI. The GitHub Actions runs are blocked by the account's spending limit, so the same tools were run by hand ([`docs/LOCAL_HARDENING.md`](LOCAL_HARDENING.md)).
-* The transmitter's 19 sample-point survivors haven't been tested against a mismatched clock yet; the clock-mismatch test only drives the receiver.
+* The transmitter's clock-mismatch cases use short frames and an acknowledging node that hard-syncs on the start of frame, like the chip. The 1.2%-slow and 72%-late cases are at the edge of the window, not typical conditions.
 
 ## Reproduce
 

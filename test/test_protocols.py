@@ -1729,3 +1729,82 @@ async def test_can_rx_clock_mismatch(dut):
         if not os.environ.get('CAN_MM_SWEEP'):
             assert rx == sent, (ratio, late, rx, sent)
     assert not node.errors, node.errors[:5]
+
+
+# TX side of the same question (2026-11-29): the chip transmits with can_tx.pe and reads every bit back at
+# 75 % (tick 12 of 16). Its sample points that matter against another node's clock are (a) the ACK slot and
+# ACK delimiter, read from the node that ACKs, and (b) the winner's frame after a lost arbitration, read in
+# the shared RX loop. A node clock that is off, or a slow recessive edge, moves the other node's edges relative
+# to the chip's grid, so a sample point one tick early or late fails where the 75 % point still passes.
+# Case: (kind, node bit time as a ratio of the chip's, rising-edge delay in clocks, chip (id, data), node (id, data))
+#   kind 'ack'   - the node only listens and ACKs (it hard-syncs on the chip's SOF, samples at 75 % of its bit);
+#   kind 'lose'  - the node starts with the chip and wins arbitration; the chip must receive its frame intact.
+CAN_TXMM_CASES = [
+    ('ack', 1.0000, 0, (0x123, [0xDE, 0xAD, 0xBE, 0xEF]), None),     # control
+    ('ack', 0.9960, 0, (0x123, [0xDE, 0xAD]), None),                  # ACKer 0.4 % fast: its ACK ends ~3.5 ticks early
+    ('ack', 1.0000, 276, (0x123, [0xDE, 0xAD]), None),                # ACK released 276 clk (11.5 ticks, 72 % bit) late
+    ('lose', 1.0000, 0, (0x123, [0xCA, 0xFE]), (0x122, [0x11, 0x22, 0x33])),   # control, loss on bits 1..7 of a byte
+    ('lose', 0.9960, 0, (0x123, [0xCA, 0xFE]), (0x122, [0x11, 0x22, 0x33])),   # winner 0.4 % fast
+    ('lose', 1.0120, 0, (0x123, [0xCA, 0xFE]), (0x122, [0x11, 0x22, 0x33])),   # winner 1.2 % slow
+    ('lose', 0.9960, 0, (0x2A5, [0x42]), (0x2A4, [0x11, 0x22, 0x33])),          # loss on bit 8 of a byte, fast
+    ('lose', 1.0120, 0, (0x2A5, [0x42]), (0x2A4, [0x11, 0x22, 0x33])),          # same, slow
+]
+# Measured windows (logs/can_tx_mismatch_sweep_1129.log): golden ACK read passes at 0.9955 .. 1.0 and with the ACK
+# released up to 282 clk late; a +1-tick ACK sample fails at <= 0.9962, a -1-tick one at >= 264 clk late. Golden
+# receives the winner up to 1.2 % slow (fails at 1.3 %); a -1-tick sample after the loss fails at 1.2 %.
+
+
+async def can_tx_mismatch_case(h, node, kind, ratio, late, chip, other):
+    node.bit, node.sp, node.rise_late = CAN_BIT * ratio, int(0.75 * CAN_BIT * ratio), late
+    nerr = len(node.errors)
+    if kind == 'lose':
+        node.send(*other)
+    pad, bits, rb, st = await can_tx(h, *chip)
+    f = node.frames[-1] if node.frames else {}
+    ok, why = True, ''
+    if kind == 'ack':
+        if st & ST_FLAG:
+            ok, why = False, 'FLAG set'
+        elif (f.get('ident'), f.get('data'), f.get('crc_ok'), f.get('acked')) != (chip[0], chip[1], True, True):
+            ok, why = False, f'node saw {f.get("ident")} crc_ok {f.get("crc_ok")} acked {f.get("acked")}'
+        elif rb[:len(bits)] != bits:
+            ok, why = False, 'readback differs from the sent stream'
+        elif rb[len(bits):] != [0] + [1] * 7:
+            ok, why = False, f'ACK byte read back as {rb[len(bits):]}'
+    else:
+        frames = can_split(rb)
+        rx = can_parse(frames[0]) if len(frames) == 1 else None
+        if not st & ST_FLAG:
+            ok, why = False, 'no FLAG (arbitration loss not seen)'
+        elif node.tx_done[-1:] != [None]:
+            ok, why = False, f'node lost? {node.tx_done[-1:]}'
+        elif not rx or (rx.get('ident'), rx.get('data'), rx.get('crc_ok')) != (other[0], other[1], True):
+            ok, why = False, f'chip received {len(frames)} frame(s): {rx}'
+    if len(node.errors) > nerr:
+        ok, why = False, why + f' node errors {node.errors[nerr:][:3]}'
+    return ok, why
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_can_tx_clock_mismatch(dut):
+    """can_tx.pe against a node whose clock is off or whose recessive edges are slow. The chip must still get its
+    frame ACKed and read the ACK slot / ACK delimiter right, and after losing arbitration to a fast or slow winner
+    it must receive the winner's frame with a good CRC-15. The off-nominal cases sit just inside the golden
+    firmware's window, so a TX-side sample point one tick early or late fails one of them (see
+    docs/fw_mutants_can_tx_rerun_1129.md)."""
+    import json
+    cases = json.loads(os.environ['CAN_TXMM_JSON']) if os.environ.get('CAN_TXMM_JSON') else CAN_TXMM_CASES
+    h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
+    bad = []
+    for kind, ratio, late, chip, other in cases:
+        chip = (chip[0], list(chip[1]))
+        other = (other[0], list(other[1])) if other else None
+        ok, why = await can_tx_mismatch_case(h, node, kind, ratio, late, chip, other)
+        dut._log.info(f'CAN TX mismatch {kind}: node bit x{ratio:.4f}, rising edges +{late} clk, chip {chip[0]:#05x}'
+                      f'{" vs node %#05x" % other[0] if other else ""}: {"PASS" if ok else "FAIL " + why}')
+        if not ok:
+            bad.append((kind, ratio, late, chip[0], why))
+        node.bit, node.sp, node.rise_late = CAN_BIT, CAN_SP, 0
+        await ClockCycles(dut.clk, 4 * CAN_BIT)
+    if not os.environ.get('CAN_TXMM_SWEEP'):
+        assert not bad, bad
