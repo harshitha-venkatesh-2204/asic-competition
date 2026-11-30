@@ -1,5 +1,14 @@
 # Walk-through: putting CAN on a chip that was never designed for it
 
+## In one minute
+
+* **The idea:** the chip has no CAN hardware and no CRC logic, yet a 59-word program turns it into a CAN 2.0A transmitter that can lose arbitration cleanly, and a 16-word program into a listen-only receiver. The host does the bit stuffing and the CRC.
+* **The evidence:** a two-node bus model written from ISO 11898-1 acknowledges only good frames; all five CAN tests pass on RTL and gate level; unbounded proofs K1-K4 (transmitter) and R1-R4 (receiver) run the real firmware on the real core; mutation testing catches 157 of 186 transmitter changes and 45 of 52 receiver changes.
+* **The lesson:** mutants first judged harmless turned out to matter once the other node's clock was a little off. A wrong-clock test now catches all of them (section 6).
+* **The limit:** no acknowledging other nodes' frames and no error frames, because those need a CRC computed on the chip (section 7).
+
+Sections: [1 what the chip can do](#1-what-the-chip-can-and-cant-do) · [2 firmware](#2-the-firmware) · [3 bus model and tests](#3-the-other-end-of-the-bus) · [4 proofs](#4-proofs) · [5 mutation testing](#5-mutation-testing) · [6 wrong clock](#6-the-75-sample-point-against-a-wrong-clock) · [7 limits](#7-what-it-cant-do) · [reproduce](#reproduce)
+
 This page follows one protocol from start to finish. CAN is the hardest one on the core, and it shows each step of the method: decide what the chip can do, write the firmware, test it against a model of the other end, prove the properties that matter, and break the firmware on purpose to see whether the checks notice.
 
 The firmware, test bench and proofs on this page were written by Grok Bot, the AI assistant I worked with. The README says who did what.
@@ -86,7 +95,7 @@ The transmitter had 19 survivors of the same kind. It reads every bit back at 75
 
 ## 7. What it can't do
 
-* It can't acknowledge other nodes' frames or send error frames. Both need the CRC computed on the chip in real time. The smallest fix is a 15-bit CRC register and three new variants of an existing no-op encoding. That's a hardware change, and I decided against it, because the design is already signed off at 8x4. The details are under *CAN scoping* in [`docs/PROTOCOLS.md`](PROTOCOLS.md).
+* It can't acknowledge other nodes' frames or send error frames. Both need the CRC computed on the chip in real time. The smallest fix is a 15-bit CRC register and three new variants of an existing no-op encoding. It is not implemented: that would be a hardware change, which is out of scope for this tapeout because the RTL is frozen and signed off at 8x4. The details are under *CAN scoping* in [`docs/PROTOCOLS.md`](PROTOCOLS.md).
 * The host does the bit stuffing and the CRC.
 * Hard sync on the start of frame only, so the clock has to match the sender to a fraction of a percent.
 * Extended 29-bit IDs weren't tested. The transmitter doesn't care, since the host builds the bits.
