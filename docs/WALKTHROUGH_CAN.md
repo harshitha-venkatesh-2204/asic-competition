@@ -40,7 +40,7 @@ The tests, in [`test/test_protocols.py`](../test/test_protocols.py):
 * `test_can_rx_listen_only` sends four back-to-back frames and checks that the chip drives nothing and the host recovers every frame.
 * `test_can_rx_clock_mismatch` and `test_can_tx_clock_mismatch` are described in section 6.
 
-All five pass on the RTL (whole suite 20/20: [RTL log](../logs/test_protocols_rtl_1129.log)). The first four also pass on the gate-level netlist (suite 19/19 before the TX clock-mismatch test: [gate-level log](../logs/test_protocols_gl_1127.log)); the 20-test gate-level run was still in progress when this was merged ([log](../logs/test_protocols_gl_1129.log)).
+All five pass on the RTL and on the gate-level netlist (whole suite 20/20 each: [RTL log](../logs/test_protocols_rtl_1129.log), [gate-level log](../logs/test_protocols_gl_1129.log)).
 
 ![The chip losing arbitration](img/can_arbitration_loss.png)
 

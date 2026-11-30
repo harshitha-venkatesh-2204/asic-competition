@@ -400,6 +400,6 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   3 open-drain, 1 undriven ACK slot (fails the proof, NC3).
 - ⚠ The first launch of the re-run and of the suite inherited a sweep env var (`CAN_TXMM_JSON`) from the shell and was invalid
   (every mutant "killed"); it was stopped, discarded and re-run with the env cleared (the scripts now `unset` it).
-- ✅ Tests: `test_protocols` **20/20 RTL** (`logs/test_protocols_rtl_1129.log`, 359 s). GL run in progress (`logs/test_protocols_gl_1129.log`, synth netlist `test/gate_level_netlist.v`).
+- ✅ Tests: `test_protocols` **20/20 RTL** (`logs/test_protocols_rtl_1129.log`, 359 s). **20/20 GL** (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1129.log`, 1351 s, 21:28-21:50 CST; recorded in a follow-up PR after PR #40 merged).
 - ⏭ Next: the 8 end-of-frame-count survivors (a test where a 6- vs 7-recessive end of frame differs, e.g. an error/overload flag
   right after EOF, or a proof that Y = 6..8 is equivalent); keep CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred.
