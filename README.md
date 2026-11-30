@@ -4,7 +4,26 @@ ProtoEmu is a small programmable I/O core that picks up a new protocol when you 
 
 It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
-**Start here: a one-page worked example.** [`docs/WALKTHROUGH_CAN.md`](docs/WALKTHROUGH_CAN.md) follows CAN bus from "the chip has no idea what CAN is" to firmware, proofs and mutation testing, on one page.
+![CAN arbitration on ProtoEmu: the chip sends ID 0x123, another node sends 0x122, and the chip backs off on the last ID bit](docs/img/can_arbitration_loss.png)
+
+*CAN, a protocol the core was never designed for, running as firmware: the chip loses arbitration on the last ID bit, stops driving, and reads back the winner's frame. Drawn from the simulation's waveform file.*
+
+**Start here: a worked example.** [`docs/WALKTHROUGH_CAN.md`](docs/WALKTHROUGH_CAN.md) follows CAN from "the chip has no idea what CAN is" to firmware, a bus model, proofs, mutation testing and a wrong-clock test. It opens with a one-minute summary; the full page takes about ten minutes.
+
+**A note on AI:** I set the goal, the rules and the direction; an AI assistant (Grok Bot) wrote most of the RTL, firmware, tests, proofs and docs. The evidence is checks that don't depend on who wrote the code. Details: [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did).
+
+## What the contest asks for, and where it is
+
+| the rules ask for | here |
+|---|---|
+| RTL and tests | [`src/`](src), [`test/`](test) (cocotb on Icarus, RTL and gate level) |
+| passing GDS and precheck from the Tiny Tapeout flow | run locally with the same LibreLane version: [8x4 sign-off](#8x4-sign-off), [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md). The GitHub Action run is still to do (see the [submission pack](docs/JANE_STREET_SUBMISSION.md)) |
+| architecture and instruction set | [`docs/info.md`](docs/info.md) (the Tiny Tapeout datasheet page), [the chip](#the-chip) below |
+| assembler or toolchain with example programs | [`tools/peasm.py`](tools/peasm.py), one program per protocol in [`firmware/`](firmware) |
+| write-up of the verification approach | [how it's verified](#how-its-verified), [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) |
+| gate-level simulation (strongly recommended) | [protocol suite at gate level](logs/test_protocols_gl_1129.log), 20/20 |
+| how AI tools were used | [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) |
+| video or demo (optional) | none yet: no chip or FPGA has run this |
 
 ## The chip
 
@@ -103,7 +122,7 @@ This sign-off was run locally, with the same LibreLane version as the Tiny Tapeo
 
 * No chip or FPGA has run any of this. Everything is simulation, formal proof and the layout flow.
 * USB at full speed through Tiny Tapeout's pads is electrically unproven. Low speed is the safer claim. The loopback proof covers packets of 0 to 2 bytes.
-* CAN can't acknowledge other nodes' frames or send error frames. That needs a CRC-15 unit on chip, which means changing the hardware, and I chose not to reopen it. The host does bit stuffing and the CRC. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
+* CAN can't acknowledge other nodes' frames or send error frames. That needs a CRC-15 unit on chip. It is not implemented; a hardware change is out of scope for this tapeout, because the RTL was frozen and signed off. The host does bit stuffing and the CRC. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
 * PS/2 in both directions checks whether the host is inhibiting the clock before each frame, not before each bit. A host that starts inhibiting 1 to 3 ticks (10 to 30 µs) before a device-to-host frame, or 1 to 5 ticks before a host-to-device frame, is missed and that byte is lost. Older inhibits are proved to be honoured. The exact windows are in [`docs/ps2_inhibit_formal.md`](docs/ps2_inhibit_formal.md).
 * SWD retries on WAIT and aborts on FAULT in host software, as CMSIS-DAP does.
 * The mutation survivors listed as harmless are arguments. Only the ones marked "proved" are proofs.
@@ -112,11 +131,11 @@ This sign-off was run locally, with the same LibreLane version as the Tiny Tapeo
 
 The goal and the decisions are mine. Most of the typing wasn't.
 
-I chose the contest and the idea: one engine that takes on protocols it wasn't designed for. I set the rules the work runs under. The repository stays private until I say otherwise, nothing is submitted, spent or sent without my approval, and results are reported as measured. I made the calls that changed direction. In November I moved the effort away from hunting for checks only an AI could write, and onto new firmware protocols, the 8x4 tile size and this write-up. I set the standard the write-up follows: a complete working design, documentation a judge can follow, and one clear idea told well. And I decided against adding a CRC-15 unit to the RTL, which would have given CAN full acknowledge support, because it would have reopened a design that was already signed off.
+I chose the contest and the idea: one engine that takes on protocols it wasn't designed for. I set the rules the work runs under. The repository stays private until I say otherwise, nothing is submitted, spent or sent without my approval, and results are reported as measured. I made the calls that changed direction. In November I moved the effort away from hunting for checks only an AI could write, and onto new firmware protocols, the 8x4 tile size and this write-up. I set the standard the write-up follows: a complete working design, documentation a judge can follow, and one clear idea told well.
 
 An AI assistant, Grok Bot, did most of the building under that direction. It wrote the RTL (including the USB block), the firmware, the cocotb test benches and far-end models, the formal properties, the mutation tooling and the documentation. It also ran the daily loop of simulating, proving, mutating, hardening and reporting back to me what passed and what didn't, and I decided what came next.
 
-Because the same assistant wrote much of the design and many of the checks, I didn't want its say-so to be the evidence. The checks that count don't care who wrote the code: far-end models written from datasheets, known-answer vectors from published captures, formal proofs, and mutation testing. They found real mistakes in the AI's own work: a USB receiver that re-synchronised twice on a skewed edge, a watchdog that could miss a fire, and a CRC5 bit-order error in the AI's own checker ([`docs/AI_USB.md`](docs/AI_USB.md)). The USB block is the most AI-written part of the chip. The line-by-line review recorded there was done by the assistant, and as of that document I hadn't yet read the RTL line by line myself.
+Because the same assistant wrote much of the design and many of the checks, I didn't want its say-so to be the evidence. The checks that count don't care who wrote the code: far-end models written from datasheets, known-answer vectors from published captures, formal proofs, and mutation testing. They found real mistakes in the AI's own work: a USB receiver that re-synchronised twice on a skewed edge, a watchdog that could miss a fire, and a CRC5 bit-order error in the AI's own checker ([`docs/AI_USB.md`](docs/AI_USB.md)). The USB block is the most AI-written part of the chip. The line-by-line review recorded there was done by the assistant. No human line-by-line review of the USB RTL is recorded.
 
 I also tested whether AI-written checks could find bugs that rule-based ones can't. A local 7B open-weights model (Qwen2.5-Coder-7B) proposed properties about each firmware, and the formal tool kept only the ones it could prove. It rejected every false proposal. The properties that survived did catch planted bugs. But `tools/isa_mine.py`, which derives per-instruction facts by fixed rules with no AI at all, caught every one of those bugs too. Counting a kill for the AI only when no rule-based fact also makes it, the AI-unique kills are zero ([`docs/COMBINED_CERT.md`](docs/COMBINED_CERT.md)). An earlier count showed 16 AI-unique kills, but each of them turned out to be caught by a rule-based fact once those were added to the control.
 

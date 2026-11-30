@@ -1,6 +1,10 @@
+<!---
+This file is used to generate the Tiny Tapeout project datasheet.
+-->
+
 ## How it works
 
-ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI, I2C, WS2812, 1-Wire, PS/2 (device side), an ARM SWD debug probe and a JTAG probe on the 8 `uio` pins. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
+ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. A protocol is a program, not a block of logic: load a different program over SPI and the same silicon speaks a different protocol. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI, I2C, WS2812, 1-Wire, PS/2 (device side, both directions), an ARM SWD debug probe, a JTAG probe and a CAN 2.0A transmitter and listen-only receiver on the 8 `uio` pins. Everything after UART, SPI and I2C was written after the hardware was frozen. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
 
 - **Timing:** each instruction takes one *tick*, plus an optional 0–15 tick delay. One tick is `clkdiv+1` system clocks.
 - **Registers:**
@@ -19,7 +23,7 @@ ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP204
 | 3 | OUT | `[4]` open-drain, `[3]` msb-first, `[2:0]` pin |
 | 4 | SET | `[8:7]` 0=pin out, 1=pin oe, 2=X, 3=Y; value `[6:0]`/`[3]`; pin `[2:0]` |
 | 5 | MISC | PULL, PUSH, FLAG, NOP, X<=OSR, Y<=OSR, ISR<=0, OSR<=ISR |
-| 6 | NOP | |
+| 6 | CHECK | `nop` (all zero); `expect`/`tst` (sample a pin into LB, raise a violation code if it is not the expected level; `tst` never raises one); `within` (wait for a level for at most Y ticks); `viol` (raise a violation); `fuzz` (fault injection, see below) |
 | 7 | HALT | |
 
 The assembler `tools/peasm.py` translates `firmware/*.pe` into these instructions.
@@ -58,12 +62,15 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
    - **PS/2 device (keyboard/mouse side):** `ps2_device.pe`, with CLK on P6 and DATA on P7 (open drain; the PS/2 host has the pull-ups). Set `clkdiv = 479` at 48 MHz (10 µs tick) and push one byte per frame. CLK runs at 12.5 kHz. Use a level shifter for 5 V PS/2 hosts.
    - **ARM SWD probe:** `swd.pe`, with SWCLK on P0 and SWDIO on P1. Set `clkdiv = 5` at 48 MHz (SWCLK 1.6 MHz). Push `0x00, N-1, bytes` for raw bit sequences (line reset, JTAG-to-SWD `0x9E 0xE7`), or a request byte: pop the ACK (`0x20` OK), then push `1` (read: pop 4 data bytes + parity byte), `2` (write: push 4 data bytes + parity byte) or `0` (no data phase). See `docs/PROTOCOLS.md`.
    - **JTAG probe:** `jtag.pe`, with TCK on P0, TMS on P1, TDI on P2 and TDO on P3. Set `clkdiv = 5` (TCK 1.14 MHz). Push one byte per 4 TCK cycles (bit 2i = TDI, bit 2i+1 = TMS); pop one byte back per byte, TDO in bits 4..7.
+   - **CAN 2.0A (125 kbit/s):** `can_tx.pe` (TXD on P0, RXD on P1) or `can_rx.pe` (listen-only, RXD on P1, never drives a pin). Set `clkdiv = 23` at 48 MHz (0.5 µs tick, 16 ticks per bit, sampled at 75 %). The host does the bit stuffing and the CRC-15. TX: push N-1, then N bytes of the stuffed frame from SOF through the CRC delimiter, padded in front with 1s; pop one readback byte per byte sent, then one byte whose bit 7 is the ACK slot (0 = acknowledged). FLAG set means arbitration was lost; the readback is then the winner's frame. The engine halts after each frame; soft-reset it before the next. RX: pop raw bus bits continuously, one byte per 8 bits. Needs a CAN transceiver on a Pmod. The node can't acknowledge other nodes' frames or send error frames (not implemented). Details: `docs/WALKTHROUGH_CAN.md`.
 4. USB: set ui[3]=1 (and ui[4]=1 for low speed), wire D+/D-/pull-up to a USB connector, plug into a PC: it should enumerate as 1209:0001. Read command 0x06 to see the assigned address.
-5. A MicroPython demo is in `demo/tt_demo.py` (untested on hardware).
+5. A MicroPython demo is in `demo/tt_demo.py`. It runs in simulation; it has not run on hardware, because no chip exists yet.
 
 ## External hardware
 - A host microcontroller (the TT demo board RP2040).
 - For I2C, 4.7k pull-ups on uio[6] and uio[7].
+- For 1-Wire, a 4.7k pull-up on uio[7]. For PS/2 and 5 V WS2812 strips, a level shifter.
+- For CAN, a 3.3 V CAN transceiver (TXD on uio[0], RXD on uio[1]).
 - For USB: a USB connector, 22 ohm series resistors on D+/D-, 1.5k resistor from uio[2] to D+ (FS) or D- (LS).
 
 ## Monitor and fuzz modes

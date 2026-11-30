@@ -1,87 +1,59 @@
 # Jane Street protocol-emulator ASIC competition: submission pack (DRAFT, not submitted)
 
-Status: **not submitted, not pushed.** Jane Street has not yet published the final submission form.
-Every external step below needs Harshitha's explicit OK.
+Status: **not submitted, repository private.** Jane Street has not published the final submission form yet (deadline 18 January 2027). Every external step below needs Harshitha's explicit OK. The earlier version of this page, with 6x4-era numbers, is kept in [`HISTORY.md`](HISTORY.md).
 
-## One-paragraph pitch
-ProtoEmu is a 6x4-tile Tiny Tapeout chip on IHP 130 nm. It pairs a PIO-style programmable bit-bang engine with a
-hardware USB 1.1 device:
-* The engine's protocols are firmware. UART (8N1 and 8E1), SPI master modes 0–3, and I2C with repeated-start reads and
-  clock stretching all run on the same silicon, loaded over SPI from the demo board's RP2040.
-* The USB device runs at low or full speed and enumerates through endpoint 0.
+## The one idea
 
-The verification goes past simulation:
-* The firmware itself is formally proven, unbounded, to emit correct UART, SPI and I2C waveforms while running on the real core RTL.
-* The gate-level netlist matches the RTL pin-for-pin over 15,000 clocks.
-* The AI-written USB block was reviewed line by line, which found 5 real issues. It was checked with independent models and
-  published vectors, its device FSM has 11 unbounded invariants, and its bit layer loopback is formally complete for short
-  full-speed packets. 23 of 24 seeded errors are caught; the survivor is argued equivalent.
-* Line and toggle coverage are 100 %. The real demo-board script runs end to end in RTL and gate-level simulation.
+A protocol is a program, not a block of logic. ProtoEmu is a PIO-style bit-bang core with eight opcodes and a 64-word program memory. The hardware was frozen on 2 November 2026; WS2812, 1-Wire, PS/2, SWD, JTAG and CAN 2.0A were all added afterwards as firmware, each with a far-end model, an unbounded formal proof and a firmware mutation test. That is the judging question, "can the chip be reprogrammed to support protocols it wasn't designed for?", answered six times on frozen silicon.
 
-## Research foundation: NumGate
-- The AI-assisted verification angle builds on the author's preprint NumGate, *When the Checker Is Noisier Than the Model* (2026). The PDF is at `paper/NumGate_Harshitha_Venkatesh.pdf`, the code at https://github.com/harshitha-venkatesh-2204/NumGate, and the citation in `CITATION.cff`.
-- The idea carried over is that an AI proposes, a mechanical checker decides, and the checker is itself measured with seeded errors.
-- That idea shows up three ways in the chip:
-  - USB mutants: 23/24 killed.
-  - The on-chip monitor ("NumGate in silicon").
-  - AI-proposed properties checked by SymbiYosys.
-- Being honest about it:
-  - NumGate studies LLM-written business notes, not hardware, so the link is methodological.
-  - The preprint is not peer reviewed and has no arXiv id.
-  - In Direction 3 the scripted proposer beats the local LLM: 31/137 mutants killed against 4/137.
+The worked example a judge should read first: [`WALKTHROUGH_CAN.md`](WALKTHROUGH_CAN.md).
 
-## What a judge can verify in 10 minutes
-| claim | where | command |
+## Rules checklist
+
+| the rules ask for | status | where |
 |---|---|---|
-| 28 simulation tests pass (21 + 6 USB + demo) | `test/` | `cd test && python run_cocotb.py && TESTMOD=test_usb python run_cocotb.py && TESTMOD=test_demo python run_cocotb.py` |
-| USB FSM invariants | `formal/usb_dev.sby` | `sby -f formal/usb_dev.sby prove` (~1 min) |
-| USB loopback complete, ≤1 byte | `formal/usb.sby` | `sby -f formal/usb.sby bmc1 q` (~1 min) |
-| coverage 100/100 | `docs/coverage/summary.md` | `SIM=verilator RTL_COV=yes python run_cocotb.py` (see VERIFICATION §3) |
-| firmware proofs | `formal/fw_*.sby` | `sby -f formal/fw_uart.sby` |
-| USB seeded errors | `docs/usb_mutants.md` | `python3 tools/mutate_usb.py` (several minutes) |
-| gate-level equals RTL | `test/rtl_pin_trace.json` | `GATES=yes ... python run_cocotb.py` |
-| area | `synth/stat.txt` | `tools/synth.sh` |
+| public repository | **not yet: private until Harshitha decides.** The FAQ allows developing privately and making it public at submission | - |
+| RTL and tests | done | `src/`, `test/` |
+| passing GDS and precheck from the Tiny Tapeout flow | done locally at 8x4 with the same LibreLane version (precheck: all 10 checks pass). The GitHub Action run is still to do: Actions are blocked by the account's spending limit | [`GDS_SIGNOFF.md`](GDS_SIGNOFF.md), [`LOCAL_HARDENING.md`](LOCAL_HARDENING.md) |
+| architecture and instruction set | done | [`info.md`](info.md), README "The chip" |
+| assembler or toolchain with example programs | done | `tools/peasm.py`, `firmware/*.pe` |
+| verification write-up | done | README "How it's verified", [`VERIFICATION.md`](VERIFICATION.md), [`PROTOCOLS.md`](PROTOCOLS.md) |
+| gate-level simulation (strongly recommended) | done | protocol suite 20/20 on the synthesized netlist ([log](../logs/test_protocols_gl_1129.log)); post-PnR netlist: engine 22/23 + 1 skipped by design, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 (the 11 that existed then) |
+| how AI tools were used | done | README "How this was built", statement below |
+| video or demo (optional) | none | no chip or FPGA has run the design |
 
-## AI usage statement (for the form)
-An LLM agent wrote most of the RTL, tests and proofs under Harshitha's direction. It produced the whole USB block
-in one session (2026-10-30). Acceptance was gated on checks the generated code could not satisfy by construction:
-* independent Python models
-* published USB known-answer vectors
-* mutation testing
-* formal proofs
+## What a judge can check in 10 minutes
 
-`docs/AI_USB.md` lists the bugs caught this way. One of them was in the AI's own checker.
+You need cocotb 2, Icarus Verilog 12 or later and SymbiYosys (the OSS CAD Suite has all three).
 
-## CAN, for a judge (added 2026-11-27)
-The core runs a CAN 2.0A transmitter with arbitration-loss detection and a listen-only receiver, a protocol it was never designed for, with no silicon change. See the waveform [`img/can_arbitration_loss.png`](img/can_arbitration_loss.png) (from the RTL simulation), the unbounded transmitter proof K1-K4 (`formal/fw_can_tx.sby`) and receiver proof R1-R4 (`formal/fw_can_rx.sby`), and `test_can_rx_clock_mismatch` (far node 0.4 % fast / 1.7 % slow / rising edges up to 25 % of a bit late; the 75 % sample point is checked in simulation and a one-tick-shifted sample point is caught: 3/3 mutants killed). On the transmit side, `test_can_tx_clock_mismatch` (ACKer 0.4 % fast or releasing the ACK late; arbitration winner 0.4 % fast or 1.2 % slow) killed all 19 sample-point survivors of the transmitter, which is now 157/186. Limits: no ACK or error frames (needs on-chip CRC-15), stuffing and CRC-15 done by the host, hard sync on SOF only, no hardware test, local runs rather than CI sign-off. Details: `docs/PROTOCOLS.md`. Worked example from idea to proofs, mutation testing and the clock test, on one page: [`WALKTHROUGH_CAN.md`](WALKTHROUGH_CAN.md).
+| claim | command (from `test/` unless noted) | expected |
+|---|---|---|
+| engine tests | `python run_cocotb.py` | 23/23 pass |
+| all protocol tests | `TESTMOD=test_protocols python run_cocotb.py` | 20/20 pass |
+| CAN only | `COCOTB_TEST_FILTER=test_can TESTMOD=test_protocols python run_cocotb.py` | 5/5 pass |
+| USB device | `TESTMOD=test_usb python run_cocotb.py` | 9/9 pass |
+| monitor mode | `TESTMOD=test_monitor python run_cocotb.py` | 14/14 pass |
+| a firmware proof | `cd formal && sby -f fw_can_tx.sby prove` | PASS |
+| assemble a protocol | `python3 tools/peasm.py firmware/swd.pe` (repo root) | 54 words |
 
-## Honest weaknesses
-See `docs/COMPETITIVE_REVIEW.md`. The biggest is that nothing has run on hardware. Status: **NO-GO for publish** until Harshitha says otherwise.
+## AI usage statement (draft for the form)
 
-## Checklist before submitting (each needs her OK)
-1. Choose the GitHub account, rename `top_module` to `tt_um_<github-user>_protoemu`, and fill `author`/`discord` in `info.yaml`.
-2. Review the USB RTL by hand; we recommend a read of `usb_dev.v` at minimum.
-3. **Public push** to a GitHub repo made from the TT IHP template. This triggers the free GDS Action. Then check
-   `docs/GITHUB_ACTION.md`: GDS, precheck, DRC/LVS, 48 MHz STA and gl_test must all be green.
-4. Optional: the Jane Street interest sign-up form. Non-binding, but it is a sign-up.
-5. Final Jane Street submission form when it is published (before 18 Jan 2027).
-6. No payment is needed. Jane Street funds the winners' tapeout. A self-funded TT shuttle would be about €1,680 for 24 tiles and is **not** planned.
+An AI assistant (Grok Bot) wrote most of the RTL, including the whole USB block, the firmware, the cocotb test benches and far-end models, the formal properties, the mutation tooling and the documentation, under Harshitha's direction. She chose the contest and the idea, set the rules the work ran under, and decided what came next. Because the same assistant wrote much of the design and many of the checks, acceptance rests on checks that don't depend on who wrote the code: far-end models written from datasheets, published known-answer vectors, unbounded formal proofs with negative controls, and mutation testing. [`AI_USB.md`](AI_USB.md) lists the bugs these caught, one of them in the AI's own checker. The line-by-line review of the USB RTL recorded there was done by the assistant; no human line-by-line review of it is recorded.
 
-## Update 2026-10-31: novelty features
-These features are built and verified in simulation and formal; there is no hardware run. See README "Novelty".
-- Monitor and checker mode.
-- FUZZ.
-- Proof-carrying firmware. Its proposer is scripted; state this honestly on the form, and do not call it AI-proposed.
+## Known limits (say these on the form too)
 
-Still DRAFT. Nothing is submitted or pushed. The form submission and any public push need Harshitha's OK.
+* Nothing has run on silicon or an FPGA. Everything is simulation, formal proof and the layout flow.
+* USB at full speed through Tiny Tapeout's pads is electrically unproven; low speed is the safer claim.
+* CAN can't acknowledge other nodes' frames or send error frames. That needs an on-chip CRC-15, which is not implemented; a hardware change is out of scope for this tapeout. The host does stuffing and the CRC.
+* PS/2 in both directions checks for host inhibit before each frame, not each bit (exact windows in [`ps2_inhibit_formal.md`](ps2_inhibit_formal.md)).
+* Mutation survivors marked harmless are arguments; only the ones marked "proved" are proofs.
+* Sign-off and test runs are local, not CI.
 
-## Update 2026-11-01: numbers to quote
-- Coverage 100 % line / 100 % toggle (304/304, 2404/2404).
-- RTL tests 23 + 8 + 1 + 13 PASS; gate level 22 (+1 skip) + 8 + 13 PASS.
-- All formal proofs PASS, including a 337 s unbounded proof that FUZZ P=0 equals the original program.
-- 10,895 cells, ~163.6 k µm², ~29 % of 6x4.
-- Honest weaknesses to add: data-bit faults need sniff compare (one provable protocol alias found); no proof of fault behaviour at P≠0; (the earlier intermittent monitor-test failure was a test-bench bug, fixed, 63/63 seeds pass); Direction 3: the scripted proposer remains the stronger one. A local open LLM proposer now exists (40/131 accepted, 4/137 mutants killed vs scripted 31/137). Present it as "AI proposes, formal checks", with these numbers, and do not overclaim.
-- Status: NOT submitted. Every checklist item still needs her OK.
+## Before submitting (each needs Harshitha's OK)
 
-### Local LLM property proposer, v2 update (Nov 2026)
-The scripted proposer is still stronger: 125/129 proved, 31/137 mutants killed. The local 7B LLM v2 (grammar, few-shot, 3 samples) proved 130 properties and killed 16/137, up from 4/137 in v1. Scripted ∪ LLM kills 32/137, with one new kill (i2c_master pc11_jmp+1). Counterexample repair and a proposer targeted at surviving mutants were measured and gave **no** extra kills. Formal verification rejected every false proposal. Full numbers are in docs/pcasm_llm_results.md. This is a supporting experiment, not a headline claim. Publish: NO-GO.
+1. Decide on the GitHub account; rename `top_module` in `info.yaml` to `tt_um_<github-user>_protoemu` and fill in `discord`.
+2. Decide whether to read the USB RTL (`src/usb_dev.v`, `src/usb_phy.v`) herself before submitting, and update the AI statement if she does.
+3. Make the repository public (the rules require a public link) from the Tiny Tapeout IHP template, so the GDS Action runs; check GDS, precheck and gl_test are green. This needs the Actions spending limit sorted out, or the custom-GDS route the FAQ allows for local hardening.
+4. Optional: record a short demo (for example the CAN arbitration waveform, or the demo-board script in simulation). Not required.
+5. Fill in the final Jane Street submission form when it is published.
+6. No payment is needed. Jane Street pays for the winners' tapeout.
