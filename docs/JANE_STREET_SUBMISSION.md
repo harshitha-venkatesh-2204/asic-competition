@@ -18,7 +18,7 @@ The worked example a judge should read first: [`WALKTHROUGH_CAN.md`](WALKTHROUGH
 | architecture and instruction set | done | [`info.md`](info.md), README "The chip" |
 | assembler or toolchain with example programs | done | `tools/peasm.py`, `firmware/*.pe` |
 | verification write-up | done | README "How it's verified", [`VERIFICATION.md`](VERIFICATION.md), [`PROTOCOLS.md`](PROTOCOLS.md) |
-| gate-level simulation (strongly recommended) | done | protocol suite 20/20 on the synthesized netlist ([log](../logs/test_protocols_gl_1129.log)); post-PnR netlist: engine 22/23 + 1 skipped by design, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 (the 11 that existed then) |
+| gate-level simulation (strongly recommended) | done | protocol suite 20/20 on the synthesized netlist ([log](../logs/test_protocols_gl_1129.log), 2026-11-29; the 21-test run with `test_can_tx_end_of_frame` is pending); post-PnR netlist: engine 22/23 + 1 skipped by design, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 (the 11 that existed then) |
 | how AI tools were used | done | README "How this was built", statement below |
 | video or demo (optional) | none | no chip or FPGA has run the design |
 
@@ -29,8 +29,8 @@ You need cocotb 2, Icarus Verilog 12 or later and SymbiYosys (the OSS CAD Suite 
 | claim | command (from `test/` unless noted) | expected |
 |---|---|---|
 | engine tests | `python run_cocotb.py` | 23/23 pass |
-| all protocol tests | `TESTMOD=test_protocols python run_cocotb.py` | 20/20 pass |
-| CAN only | `COCOTB_TEST_FILTER=test_can TESTMOD=test_protocols python run_cocotb.py` | 5/5 pass |
+| all protocol tests | `TESTMOD=test_protocols python run_cocotb.py` | 21/21 pass |
+| CAN only | `COCOTB_TEST_FILTER=test_can TESTMOD=test_protocols python run_cocotb.py` | 6/6 pass |
 | USB device | `TESTMOD=test_usb python run_cocotb.py` | 9/9 pass |
 | monitor mode | `TESTMOD=test_monitor python run_cocotb.py` | 14/14 pass |
 | a firmware proof | `cd formal && sby -f fw_can_tx.sby prove` | PASS |
@@ -44,7 +44,7 @@ An AI assistant (Grok Bot) wrote most of the RTL, including the whole USB block,
 
 * Nothing has run on silicon or an FPGA. Everything is simulation, formal proof and the layout flow.
 * USB at full speed through Tiny Tapeout's pads is electrically unproven; low speed is the safer claim.
-* CAN can't acknowledge other nodes' frames or send error frames. That needs an on-chip CRC-15, which is not implemented; a hardware change is out of scope for this tapeout. The host does stuffing and the CRC.
+* CAN can't acknowledge other nodes' frames or send error frames. That needs an on-chip CRC-15, which is not implemented; a hardware change is out of scope for this tapeout. The host does stuffing and the CRC. The transmitter does not see a dominant end-of-frame bit 7.
 * PS/2 in both directions checks for host inhibit before each frame, not each bit (exact windows in [`ps2_inhibit_formal.md`](ps2_inhibit_formal.md)).
 * Mutation survivors marked harmless are arguments; only the ones marked "proved" are proofs.
 * Sign-off and test runs are local, not CI.

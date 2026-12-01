@@ -1422,6 +1422,10 @@ class CanNode:
         # time in clocks (float, the chip's is CAN_BIT), where it samples (75 % of its own bit), and how many
         # clocks every recessive (rising) bus edge is late (a slow, RC-limited edge).
         self.bit, self.sp, self.rise_late = CAN_BIT, CAN_SP, 0
+        # Late error flag (default: none, 2026-11-30): (e, n) = drive n dominant bits starting at EOF bit e of the next
+        # frame, then stay in the frame for an 8-bit recessive error delimiter. A receiver that sees a local form error at
+        # EOF bit e-1 starts its error flag at EOF bit e (ISO 11898-1); the transmitter must see it to retransmit.
+        self.eof_flag = None
         self._out, self._rise_t = 1, 0
         set_ext(dut, CAN_RXD, 1)
 
@@ -1469,6 +1473,9 @@ class CanNode:
                     self.drive = self.tx[k]
                 elif ack_at is not None and k == ack_at:
                     self.drive = 0
+                elif (self.eof_flag and info and 'end' in info
+                      and 0 <= k - (info['end'] + 2 + self.eof_flag[0]) < self.eof_flag[1]):
+                    self.drive = 0                          # EOF bit e = raw index end + 2 + e
                 else:
                     self.drive = 1
             canbus = chip & self.drive
@@ -1501,7 +1508,10 @@ class CanNode:
                         continue
                     if info and self.ack and info['crc_ok'] and not (sending and self.tx_lost_at is None):
                         ack_at = info['end'] + 1
-                if info and len(raw) == info['end'] + 10:   # CRC delim, ACK, ACK delim, EOF
+                stop = info['end'] + 10 if info and 'end' in info else None   # CRC delim, ACK, ACK delim, EOF
+                if stop is not None and self.eof_flag:
+                    stop = max(stop, info['end'] + 2 + sum(self.eof_flag) + 8)   # + error delimiter
+                if info and len(raw) == stop:
                     info['acked'] = raw[info['end'] + 1] == 0
                     info['raw'] = list(raw)
                     self.frames.append(info)
@@ -1510,6 +1520,7 @@ class CanNode:
                         self.tx = None
                     sending = False
                     self.state, self.idle_since, self.drive = 'idle', cyc, 1
+                    self.eof_flag = None
             prev_chip = chip
 
 
@@ -1808,3 +1819,54 @@ async def test_can_tx_clock_mismatch(dut):
         await ClockCycles(dut.clk, 4 * CAN_BIT)
     if not os.environ.get('CAN_TXMM_SWEEP'):
         assert not bad, bad
+
+
+# End of frame (2026-11-30). can_tx.pe ends the readback at the 7th recessive bit in a row, counting from the ACK
+# slot (Y = 6 at lines 61 / 69 of the firmware). These two scenarios make that count observable; the earlier tests
+# could not tell 6 from 7 (docs/fw_mutants_can_tx_rerun_1130.md).
+def can_eof_readback(post):
+    """Host-side model of the firmware's end-of-frame rule: the bus bits from the ACK slot on, up to and including
+    the 7th recessive bit in a row, padded with 1s to a byte."""
+    out, run = [], 0
+    for b in post:
+        out.append(b)
+        run = run + 1 if b else 0
+        if run == 7:
+            break
+    return out + [1] * (-len(out) % 8)
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_can_tx_end_of_frame(dut):
+    """1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
+    host knows to retransmit. 2) The same flag at EOF bit 7 comes after the engine has halted (known limit: the
+    transmitter-side check of EOF bit 7 is not done, docs/PROTOCOLS.md). 3) The chip (0x100, no data) loses at ID
+    bit 3 of the first stream byte to 0x0F8, whose ID then has 5 recessive bits in a row: the receive loop must not
+    take that run for an end of frame (it is reset by every dominant bit and needs 7)."""
+    h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
+    for e, ident, data in [(6, 0x123, [0xDE, 0xAD]), (7, 0x555, [0xA5])]:
+        node.eof_flag = (e, 6)
+        pad, bits, rb, st = await can_tx(h, ident, data)
+        await ClockCycles(dut.clk, 8 * CAN_BIT)          # the node finishes the error delimiter
+        f = node.frames[-1]
+        assert not st & ST_FLAG and (f['ident'], f['data'], f['crc_ok'], f['acked']) == (ident, data, True, True), f
+        assert rb[:len(bits)] == bits, 'readback differs from the sent stream'
+        post = [0, 1] + [1 if not (e <= i < e + 6) else 0 for i in range(1, 8 + 12)] + [1] * 8
+        want = can_eof_readback(post)
+        assert rb[len(bits):] == want, (e, rb[len(bits):], want)
+        dut._log.info(f'CAN TX error flag at EOF bit {e}: readback after the stream {rb[len(bits):]} '
+                      f'({"flag seen, host retransmits" if 0 in rb[len(bits) + 1:] else "engine had halted"})')
+    # 3) late recessive run after losing arbitration
+    node.send(0x0F8, [0x3C])
+    pad, bits, rb, st = await can_tx(h, 0x100, [])
+    lost = next(i for i, (a, b) in enumerate(zip(bits, rb)) if a != b)
+    assert lost == pad + 3 and lost % 8 != 7 and st & ST_FLAG, (lost, pad, hex(st))   # ID bit 3, bits 1..7 path
+    assert rb[lost + 1:lost + 7] == [1] * 5 + [0], rb[lost + 1:lost + 7]                # 5 recessive, stuff bit
+    frames = can_split(rb)
+    rx = can_parse(frames[0]) if len(frames) == 1 else None
+    assert rx and (rx['ident'], rx['data'], rx['crc_ok']) == (0x0F8, [0x3C], True), (len(frames), rx)
+    assert node.tx_done[-1] is None and node.frames[-1]['ident'] == 0x0F8
+    assert node.chip_edges == {0}, sorted(node.chip_edges)
+    assert not node.errors, node.errors[:5]
+    dut._log.info(f'CAN TX lost at ID bit 3 (stream bit {lost}) to 0x0F8, 5 recessive bits follow: winner received '
+                  f'intact')
