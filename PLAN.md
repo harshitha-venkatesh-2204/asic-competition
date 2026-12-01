@@ -403,3 +403,23 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ Tests: `test_protocols` **20/20 RTL** (`logs/test_protocols_rtl_1129.log`, 359 s). **20/20 GL** (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1129.log`, 1351 s, 21:28-21:50 CST; recorded in a follow-up PR after PR #40 merged).
 - ⏭ Next: the 8 end-of-frame-count survivors (a test where a 6- vs 7-recessive end of frame differs, e.g. an error/overload flag
   right after EOF, or a proof that Y = 6..8 is equivalent); keep CRC-15 ISA change and the PS/2 per-bit-inhibit fix deferred.
+
+## Status 2026-11-30 (test-only change, no RTL or firmware change)
+- ✅ New test `test_can_tx_end_of_frame` (`test/test_protocols.py`; `CanNode.eof_flag`, default off, so older tests are
+  unchanged): (1) a receiver's error flag starting at EOF bit 6 (local form error at EOF bit 5, ISO 11898-1) must appear in
+  the readback so the host can retransmit; (2) the same flag at EOF bit 7 arrives after the engine has halted (pins a
+  **newly documented limit**: the transmitter does not check EOF bit 7); (3) chip 0x100 loses at ID bit 3 of the first
+  stream byte to 0x0F8 (5 recessive ID bits follow) and still receives the winner intact. **PASS RTL.**
+- ✅ Real re-run of the 29 `can_tx.pe` survivors (`logs/fw_mutants_can_tx_rerun_1130.log`, `docs/fw_mutants_can_tx_rerun_1130.md`,
+  env vars unset in the script, 21:23-21:26 CST): **5/29 killed** -> **can_tx.pe is 162/186** (was 157/186). Killed: line 69
+  `set y 5` (halts at EOF 5, misses the flag), line 34 `set y 6` deleted (Y = byte counter 4 ends the frame inside the
+  winner's ID: the old "RTR/IDE are dominant" argument was wrong), and 3 padding mutants (76 delete / nop, 79 delete).
+- 24 left: 6 end-of-frame count, argued (lines 34/53 ±1 equivalent for frame-caused losses: next dominant bit resets Y,
+  stuffing caps recessive runs at 5; line 61 ±1 only for unacknowledged frames, harmless), 6 padding timing, 8 start-up,
+  3 open-drain, 1 undriven ACK slot (fails the proof, NC3).
+- ✅ Tests: `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1130.log`, 294 s). GL (synth netlist, 21 tests) **started 21:23 CST under nohup, still running at merge time** (`logs/test_protocols_gl_1130.log`, not committed yet); last complete GL: 20/20 on 2026-11-29.
+- Docs: README (score, suite count, known limit), WALKTHROUGH_CAN (sections 1, 3, 5, 7), PROTOCOLS (two new rows),
+  HISTORY, JANE_STREET_SUBMISSION (21/21, CAN 6/6, limit).
+- ⏭ Next: the EOF-bit-7 limit is a small firmware fix (Y = 7 in the receive loop after a dominant ACK, host reads one more
+  byte), needs a re-run of the can_tx proof and mutation; or a judge-facing pass on the 17 "harmless" can_tx survivors
+  (start-up / open-drain / padding timing). CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.
