@@ -1823,7 +1823,7 @@ async def test_can_tx_clock_mismatch(dut):
 
 # End of frame (2026-11-30). can_tx.pe ends the readback at the 7th recessive bit in a row, counting from the ACK
 # slot (Y = 6 at lines 61 / 69 of the firmware). These two scenarios make that count observable; the earlier tests
-# could not tell 6 from 7 (docs/fw_mutants_can_tx_eof_1130.md).
+# could not tell 6 from 7 (docs/fw_mutants_can_tx_rerun_1130.md).
 def can_eof_readback(post):
     """Host-side model of the firmware's end-of-frame rule: the bus bits from the ACK slot on, up to and including
     the 7th recessive bit in a row, padded with 1s to a byte."""
