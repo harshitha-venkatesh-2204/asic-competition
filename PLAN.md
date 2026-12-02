@@ -437,3 +437,11 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   (`logs/test_protocols_rtl_1201.log`, 328 s, 21:20-21:26 CST).
 - ✅ Formal: `formal/fw/can_tx.hex` + invariant regenerated (3292 states); `fw_can_tx.sby` prove **PASS**
   (`logs/fw_can_tx_prove_1201.log`, 93 s).
+- ✅ GL: `test_protocols` **21/21 GL** with the fix (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1201.log`,
+  1418 s, 21:20-21:44 CST).
+- ✅ Negative controls re-run on the fixed firmware (`logs/negctl_can_1201.sh`, `logs/negctl_can_1201.log`): NC1 (keep
+  transmitting after a lost bit) and NC2 (one bit 1 tick short) **FAIL as expected**. NC3: see below.
+- ⏳ Running at merge time (under nohup, not a gate): full `can_tx.pe` mutation re-run, all mutants, env vars unset
+  (`logs/dec01_runs.sh` -> `logs/fw_mutants_can_tx_1201.log`, `docs/fw_mutants_can_tx_1201.md` when done; 87/186 evaluated at
+  21:52 CST); `fw_can_tx.sby cover` depth 160 (`logs/fw_can_tx_cover_1201.log`, started 21:23 CST). The last complete score
+  is 162/186 (firmware before the fix).

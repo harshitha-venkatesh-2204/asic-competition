@@ -18,7 +18,7 @@ The worked example a judge should read first: [`WALKTHROUGH_CAN.md`](WALKTHROUGH
 | architecture and instruction set | done | [`info.md`](info.md), README "The chip" |
 | assembler or toolchain with example programs | done | `tools/peasm.py`, `firmware/*.pe` |
 | verification write-up | done | README "How it's verified", [`VERIFICATION.md`](VERIFICATION.md), [`PROTOCOLS.md`](PROTOCOLS.md) |
-| gate-level simulation (strongly recommended) | done | protocol suite 21/21 on the synthesized netlist ([log](../logs/test_protocols_gl_1130.log), 2026-11-30); post-PnR netlist: engine 22/23 + 1 skipped by design, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 (the 11 that existed then) |
+| gate-level simulation (strongly recommended) | done | protocol suite 21/21 on the synthesized netlist ([log](../logs/test_protocols_gl_1201.log), 2026-12-01, with the CAN end-of-frame fix); post-PnR netlist: engine 22/23 + 1 skipped by design, USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 (the 11 that existed then) |
 | how AI tools were used | done | README "How this was built", statement below |
 | video or demo (optional) | none | no chip or FPGA has run the design |
 
