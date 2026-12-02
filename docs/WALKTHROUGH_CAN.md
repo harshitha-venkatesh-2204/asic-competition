@@ -50,7 +50,7 @@ The tests, in [`test/test_protocols.py`](../test/test_protocols.py):
 * `test_can_rx_clock_mismatch` and `test_can_tx_clock_mismatch` are described in section 6.
 * `test_can_tx_end_of_frame` makes the end of the frame matter. Another node flags an error at end-of-frame bit 6, and the chip's readback must show it, so the host knows to retransmit. The same flag at bit 7 comes after the chip has stopped reading (a known limit, section 7). And the chip loses arbitration early to an ID with five recessive bits in a row, which it must not mistake for the end of a frame.
 
-All six pass on the RTL (whole suite 21/21, [RTL log](../logs/test_protocols_rtl_1130.log)). The first five also pass on the gate-level netlist (suite 20/20, [gate-level log](../logs/test_protocols_gl_1129.log)); the gate-level run with the sixth is pending.
+All six pass on the RTL (whole suite 21/21, [RTL log](../logs/test_protocols_rtl_1130.log)). All six also pass on the gate-level netlist (suite 21/21, [gate-level log](../logs/test_protocols_gl_1130.log), 2026-11-30).
 
 ![The chip losing arbitration](img/can_arbitration_loss.png)
 

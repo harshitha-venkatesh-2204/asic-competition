@@ -417,7 +417,7 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - 24 left: 6 end-of-frame count, argued (lines 34/53 ±1 equivalent for frame-caused losses: next dominant bit resets Y,
   stuffing caps recessive runs at 5; line 61 ±1 only for unacknowledged frames, harmless), 6 padding timing, 8 start-up,
   3 open-drain, 1 undriven ACK slot (fails the proof, NC3).
-- ✅ Tests: `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1130.log`, 294 s). GL (synth netlist, 21 tests) **started 21:23 CST under nohup, still running at merge time** (`logs/test_protocols_gl_1130.log`, not committed yet); last complete GL: 20/20 on 2026-11-29.
+- ✅ Tests: `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1130.log`, 294 s). **21/21 GL** (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1130.log`, 1181 s, 21:23-21:43 CST; finished after PR #43 merged, recorded 2026-12-01).
 - Docs: README (score, suite count, known limit), WALKTHROUGH_CAN (sections 1, 3, 5, 7), PROTOCOLS (two new rows),
   HISTORY, JANE_STREET_SUBMISSION (21/21, CAN 6/6, limit).
 - ⏭ Next: the EOF-bit-7 limit is a small firmware fix (Y = 7 in the receive loop after a dominant ACK, host reads one more

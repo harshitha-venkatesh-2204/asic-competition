@@ -21,7 +21,7 @@ It's my entry to the [Jane Street protocol-emulator ASIC competition](https://bl
 | architecture and instruction set | [`docs/info.md`](docs/info.md) (the Tiny Tapeout datasheet page), [the chip](#the-chip) below |
 | assembler or toolchain with example programs | [`tools/peasm.py`](tools/peasm.py), one program per protocol in [`firmware/`](firmware) |
 | write-up of the verification approach | [how it's verified](#how-its-verified), [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) |
-| gate-level simulation (strongly recommended) | [protocol suite at gate level](logs/test_protocols_gl_1129.log), 20/20 (2026-11-29; the 21st test, added 2026-11-30, is passing on RTL, gate-level run pending) |
+| gate-level simulation (strongly recommended) | [protocol suite at gate level](logs/test_protocols_gl_1130.log), 21/21 (2026-11-30) |
 | how AI tools were used | [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) |
 | video or demo (optional) | none yet: no chip or FPGA has run this |
 
@@ -93,7 +93,7 @@ Every proof has at least one negative control: a one-instruction firmware bug th
 
 ## How it's verified
 
-**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 21. The protocol suite passes 21/21 on RTL ([log](logs/test_protocols_rtl_1130.log)) and 20/20 on that gate-level netlist before the newest CAN test ([log](logs/test_protocols_gl_1129.log), 2026-11-29); the 21-test gate-level run was started on 2026-11-30 and its result is not recorded yet. One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
+**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 21. The protocol suite passes 21/21 on RTL ([log](logs/test_protocols_rtl_1130.log)) and 21/21 on that gate-level netlist ([log](logs/test_protocols_gl_1130.log), 2026-11-30). One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
 
 **Formal.** SymbiYosys proofs run each firmware on the real `pe_core.v`, with any host data, any FIFO timing and any far-end behaviour. They use k-induction, so the result holds for all time. A plain bounded check covers only a fixed number of cycles. The core, the FIFOs, the USB state machine and the watchdog have their own proofs. For protocols where a claim could pass vacuously, a cover run shows the interesting state is actually reachable.
 
