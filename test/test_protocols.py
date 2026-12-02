@@ -1587,9 +1587,10 @@ async def test_can_tx_ack_and_crc(dut):
         assert rb[:len(bits)] == bits, f'{ident:#x}: readback differs from the sent stream'
         ack = rb[len(bits)]                              # bit 7 of the byte after the stream
         assert ack == (1 if bad else 0) and f['acked'] == (not bad), (ident, ack, f['acked'])
-        assert len(rb) == len(bits) + 8, (len(rb), len(bits))
-        # the byte after the stream: ACK slot, then recessive (ACK delimiter, EOF; padded with 1s)
-        assert rb[len(bits):] == [ack] + [1] * 7, rb[len(bits):]
+        # after the stream: ACK slot, then recessive (ACK delimiter, EOF; padded with 1s). ACKed: 2 bytes (the engine
+        # reads through EOF bit 7, 2026-12-01); not ACKed: 1 byte (ends 7 recessive bits after the ACK slot)
+        assert len(rb) == len(bits) + (8 if bad else 16), (len(rb), len(bits))
+        assert rb[len(bits):] == can_eof_readback([ack] + [1] * 20), rb[len(bits):]
         dut._log.info(f'CAN TX id {ident:#05x} dlc {len(data)}: {len(bits) - pad} bits, '
                       f'{"NOT " if bad else ""}ACKed, crc_ok {f["crc_ok"]}')
     assert node.chip_edges == {0}, f'TXD edges off the bit grid: {sorted(node.chip_edges)}'
@@ -1629,7 +1630,7 @@ async def test_can_tx_arbitration(dut):
     assert node.tx_done[-1] == 2, f'node should lose at raw bit 2 (ID bit 1), got {node.tx_done}'
     f = node.frames[-1]
     assert (f['ident'], f['data'], f['crc_ok'], f['acked']) == (0x100, [1, 2, 3, 4, 5], True, True), f
-    assert rb[:len(bits)] == bits and rb[len(bits):] == [0] + [1] * 7, rb[len(bits):]
+    assert rb[:len(bits)] == bits and rb[len(bits):] == [0] + [1] * 15, rb[len(bits):]
     # 3) chip 0x2A5 vs node 0x2A4 (8 data bytes): the chip loses on the LAST bit of a stream byte
     #    (stream bit 15: the bit-8 copy of the check), then receives a long winner frame
     node.send(0x2A4, [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88])
@@ -1780,7 +1781,7 @@ async def can_tx_mismatch_case(h, node, kind, ratio, late, chip, other):
             ok, why = False, f'node saw {f.get("ident")} crc_ok {f.get("crc_ok")} acked {f.get("acked")}'
         elif rb[:len(bits)] != bits:
             ok, why = False, 'readback differs from the sent stream'
-        elif rb[len(bits):] != [0] + [1] * 7:
+        elif rb[len(bits):] != [0] + [1] * 15:
             ok, why = False, f'ACK byte read back as {rb[len(bits):]}'
     else:
         frames = can_split(rb)
@@ -1821,17 +1822,19 @@ async def test_can_tx_clock_mismatch(dut):
         assert not bad, bad
 
 
-# End of frame (2026-11-30). can_tx.pe ends the readback at the 7th recessive bit in a row, counting from the ACK
-# slot (Y = 6 at lines 61 / 69 of the firmware). These two scenarios make that count observable; the earlier tests
-# could not tell 6 from 7 (docs/fw_mutants_can_tx_rerun_1130.md).
+# End of frame (2026-11-30, updated 2026-12-01). can_tx.pe ends the readback at the 8th recessive bit in a row after
+# a dominant bit (Y = 7 at the receive loop's dominant branch: ACK delimiter + EOF bits 1..7), or at the 7th counting
+# from a recessive ACK slot (Y = 6 at the ackslot label; unacknowledged, the host retransmits anyway). These
+# scenarios make that count observable; the earlier tests could not tell 6 from 7 (docs/fw_mutants_can_tx_rerun_1130.md).
 def can_eof_readback(post):
     """Host-side model of the firmware's end-of-frame rule: the bus bits from the ACK slot on, up to and including
-    the 7th recessive bit in a row, padded with 1s to a byte."""
-    out, run = [], 0
+    the 8th recessive bit in a row after a dominant bit (7th if the ACK slot itself is recessive), padded with 1s to
+    a byte."""
+    out, run, need = [], 0, 7
     for b in post:
         out.append(b)
-        run = run + 1 if b else 0
-        if run == 7:
+        run, need = (run + 1, need) if b else (0, 8)
+        if run == need:
             break
     return out + [1] * (-len(out) % 8)
 
@@ -1839,10 +1842,10 @@ def can_eof_readback(post):
 @cocotb.test(timeout_time=60, timeout_unit="ms")
 async def test_can_tx_end_of_frame(dut):
     """1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
-    host knows to retransmit. 2) The same flag at EOF bit 7 comes after the engine has halted (known limit: the
-    transmitter-side check of EOF bit 7 is not done, docs/PROTOCOLS.md). 3) The chip (0x100, no data) loses at ID
-    bit 3 of the first stream byte to 0x0F8, whose ID then has 5 recessive bits in a row: the receive loop must not
-    take that run for an end of frame (it is reset by every dominant bit and needs 7)."""
+    host knows to retransmit. 2) The same flag at EOF bit 7 must also show (ISO 11898-1: the frame is valid for its
+    transmitter only after EOF bit 7; until 2026-12-01 the engine halted at EOF bit 6 and missed it). 3) The chip
+    (0x100, no data) loses at ID bit 3 of the first stream byte to 0x0F8, whose ID then has 5 recessive bits in a
+    row: the receive loop must not take that run for an end of frame (it is reset by every dominant bit and needs 8)."""
     h, node = await can_setup(dut, 'can_tx.pe', env='CAN_TX_FW')
     for e, ident, data in [(6, 0x123, [0xDE, 0xAD]), (7, 0x555, [0xA5])]:
         node.eof_flag = (e, 6)
@@ -1854,8 +1857,9 @@ async def test_can_tx_end_of_frame(dut):
         post = [0, 1] + [1 if not (e <= i < e + 6) else 0 for i in range(1, 8 + 12)] + [1] * 8
         want = can_eof_readback(post)
         assert rb[len(bits):] == want, (e, rb[len(bits):], want)
+        assert 0 in rb[len(bits) + 1:], (e, 'error flag not seen')
         dut._log.info(f'CAN TX error flag at EOF bit {e}: readback after the stream {rb[len(bits):]} '
-                      f'({"flag seen, host retransmits" if 0 in rb[len(bits) + 1:] else "engine had halted"})')
+                      f'(flag seen, host retransmits)')
     # 3) late recessive run after losing arbitration
     node.send(0x0F8, [0x3C])
     pad, bits, rb, st = await can_tx(h, 0x100, [])

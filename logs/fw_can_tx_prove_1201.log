@@ -1,0 +1,52 @@
+Tue Dec  1 21:21:32 CST 2026
+SBY 21:21:32 [fw_can_tx_prove] Removing directory '/workspace/asic-competition/formal/fw_can_tx_prove'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/../src/pe_fifo.v' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/pe_fifo.v'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/../src/pe_core.v' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/pe_core.v'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/fw_can_tx.sv' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/fw_can_tx.sv'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/fw_common.vh' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/fw_common.vh'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/fw/can_tx.hex' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/can_tx.hex'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/fw/can_tx_xinv.vh' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/can_tx_xinv.vh'.
+SBY 21:21:32 [fw_can_tx_prove] Copy '/workspace/asic-competition/formal/fw/can_tx_labels.vh' to '/workspace/asic-competition/formal/fw_can_tx_prove/src/can_tx_labels.vh'.
+SBY 21:21:32 [fw_can_tx_prove] engine_0: smtbmc yices
+SBY 21:21:32 [fw_can_tx_prove] base: starting process "cd fw_can_tx_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:21:33 [fw_can_tx_prove] base: Warning: Deep recursion in AST simplifier.
+SBY 21:21:33 [fw_can_tx_prove] base: Does this design contain overly long or deeply nested expressions, or excessive recursion?
+SBY 21:22:58 [fw_can_tx_prove] base: finished (returncode=0)
+SBY 21:22:58 [fw_can_tx_prove] prep: starting process "cd fw_can_tx_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:22:59 [fw_can_tx_prove] prep: finished (returncode=0)
+SBY 21:22:59 [fw_can_tx_prove] smt2: starting process "cd fw_can_tx_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:23:00 [fw_can_tx_prove] smt2: finished (returncode=0)
+SBY 21:23:00 [fw_can_tx_prove] engine_0.basecase: starting process "cd fw_can_tx_prove; yosys-smtbmc -s yices --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 21:23:00 [fw_can_tx_prove] engine_0.induction: starting process "cd fw_can_tx_prove; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 21:23:00 [fw_can_tx_prove] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 21:23:00 [fw_can_tx_prove] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 21:23:01 [fw_can_tx_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 21:23:01 [fw_can_tx_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 21:23:01 [fw_can_tx_prove] engine_0.induction: ##   0:00:01  Trying induction in step 4..
+SBY 21:23:02 [fw_can_tx_prove] engine_0.basecase: ##   0:00:01  Checking assumptions in step 1..
+SBY 21:23:02 [fw_can_tx_prove] engine_0.basecase: ##   0:00:01  Checking assertions in step 1..
+SBY 21:23:02 [fw_can_tx_prove] engine_0.induction: ##   0:00:01  Trying induction in step 3..
+SBY 21:23:02 [fw_can_tx_prove] engine_0.induction: ##   0:00:02  Trying induction in step 2..
+SBY 21:23:03 [fw_can_tx_prove] engine_0.basecase: ##   0:00:02  Checking assumptions in step 2..
+SBY 21:23:03 [fw_can_tx_prove] engine_0.basecase: ##   0:00:02  Checking assertions in step 2..
+SBY 21:23:04 [fw_can_tx_prove] engine_0.basecase: ##   0:00:03  Checking assumptions in step 3..
+SBY 21:23:04 [fw_can_tx_prove] engine_0.basecase: ##   0:00:03  Checking assertions in step 3..
+SBY 21:23:04 [fw_can_tx_prove] engine_0.basecase: ##   0:00:04  Status: passed
+SBY 21:23:05 [fw_can_tx_prove] engine_0.basecase: finished (returncode=0)
+SBY 21:23:05 [fw_can_tx_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 21:23:05 [fw_can_tx_prove] engine_0.induction: ##   0:00:05  Temporal induction successful.
+SBY 21:23:05 [fw_can_tx_prove] engine_0.induction: ##   0:00:05  Status: passed
+SBY 21:23:05 [fw_can_tx_prove] engine_0.induction: finished (returncode=0)
+SBY 21:23:05 [fw_can_tx_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 21:23:05 [fw_can_tx_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:32 (92)
+SBY 21:23:05 [fw_can_tx_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:31 (91)
+SBY 21:23:05 [fw_can_tx_prove] summary: engine_0 (smtbmc yices) returned pass for basecase
+SBY 21:23:05 [fw_can_tx_prove] summary: engine_0 (smtbmc yices) returned pass for induction
+SBY 21:23:05 [fw_can_tx_prove] summary: engine_0 did not produce any traces
+SBY 21:23:05 [fw_can_tx_prove] summary: successful proof by k-induction.
+SBY 21:23:05 [fw_can_tx_prove] DONE (PASS, rc=0)
+
+real	1m33.161s
+user	1m30.979s
+sys	0m1.176s
+Tue Dec  1 21:23:05 CST 2026

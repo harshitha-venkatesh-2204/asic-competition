@@ -1,0 +1,13 @@
+== NC1 (K3): after losing arbitration, keep transmitting (lostA: jmp bit [11] -> jmp txi)
+/tmp/tmp.Fm0IhaxCGN/formal/fw/can_tx_xinv.vh 7728 states; HALT reachable monitor checks passed
+SBY 21:32:36 [fw_can_tx_prove] summary:   failed assertion fw_can_tx._witness_.check_fw_can_tx_sv_45_assert_200239 at fw_can_tx.sv:45.17-45.27
+NEGCTL can_tx FAILED AS EXPECTED (/tmp/tmp.Fm0IhaxCGN)
+== NC2 (K2): one bit 1 tick short (mid: jmp chk [7] -> [6])
+/tmp/tmp.JESlI1k1Qf/formal/fw/can_tx_xinv.vh 10339 states; HALT reachable monitor checks passed
+SBY 21:51:17 [fw_can_tx_prove] summary:   failed assertion fw_can_tx._witness_.check_fw_can_tx_sv_44_assert_254239 at fw_can_tx.sv:44.29-44.47
+NEGCTL can_tx FAILED AS EXPECTED (/tmp/tmp.JESlI1k1Qf)
+== NC3 (K4): ACK slot not forced recessive (ackslot: set pin TXD 1 -> nop)
+/tmp/tmp.hP7OF9zga4/formal/fw/can_tx_xinv.vh 4496 states; HALT reachable monitor checks passed
+SBY 21:56:13 [fw_can_tx_prove] summary:   failed assertion fw_can_tx._witness_.check_fw_can_tx_sv_46_assert_116198 at fw_can_tx.sv:46.16-46.26
+NEGCTL can_tx FAILED AS EXPECTED (/tmp/tmp.hP7OF9zga4)
+DONE

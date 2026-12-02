@@ -21,7 +21,7 @@ It's my entry to the [Jane Street protocol-emulator ASIC competition](https://bl
 | architecture and instruction set | [`docs/info.md`](docs/info.md) (the Tiny Tapeout datasheet page), [the chip](#the-chip) below |
 | assembler or toolchain with example programs | [`tools/peasm.py`](tools/peasm.py), one program per protocol in [`firmware/`](firmware) |
 | write-up of the verification approach | [how it's verified](#how-its-verified), [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) |
-| gate-level simulation (strongly recommended) | [protocol suite at gate level](logs/test_protocols_gl_1129.log), 20/20 (2026-11-29; the 21st test, added 2026-11-30, is passing on RTL, gate-level run pending) |
+| gate-level simulation (strongly recommended) | [protocol suite at gate level](logs/test_protocols_gl_1201.log), 21/21 (2026-12-01) |
 | how AI tools were used | [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) |
 | video or demo (optional) | none yet: no chip or FPGA has run this |
 
@@ -84,7 +84,7 @@ The first two rows and USB are the original design. Everything below them was ad
 | [PS/2 both directions](docs/PROTOCOLS.md#ps2-device-both-directions-firmwareps2_device_bidirpe-59-words) | 59 | PS/2 host that sends commands and checks ACK | [`fw_ps2_device_bidir.sby`](formal/fw_ps2_device_bidir.sby), [inhibit windows](docs/ps2_inhibit_formal.md) | [173/197](docs/fw_mutants_ps2_bidir.md) |
 | [ARM SWD probe](docs/PROTOCOLS.md#arm-swd-probe-firmwareswdpe-54-words) | 54 | ADIv5 debug port with memory access, WAIT and FAULT | [`fw_swd.sby`](formal/fw_swd.sby) | [129/173](docs/fw_mutants_swd.md) |
 | [JTAG probe](docs/PROTOCOLS.md#jtag-probe-firmwarejtagpe-12-words) | 12 | IEEE 1149.1 TAP, all 16 states | [`fw_jtag.sby`](formal/fw_jtag.sby) | [32/38](docs/fw_mutants_jtag.md) |
-| [CAN 2.0A](docs/WALKTHROUGH_CAN.md): transmitter with arbitration, listen-only receiver | 59 and 16 | two-node wired-AND bus, ACKs only good CRCs | [`fw_can_tx.sby`](formal/fw_can_tx.sby), [`fw_can_rx.sby`](formal/fw_can_rx.sby) | [162/186](docs/fw_mutants_can_tx_rerun_1130.md) and [45/52](docs/fw_mutants_can_rx.md) |
+| [CAN 2.0A](docs/WALKTHROUGH_CAN.md): transmitter with arbitration, listen-only receiver | 59 and 16 | two-node wired-AND bus, ACKs only good CRCs | [`fw_can_tx.sby`](formal/fw_can_tx.sby), [`fw_can_rx.sby`](formal/fw_can_rx.sby) | [162/186](docs/fw_mutants_can_tx_rerun_1130.md) (before the 2026-12-01 end-of-frame fix; full re-run in progress) and [45/52](docs/fw_mutants_can_rx.md) |
 | USB 1.1 device (fixed hardware) | `src/usb_*.v` | host model plus chapter 9 requests | [`usb_dev.sby`](formal/usb_dev.sby), loopback for 0 to 2 byte packets | [488/509](docs/usb_mutants_auto.md) RTL mutants |
 
 The mutation scores are the recorded runs. SWD and PS/2 device-to-host each gain one kill (130/173 and 107/117) after a test-bench fix. The CAN and PS/2 two-way scores include a re-run after test cases were added for a gap the first run exposed. Each doc has the history. Every survivor is listed, with the reason it's judged harmless. Those reasons are arguments, not proofs, and the docs say which is which.
@@ -93,7 +93,7 @@ Every proof has at least one negative control: a one-instruction firmware bug th
 
 ## How it's verified
 
-**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 21. The protocol suite passes 21/21 on RTL ([log](logs/test_protocols_rtl_1130.log)) and 20/20 on that gate-level netlist before the newest CAN test ([log](logs/test_protocols_gl_1129.log), 2026-11-29); the 21-test gate-level run was started on 2026-11-30 and its result is not recorded yet. One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
+**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 21. The protocol suite passes 21/21 on RTL ([log](logs/test_protocols_rtl_1201.log), 2026-12-01, after the CAN end-of-frame fix) and 21/21 on that gate-level netlist ([log](logs/test_protocols_gl_1201.log), 2026-12-01). One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
 
 **Formal.** SymbiYosys proofs run each firmware on the real `pe_core.v`, with any host data, any FIFO timing and any far-end behaviour. They use k-induction, so the result holds for all time. A plain bounded check covers only a fixed number of cycles. The core, the FIFOs, the USB state machine and the watchdog have their own proofs. For protocols where a claim could pass vacuously, a cover run shows the interesting state is actually reachable.
 
@@ -122,7 +122,7 @@ This sign-off was run locally, with the same LibreLane version as the Tiny Tapeo
 
 * No chip or FPGA has run any of this. Everything is simulation, formal proof and the layout flow.
 * USB at full speed through Tiny Tapeout's pads is electrically unproven. Low speed is the safer claim. The loopback proof covers packets of 0 to 2 bytes.
-* CAN can't acknowledge other nodes' frames or send error frames. That needs a CRC-15 unit on chip. It is not implemented; a hardware change is out of scope for this tapeout, because the RTL was frozen and signed off. The host does bit stuffing and the CRC. The transmitter stops reading the bus at end-of-frame bit 6, so a dominant bit 7 (which should make a transmitter retransmit) goes unseen. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
+* CAN can't acknowledge other nodes' frames or send error frames. That needs a CRC-15 unit on chip. It is not implemented; a hardware change is out of scope for this tapeout, because the RTL was frozen and signed off. The host does bit stuffing and the CRC. Since 2026-12-01 the transmitter reads through end-of-frame bit 7 (a one-instruction firmware fix, still 59 words), so a dominant bit 7 shows in the readback and the host can retransmit; it does not retransmit by itself. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
 * PS/2 in both directions checks whether the host is inhibiting the clock before each frame, not before each bit. A host that starts inhibiting 1 to 3 ticks (10 to 30 µs) before a device-to-host frame, or 1 to 5 ticks before a host-to-device frame, is missed and that byte is lost. Older inhibits are proved to be honoured. The exact windows are in [`docs/ps2_inhibit_formal.md`](docs/ps2_inhibit_formal.md).
 * SWD retries on WAIT and aborts on FAULT in host software, as CMSIS-DAP does.
 * The mutation survivors listed as harmless are arguments. Only the ones marked "proved" are proofs.

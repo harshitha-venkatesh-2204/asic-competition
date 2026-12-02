@@ -417,9 +417,36 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - 24 left: 6 end-of-frame count, argued (lines 34/53 ±1 equivalent for frame-caused losses: next dominant bit resets Y,
   stuffing caps recessive runs at 5; line 61 ±1 only for unacknowledged frames, harmless), 6 padding timing, 8 start-up,
   3 open-drain, 1 undriven ACK slot (fails the proof, NC3).
-- ✅ Tests: `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1130.log`, 294 s). GL (synth netlist, 21 tests) **started 21:23 CST under nohup, still running at merge time** (`logs/test_protocols_gl_1130.log`, not committed yet); last complete GL: 20/20 on 2026-11-29.
+- ✅ Tests: `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1130.log`, 294 s). **21/21 GL** (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1130.log`, 1181 s, 21:23-21:43 CST; finished after PR #43 merged, recorded 2026-12-01).
 - Docs: README (score, suite count, known limit), WALKTHROUGH_CAN (sections 1, 3, 5, 7), PROTOCOLS (two new rows),
   HISTORY, JANE_STREET_SUBMISSION (21/21, CAN 6/6, limit).
 - ⏭ Next: the EOF-bit-7 limit is a small firmware fix (Y = 7 in the receive loop after a dominant ACK, host reads one more
   byte), needs a re-run of the can_tx proof and mutation; or a judge-facing pass on the 17 "harmless" can_tx survivors
   (start-up / open-drain / padding timing). CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-01 (firmware-only change: can_tx.pe EOF bit 7; no RTL change)
+- ✅ GL record: `test_protocols` **21/21 GL** for the 2026-11-30 firmware (`logs/test_protocols_gl_1130.log`, 21:23-21:43 CST)
+  committed; README, WALKTHROUGH_CAN and JANE_STREET_SUBMISSION no longer say "pending".
+- ✅ **EOF-bit-7 fix** (`firmware/can_tx.pe`, receive loop line 71: `set y 6` -> `set y 7`; **59 words before and after**, 64
+  max). A dominant bit now resets the recessive-run counter to 8 in a row, so after a dominant ACK the engine reads the ACK
+  delimiter + EOF bits 1..7 and a dominant EOF bit 7 (ISO 11898-1: the frame is valid for the transmitter only after bit 7)
+  reaches the host. The host already reads until HALT, so it simply gets one more byte. A recessive ACK slot still starts at
+  Y = 6 (ends at EOF bit 5; unacknowledged, the host retransmits anyway). The known limit is removed from README/walk-through.
+- ✅ Tests: `test_can_tx_end_of_frame` case (2) now requires the EOF-7 flag in the readback (was: pinned the limit); ACK-byte
+  checks in `ack_and_crc`, `arbitration`, `clock_mismatch` expect the extra byte. `test_protocols` **21/21 RTL**
+  (`logs/test_protocols_rtl_1201.log`, 328 s, 21:20-21:26 CST).
+- ✅ Formal: `formal/fw/can_tx.hex` + invariant regenerated (3292 states); `fw_can_tx.sby` prove **PASS**
+  (`logs/fw_can_tx_prove_1201.log`, 93 s).
+- ✅ GL: `test_protocols` **21/21 GL** with the fix (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1201.log`,
+  1418 s, 21:20-21:44 CST).
+- ✅ Negative controls re-run on the fixed firmware (`logs/negctl_can_1201.sh`, `logs/negctl_can_1201.log`): NC1 (keep
+  transmitting after a lost bit), NC2 (one bit 1 tick short) and NC3 (ACK slot not forced recessive) all **FAIL as expected**.
+- ⏳ Running at merge time (under nohup, not a gate): full `can_tx.pe` mutation re-run, all mutants, env vars unset
+  (`logs/dec01_runs.sh` -> `logs/fw_mutants_can_tx_1201.log`, `docs/fw_mutants_can_tx_1201.md` when done; 87/186 evaluated at
+  21:52 CST); `fw_can_tx.sby cover` depth 160 (`logs/fw_can_tx_cover_1201.log`, started 21:23 CST). The last complete score
+  is 162/186 (firmware before the fix).
+- Docs: README (limit, test logs, GL), WALKTHROUGH_CAN (sections 3, 4, 5, 7), PROTOCOLS (test row + new fix row), HISTORY,
+  JANE_STREET_SUBMISSION (GL 21/21, limit).
+- ⏭ Next: record the full can_tx mutation score from `logs/fw_mutants_can_tx_1201.log` and the cover result; triage any new
+  survivors on lines 36/55/63/71 (the end-of-frame count) against the EOF-7 case; then the judge-facing pass on the
+  "harmless" can_tx survivors (start-up / open-drain / padding timing). CRC-15 ISA change and the PS/2 fix stay deferred.
