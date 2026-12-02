@@ -7,8 +7,10 @@
 # through the CRC delimiter, bit-stuffed by the host (with the CRC-15 already in it: the ISA has no
 # XOR), padded IN FRONT with recessive 1s to a multiple of 8 bits. The host keeps the TX FIFO fed.
 # RX FIFO: one readback byte per stream byte (the bus as sampled at every sample point, MSB first),
-# then the bits after the CRC delimiter until 7 recessive bits in a row (end of frame), padded with
-# 1s to a byte. Bit 7 of the first byte after the stream is the ACK slot: 0 = some node ACKed.
+# then the bits after the CRC delimiter until the end of frame, padded with 1s to a byte. After a
+# dominant bit the end is 8 recessive bits in a row (ACK delimiter + EOF bits 1..7, so a dominant
+# EOF bit 7 is seen: ISO 11898-1, the frame is valid for its transmitter only after EOF bit 7);
+# an unacknowledged frame ends 7 recessive bits after the ACK slot (the host retransmits anyway). Bit 7 of the first byte after the stream is the ACK slot: 0 = some node ACKed.
 # Every sent bit is checked: sent recessive (1) but read dominant (0) = arbitration lost (or a bit
 # error after the arbitration field). The engine then stops driving (TXD stays recessive), sets
 # FLAG and keeps receiving: the readback stream becomes the winner's frame. The host then drops
@@ -66,7 +68,7 @@ fpush:  push                  # T+1: readback byte of the previous one
 # ---- receive loop (shared with can_rx.pe): T = sample point
 bit:    in RXD msb            # T
         jmp lb one            # T+1
-        set y 6               # T+2: dominant resets the recessive-run counter
+        set y 7               # T+2: dominant resets the recessive-run counter (8 in a row: ACK delimiter + EOF 1..7)
 nxt:    jmp x-- wt            # T+3
         push                  # T+4: byte complete
         set x 7
