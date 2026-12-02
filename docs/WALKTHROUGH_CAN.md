@@ -48,9 +48,11 @@ The tests, in [`test/test_protocols.py`](../test/test_protocols.py):
 * `test_can_tx_arbitration` runs three cases. The chip loses to a node with a lower ID and reads back the winner's frame intact. The chip beats a node with a higher ID, and that node acknowledges the chip's frame. And the chip loses on the last bit of a stream byte, where the firmware has its own copy of the check.
 * `test_can_rx_listen_only` sends four back-to-back frames and checks that the chip drives nothing and the host recovers every frame.
 * `test_can_rx_clock_mismatch` and `test_can_tx_clock_mismatch` are described in section 6.
-* `test_can_tx_end_of_frame` makes the end of the frame matter. Another node flags an error at end-of-frame bit 6, and the chip's readback must show it, so the host knows to retransmit. The same flag at bit 7 comes after the chip has stopped reading (a known limit, section 7). And the chip loses arbitration early to an ID with five recessive bits in a row, which it must not mistake for the end of a frame.
+* `test_can_tx_end_of_frame` makes the end of the frame matter. Another node flags an error at end-of-frame bit 6, and the chip's readback must show it, so the host knows to retransmit. The same flag at bit 7 must show too: the standard makes a frame valid for its transmitter only after bit 7. Until 2026-12-01 the chip stopped reading at bit 6 and missed it; a one-instruction firmware fix (below) closed that. And the chip loses arbitration early to an ID with five recessive bits in a row, which it must not mistake for the end of a frame.
 
-All six pass on the RTL (whole suite 21/21, [RTL log](../logs/test_protocols_rtl_1130.log)). All six also pass on the gate-level netlist (suite 21/21, [gate-level log](../logs/test_protocols_gl_1130.log), 2026-11-30).
+All six pass on the RTL with the fixed firmware (whole suite 21/21, [RTL log](../logs/test_protocols_rtl_1201.log), 2026-12-01). On the gate-level netlist the suite passed 21/21 with the firmware before the fix ([log](../logs/test_protocols_gl_1130.log), 2026-11-30); the re-run with the fix is in progress.
+
+**The end-of-frame fix (2026-12-01).** The receive loop counts recessive bits in a row and stops at the end of frame. Every dominant bit used to reset the count to 7; now it resets it to 8. After an acknowledged frame that covers the acknowledge delimiter and all 7 end-of-frame bits, so a dominant bit 7 lands in the readback, and the host reads one more byte (it already reads until the chip halts). One immediate changed (`set y 6` to `set y 7`); the program is still 59 of 64 words.
 
 ![The chip losing arbitration](img/can_arbitration_loss.png)
 
@@ -58,7 +60,7 @@ That picture is drawn from the simulation's waveform file, with no hand-drawn ed
 
 ## 4. Proofs
 
-Both proofs pass ([TX log](../logs/fw_can_tx_prove_1125.log), [RX log](../logs/fw_can_rx_prove_1126.log)). Simulation shows the cases someone thought to write. The proofs cover every input. Both run the real firmware on the real `pe_core.v` with a free RXD, so any bus, any other node and any glitch. The assumptions are that the host keeps the FIFOs serviced and that TXD reads back what the chip drives.
+Both proofs pass ([TX log](../logs/fw_can_tx_prove_1201.log), re-run on the fixed firmware 2026-12-01, [RX log](../logs/fw_can_rx_prove_1126.log)). Simulation shows the cases someone thought to write. The proofs cover every input. Both run the real firmware on the real `pe_core.v` with a free RXD, so any bus, any other node and any glitch. The assumptions are that the host keeps the FIFOs serviced and that TXD reads back what the chip drives.
 
 For the transmitter ([`formal/fw_can_tx.sby`](../formal/fw_can_tx.sby)):
 
@@ -100,7 +102,7 @@ The transmitter had 19 survivors of the same kind. It reads every bit back at 75
 
 * It can't acknowledge other nodes' frames or send error frames. Both need the CRC computed on the chip in real time. The smallest fix is a 15-bit CRC register and three new variants of an existing no-op encoding. It is not implemented: that would be a hardware change, which is out of scope for this tapeout because the RTL is frozen and signed off at 8x4. The details are under *CAN scoping* in [`docs/PROTOCOLS.md`](PROTOCOLS.md).
 * The host does the bit stuffing and the CRC.
-* The transmitter stops reading at end-of-frame bit 6 (bit 5 if nobody acknowledged). The standard makes a frame valid for its transmitter only after bit 7, so a dominant bit 7 should make it retransmit. This chip doesn't see that bit. The fix is firmware (count one more recessive bit and have the host read one more byte), not done yet.
+* Retransmission is up to the host. Since 2026-12-01 the chip reads through end-of-frame bit 7 after an acknowledged frame, so the host sees a late error flag. An unacknowledged frame still ends at bit 5; the host resends that one anyway.
 * Hard sync on the start of frame only, so the clock has to match the sender to a fraction of a percent.
 * Extended 29-bit IDs weren't tested. The transmitter doesn't care, since the host builds the bits.
 * No hardware test.

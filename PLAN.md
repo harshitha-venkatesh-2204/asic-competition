@@ -423,3 +423,17 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏭ Next: the EOF-bit-7 limit is a small firmware fix (Y = 7 in the receive loop after a dominant ACK, host reads one more
   byte), needs a re-run of the can_tx proof and mutation; or a judge-facing pass on the 17 "harmless" can_tx survivors
   (start-up / open-drain / padding timing). CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-01 (firmware-only change: can_tx.pe EOF bit 7; no RTL change)
+- ✅ GL record: `test_protocols` **21/21 GL** for the 2026-11-30 firmware (`logs/test_protocols_gl_1130.log`, 21:23-21:43 CST)
+  committed; README, WALKTHROUGH_CAN and JANE_STREET_SUBMISSION no longer say "pending".
+- ✅ **EOF-bit-7 fix** (`firmware/can_tx.pe`, receive loop line 71: `set y 6` -> `set y 7`; **59 words before and after**, 64
+  max). A dominant bit now resets the recessive-run counter to 8 in a row, so after a dominant ACK the engine reads the ACK
+  delimiter + EOF bits 1..7 and a dominant EOF bit 7 (ISO 11898-1: the frame is valid for the transmitter only after bit 7)
+  reaches the host. The host already reads until HALT, so it simply gets one more byte. A recessive ACK slot still starts at
+  Y = 6 (ends at EOF bit 5; unacknowledged, the host retransmits anyway). The known limit is removed from README/walk-through.
+- ✅ Tests: `test_can_tx_end_of_frame` case (2) now requires the EOF-7 flag in the readback (was: pinned the limit); ACK-byte
+  checks in `ack_and_crc`, `arbitration`, `clock_mismatch` expect the extra byte. `test_protocols` **21/21 RTL**
+  (`logs/test_protocols_rtl_1201.log`, 328 s, 21:20-21:26 CST).
+- ✅ Formal: `formal/fw/can_tx.hex` + invariant regenerated (3292 states); `fw_can_tx.sby` prove **PASS**
+  (`logs/fw_can_tx_prove_1201.log`, 93 s).
