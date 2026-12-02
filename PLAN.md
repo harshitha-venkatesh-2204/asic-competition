@@ -440,8 +440,13 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ✅ GL: `test_protocols` **21/21 GL** with the fix (synth netlist `test/gate_level_netlist.v`, `logs/test_protocols_gl_1201.log`,
   1418 s, 21:20-21:44 CST).
 - ✅ Negative controls re-run on the fixed firmware (`logs/negctl_can_1201.sh`, `logs/negctl_can_1201.log`): NC1 (keep
-  transmitting after a lost bit) and NC2 (one bit 1 tick short) **FAIL as expected**. NC3: see below.
+  transmitting after a lost bit), NC2 (one bit 1 tick short) and NC3 (ACK slot not forced recessive) all **FAIL as expected**.
 - ⏳ Running at merge time (under nohup, not a gate): full `can_tx.pe` mutation re-run, all mutants, env vars unset
   (`logs/dec01_runs.sh` -> `logs/fw_mutants_can_tx_1201.log`, `docs/fw_mutants_can_tx_1201.md` when done; 87/186 evaluated at
   21:52 CST); `fw_can_tx.sby cover` depth 160 (`logs/fw_can_tx_cover_1201.log`, started 21:23 CST). The last complete score
   is 162/186 (firmware before the fix).
+- Docs: README (limit, test logs, GL), WALKTHROUGH_CAN (sections 3, 4, 5, 7), PROTOCOLS (test row + new fix row), HISTORY,
+  JANE_STREET_SUBMISSION (GL 21/21, limit).
+- ⏭ Next: record the full can_tx mutation score from `logs/fw_mutants_can_tx_1201.log` and the cover result; triage any new
+  survivors on lines 36/55/63/71 (the end-of-frame count) against the EOF-7 case; then the judge-facing pass on the
+  "harmless" can_tx survivors (start-up / open-drain / padding timing). CRC-15 ISA change and the PS/2 fix stay deferred.
