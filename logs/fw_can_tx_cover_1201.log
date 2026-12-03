@@ -1,0 +1,197 @@
+Tue Dec  1 21:21:32 CST 2026
+SBY 21:21:32 [fw_can_tx_cover] Removing directory '/workspace/asic-competition/formal/fw_can_tx_cover'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/../src/pe_fifo.v' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/pe_fifo.v'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/../src/pe_core.v' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/pe_core.v'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/fw_can_tx.sv' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/fw_can_tx.sv'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/fw_common.vh' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/fw_common.vh'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/fw/can_tx.hex' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/can_tx.hex'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/fw/can_tx_xinv.vh' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/can_tx_xinv.vh'.
+SBY 21:21:32 [fw_can_tx_cover] Copy '/workspace/asic-competition/formal/fw/can_tx_labels.vh' to '/workspace/asic-competition/formal/fw_can_tx_cover/src/can_tx_labels.vh'.
+SBY 21:21:32 [fw_can_tx_cover] engine_0: smtbmc yices
+SBY 21:21:32 [fw_can_tx_cover] base: starting process "cd fw_can_tx_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:21:33 [fw_can_tx_cover] base: Warning: Deep recursion in AST simplifier.
+SBY 21:21:33 [fw_can_tx_cover] base: Does this design contain overly long or deeply nested expressions, or excessive recursion?
+SBY 21:23:01 [fw_can_tx_cover] base: finished (returncode=0)
+SBY 21:23:01 [fw_can_tx_cover] prep: starting process "cd fw_can_tx_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:23:02 [fw_can_tx_cover] prep: finished (returncode=0)
+SBY 21:23:02 [fw_can_tx_cover] smt2: starting process "cd fw_can_tx_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:23:02 [fw_can_tx_cover] smt2: finished (returncode=0)
+SBY 21:23:02 [fw_can_tx_cover] engine_0: starting process "cd fw_can_tx_cover; yosys-smtbmc -s yices --presat --unroll -c --noprogress -t 160  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Solver: yices
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY 21:23:02 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 15..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 16..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 17..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 18..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 19..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:00  Checking cover reachability in step 20..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:01  Checking cover reachability in step 21..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:01  Checking cover reachability in step 22..
+SBY 21:23:03 [fw_can_tx_cover] engine_0: ##   0:00:01  Checking cover reachability in step 23..
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:01  Checking cover reachability in step 24..
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:01  Checking cover reachability in step 25..
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:02  Reached cover statement in step 25 at fw_can_tx: fw_can_tx.sv:49.5-49.31 (_witness_.check_fw_can_tx_sv_49_cover_84906)
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 21:23:04 [fw_can_tx_cover] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 21:23:05 [fw_can_tx_cover] engine_0: ##   0:00:02  Checking cover reachability in step 25..
+SBY 21:23:05 [fw_can_tx_cover] engine_0: ##   0:00:02  Checking cover reachability in step 26..
+SBY 21:23:05 [fw_can_tx_cover] engine_0: ##   0:00:03  Checking cover reachability in step 27..
+SBY 21:23:05 [fw_can_tx_cover] engine_0: ##   0:00:03  Checking cover reachability in step 28..
+SBY 21:23:06 [fw_can_tx_cover] engine_0: ##   0:00:03  Checking cover reachability in step 29..
+SBY 21:23:06 [fw_can_tx_cover] engine_0: ##   0:00:04  Checking cover reachability in step 30..
+SBY 21:23:07 [fw_can_tx_cover] engine_0: ##   0:00:05  Checking cover reachability in step 31..
+SBY 21:23:07 [fw_can_tx_cover] engine_0: ##   0:00:05  Checking cover reachability in step 32..
+SBY 21:23:08 [fw_can_tx_cover] engine_0: ##   0:00:06  Checking cover reachability in step 33..
+SBY 21:23:09 [fw_can_tx_cover] engine_0: ##   0:00:06  Checking cover reachability in step 34..
+SBY 21:23:09 [fw_can_tx_cover] engine_0: ##   0:00:07  Checking cover reachability in step 35..
+SBY 21:23:10 [fw_can_tx_cover] engine_0: ##   0:00:08  Checking cover reachability in step 36..
+SBY 21:23:11 [fw_can_tx_cover] engine_0: ##   0:00:08  Checking cover reachability in step 37..
+SBY 21:23:12 [fw_can_tx_cover] engine_0: ##   0:00:09  Checking cover reachability in step 38..
+SBY 21:23:12 [fw_can_tx_cover] engine_0: ##   0:00:10  Checking cover reachability in step 39..
+SBY 21:23:13 [fw_can_tx_cover] engine_0: ##   0:00:11  Checking cover reachability in step 40..
+SBY 21:23:14 [fw_can_tx_cover] engine_0: ##   0:00:12  Checking cover reachability in step 41..
+SBY 21:23:15 [fw_can_tx_cover] engine_0: ##   0:00:13  Checking cover reachability in step 42..
+SBY 21:23:16 [fw_can_tx_cover] engine_0: ##   0:00:14  Checking cover reachability in step 43..
+SBY 21:23:18 [fw_can_tx_cover] engine_0: ##   0:00:15  Checking cover reachability in step 44..
+SBY 21:23:19 [fw_can_tx_cover] engine_0: ##   0:00:17  Checking cover reachability in step 45..
+SBY 21:23:20 [fw_can_tx_cover] engine_0: ##   0:00:18  Checking cover reachability in step 46..
+SBY 21:23:22 [fw_can_tx_cover] engine_0: ##   0:00:20  Checking cover reachability in step 47..
+SBY 21:23:24 [fw_can_tx_cover] engine_0: ##   0:00:22  Checking cover reachability in step 48..
+SBY 21:23:26 [fw_can_tx_cover] engine_0: ##   0:00:23  Checking cover reachability in step 49..
+SBY 21:23:27 [fw_can_tx_cover] engine_0: ##   0:00:25  Checking cover reachability in step 50..
+SBY 21:23:29 [fw_can_tx_cover] engine_0: ##   0:00:27  Checking cover reachability in step 51..
+SBY 21:23:31 [fw_can_tx_cover] engine_0: ##   0:00:29  Checking cover reachability in step 52..
+SBY 21:23:33 [fw_can_tx_cover] engine_0: ##   0:00:31  Checking cover reachability in step 53..
+SBY 21:23:35 [fw_can_tx_cover] engine_0: ##   0:00:33  Checking cover reachability in step 54..
+SBY 21:23:38 [fw_can_tx_cover] engine_0: ##   0:00:36  Checking cover reachability in step 55..
+SBY 21:23:40 [fw_can_tx_cover] engine_0: ##   0:00:38  Checking cover reachability in step 56..
+SBY 21:23:43 [fw_can_tx_cover] engine_0: ##   0:00:40  Checking cover reachability in step 57..
+SBY 21:23:46 [fw_can_tx_cover] engine_0: ##   0:00:43  Checking cover reachability in step 58..
+SBY 21:23:49 [fw_can_tx_cover] engine_0: ##   0:00:47  Checking cover reachability in step 59..
+SBY 21:23:53 [fw_can_tx_cover] engine_0: ##   0:00:51  Checking cover reachability in step 60..
+SBY 21:23:56 [fw_can_tx_cover] engine_0: ##   0:00:54  Checking cover reachability in step 61..
+SBY 21:23:59 [fw_can_tx_cover] engine_0: ##   0:00:57  Checking cover reachability in step 62..
+SBY 21:24:03 [fw_can_tx_cover] engine_0: ##   0:01:00  Checking cover reachability in step 63..
+SBY 21:24:06 [fw_can_tx_cover] engine_0: ##   0:01:04  Checking cover reachability in step 64..
+SBY 21:24:11 [fw_can_tx_cover] engine_0: ##   0:01:08  Checking cover reachability in step 65..
+SBY 21:24:16 [fw_can_tx_cover] engine_0: ##   0:01:13  Checking cover reachability in step 66..
+SBY 21:24:21 [fw_can_tx_cover] engine_0: ##   0:01:19  Checking cover reachability in step 67..
+SBY 21:24:26 [fw_can_tx_cover] engine_0: ##   0:01:24  Checking cover reachability in step 68..
+SBY 21:24:31 [fw_can_tx_cover] engine_0: ##   0:01:28  Checking cover reachability in step 69..
+SBY 21:24:36 [fw_can_tx_cover] engine_0: ##   0:01:34  Checking cover reachability in step 70..
+SBY 21:24:42 [fw_can_tx_cover] engine_0: ##   0:01:40  Checking cover reachability in step 71..
+SBY 21:24:50 [fw_can_tx_cover] engine_0: ##   0:01:48  Checking cover reachability in step 72..
+SBY 21:24:58 [fw_can_tx_cover] engine_0: ##   0:01:55  Checking cover reachability in step 73..
+SBY 21:25:05 [fw_can_tx_cover] engine_0: ##   0:02:03  Checking cover reachability in step 74..
+SBY 21:25:13 [fw_can_tx_cover] engine_0: ##   0:02:11  Checking cover reachability in step 75..
+SBY 21:25:21 [fw_can_tx_cover] engine_0: ##   0:02:19  Checking cover reachability in step 76..
+SBY 21:25:30 [fw_can_tx_cover] engine_0: ##   0:02:27  Checking cover reachability in step 77..
+SBY 21:25:39 [fw_can_tx_cover] engine_0: ##   0:02:36  Checking cover reachability in step 78..
+SBY 21:25:48 [fw_can_tx_cover] engine_0: ##   0:02:46  Checking cover reachability in step 79..
+SBY 21:25:58 [fw_can_tx_cover] engine_0: ##   0:02:55  Checking cover reachability in step 80..
+SBY 21:26:07 [fw_can_tx_cover] engine_0: ##   0:03:04  Checking cover reachability in step 81..
+SBY 21:26:14 [fw_can_tx_cover] engine_0: ##   0:03:12  Checking cover reachability in step 82..
+SBY 21:26:27 [fw_can_tx_cover] engine_0: ##   0:03:25  Checking cover reachability in step 83..
+SBY 21:26:39 [fw_can_tx_cover] engine_0: ##   0:03:36  Checking cover reachability in step 84..
+SBY 21:26:52 [fw_can_tx_cover] engine_0: ##   0:03:49  Checking cover reachability in step 85..
+SBY 21:27:03 [fw_can_tx_cover] engine_0: ##   0:04:00  Checking cover reachability in step 86..
+SBY 21:27:14 [fw_can_tx_cover] engine_0: ##   0:04:12  Checking cover reachability in step 87..
+SBY 21:27:29 [fw_can_tx_cover] engine_0: ##   0:04:27  Checking cover reachability in step 88..
+SBY 21:27:41 [fw_can_tx_cover] engine_0: ##   0:04:39  Checking cover reachability in step 89..
+SBY 21:27:56 [fw_can_tx_cover] engine_0: ##   0:04:53  Checking cover reachability in step 90..
+SBY 21:28:08 [fw_can_tx_cover] engine_0: ##   0:05:06  Checking cover reachability in step 91..
+SBY 21:28:26 [fw_can_tx_cover] engine_0: ##   0:05:23  Checking cover reachability in step 92..
+SBY 21:28:39 [fw_can_tx_cover] engine_0: ##   0:05:36  Checking cover reachability in step 93..
+SBY 21:28:57 [fw_can_tx_cover] engine_0: ##   0:05:54  Checking cover reachability in step 94..
+SBY 21:29:34 [fw_can_tx_cover] engine_0: ##   0:06:32  Checking cover reachability in step 95..
+SBY 21:29:52 [fw_can_tx_cover] engine_0: ##   0:06:49  Checking cover reachability in step 96..
+SBY 21:30:09 [fw_can_tx_cover] engine_0: ##   0:07:06  Checking cover reachability in step 97..
+SBY 21:30:28 [fw_can_tx_cover] engine_0: ##   0:07:25  Checking cover reachability in step 98..
+SBY 21:30:47 [fw_can_tx_cover] engine_0: ##   0:07:45  Checking cover reachability in step 99..
+SBY 21:31:06 [fw_can_tx_cover] engine_0: ##   0:08:03  Checking cover reachability in step 100..
+SBY 21:31:32 [fw_can_tx_cover] engine_0: ##   0:08:30  Checking cover reachability in step 101..
+SBY 21:31:55 [fw_can_tx_cover] engine_0: ##   0:08:52  Checking cover reachability in step 102..
+SBY 21:32:17 [fw_can_tx_cover] engine_0: ##   0:09:15  Checking cover reachability in step 103..
+SBY 21:32:45 [fw_can_tx_cover] engine_0: ##   0:09:43  Checking cover reachability in step 104..
+SBY 21:33:10 [fw_can_tx_cover] engine_0: ##   0:10:08  Checking cover reachability in step 105..
+SBY 21:33:36 [fw_can_tx_cover] engine_0: ##   0:10:33  Checking cover reachability in step 106..
+SBY 21:34:06 [fw_can_tx_cover] engine_0: ##   0:11:04  Checking cover reachability in step 107..
+SBY 21:34:40 [fw_can_tx_cover] engine_0: ##   0:11:37  Checking cover reachability in step 108..
+SBY 21:35:13 [fw_can_tx_cover] engine_0: ##   0:12:11  Checking cover reachability in step 109..
+SBY 21:35:41 [fw_can_tx_cover] engine_0: ##   0:12:39  Checking cover reachability in step 110..
+SBY 21:36:14 [fw_can_tx_cover] engine_0: ##   0:13:11  Checking cover reachability in step 111..
+SBY 21:36:59 [fw_can_tx_cover] engine_0: ##   0:13:57  Checking cover reachability in step 112..
+SBY 21:37:24 [fw_can_tx_cover] engine_0: ##   0:14:21  Checking cover reachability in step 113..
+SBY 21:39:08 [fw_can_tx_cover] engine_0: ##   0:16:06  Checking cover reachability in step 114..
+SBY 21:39:46 [fw_can_tx_cover] engine_0: ##   0:16:44  Checking cover reachability in step 115..
+SBY 21:40:24 [fw_can_tx_cover] engine_0: ##   0:17:21  Checking cover reachability in step 116..
+SBY 21:41:03 [fw_can_tx_cover] engine_0: ##   0:18:01  Checking cover reachability in step 117..
+SBY 21:41:42 [fw_can_tx_cover] engine_0: ##   0:18:39  Checking cover reachability in step 118..
+SBY 21:42:23 [fw_can_tx_cover] engine_0: ##   0:19:21  Checking cover reachability in step 119..
+SBY 21:43:01 [fw_can_tx_cover] engine_0: ##   0:19:59  Checking cover reachability in step 120..
+SBY 21:43:50 [fw_can_tx_cover] engine_0: ##   0:20:47  Checking cover reachability in step 121..
+SBY 21:44:32 [fw_can_tx_cover] engine_0: ##   0:21:29  Checking cover reachability in step 122..
+SBY 21:45:32 [fw_can_tx_cover] engine_0: ##   0:22:29  waiting for solver (1 minute)
+SBY 21:45:44 [fw_can_tx_cover] engine_0: ##   0:22:41  Checking cover reachability in step 123..
+SBY 21:48:14 [fw_can_tx_cover] engine_0: ##   0:25:12  Checking cover reachability in step 124..
+SBY 21:49:07 [fw_can_tx_cover] engine_0: ##   0:26:04  Checking cover reachability in step 125..
+SBY 21:50:00 [fw_can_tx_cover] engine_0: ##   0:26:58  Checking cover reachability in step 126..
+SBY 21:50:50 [fw_can_tx_cover] engine_0: ##   0:27:47  Checking cover reachability in step 127..
+SBY 21:51:43 [fw_can_tx_cover] engine_0: ##   0:28:40  Checking cover reachability in step 128..
+SBY 21:52:37 [fw_can_tx_cover] engine_0: ##   0:29:34  Checking cover reachability in step 129..
+SBY 21:53:36 [fw_can_tx_cover] engine_0: ##   0:30:33  Checking cover reachability in step 130..
+SBY 21:55:53 [fw_can_tx_cover] engine_0: ##   0:32:51  waiting for solver (1 minute)
+SBY 21:56:39 [fw_can_tx_cover] engine_0: ##   0:33:37  Checking cover reachability in step 131..
+SBY 21:58:01 [fw_can_tx_cover] engine_0: ##   0:34:58  waiting for solver (1 minute)
+SBY 21:58:12 [fw_can_tx_cover] engine_0: ##   0:35:09  Checking cover reachability in step 132..
+SBY 21:59:12 [fw_can_tx_cover] engine_0: ##   0:36:09  waiting for solver (1 minute)
+SBY 21:59:16 [fw_can_tx_cover] engine_0: ##   0:36:14  Checking cover reachability in step 133..
+SBY 22:00:16 [fw_can_tx_cover] engine_0: ##   0:37:14  Checking cover reachability in step 134..
+SBY 22:01:16 [fw_can_tx_cover] engine_0: ##   0:38:14  waiting for solver (1 minute)
+SBY 22:01:21 [fw_can_tx_cover] engine_0: ##   0:38:18  Checking cover reachability in step 135..
+SBY 22:02:21 [fw_can_tx_cover] engine_0: ##   0:39:18  waiting for solver (1 minute)
+SBY 22:02:27 [fw_can_tx_cover] engine_0: ##   0:39:24  Checking cover reachability in step 136..
+SBY 22:04:20 [fw_can_tx_cover] engine_0: ##   0:41:18  waiting for solver (1 minute)
+SBY 22:16:03 [fw_can_tx_cover] engine_0: ##   0:53:01  Checking cover reachability in step 137..
+SBY 22:16:56 [fw_can_tx_cover] engine_0: ##   0:53:54  Checking cover reachability in step 138..
+SBY 22:17:56 [fw_can_tx_cover] engine_0: ##   0:54:54  waiting for solver (1 minute)
+SBY 22:17:57 [fw_can_tx_cover] engine_0: ##   0:54:55  Checking cover reachability in step 139..
+SBY 22:18:57 [fw_can_tx_cover] engine_0: ##   0:55:55  waiting for solver (1 minute)
+SBY 22:19:02 [fw_can_tx_cover] engine_0: ##   0:56:00  Checking cover reachability in step 140..
+SBY 22:20:02 [fw_can_tx_cover] engine_0: ##   0:57:00  waiting for solver (1 minute)
+SBY 22:20:11 [fw_can_tx_cover] engine_0: ##   0:57:09  Checking cover reachability in step 141..
+SBY 22:21:11 [fw_can_tx_cover] engine_0: ##   0:58:09  waiting for solver (1 minute)
+SBY 22:21:25 [fw_can_tx_cover] engine_0: ##   0:58:22  Reached cover statement in step 141 at fw_can_tx: fw_can_tx.sv:50.5-50.41 (_witness_.check_fw_can_tx_sv_50_cover_84909)
+SBY 22:21:25 [fw_can_tx_cover] engine_0: ##   0:58:22  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 22:21:26 [fw_can_tx_cover] engine_0: ##   0:58:24  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 22:21:26 [fw_can_tx_cover] engine_0: ##   0:58:24  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 22:21:26 [fw_can_tx_cover] engine_0: ##   0:58:24  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 22:21:27 [fw_can_tx_cover] engine_0: ##   0:58:25  Status: passed
+SBY 22:21:27 [fw_can_tx_cover] engine_0: finished (returncode=0)
+SBY 22:21:27 [fw_can_tx_cover] engine_0: Status returned by engine: pass
+SBY 22:21:27 [fw_can_tx_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:46:43 (2803)
+SBY 22:21:27 [fw_can_tx_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:45:49 (2749)
+SBY 22:21:27 [fw_can_tx_cover] summary: engine_0 (smtbmc yices) returned pass
+SBY 22:21:27 [fw_can_tx_cover] summary: cover trace: fw_can_tx_cover/engine_0/trace0.vcd
+SBY 22:21:27 [fw_can_tx_cover] summary:   reached cover statement fw_can_tx._witness_.check_fw_can_tx_sv_49_cover_84906 at fw_can_tx.sv:49.5-49.31 step 25
+SBY 22:21:27 [fw_can_tx_cover] summary: cover trace: fw_can_tx_cover/engine_0/trace1.vcd
+SBY 22:21:27 [fw_can_tx_cover] summary:   reached cover statement fw_can_tx._witness_.check_fw_can_tx_sv_50_cover_84909 at fw_can_tx.sv:50.5-50.41 step 141
+SBY 22:21:27 [fw_can_tx_cover] DONE (PASS, rc=0)
+Tue Dec  1 22:21:27 CST 2026
+DONE

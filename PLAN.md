@@ -450,3 +450,20 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏭ Next: record the full can_tx mutation score from `logs/fw_mutants_can_tx_1201.log` and the cover result; triage any new
   survivors on lines 36/55/63/71 (the end-of-frame count) against the EOF-7 case; then the judge-facing pass on the
   "harmless" can_tx survivors (start-up / open-drain / padding timing). CRC-15 ISA change and the PS/2 fix stay deferred.
+
+## Status 2026-12-02 (docs and logs only; no RTL, firmware or test change)
+- ✅ `fw_can_tx.sby cover` (depth 160) on the 2026-12-01 firmware **PASS** (`logs/fw_can_tx_cover_1201.log`, 46 min 43 s, done 22:21 CST
+  Dec 1): lost arbitration reached at step 25, ACK slot at step 141 (same as 2026-11-25). K3/K4 stay non-vacuous after the fix.
+- ✅ Full `can_tx.pe` mutation run on the fixed firmware, all 186 mutants, env vars unset (`logs/fw_mutants_can_tx_1201.log`,
+  `docs/fw_mutants_can_tx_1201.md`, done 22:42 CST Dec 1): **158/186 killed** (was 162/186 on the old firmware, survivor re-run).
+  All 24 old survivors still survive; undoing the fix (line 71 `set y 7` -> 6) is killed. 4 old kills now survive: line 78
+  `jmp x-- pad` deleted / nop, line 81 `in RXD msb` deleted (padding), line 71 `set y 7` -> 8. Reason: PUSH does not clear the ISR,
+  so the pushed byte is the last 8 samples, and since the fix an ACKed frame ends with 8 recessive samples, so the last byte is 0xFF
+  with or without padding; they differ only if the bus goes dominant in intermission bits 1-2 (overload flag). **Argued equivalent,
+  not proved.** Not a new test gap; the score is reported as 158/186.
+- Docs: README (TX score -> 158/186 with link), WALKTHROUGH_CAN (section 4 cover link, section 5 current score + the 4 survivors),
+  PROTOCOLS (score row, fix row, new full-run row), HISTORY.
+- ⏭ Next: (a) the 3-word padding in `can_tx.pe` is now dead code (59 -> 56 words); removing it is a firmware change that needs
+  test_protocols RTL + GL, the can_tx proof, negative controls and a mutation run, so do it on a night with room for those runs;
+  (b) or a judge-facing equivalence check (proof or Python mirror) for the end-of-frame/padding survivors under "no overload flag".
+  CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.
