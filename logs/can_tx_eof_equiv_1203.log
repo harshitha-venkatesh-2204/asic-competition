@@ -1,0 +1,221 @@
+Thu Dec  3 21:27:14 CST 2026
+{
+ "L78 jmp x-- pad -> nop (= deleted) | lost | form_err": {
+  "n": 32640,
+  "same": 32374,
+  "timing_diff": 28205,
+  "diff": 266,
+  "diff, first dominant after ACK slot: EOF4": 128,
+  "timing_same": 4169,
+  "diff, first dominant after ACK slot: EOF6": 48,
+  "diff, first dominant after ACK slot: EOF7": 8,
+  "diff, first dominant after ACK slot: EOF5": 32,
+  "diff, first dominant after ACK slot: ACK delim": 38,
+  "diff, first dominant after ACK slot: EOF1": 12
+ },
+ "L78 jmp x-- pad -> nop (= deleted) | lost | legal": {
+  "n": 32,
+  "same": 32,
+  "timing_diff": 26,
+  "timing_same": 6
+ },
+ "L78 jmp x-- pad -> nop (= deleted) | lost | overload": {
+  "n": 96,
+  "diff": 26,
+  "diff, first dominant after ACK slot: IM1": 24,
+  "same": 70,
+  "timing_diff": 52,
+  "timing_same": 18,
+  "diff, first dominant after ACK slot: IM2": 2
+ },
+ "L78 jmp x-- pad -> nop (= deleted) | win | form_err": {
+  "n": 8160,
+  "same": 8144,
+  "timing_diff": 7890,
+  "diff": 16,
+  "diff, first dominant after ACK slot: ACK delim": 12,
+  "diff, first dominant after ACK slot: EOF1": 4,
+  "timing_same": 254
+ },
+ "L78 jmp x-- pad -> nop (= deleted) | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L78 jmp x-- pad -> nop (= deleted) | win | overload": {
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "same": 12,
+  "timing_diff": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ },
+ "L81 in RXD msb -> nop (= deleted) | lost | form_err": {
+  "n": 32640,
+  "same": 32374,
+  "timing_same": 32374,
+  "diff": 266,
+  "diff, first dominant after ACK slot: EOF4": 128,
+  "diff, first dominant after ACK slot: EOF6": 48,
+  "diff, first dominant after ACK slot: EOF7": 8,
+  "diff, first dominant after ACK slot: EOF5": 32,
+  "diff, first dominant after ACK slot: ACK delim": 38,
+  "diff, first dominant after ACK slot: EOF1": 12
+ },
+ "L81 in RXD msb -> nop (= deleted) | lost | legal": {
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L81 in RXD msb -> nop (= deleted) | lost | overload": {
+  "n": 96,
+  "diff": 26,
+  "diff, first dominant after ACK slot: IM1": 24,
+  "same": 70,
+  "timing_same": 70,
+  "diff, first dominant after ACK slot: IM2": 2
+ },
+ "L81 in RXD msb -> nop (= deleted) | win | form_err": {
+  "n": 8160,
+  "same": 8144,
+  "timing_same": 8144,
+  "diff": 16,
+  "diff, first dominant after ACK slot: ACK delim": 12,
+  "diff, first dominant after ACK slot: EOF1": 4
+ },
+ "L81 in RXD msb -> nop (= deleted) | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L81 in RXD msb -> nop (= deleted) | win | overload": {
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "same": 12,
+  "timing_same": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ },
+ "L71 set y 7 -> 8 | lost | form_err": {
+  "n": 32640,
+  "same": 28101,
+  "timing_diff": 28101,
+  "diff": 4539,
+  "diff, first dominant after ACK slot: EOF4": 310,
+  "diff, first dominant after ACK slot: EOF5": 171,
+  "diff, first dominant after ACK slot: EOF6": 112,
+  "diff, first dominant after ACK slot: EOF7": 40,
+  "diff, first dominant after ACK slot: ACK delim": 2100,
+  "diff, first dominant after ACK slot: EOF1": 1038,
+  "diff, first dominant after ACK slot: EOF2": 512,
+  "diff, first dominant after ACK slot: EOF3": 256
+ },
+ "L71 set y 7 -> 8 | lost | legal": {
+  "n": 32,
+  "same": 26,
+  "timing_diff": 26,
+  "diff": 6,
+  "diff, first dominant after ACK slot: IM3": 3,
+  "diff, first dominant after ACK slot: none": 3
+ },
+ "L71 set y 7 -> 8 | lost | overload": {
+  "n": 96,
+  "diff": 56,
+  "diff, first dominant after ACK slot: IM1": 40,
+  "same": 40,
+  "timing_diff": 40,
+  "diff, first dominant after ACK slot: IM2": 16
+ },
+ "L71 set y 7 -> 8 | win | form_err": {
+  "n": 8160,
+  "same": 7886,
+  "timing_diff": 7838,
+  "timing_same": 48,
+  "diff": 274,
+  "diff, first dominant after ACK slot: ACK delim": 144,
+  "diff, first dominant after ACK slot: EOF1": 68,
+  "diff, first dominant after ACK slot: EOF2": 32,
+  "diff, first dominant after ACK slot: EOF3": 16,
+  "diff, first dominant after ACK slot: EOF4": 8,
+  "diff, first dominant after ACK slot: EOF5": 4,
+  "diff, first dominant after ACK slot: EOF6": 2
+ },
+ "L71 set y 7 -> 8 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_diff": 4,
+  "timing_same": 4
+ },
+ "L71 set y 7 -> 8 | win | overload": {
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "same": 12,
+  "timing_same": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | lost | form_err": {
+  "n": 32640,
+  "same": 27622,
+  "timing_diff": 27622,
+  "diff": 5018,
+  "diff, first dominant after ACK slot: ACK delim": 2190,
+  "diff, first dominant after ACK slot: EOF7": 72,
+  "diff, first dominant after ACK slot: EOF3": 599,
+  "diff, first dominant after ACK slot: EOF4": 299,
+  "diff, first dominant after ACK slot: EOF5": 192,
+  "diff, first dominant after ACK slot: EOF6": 64,
+  "diff, first dominant after ACK slot: EOF1": 1076,
+  "diff, first dominant after ACK slot: EOF2": 526
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | lost | legal": {
+  "n": 32,
+  "diff": 4,
+  "diff, first dominant after ACK slot: IM3": 2,
+  "same": 28,
+  "timing_diff": 28,
+  "diff, first dominant after ACK slot: none": 2
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | lost | overload": {
+  "n": 96,
+  "diff": 32,
+  "diff, first dominant after ACK slot: IM1": 28,
+  "same": 64,
+  "timing_diff": 64,
+  "diff, first dominant after ACK slot: IM2": 4
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | win | form_err": {
+  "n": 8160,
+  "same": 7574,
+  "timing_diff": 7526,
+  "diff": 586,
+  "diff, first dominant after ACK slot: ACK delim": 300,
+  "diff, first dominant after ACK slot: EOF7": 16,
+  "timing_same": 48,
+  "diff, first dominant after ACK slot: EOF1": 144,
+  "diff, first dominant after ACK slot: EOF2": 68,
+  "diff, first dominant after ACK slot: EOF3": 32,
+  "diff, first dominant after ACK slot: EOF4": 16,
+  "diff, first dominant after ACK slot: EOF5": 8,
+  "diff, first dominant after ACK slot: EOF6": 2
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | win | legal": {
+  "n": 8,
+  "diff": 4,
+  "diff, first dominant after ACK slot: IM3": 2,
+  "same": 4,
+  "timing_same": 4,
+  "diff, first dominant after ACK slot: none": 2
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | win | overload": {
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "same": 12,
+  "timing_same": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ }
+}
+scenarios 40960
+EXIT 0
+Thu Dec  3 21:31:00 CST 2026
