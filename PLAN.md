@@ -467,3 +467,20 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   test_protocols RTL + GL, the can_tx proof, negative controls and a mutation run, so do it on a night with room for those runs;
   (b) or a judge-facing equivalence check (proof or Python mirror) for the end-of-frame/padding survivors under "no overload flag".
   CRC-15 ISA change and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-03 (new check script and docs; no RTL, firmware or test change)
+- ✅ End-of-frame check of the 4 can_tx survivors new since the EOF-7 fix (PLAN 2026-12-02 next step (b)):
+  `tools/can_tx_eof_equiv.py`, RTL simulation (Icarus) of the firmware, the 4 mutants and a control (`set y 7` -> 6) side by
+  side; 10 frames (2 won, 8 lost, all 8 byte alignments of the end) x all 4096 levels of the 12 bits after the CRC delimiter =
+  40,960 runs, about 4 min on 8 cores (`logs/can_tx_eof_equiv_1203.log`, `.json`, done 21:31 CST). Legal end: line 78
+  deleted / `nop` (one program) and line 81 deleted **0/40 differ**; they differ only with an overload flag (38/120) or an
+  error flag (282/40,800). Line 71 `set y 7` -> 8 **6/40 differ**: after a lost arbitration whose 8th recessive bit ends a
+  byte, the host gets one extra byte. **Not equivalent: the 2026-12-02 argument was wrong for it.** Control 8/40 differ.
+  Simulation of 10 frames, not a proof. Score stays **158/186**; 3 listed as shown equivalent on a legal bus, separately.
+- Docs: new `docs/can_tx_eof_equiv_1203.md`; note in `docs/fw_mutants_can_tx_1201.md`; WALKTHROUGH_CAN section 5; README
+  CAN row; PROTOCOLS (new row); HISTORY.
+- ⏳ Nothing running.
+- ⏭ Next: (a) test-only: a lost-arbitration case whose frame end falls on a byte boundary (winner 0x3E5 with 7 bytes, ACKed; or 0x730 [0x0F,0xF0] or
+  0x71E with 8 bytes, unACKed; chip 0x7F0 [01 02], data in the JSON), checking the exact byte count; should kill
+  `set y 7` -> 8 (159/186); needs a test_protocols RTL run and a re-run of that mutant. (b) Remove the dead 3-word padding
+  (firmware change: RTL + GL, proof, negative controls, mutation run). CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
