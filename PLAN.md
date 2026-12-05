@@ -484,3 +484,20 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   0x71E with 8 bytes, unACKed; chip 0x7F0 [01 02], data in the JSON), checking the exact byte count; should kill
   `set y 7` -> 8 (159/186); needs a test_protocols RTL run and a re-run of that mutant. (b) Remove the dead 3-word padding
   (firmware change: RTL + GL, proof, negative controls, mutation run). CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-04 (test-only change; no RTL or firmware change)
+- ✅ PLAN 2026-12-03 next step (a): `test_can_tx_end_of_frame` case 4: chip 0x7F0 [01 02] loses to 0x730 [0F F0] (unACKed), and
+  the frame's 8th recessive bit is readback bit 63 (end of byte 8). New helper `can_lost_readback_len` checks the exact readback
+  length after every lost arbitration (also added to `test_can_tx_arbitration` cases 1 and 3 and end-of-frame case 3).
+- ✅ Firmware: both CAN TX tests PASS (`logs/can_tx_eof_tests_golden_1204.log`). Mutant line 71 `set y 7` -> 8: 9 bytes instead
+  of 8, `test_can_tx_end_of_frame` FAIL, so **killed** (`logs/can_tx_mutant_y8_1204.log`). Control `set y 7` -> 6: all 4 CAN TX
+  tests FAIL (`logs/can_tx_mutant_y6_control_1204.log`). Tests only got stricter, so the score is **159/186**.
+- ✅ `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1204.log`, 21:19-21:23 CST).
+- ✅ GL: `test_protocols` **21/21 GL** on the synth netlist (`logs/test_protocols_gl_1204.log`, 21:19-21:39 CST).
+- ⏳ Started under nohup (not a merge gate): full `can_tx.pe` mutation re-run, all 186, against the new tests
+  (`logs/dec04_runs.sh` -> `logs/fw_mutants_can_tx_1204.log`, `docs/fw_mutants_can_tx_1204.md`). Expect 159/186; record the real number.
+- Docs: README CAN row (159/186), WALKTHROUGH_CAN section 5 ("Closed on 2026-12-04", remaining 27), PROTOCOLS (score + new row),
+  fw_mutants_can_tx_1201 note, can_tx_eof_equiv_1203 next step, HISTORY.
+- ⏭ Next: record the full re-run; then (b) remove the dead 3-word padding (firmware change: RTL + GL, proof, negative controls,
+  mutation run), or point `tools/can_tx_eof_equiv.py` at the 4 older end-count survivors (`set y 6` -> 5/7 at lines 36 and 55).
+  CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.

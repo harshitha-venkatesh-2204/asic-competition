@@ -1,0 +1,199 @@
+Fri Dec  4 21:19:12 CST 2026
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:42: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:44: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:50: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:52: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:66: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:68: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:103: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:105: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:111: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:113: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:127: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:129: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:177: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:179: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:227: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:229: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:274: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:276: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:290: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:292: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:306: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:308: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:322: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:324: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:346: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:348: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:385: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:387: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:393: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:395: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:405: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:407: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:417: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:419: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1786: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1788: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1830: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1832: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1881: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1883: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1901: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:1903: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2487: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2489: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2733: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2735: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2743: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2745: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2802: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2804: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2811: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2813: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2866: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2868: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2875: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2877: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2932: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2934: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2990: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:2992: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3199: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3201: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3211: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3213: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3250: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3252: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3262: sorry: ifnone with an edge-sensitive path is not supported.
+/home/box/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v:3264: sorry: ifnone with an edge-sensitive path is not supported.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796440753
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_ws2812_chain (1/21)
+                                                            Two frames to an 8-LED chain, separated by a 300 us latch gap; strict datasheet timing.
+1564195.89ns INFO     cocotb.tb                          WS2812 high pulses [375, 750] ns, bit lows [500, 875] ns
+1564195.89ns INFO     cocotb.regression                  test_protocols.test_ws2812_chain passed
+1564195.89ns INFO     cocotb.regression                  running test_protocols.test_ws2812_idle_low_and_partial_refill (2/21)
+                                                            Idle DIN stays low (no spurious pulse); a single-LED frame latches only after a >= 50 us low gap.
+2276052.00ns INFO     cocotb.regression                  test_protocols.test_ws2812_idle_low_and_partial_refill passed
+2276052.00ns INFO     cocotb.regression                  running test_protocols.test_onewire_read_rom_and_scratchpad (3/21)
+                                                            READ ROM (CRC-8 checked), SKIP ROM + WRITE/READ SCRATCHPAD, MATCH ROM hit and miss.
+35480322.84ns INFO     cocotb.tb                          1-Wire master lows (kind, us): [('reset', 482), ('w0', 60), ('w1', 6)], slot periods {70}, reset recovery {491}
+35480322.84ns INFO     cocotb.regression                  test_protocols.test_onewire_read_rom_and_scratchpad passed
+35480322.84ns INFO     cocotb.regression                  running test_protocols.test_onewire_sample_points (4/21)
+                                                            Pins the master's two sample instants with a slave that answers at the edge of them:
+44558821.67ns INFO     cocotb.regression                  test_protocols.test_onewire_sample_points passed
+44558821.67ns INFO     cocotb.regression                  running test_protocols.test_onewire_no_device (5/21)
+                                                            No slave on the bus: presence status 0x80, read bytes come back as 0xFF (line pulled up).
+47250116.13ns INFO     cocotb.regression                  test_protocols.test_onewire_no_device passed
+47250116.13ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_scancodes (6/21)
+                                                            Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes.
+62280138.74ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+62280138.74ns INFO     cocotb.regression                  test_protocols.test_ps2_device_scancodes passed
+62280138.74ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_device_to_host (7/21)
+                                                            The same device -> host scancode workload (odd and even parity, timing) on the bidirectional
+77901513.61ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+77901513.61ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_device_to_host passed
+77901513.61ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_host_inhibit (8/21)
+                                                            While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
+80948027.76ns INFO     cocotb.regression                  test_protocols.test_ps2_device_host_inhibit passed
+80948027.76ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_host_inhibit (9/21)
+                                                            Host inhibit on the bidirectional firmware (CLK low, DATA released: no request-to-send).
+83994541.91ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_host_inhibit passed
+83994541.91ns INFO     cocotb.regression                  running test_protocols.test_ps2_host_to_device_commands (10/21)
+                                                            Keyboard commands from the host (reset 0xFF, set LEDs 0xED 0x07, scan-code set 0xF0 0x02,
+99789005.66ns INFO     cocotb.tb                          PS/2 host->device: 13 commands ACKed; CLK high {40} us, low {40} us
+99789005.66ns INFO     cocotb.regression                  test_protocols.test_ps2_host_to_device_commands passed
+99789005.66ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_command_then_reply (11/21)
+                                                            A keyboard conversation: the host sends 0xFF (reset); the MCU answers 0xFA (ACK) and 0xAA
+108046228.21ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_command_then_reply passed
+108046228.21ns INFO     cocotb.regression                  running test_protocols.test_swd_connect_and_memory (12/21)
+                                                            Line reset + JTAG-to-SWD, DPIDR, power-up, AP IDR, then write 4 words of target RAM through
+109940997.18ns INFO     cocotb.tb                          SWD SWCLK periods [625, 750, 875, 1000, 1625, 1875] ns, lows [250] ns, highs [375, 500, 625, 750, 1375, 1625, 5375, 12000, 12125, 12250, 12375, 20376, 20501, 46251] ns, 1141 rising edges
+109940997.18ns INFO     cocotb.regression                  test_protocols.test_swd_connect_and_memory passed
+109940997.18ns INFO     cocotb.regression                  running test_protocols.test_swd_wait_fault_protocol_error (13/21)
+                                                            WAIT (retry), FAULT after a write with bad data parity (WDATAERR, cleared by ABORT), sticky
+111856766.81ns INFO     cocotb.regression                  test_protocols.test_swd_wait_fault_protocol_error passed
+111856766.81ns INFO     cocotb.regression                  running test_protocols.test_jtag_idcode_bypass_user (14/21)
+                                                            TAP reset; IDCODE read through DR (selected by Test-Logic-Reset); IR capture 0b0001; BYPASS
+113091014.64ns INFO     cocotb.tb                          JTAG TCK periods [875] ns, highs [250] ns, lows [625, 3125, 8000, 9125, 15125, 21126, 26001, 34251] ns, 224 rising edges
+113091014.64ns INFO     cocotb.regression                  test_protocols.test_jtag_idcode_bypass_user passed
+113091014.64ns INFO     cocotb.regression                  running test_protocols.test_jtag_tap_walk (15/21)
+                                                            Every TAP state is reached, including Pause-DR/IR and Exit2 paths, and the state after
+113761244.42ns INFO     cocotb.regression                  test_protocols.test_jtag_tap_walk passed
+113761244.42ns INFO     cocotb.regression                  running test_protocols.test_can_tx_ack_and_crc (16/21)
+                                                            can_tx.pe: frames go out bit-exact at 125 kbit/s, the node decodes them (ID, DLC, data,
+115103329.04ns INFO     cocotb.tb                          CAN TX id 0x123 dlc 4: 69 bits, ACKed, crc_ok True
+116273533.15ns INFO     cocotb.tb                          CAN TX id 0x000 dlc 8: 115 bits, ACKed, crc_ok True
+116800550.01ns INFO     cocotb.tb                          CAN TX id 0x7f0 dlc 0: 39 bits, ACKed, crc_ok True
+117327566.88ns INFO     cocotb.tb                          CAN TX id 0x198 dlc 0: 40 bits, ACKed, crc_ok True
+117958587.07ns INFO     cocotb.tb                          CAN TX id 0x456 dlc 2: 53 bits, NOT ACKed, crc_ok False
+117958587.07ns INFO     cocotb.regression                  test_protocols.test_can_tx_ack_and_crc passed
+117958587.07ns INFO     cocotb.regression                  running test_protocols.test_can_tx_arbitration (17/21)
+                                                            Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
+119199001.76ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+121153064.29ns INFO     cocotb.regression                  test_protocols.test_can_tx_arbitration passed
+121153064.29ns INFO     cocotb.regression                  running test_protocols.test_can_rx_listen_only (18/21)
+                                                            can_rx.pe: the node sends frames back to back (3-bit intermission); the engine never
+124439544.45ns INFO     cocotb.tb                          CAN RX listen-only: 4 frames, 38 bytes, all CRC-15 OK
+124439544.45ns INFO     cocotb.regression                  test_protocols.test_can_rx_listen_only passed
+124439544.45ns INFO     cocotb.regression                  running test_protocols.test_can_rx_clock_mismatch (19/21)
+                                                            can_rx.pe samples at 75 % of the bit (tick 12 of 16 after the SOF edge). Here the far node's clock
+126525652.88ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0000, rising edges +0 clk: 3/3 frames CRC-OK (3 seen)
+128042368.08ns INFO     cocotb.tb                          CAN RX mismatch: node bit x0.9960, rising edges +0 clk: 3/3 frames CRC-OK (3 seen)
+129580583.96ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0170, rising edges +0 clk: 3/3 frames CRC-OK (3 seen)
+131104466.06ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0000, rising edges +96 clk: 3/3 frames CRC-OK (3 seen)
+132628348.16ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0030, rising edges +48 clk: 3/3 frames CRC-OK (3 seen)
+132628348.16ns INFO     cocotb.regression                  test_protocols.test_can_rx_clock_mismatch passed
+132628348.16ns INFO     cocotb.regression                  running test_protocols.test_can_tx_clock_mismatch (20/21)
+                                                            can_tx.pe against a node whose clock is off or whose recessive edges are slow. The chip must still get its
+133970432.77ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+134660954.87ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x0.9960, rising edges +0 clk, chip 0x123: PASS
+135351476.96ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+136064666.45ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+136777855.94ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+137491045.43ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+138211401.81ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+138931758.19ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+138963759.22ns INFO     cocotb.regression                  test_protocols.test_can_tx_clock_mismatch passed
+138963759.22ns INFO     cocotb.regression                  running test_protocols.test_can_tx_end_of_frame (21/21)
+                                                            1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
+140337511.51ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 6: readback after the stream [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+141089868.92ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 7: readback after the stream [0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+141652720.26ns INFO     cocotb.tb                          CAN TX lost at ID bit 3 (stream bit 4) to 0x0F8, 5 recessive bits follow: winner received intact
+142293240.76ns INFO     cocotb.tb                          CAN TX lost to 0x730, frame end on a byte boundary (bit 63): 8 bytes, none extra
+142293240.76ns INFO     cocotb.regression                  test_protocols.test_can_tx_end_of_frame passed
+142293240.76ns INFO     cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** test_protocols.test_ws2812_chain                         PASS     1564195.89          13.86     112849.79  **
+                                                        ** test_protocols.test_ws2812_idle_low_and_partial_refill   PASS      711856.11           5.77     123320.10  **
+                                                        ** test_protocols.test_onewire_read_rom_and_scratchpad      PASS    33204270.84         277.39     119701.98  **
+                                                        ** test_protocols.test_onewire_sample_points                PASS     9078498.84          75.69     119950.22  **
+                                                        ** test_protocols.test_onewire_no_device                    PASS     2691294.45          20.74     129784.74  **
+                                                        ** test_protocols.test_ps2_device_scancodes                 PASS    15030022.61         123.67     121537.44  **
+                                                        ** test_protocols.test_ps2_bidir_device_to_host             PASS    15621374.87         132.72     117701.73  **
+                                                        ** test_protocols.test_ps2_device_host_inhibit              PASS     3046514.15          25.07     121498.67  **
+                                                        ** test_protocols.test_ps2_bidir_host_inhibit               PASS     3046514.15          25.36     120138.15  **
+                                                        ** test_protocols.test_ps2_host_to_device_commands          PASS    15794463.74         126.19     125164.58  **
+                                                        ** test_protocols.test_ps2_bidir_command_then_reply         PASS     8257222.56          66.77     123662.94  **
+                                                        ** test_protocols.test_swd_connect_and_memory               PASS     1894768.96          18.89     100300.12  **
+                                                        ** test_protocols.test_swd_wait_fault_protocol_error        PASS     1915769.64          18.86     101585.98  **
+                                                        ** test_protocols.test_jtag_idcode_bypass_user              PASS     1234247.83          10.91     113156.40  **
+                                                        ** test_protocols.test_jtag_tap_walk                        PASS      670229.78           5.51     121602.51  **
+                                                        ** test_protocols.test_can_tx_ack_and_crc                   PASS     4197342.64          37.58     111692.56  **
+                                                        ** test_protocols.test_can_tx_arbitration                   PASS     3194477.22          28.88     110628.18  **
+                                                        ** test_protocols.test_can_rx_listen_only                   PASS     3286480.16          27.52     119413.97  **
+                                                        ** test_protocols.test_can_rx_clock_mismatch                PASS     8188803.70          72.20     113421.88  **
+                                                        ** test_protocols.test_can_tx_clock_mismatch                PASS     6335411.06          56.59     111949.29  **
+                                                        ** test_protocols.test_can_tx_end_of_frame                  PASS     3329481.54          30.35     109695.52  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=21 PASS=21 FAIL=0 SKIP=0                                  142293240.76        1200.55     118523.41  **
+                                                        ****************************************************************************************************************
+VCD info: dumping is suppressed.
+Fri Dec  4 21:39:14 CST 2026
+DONE

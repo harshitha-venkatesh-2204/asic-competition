@@ -71,8 +71,8 @@ frame), so the check does see a real end-of-frame change.
   of the real RTL, not a proof.
 * The official mutation score is still **158/186**. The 3 padding mutants are listed as "shown equivalent
   on a legal bus by simulation", next to the score, not taken out of it.
-* Next: add a lost-arbitration case whose frame ends on a byte boundary and check the exact byte count.
-  That should kill `set y 7` -> 8 (159/186). It's a test-only change and needs an RTL run.
+* Done 2026-12-04: a lost-arbitration case whose frame ends on a byte boundary (chip 0x7F0 [01 02] vs 0x730 [0F F0])
+  with an exact byte-count check kills `set y 7` -> 8 (159/186).
 * The same script can be pointed at the 4 older survivors that change the count after a lost arbitration
   (`set y 6` -> 5 or 7 at lines 36 and 55). Their argument is also about bit runs, so it is worth checking the
   same way.
