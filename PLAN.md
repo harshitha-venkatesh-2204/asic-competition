@@ -493,7 +493,7 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   of 8, `test_can_tx_end_of_frame` FAIL, so **killed** (`logs/can_tx_mutant_y8_1204.log`). Control `set y 7` -> 6: all 4 CAN TX
   tests FAIL (`logs/can_tx_mutant_y6_control_1204.log`). Tests only got stricter, so the score is **159/186**.
 - ✅ `test_protocols` **21/21 RTL** (`logs/test_protocols_rtl_1204.log`, 21:19-21:23 CST).
-- GL: `test_protocols` on the synth netlist (`logs/test_protocols_gl_1204.log`), see the PR for the result.
+- ✅ GL: `test_protocols` **21/21 GL** on the synth netlist (`logs/test_protocols_gl_1204.log`, 21:19-21:39 CST).
 - ⏳ Started under nohup (not a merge gate): full `can_tx.pe` mutation re-run, all 186, against the new tests
   (`logs/dec04_runs.sh` -> `logs/fw_mutants_can_tx_1204.log`, `docs/fw_mutants_can_tx_1204.md`). Expect 159/186; record the real number.
 - Docs: README CAN row (159/186), WALKTHROUGH_CAN section 5 ("Closed on 2026-12-04", remaining 27), PROTOCOLS (score + new row),
