@@ -1,0 +1,30 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796440720
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_can_tx_arbitration (1/2)
+                                                            Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
+1240393.86ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+3194456.39ns INFO     cocotb.regression                  test_protocols.test_can_tx_arbitration passed
+3194456.39ns INFO     cocotb.regression                  running test_protocols.test_can_tx_end_of_frame (2/2)
+                                                            1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
+4568208.68ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 6: readback after the stream [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+5320566.09ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 7: readback after the stream [0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+5883417.43ns INFO     cocotb.tb                          CAN TX lost at ID bit 3 (stream bit 4) to 0x0F8, 5 recessive bits follow: winner received intact
+6523937.93ns INFO     cocotb.tb                          CAN TX lost to 0x730, frame end on a byte boundary (bit 63): 8 bytes, none extra
+6523937.93ns INFO     cocotb.regression                  test_protocols.test_can_tx_end_of_frame passed
+6523937.93ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_protocols.test_can_tx_arbitration    PASS     3194456.39           6.68     478028.82  **
+                                                        ** test_protocols.test_can_tx_end_of_frame   PASS     3329481.54           6.65     500390.97  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                       6523937.93          13.35     488612.96  **
+                                                        *************************************************************************************************
+VCD info: dumping is suppressed.
+
+real	0m13.846s
+user	0m13.729s
+sys	0m0.117s

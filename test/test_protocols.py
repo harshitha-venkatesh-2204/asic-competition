@@ -1621,6 +1621,7 @@ async def test_can_tx_arbitration(dut):
     assert len(frames) == 1, len(frames)
     rx = can_parse(frames[0])
     assert (rx['ident'], rx['data'], rx['crc_ok']) == (0x122, [0x11, 0x22, 0x33], True), rx
+    assert len(rb) == can_lost_readback_len(rb, lost)[0], len(rb)
     dut._log.info(f'CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit {lost - pad}), '
                   f'received the winner 0x122 from the readback stream')
     # 2) chip 0x100 vs node 0x200: the node loses at ID bit 1 (raw bit 2) and ACKs the chip's frame
@@ -1643,6 +1644,7 @@ async def test_can_tx_arbitration(dut):
     rx = can_parse(frames[0])
     assert len(frames) == 1 and (rx['ident'], rx['data'], rx['crc_ok']) == \
         (0x2A4, [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88], True), rx
+    assert len(rb) == can_lost_readback_len(rb, lost)[0], len(rb)
     assert node.tx_done[-1] is None and node.frames[-1]['ident'] == 0x2A4
     assert node.chip_edges == {0}, sorted(node.chip_edges)
     assert not node.errors, node.errors[:5]
@@ -1839,7 +1841,19 @@ def can_eof_readback(post):
     return out + [1] * (-len(out) % 8)
 
 
-@cocotb.test(timeout_time=60, timeout_unit="ms")
+def can_lost_readback_len(rb, lost):
+    """After a lost arbitration the engine reads the winner's frame until 8 recessive bits in a row (a frame
+    has at most 5, thanks to bit stuffing), pads that byte with 1s, pushes it and halts. Returns the readback
+    length that implies, in bits (2026-12-04: pins the exact byte count, not just the decoded frame)."""
+    run = 0
+    for i in range(lost + 1, len(rb)):
+        run = run + 1 if rb[i] else 0
+        if run == 8:
+            return (i // 8 + 1) * 8, i
+    return None, None
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
 async def test_can_tx_end_of_frame(dut):
     """1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
     host knows to retransmit. 2) The same flag at EOF bit 7 must also show (ISO 11898-1: the frame is valid for its
@@ -1874,3 +1888,22 @@ async def test_can_tx_end_of_frame(dut):
     assert not node.errors, node.errors[:5]
     dut._log.info(f'CAN TX lost at ID bit 3 (stream bit {lost}) to 0x0F8, 5 recessive bits follow: winner received '
                   f'intact')
+    want, _ = can_lost_readback_len(rb, lost)
+    assert len(rb) == want, (len(rb), want)
+    # 4) lost arbitration whose 8th recessive bit after the frame is the LAST bit of a readback byte (found by
+    #    tools/can_tx_eof_equiv.py, 2026-12-03): the engine must halt on that byte, with no extra byte after it.
+    #    Chip 0x7F0 [01 02] loses to 0x730 [0F F0] (nobody ACKs: the chip only listens once it has lost).
+    node.send(0x730, [0x0F, 0xF0])
+    pad, bits, rb, st = await can_tx(h, 0x7F0, [0x01, 0x02])
+    lost = next(i for i, (a, b) in enumerate(zip(bits, rb)) if a != b)
+    assert st & ST_FLAG and bits[lost] == 1 and rb[lost] == 0, (lost, hex(st))
+    frames = can_split(rb)
+    rx = can_parse(frames[0]) if len(frames) == 1 else None
+    assert rx and (rx['ident'], rx['data'], rx['crc_ok']) == (0x730, [0x0F, 0xF0], True), (len(frames), rx)
+    want, e = can_lost_readback_len(rb, lost)
+    assert e is not None and e % 8 == 7, ('test setup: the 8th recessive bit should end a byte', e)
+    assert len(rb) == want, f'readback {len(rb) // 8} bytes, want {want // 8} (an extra byte after the frame end)'
+    assert node.tx_done[-1] is None and node.frames[-1]['ident'] == 0x730
+    assert node.chip_edges == {0}, sorted(node.chip_edges)
+    assert not node.errors, node.errors[:5]
+    dut._log.info(f'CAN TX lost to 0x730, frame end on a byte boundary (bit {e}): {len(rb) // 8} bytes, none extra')

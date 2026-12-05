@@ -1,0 +1,167 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796440752
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_can_tx_ack_and_crc (1/4)
+                                                            can_tx.pe: frames go out bit-exact at 125 kbit/s, the node decodes them (ID, DLC, data,
+1328896.69ns WARNING  ..ask.Test test_can_tx_ack_and_crc (80, 72)
+                                                        assert 80 == (72 + 16)
+                                                         +  where 80 = len([1, 1, 1, 0, 0, 0, ...])
+                                                         +  and   72 = len([1, 1, 1, 0, 0, 0, ...])
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/asic-competition/test/test_protocols.py", line 1592, in test_can_tx_ack_and_crc
+                                                            assert len(rb) == len(bits) + (8 if bad else 16), (len(rb), len(bits))
+                                                        AssertionError: (80, 72)
+                                                        assert 80 == (72 + 16)
+                                                         +  where 80 = len([1, 1, 1, 0, 0, 0, ...])
+                                                         +  and   72 = len([1, 1, 1, 0, 0, 0, ...])
+1328896.69ns WARNING  cocotb.regression                  test_protocols.test_can_tx_ack_and_crc failed
+1328896.69ns INFO     cocotb.regression                  running test_protocols.test_can_tx_arbitration (2/4)
+                                                            Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
+2562144.49ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+3456173.10ns WARNING  ..ask.Test test_can_tx_arbitration [0, 1, 1, 1, 1, 1, ...]
+                                                        assert ([1, 1, 1, 1, 1, 0, ...] == [1, 1, 1, 1, 1, 0, ...] and [0, 1, 1, 1, 1, 1, ...] == ([0] + ([1] * 15)))
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/asic-competition/test/test_protocols.py", line 1634, in test_can_tx_arbitration
+                                                            assert rb[:len(bits)] == bits and rb[len(bits):] == [0] + [1] * 15, rb[len(bits):]
+                                                        AssertionError: [0, 1, 1, 1, 1, 1, ...]
+                                                        assert ([1, 1, 1, 1, 1, 0, ...] == [1, 1, 1, 1, 1, 0, ...] and [0, 1, 1, 1, 1, 1, ...] == ([0] + ([1] * 15)))
+3456173.10ns WARNING  cocotb.regression                  test_protocols.test_can_tx_arbitration failed
+3456173.10ns INFO     cocotb.regression                  running test_protocols.test_can_tx_clock_mismatch (3/4)
+                                                            can_tx.pe against a node whose clock is off or whose recessive edges are slow. The chip must still get its
+4785090.62ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]
+5455278.73ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x0.9960, rising edges +0 clk, chip 0x123: FAIL ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]
+6125466.84ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: FAIL ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]
+6831489.44ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+7537512.03ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+8243534.62ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+8956724.11ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+9669913.60ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+9701914.62ns WARNING  ...Test test_can_tx_clock_mismatch [('ack', 1.0, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 0.996, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 1.0, 276, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]')]
+                                                        assert not [('ack', 1.0, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 0.996, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 1.0, 276, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]')]
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/asic-competition/test/test_protocols.py", line 1824, in test_can_tx_clock_mismatch
+                                                            assert not bad, bad
+                                                        AssertionError: [('ack', 1.0, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 0.996, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 1.0, 276, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]')]
+                                                        assert not [('ack', 1.0, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 0.996, 0, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]'), ('ack', 1.0, 276, 291, 'ACK byte read back as [0, 1, 1, 1, 1, 1, 1, 1]')]
+9701914.62ns WARNING  cocotb.regression                  test_protocols.test_can_tx_clock_mismatch failed
+9701914.62ns INFO     cocotb.regression                  running test_protocols.test_can_tx_end_of_frame (4/4)
+                                                            1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
+11068500.02ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 6: readback after the stream [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+11708520.50ns WARNING  ..sk.Test test_can_tx_end_of_frame (7, [0, 1, 1, 1, 1, 1, ...], [0, 1, 1, 1, 1, 1, ...])
+                                                        assert [0, 1, 1, 1, 1, 1, ...] == [0, 1, 1, 1, 1, 1, ...]
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/asic-competition/test/test_protocols.py", line 1873, in test_can_tx_end_of_frame
+                                                            assert rb[len(bits):] == want, (e, rb[len(bits):], want)
+                                                        AssertionError: (7, [0, 1, 1, 1, 1, 1, ...], [0, 1, 1, 1, 1, 1, ...])
+                                                        assert [0, 1, 1, 1, 1, 1, ...] == [0, 1, 1, 1, 1, 1, ...]
+11708520.50ns WARNING  cocotb.regression                  test_protocols.test_can_tx_end_of_frame failed
+11708520.50ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_protocols.test_can_tx_ack_and_crc      FAIL     1328896.69           2.51     529632.59  **
+                                                        ** test_protocols.test_can_tx_arbitration      FAIL     2127276.40           4.09     520500.37  **
+                                                        ** test_protocols.test_can_tx_clock_mismatch   FAIL     6245741.52          12.54     498246.81  **
+                                                        ** test_protocols.test_can_tx_end_of_frame     FAIL     2006605.88           4.08     491807.59  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                        11708520.50          23.23     504012.87  **
+                                                        ***************************************************************************************************
+VCD info: dumping is suppressed.
