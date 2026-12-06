@@ -1,0 +1,256 @@
+{
+ "L36 set y 6 -> 5 | lost | form_err": {
+  "n": 65280,
+  "same": 65280,
+  "timing_same": 65280
+ },
+ "L36 set y 6 -> 5 | lost | legal": {
+  "n": 64,
+  "same": 64,
+  "timing_same": 64
+ },
+ "L36 set y 6 -> 5 | lost | overload": {
+  "n": 192,
+  "same": 192,
+  "timing_same": 192
+ },
+ "L36 set y 6 -> 5 | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L36 set y 6 -> 5 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L36 set y 6 -> 5 | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L36 set y 6 -> 7 | lost | form_err": {
+  "n": 65280,
+  "same": 65280,
+  "timing_same": 65280
+ },
+ "L36 set y 6 -> 7 | lost | legal": {
+  "n": 64,
+  "same": 64,
+  "timing_same": 64
+ },
+ "L36 set y 6 -> 7 | lost | overload": {
+  "n": 192,
+  "same": 192,
+  "timing_same": 192
+ },
+ "L36 set y 6 -> 7 | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L36 set y 6 -> 7 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L36 set y 6 -> 7 | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L55 set y 6 -> 5 | lost | form_err": {
+  "n": 65280,
+  "same": 65280,
+  "timing_same": 65280
+ },
+ "L55 set y 6 -> 5 | lost | legal": {
+  "n": 64,
+  "same": 64,
+  "timing_same": 64
+ },
+ "L55 set y 6 -> 5 | lost | overload": {
+  "n": 192,
+  "same": 192,
+  "timing_same": 192
+ },
+ "L55 set y 6 -> 5 | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L55 set y 6 -> 5 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L55 set y 6 -> 5 | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L55 set y 6 -> 7 | lost | form_err": {
+  "n": 65280,
+  "same": 65280,
+  "timing_same": 65280
+ },
+ "L55 set y 6 -> 7 | lost | legal": {
+  "n": 64,
+  "same": 64,
+  "timing_same": 64
+ },
+ "L55 set y 6 -> 7 | lost | overload": {
+  "n": 192,
+  "same": 192,
+  "timing_same": 192
+ },
+ "L55 set y 6 -> 7 | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L55 set y 6 -> 7 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L55 set y 6 -> 7 | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L63 set y 6 -> 5 | lost | form_err": {
+  "n": 65280,
+  "same": 65280,
+  "timing_same": 65280
+ },
+ "L63 set y 6 -> 5 | lost | legal": {
+  "n": 64,
+  "same": 64,
+  "timing_same": 64
+ },
+ "L63 set y 6 -> 5 | lost | overload": {
+  "n": 192,
+  "same": 192,
+  "timing_same": 192
+ },
+ "L63 set y 6 -> 5 | win | form_err": {
+  "n": 8160,
+  "same": 8096,
+  "timing_same": 8048,
+  "diff": 64,
+  "diff, first dominant after ACK slot: EOF5": 64,
+  "timing_diff": 48
+ },
+ "L63 set y 6 -> 5 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 4,
+  "timing_diff": 4
+ },
+ "L63 set y 6 -> 5 | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 12,
+  "timing_diff": 12
+ },
+ "L63 set y 6 -> 7 | lost | form_err": {
+  "n": 65280,
+  "same": 65280,
+  "timing_same": 65280
+ },
+ "L63 set y 6 -> 7 | lost | legal": {
+  "n": 64,
+  "same": 64,
+  "timing_same": 64
+ },
+ "L63 set y 6 -> 7 | lost | overload": {
+  "n": 192,
+  "same": 192,
+  "timing_same": 192
+ },
+ "L63 set y 6 -> 7 | win | form_err": {
+  "n": 8160,
+  "same": 8128,
+  "timing_same": 8112,
+  "diff": 32,
+  "diff, first dominant after ACK slot: EOF6": 32,
+  "timing_diff": 16
+ },
+ "L63 set y 6 -> 7 | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 4,
+  "timing_diff": 4
+ },
+ "L63 set y 6 -> 7 | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 12,
+  "timing_diff": 12
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | lost | form_err": {
+  "n": 65280,
+  "same": 55277,
+  "timing_diff": 55277,
+  "diff": 10003,
+  "diff, first dominant after ACK slot: ACK delim": 4380,
+  "diff, first dominant after ACK slot: EOF7": 144,
+  "diff, first dominant after ACK slot: EOF3": 979,
+  "diff, first dominant after ACK slot: EOF4": 425,
+  "diff, first dominant after ACK slot: EOF5": 448,
+  "diff, first dominant after ACK slot: EOF6": 176,
+  "diff, first dominant after ACK slot: EOF1": 2152,
+  "diff, first dominant after ACK slot: EOF2": 1299
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | lost | legal": {
+  "n": 64,
+  "diff": 8,
+  "diff, first dominant after ACK slot: IM3": 4,
+  "same": 56,
+  "timing_diff": 56,
+  "diff, first dominant after ACK slot: none": 4
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | lost | overload": {
+  "n": 192,
+  "diff": 64,
+  "diff, first dominant after ACK slot: IM1": 56,
+  "same": 128,
+  "timing_diff": 128,
+  "diff, first dominant after ACK slot: IM2": 8
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | win | form_err": {
+  "n": 8160,
+  "same": 7574,
+  "timing_diff": 7526,
+  "diff": 586,
+  "diff, first dominant after ACK slot: ACK delim": 300,
+  "diff, first dominant after ACK slot: EOF7": 16,
+  "timing_same": 48,
+  "diff, first dominant after ACK slot: EOF1": 144,
+  "diff, first dominant after ACK slot: EOF2": 68,
+  "diff, first dominant after ACK slot: EOF3": 32,
+  "diff, first dominant after ACK slot: EOF4": 16,
+  "diff, first dominant after ACK slot: EOF5": 8,
+  "diff, first dominant after ACK slot: EOF6": 2
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | win | legal": {
+  "n": 8,
+  "diff": 4,
+  "diff, first dominant after ACK slot: IM3": 2,
+  "same": 4,
+  "timing_same": 4,
+  "diff, first dominant after ACK slot: none": 2
+ },
+ "control: L71 set y 7 -> 6 (pre-fix) | win | overload": {
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "same": 12,
+  "timing_same": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ }
+}
+scenarios 73728
+Sat Dec  5 21:32:30 CST 2026
+DONE

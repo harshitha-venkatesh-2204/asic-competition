@@ -501,3 +501,20 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏭ Next: record the full re-run; then (b) remove the dead 3-word padding (firmware change: RTL + GL, proof, negative controls,
   mutation run), or point `tools/can_tx_eof_equiv.py` at the 4 older end-count survivors (`set y 6` -> 5/7 at lines 36 and 55).
   CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
+## Status 2026-12-05 (check script and docs; no RTL, firmware or test change)
+- ✅ Full `can_tx.pe` re-run against the 2026-12-04 tests finished (`logs/fw_mutants_can_tx_1204.log`, `docs/fw_mutants_can_tx_1204.md`,
+  done 23:46 CST Dec 4): **159/186 killed**, as expected (27 survivors = 24 old + 3 padding).
+- ✅ PLAN 2026-12-04 next step: `tools/can_tx_eof_equiv.py` now takes any number of cores and `SET=endcount`, which checks the 6
+  older end-count survivors (`set y 6` -> 5/7 at lines 36, 55, 63). 18 frames (2 won; 8 lost on bits 1-7 of a byte by 0x7F0 [01 02];
+  8 lost on bit 8 by 0x7FF [55]; all 8 frame-end alignments in each group) x 4096 end patterns = 73,728 RTL runs, 12 min on 8 cores
+  (`logs/can_tx_endcount_equiv_1205.log`, `.json`, 21:20-21:32 CST). Lines 36/55: **identical** bytes and timing in every run.
+  Line 63: same bytes on every legal and overload pattern; differ only with an error flag at EOF 5 (-> 5) or EOF 6 (-> 7) after an
+  unACKed frame. Control differs on legal patterns. Reachability control `tools/can_tx_endcount_reach.py` (`set y 6` -> 0): lines
+  36 and 55 change the bytes in 4/8 of their frames. **The 2026-11-30 argument holds for all 6; simulation, not proof.** Score stays 159/186.
+- ✅ Regression: default `SET=eof` reproduces the 2026-12-03 tally exactly (40,960 runs, same JSON tally).
+- Docs: new `docs/can_tx_endcount_equiv_1205.md`; WALKTHROUGH_CAN section 5; README CAN row (9 shown equivalent by simulation);
+  PROTOCOLS (2 new rows); HISTORY.
+- ⏳ Nothing running.
+- ⏭ Next: (a) remove the dead 3-word padding in `can_tx.pe` (59 -> 56 words; firmware change: test_protocols RTL + GL, can_tx
+  proof, negative controls, mutation run started under nohup); or (b) the 6 padding-timing / 8 start-up / 3 open-drain survivors:
+  a cheap judge-facing check like tonight's. CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.

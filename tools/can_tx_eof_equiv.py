@@ -18,13 +18,21 @@ Patterns are classed by what the ISO 11898-1 bus allows after a frame:
              a dominant intermission-3 bit is the next frame's SOF)
   overload   ACK delimiter + EOF recessive, dominant in intermission 1 or 2 (an overload flag)
   form_err   dominant somewhere in ACK delimiter or EOF 1-7 (an error flag or a broken bus)
-usage: can_tx_eof_equiv.py [outdir]   (default build_eofeq/, report docs/can_tx_eof_equiv_1203.md)"""
+usage: can_tx_eof_equiv.py [outdir]   (default build_eofeq/, report docs/can_tx_eof_equiv_1203.md)
+
+SET=endcount (added 2026-12-05) instead checks the 6 older end-count survivors: the recessive-run
+counter start value `set y 6` -> 5 and -> 7 at line 36 (lost on bits 1-7 of a byte), line 55 (lost
+on bit 8 of a byte) and line 63 (ACK slot of the chip's own frame). It adds winners so that the chip
+loses on bit 8 of a byte as well as on bits 1-7, at every byte alignment of the frame end
+(default outdir build_eofeq_endcount/, report docs/can_tx_endcount_equiv_1205.md)."""
 import os, sys, subprocess, json, collections
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 from peasm import assemble
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'build_eofeq'))
+SET = os.environ.get('SET', 'eof')
+assert SET in ('eof', 'endcount'), SET
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'build_eofeq' if SET == 'eof' else 'build_eofeq_endcount'))
 BIN = '/home/box/oss-cad-suite/bin/'
 os.makedirs(OUT, exist_ok=True)
 src = open(os.path.join(R, 'firmware', 'can_tx.pe')).read().splitlines()
@@ -44,6 +52,11 @@ VARIANTS = [
     ('L71 set y 7 -> 8', edit(71, 'set y 7', 'set y 8')),
     ('control: L71 set y 7 -> 6 (pre-fix)', edit(71, 'set y 7', 'set y 6')),
 ]
+if SET == 'endcount':
+    VARIANTS = [('golden', src)] + [(f'L{ln} set y 6 -> {v}', edit(ln, 'set y 6', f'set y {v}'))
+                                    for ln in (36, 55, 63) for v in (5, 7)]
+    VARIANTS.append(('control: L71 set y 7 -> 6 (pre-fix)', edit(71, 'set y 7', 'set y 6')))
+NC = len(VARIANTS)
 # the mutation tool writes "deleted" as "<label>: nop" for a labelled line: check it is the same program
 progs = []
 for name, ml in VARIANTS:
@@ -119,11 +132,42 @@ for _ in range(20000):
         break
 WIN.sort(key=lambda w: (_pad + len(stuff(frame(*w))) + 1) % 8)
 assert len(WIN) == 8
+
+
+def lose_pos(w, chip=LOSE_CHIP):                     # host-stream bit index (pad included) of the lost bit
+    a, b = stuff(frame(*chip)), stuff(frame(*w))
+    i = next(i for i in range(len(a)) if a[i] == 1 and b[i] == 0)
+    assert a[:i] == b[:i]
+    return stream(*chip)[0] + i
+
+
 SC = []
 for c in CHIP:
     SC.append(('win', c, None))
 for w in WIN:
     SC.append(('lost', LOSE_CHIP, w))
+LOST_INFO = {str((LOSE_CHIP, w)): lose_pos(w) % 8 + 1 for w in WIN}
+if SET == 'endcount':
+    # 0x7F0 always loses on bits 1-7 of a byte (lostA, line 36); 0x7FF [55] can lose on bit 8 (lostB, line 55)
+    LOSE_B = (0x7FF, [0x55])
+    _padb = stream(*LOSE_B)[0]
+    WINB, _seen = [], set()
+    rng = random.Random(1205)
+    for _ in range(200000):
+        ident = rng.randrange(0x000, 0x7FF)
+        d = [rng.choice([0x00, 0xFF, 0x0F, 0xF0, rng.randrange(256)]) for _ in range(rng.randrange(0, 9))]
+        if lose_pos((ident, d), LOSE_B) % 8 != 7:
+            continue
+        res = (_padb + len(stuff(frame(ident, d))) + 1) % 8
+        if res not in _seen:
+            _seen.add(res); WINB.append((ident, d))
+        if len(WINB) == 8:
+            break
+    assert len(WINB) == 8, len(WINB)
+    WINB.sort(key=lambda w: (_padb + len(stuff(frame(*w))) + 1) % 8)
+    for w in WINB:
+        SC.append(('lost', LOSE_B, w))
+        LOST_INFO[str((LOSE_B, w))] = lose_pos(w, LOSE_B) % 8 + 1
 
 REC = 512
 recs = []
@@ -151,17 +195,17 @@ TB = r'''`default_nettype none
 module tb;
   reg clk = 0, rst_n = 0, srst = 0, run = 0;
   reg [8:0] mem [0:%(REC)d*%(NS)d-1];
-  reg [15:0] fw [0:5*64-1];
+  reg [15:0] fw [0:%(NC)d*64-1];
   integer s, i, k, cyc, tsof, bitn, nb, done;
   reg [5:0] wa; reg we; reg [15:0] wd;
   reg other;
-  wire [4:0] txd, oe, hlt, flg, txf, rxe;
-  wire [7:0] rd [0:4];
-  reg [4:0] rre; reg [7:0] twd [0:4]; reg [4:0] twe;
-  integer tptr [0:4]; integer hc [0:4];
-  reg [4:0] wsel;
+  wire [%(NC)d-1:0] txd, oe, hlt, flg, txf, rxe;
+  wire [7:0] rd [0:%(NC)d-1];
+  reg [%(NC)d-1:0] rre; reg [7:0] twd [0:%(NC)d-1]; reg [%(NC)d-1:0] twe;
+  integer tptr [0:%(NC)d-1]; integer hc [0:%(NC)d-1];
+  reg [%(NC)d-1:0] wsel;
   genvar g;
-  generate for (g = 0; g < 5; g = g + 1) begin : C
+  generate for (g = 0; g < %(NC)d; g = g + 1) begin : C
     wire [7:0] po, poe;
     wire t = poe[0] ? po[0] : 1'b1;
     assign txd[g] = t;
@@ -181,19 +225,19 @@ module tb;
     $readmemh("fw.hex", fw);
     we = 0; twe = 0; rre = 0; other = 1; wsel = 0;
     #12 rst_n = 1;
-    for (k = 0; k < 5; k = k + 1) for (i = 0; i < 64; i = i + 1) begin
-      @(negedge clk); wsel = 5'b1 << k; we = 1; wa = i; wd = fw[k*64+i];
+    for (k = 0; k < %(NC)d; k = k + 1) for (i = 0; i < 64; i = i + 1) begin
+      @(negedge clk); wsel = 1 << k; we = 1; wa = i; wd = fw[k*64+i];
     end
     @(negedge clk); we = 0;
     for (s = 0; s < %(NS)d; s = s + 1) begin
       base = s * %(REC)d;
       @(negedge clk); srst = 1; run = 1; other = 1; @(negedge clk); srst = 0;
-      for (k = 0; k < 5; k = k + 1) begin tptr[k] = 0; hc[k] = -1; end
+      for (k = 0; k < %(NC)d; k = k + 1) begin tptr[k] = 0; hc[k] = -1; end
       tsof = -1; cyc = 0; done = 0;
       while (!done) begin
         @(negedge clk);
         // host: feed TX FIFO, drain RX FIFO (one byte per clock), log
-        for (k = 0; k < 5; k = k + 1) begin
+        for (k = 0; k < %(NC)d; k = k + 1) begin
           twe[k] = 0; rre[k] = 0;
           if (!txf[k] && tptr[k] < mem[base]) begin twe[k] = 1; twd[k] = mem[base + 1 + tptr[k]]; tptr[k] = tptr[k] + 1; end
           if (!rxe[k]) begin rre[k] = 1; $display("B %%0d %%0d %%0d %%02x", s, k, cyc, rd[k]); end
@@ -202,14 +246,14 @@ module tb;
         if (tsof >= 0) begin
           bitn = (cyc - tsof) / 16;
           other = mem[base + 64 + bitn];
-          if (bitn >= mem[base + 500] && hlt == 5'b11111 && rxe == 5'b11111) done = 1;
+          if (bitn >= mem[base + 500] && &hlt && &rxe) done = 1;
         end
         if (cyc > 12000) begin $display("T %%0d", s); done = 1; end
-        for (k = 0; k < 5; k = k + 1) if (hlt[k] && hc[k] < 0) hc[k] = cyc;
+        for (k = 0; k < %(NC)d; k = k + 1) if (hlt[k] && hc[k] < 0) hc[k] = cyc;
         cyc = cyc + 1;
       end
       @(negedge clk); twe = 0; rre = 0;
-      $display("E %%0d %%b %%b %%b %%0d %%0d %%0d %%0d %%0d", s, flg, txd, oe, hc[0], hc[1], hc[2], hc[3], hc[4]);
+      $display("E %%0d %%b %%b %%b%(HCF)s", s, flg, txd, oe%(HCA)s);
     end
     $finish;
   end
@@ -226,12 +270,12 @@ def run_shard(j, part):
     with open(os.path.join(d, 'fw.hex'), 'w') as f:
         f.write('\n'.join(f'{w:04x}' for p in progs for w in p) + '\n')
     with open(os.path.join(d, 'tb.v'), 'w') as f:
-        f.write(TB % dict(REC=REC, NS=len(part)))
+        f.write(TB % dict(REC=REC, NS=len(part), NC=NC, HCF=' %0d' * NC, HCA=''.join(f', hc[{k}]' for k in range(NC))))
     subprocess.run([BIN + 'iverilog', '-g2012', '-o', 'sim', 'tb.v', os.path.join(R, 'src/pe_fifo.v'),
                     os.path.join(R, 'src/pe_core.v')], cwd=d, check=True)
     out = subprocess.run([BIN + 'vvp', '-n', 'sim'], cwd=d, check=True, capture_output=True, text=True).stdout
     open(os.path.join(d, 'sim.log'), 'w').write(out)
-    res = [dict(bytes=[[] for _ in range(5)], times=[[] for _ in range(5)]) for _ in part]
+    res = [dict(bytes=[[] for _ in range(NC)], times=[[] for _ in range(NC)]) for _ in part]
     for line in out.splitlines():
         t = line.split()
         if not t:
@@ -242,7 +286,7 @@ def run_shard(j, part):
         elif t[0] == 'E':
             s_ = int(t[1])
             res[s_]['end'] = t[2:5]
-            res[s_]['halt'] = [int(v) for v in t[5:10]]
+            res[s_]['halt'] = [int(v) for v in t[5:5 + NC]]
         elif t[0] == 'T':
             res[int(t[1])]['timeout'] = True
     return res
@@ -270,18 +314,19 @@ if __name__ == '__main__':
         # sanity: golden behaves as the tests expect
         sb = stream(*c)[2]
         if kind == 'win':
-            assert r['bytes'][0][:len(sb)] == sb and r['end'][0][4] == '0', ('golden readback', c, pat)
+            assert r['bytes'][0][:len(sb)] == sb and r['end'][0][NC - 1] == '0', ('golden readback', c, pat)
             ackb = r['bytes'][0][len(sb)] >> 7
             assert ackb == pat[0], ('ACK bit', c, pat)
             sanity['win'] += 1
         else:
-            assert r['end'][0][4] == '1', ('golden flag', c, w, pat)
+            assert r['end'][0][NC - 1] == '1', ('golden flag', c, w, pat)
             sanity['lost'] += 1
         flg, txd, oe = r['end']
-        # flag/txd/oe strings are MSB = core 4
-        for k in range(1, 5):
-            same = (r['bytes'][k] == r['bytes'][0] and flg[4 - k] == flg[4] and txd[4 - k] == txd[4]
-                    and oe[4 - k] == oe[4])
+        # flag/txd/oe strings are MSB = core NC-1
+        for k in range(1, NC):
+            m, g0 = NC - 1 - k, NC - 1
+            same = (r['bytes'][k] == r['bytes'][0] and flg[m] == flg[g0] and txd[m] == txd[g0]
+                    and oe[m] == oe[g0])
             tsame = r['times'][k] == r['times'][0] and r['halt'][k] == r['halt'][0]
             key = (k, kind, cl)
             tal[key]['n'] += 1
@@ -294,7 +339,7 @@ if __name__ == '__main__':
             if not same:
                 fb = tal[key]
                 fb['diff, first dominant after ACK slot: ' + (BITN[pat[1:].index(0)] if 0 in pat[1:] else 'none')] += 1
-    summary = {'scenarios': len(rows), 'golden_sanity_ok': dict(sanity), 'chip_frames': CHIP, 'lose_chip': LOSE_CHIP, 'winners': WIN,
+    summary = {'set': SET, 'variants': [v[0] for v in VARIANTS], 'lost_bit_in_byte': LOST_INFO, 'scenarios': len(rows), 'golden_sanity_ok': dict(sanity), 'chip_frames': CHIP, 'lose_chip': LOSE_CHIP, 'winners': WIN,
                'tally': {f'{VARIANTS[k][0]} | {kind} | {cl}': dict(v) for (k, kind, cl), v in sorted(tal.items())},
                'examples': {f'{VARIANTS[k][0]} | {kind} | {cl}': v for (k, kind, cl), v in sorted(examples.items())}}
     json.dump(summary, open(os.path.join(OUT, 'results.json'), 'w'), indent=1)

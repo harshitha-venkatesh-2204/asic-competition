@@ -61,3 +61,5 @@ test/sim_build_*/
 test/results_*.xml
 formal/fw_*_cex_*/
 build_eofeq/
+build_eofeq_endcount/
+build_eofeq_reach/
