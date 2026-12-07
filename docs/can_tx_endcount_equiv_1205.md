@@ -1,7 +1,7 @@
 # End-of-frame count check of the 6 older can_tx survivors (2026-12-05)
 
 Six transmitter mutants change the start value of the recessive-run counter (`set y 6` -> 5 or -> 7) and
-survive every test. Since 2026-11-30 they were **argued** harmless ([walk-through, section 5](WALKTHROUGH_CAN.md#5-mutation-testing)).
+survive every test. Since 2026-11-30 they were **argued** harmless ([dated record, moved from the walk-through to HISTORY on 2026-12-06](HISTORY.md#can-transmitter-mutation-testing-dated-record-moved-from-the-walk-through-on-2026-12-06)).
 This page checks that argument by simulation of the real RTL. It is not a formal proof.
 
 **Result:** the argument holds for all 6 on every bus pattern a correct CAN bus allows. Not a test gap.
