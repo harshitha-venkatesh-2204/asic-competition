@@ -518,3 +518,25 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏭ Next: (a) remove the dead 3-word padding in `can_tx.pe` (59 -> 56 words; firmware change: test_protocols RTL + GL, can_tx
   proof, negative controls, mutation run started under nohup); or (b) the 6 padding-timing / 8 start-up / 3 open-drain survivors:
   a cheap judge-facing check like tonight's. CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-06 (docs only; no RTL, firmware or test change)
+- ✅ `docs/WALKTHROUGH_CAN.md` section 5 rewritten for a one-minute read: a table of the current transmitter result (186 mutants:
+  **159** killed by tests; 9 shown equivalent on a legal bus by exhaustive RTL simulation of the end-of-frame patterns, 3 padding +
+  6 end-count, simulation not proof; 1 escapes the tests but fails proof K4, undriven ACK slot; 17 argued harmless, not proved:
+  6 padding timing, 8 start-up, 3 open-drain), four bullets on what it found (bit-8 arbitration test gap; 19 sample-point mutants
+  killed by the clock-mismatch test; 5 killed by the end-of-frame error flag; the wrong "harmless" argument for `set y 7` -> 8,
+  found by the exhaustive check and closed by the byte-count test), one receiver line (45/52) and one dead-padding sentence.
+  Every number re-checked against `logs/fw_mutants_can_tx_1204.log` (159/186, 27 survivors by line),
+  `docs/can_tx_eof_equiv_1203.md`, `docs/can_tx_endcount_equiv_1205.md`, `logs/negctl_can_1201.log` (NC3 fails as expected) and
+  `logs/fw_mutants_can_rx_rerun_1127.log` (3/10 more killed: 45/52). All matched.
+- ✅ The dated paragraphs (2026-12-03 check, 2026-12-04 close, 2026-12-05 check, survivor arguments) moved word for word to
+  `docs/HISTORY.md` ("CAN transmitter mutation testing: dated record"), with a short 2026-12-06 HISTORY entry. The link in
+  `docs/can_tx_endcount_equiv_1205.md` that pointed at the old argument now points there.
+- ✅ Stale numbers fixed: the one-minute summary said 162/186 (old firmware) and "the first five also at gate level"; now 159/186
+  with the breakdown, and all six CAN tests pass at gate level (`logs/test_protocols_gl_1204.log`). Section 3 cites the
+  2026-12-04 RTL and GL runs. README CAN row cites the 2026-12-04 full run. All relative links in the walk-through, HISTORY,
+  README and the 1205 doc resolve (quick script, files and anchors).
+- ⏳ Nothing running.
+- ⏭ Next: (a) remove the dead 3-word padding in `can_tx.pe` (59 -> 56 words; firmware change: test_protocols RTL + GL, can_tx
+  proof, negative controls, mutation run); or (b) a cheap judge-facing check of the 6 padding-timing / 8 start-up / 3 open-drain
+  survivors, like the 2026-12-03/05 simulations. CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
