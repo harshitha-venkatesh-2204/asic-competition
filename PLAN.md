@@ -549,8 +549,8 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   8 words of program memory are now free for the transmitter (was 5).
 - ✅ Gate, all on the 56-word firmware (`logs/dec07_runs.sh`):
   - `fw_can_tx.sby prove`: PASS, k-induction (`logs/fw_can_tx_prove_1207.log`; reachable-state invariant 3,232 states).
-  - `fw_can_tx.sby cover`: COVER_RESULT (`logs/fw_can_tx_cover_1207.log`).
-  - negative controls NC1/NC2/NC3: NEGCTL_RESULT (`logs/negctl_can_1207.log`).
+  - `fw_can_tx.sby cover`: PASS, both covers reached (lost arbitration at step 25, full frame to the ACK slot at step 141, same as 2026-12-01) (`logs/fw_can_tx_cover_1207.log`).
+  - negative controls NC1/NC2/NC3: all three FAIL AS EXPECTED (K3, K2, K4) (`logs/negctl_can_1207.log`).
   - test_protocols RTL **21/21** (`logs/test_protocols_rtl_1207.log`) and gate-level (synth netlist) **21/21**
     (`logs/test_protocols_gl_1207.log`), all six CAN tests included.
 - ⏳ Running under nohup: full can_tx mutation re-run on the 56-word firmware (JOBS=6, CAN TX tests; about 2 h;
