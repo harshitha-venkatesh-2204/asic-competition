@@ -540,3 +540,22 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - ⏭ Next: (a) remove the dead 3-word padding in `can_tx.pe` (59 -> 56 words; firmware change: test_protocols RTL + GL, can_tx
   proof, negative controls, mutation run); or (b) a cheap judge-facing check of the 6 padding-timing / 8 start-up / 3 open-drain
   survivors, like the 2026-12-03/05 simulations. CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-07 (firmware-only change: can_tx.pe drops the dead end padding; no RTL change)
+- ✅ `firmware/can_tx.pe` 59 -> **56 words**: the end-of-frame padding loop (`jmp x-- pad`, `in RXD msb`, `jmp eof`) is gone;
+  `eof:` is now `push` + `halt`. The 2026-12-03 exhaustive end-of-frame simulation had shown the padding was dead on a legal
+  bus since the 2026-12-01 fix (`push` keeps the shift register, so the last byte is the last 8 samples: `0xFF` after an ACKed
+  frame). Header comment updated: the last RX byte is the last 8 samples, its top bits repeat the tail of the byte before.
+  8 words of program memory are now free for the transmitter (was 5).
+- ✅ Gate, all on the 56-word firmware (`logs/dec07_runs.sh`):
+  - `fw_can_tx.sby prove`: PASS, k-induction (`logs/fw_can_tx_prove_1207.log`; reachable-state invariant 3,232 states).
+  - `fw_can_tx.sby cover`: PASS, both covers reached (lost arbitration at step 25, full frame to the ACK slot at step 141, same as 2026-12-01) (`logs/fw_can_tx_cover_1207.log`).
+  - negative controls NC1/NC2/NC3: all three FAIL AS EXPECTED (K3, K2, K4) (`logs/negctl_can_1207.log`).
+  - test_protocols RTL **21/21** (`logs/test_protocols_rtl_1207.log`) and gate-level (synth netlist) **21/21**
+    (`logs/test_protocols_gl_1207.log`), all six CAN tests included.
+- ⏳ Running under nohup: full can_tx mutation re-run on the 56-word firmware (JOBS=6, CAN TX tests; about 2 h;
+  `logs/fw_mutants_can_tx_1207.log`, table `docs/fw_mutants_can_tx_1207.md`). The README/walk-through score is still the
+  59-word run (159/186) until it finishes. Expect fewer mutants (3 fewer lines) and the 3 padding + 6 padding-timing survivors to
+  disappear; not yet measured.
+- ⏭ Next: record the 1207 mutation score in README, WALKTHROUGH_CAN section 5 and PROTOCOLS; then a cheap check of the
+  8 start-up / 3 open-drain survivors. CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.

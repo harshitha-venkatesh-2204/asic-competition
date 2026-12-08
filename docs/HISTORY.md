@@ -179,6 +179,8 @@ Of the 24 that remain, one (an undriven acknowledge slot) escapes the tests but 
 
 So the padding is now dead code: removing it would save 3 of the 59 words. That's a firmware change, so it waits for a night when the proof, the mutation run and the gate-level suite can all be re-run.
 
+**Removed on 2026-12-07.** `firmware/can_tx.pe` is now 56 words; `eof:` is just `push` + `halt`. The proof, the cover, the three negative controls and the RTL and gate-level suites (21/21 each) were re-run on the new firmware; the full mutation re-run started the same night (see [PLAN](../PLAN.md) for the result).
+
 The remaining 27: 1 undriven acknowledge slot (fails the proof), 4 + 2 end-of-frame count after a lost arbitration or for an unacknowledged frame and 3 end-of-frame padding cases from the fix (all 9 shown equivalent on a legal bus by simulation, 2026-12-03 and 2026-12-05), 6 padding timing, 8 start-up, 3 open-drain. None is proved equivalent; the arguments are written out in [PROTOCOLS.md](PROTOCOLS.md).
 
 For the receiver, **45 of 52** are caught. The last 7 are one that sets the end-of-frame count to 8, which R3 allows, and six that change only padding or the return to idle. The 3 that changed the sample point survived the first run, and I'll come back to them.

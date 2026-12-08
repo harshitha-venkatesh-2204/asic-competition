@@ -19,4 +19,3 @@
 `define FW_WT 52
 `define FW_ONE 53
 `define FW_EOF 54
-`define FW_PAD 57

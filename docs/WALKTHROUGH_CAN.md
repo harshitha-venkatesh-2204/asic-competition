@@ -2,7 +2,7 @@
 
 ## In one minute
 
-* **The idea:** the chip has no CAN hardware and no CRC logic, yet a 59-word program turns it into a CAN 2.0A transmitter that can lose arbitration cleanly, and a 16-word program into a listen-only receiver. The host does the bit stuffing and the CRC.
+* **The idea:** the chip has no CAN hardware and no CRC logic, yet a 56-word program turns it into a CAN 2.0A transmitter that can lose arbitration cleanly, and a 16-word program into a listen-only receiver. The host does the bit stuffing and the CRC.
 * **The evidence:** a two-node bus model written from ISO 11898-1 acknowledges only good frames; all six CAN tests pass on RTL and at gate level; unbounded proofs K1-K4 (transmitter) and R1-R4 (receiver) run the real firmware on the real core; mutation testing: the tests catch 159 of 186 transmitter changes (9 more shown harmless on a legal bus by simulation, 1 more rejected by the proof, 17 argued harmless but not proved) and 45 of 52 receiver changes.
 * **The lesson:** "harmless" is a claim to check, not a verdict. Mutants first judged harmless turned out to matter once the other node's clock was a little off (a wrong-clock test now catches all of them, section 6), and one more was caught only when every end-of-frame pattern was simulated (section 5). Each now has a test that catches it.
 * **The limit:** no acknowledging other nodes' frames and no error frames, because those need a CRC computed on the chip (section 7).
@@ -23,7 +23,7 @@ The clock divider is 23 at 48 MHz, so a tick is 0.5 µs and a bit is 16 ticks, 8
 
 ## 2. The firmware
 
-The transmitter is 59 words ([`firmware/can_tx.pe`](../firmware/can_tx.pe)) and the listen-only receiver is 16 ([`firmware/can_rx.pe`](../firmware/can_rx.pe)). Arbitration needed no new instruction. After sending each bit, the transmitter checks what it sent, then reads the bus:
+The transmitter is 56 words ([`firmware/can_tx.pe`](../firmware/can_tx.pe)) and the listen-only receiver is 16 ([`firmware/can_rx.pe`](../firmware/can_rx.pe)). Arbitration needed no new instruction. After sending each bit, the transmitter checks what it sent, then reads the bus:
 
 ```
 chk:    tst TXD               # what did we just send?
@@ -97,7 +97,7 @@ What mutation testing found that was real:
 * **An error flag at the end of the frame caught 5 more**, including one whose earlier "harmless" argument was wrong ([details](fw_mutants_can_tx_rerun_1130.md)).
 * **A wrong "harmless" argument, found by the exhaustive check.** `set y 7` -> 8 was argued harmless, but simulating every end-of-frame pattern showed that after some lost arbitrations the host gets one extra byte (6 of 40 legal runs, [details](can_tx_eof_equiv_1203.md)). A test that checks the exact byte count now catches it ([log](../logs/can_tx_mutant_y8_1204.log)).
 
-The same check showed that the end padding is now dead code: 3 of the 59 words could go, but that is a firmware change, so it waits until the proof, the mutation run and the gate-level suite can all be re-run.
+The same check showed that the end padding was dead code. **Removed on 2026-12-07** (59 -> 56 words): the proof, the cover, the three negative controls and the RTL and gate-level suites were re-run on the new firmware ([PLAN](../PLAN.md)); the table above is still the 59-word run of 2026-12-04, and the full mutation re-run on the 56-word firmware is in progress ([log](../logs/fw_mutants_can_tx_1207.log)).
 
 **Receiver: 45 of 52 caught** ([first run, 42/52](fw_mutants_can_rx.md); [re-run after the clock-mismatch test](../logs/fw_mutants_can_rx_rerun_1127.log)); the 7 left are one that sets the end-of-frame count to 8, which proof R3 allows, and six that change only the padding or the return to idle.
 

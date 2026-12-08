@@ -7,7 +7,8 @@
 # through the CRC delimiter, bit-stuffed by the host (with the CRC-15 already in it: the ISA has no
 # XOR), padded IN FRONT with recessive 1s to a multiple of 8 bits. The host keeps the TX FIFO fed.
 # RX FIFO: one readback byte per stream byte (the bus as sampled at every sample point, MSB first),
-# then the bits after the CRC delimiter until the end of frame, padded with 1s to a byte. After a
+# then the bits after the CRC delimiter until the end of frame. The last byte is the last 8 samples
+# (push keeps the shift register, so its top bits repeat the tail of the byte before; no padding). After a
 # dominant bit the end is 8 recessive bits in a row (ACK delimiter + EOF bits 1..7, so a dominant
 # EOF bit 7 is seen: ISO 11898-1, the frame is valid for its transmitter only after EOF bit 7);
 # an unacknowledged frame ends 7 recessive bits after the ACK slot (the host retransmits anyway). Bit 7 of the first byte after the stream is the ACK slot: 0 = some node ACKed.
@@ -75,8 +76,5 @@ nxt:    jmp x-- wt            # T+3
         jmp bit [9]           # T+6..15
 wt:     jmp bit [11]          # T+4..15
 one:    jmp y-- nxt           # T+2: recessive; the 7th in a row ends the frame
-eof:    jmp x-- pad           # fill the byte with 1s (the bus is recessive) and push it
-        push
+eof:    push                  # last byte = the last 8 bus samples (all recessive after an ACKed frame)
         halt                  # one frame per start: the host soft-resets to send the next
-pad:    in RXD msb
-        jmp eof
