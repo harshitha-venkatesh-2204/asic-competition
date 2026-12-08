@@ -202,7 +202,7 @@ is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns
 | firmware mutation (`docs/fw_mutants_jtag.md`) | **32/38 killed** (recorded run 2026-11-20 22:09 CST, `logs/fw_mutants_jtag.log`). The two open-drain mutants of `out TDI`/`out TMS` survived an earlier run (30/38) and are now killed, because the TAP model also requires the probe to drive TMS and TDI at every rising edge. The 6 survivors are argued equivalent, none proven: 5 add one tick while TCK rests low (start-up, `pull`, `set x`, `push`, `jmp top`; IEEE 1149.1 is fully static, so a longer TCK-low phase is legal) and 1 deletes the initial `set pin TCK 0`, which is already 0 after reset |
 | not covered | TRST; adaptive clocking (RTCK); a TDO stream that is not read (the host must pop every byte, or the engine stalls with TCK low) |
 
-## CAN transmitter with arbitration (`firmware/can_tx.pe`, 59 words) and listen-only receiver (`firmware/can_rx.pe`, 16 words)
+## CAN transmitter with arbitration (`firmware/can_tx.pe`, 56 words since 2026-12-07, was 59) and listen-only receiver (`firmware/can_rx.pe`, 16 words)
 
 | | |
 |---|---|
