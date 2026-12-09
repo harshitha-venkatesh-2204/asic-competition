@@ -91,7 +91,7 @@ Mutation testing breaks the firmware on purpose, one instruction at a time, and 
 | **not yet triaged**: delay after the final `push`, and the final `halt` deleted or delayed (lines 79-80) | 3 | survive the tests; no argument written yet. Next step |
 | total | 177 | |
 
-Removing the 3 padding words removed 9 mutants (3 padding, 6 padding timing) that had survived: 27 survivors became 21, and the 3 untriaged ones are new tail instructions. The 6 killed-count loss is only because there are fewer instructions to break: 159 killed of 186 became 156 of 177. No test was changed.
+Removing the 3 padding words removed 9 mutants (3 padding, 6 padding timing) that had survived: 27 survivors became 21, and the 3 untriaged ones are new tail instructions. The killed count fell from 159 of 186 to 156 of 177 because there are fewer instructions to break, not because a test got weaker. No test was changed.
 
 What mutation testing found that was real:
 
