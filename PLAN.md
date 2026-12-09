@@ -553,9 +553,12 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   - negative controls NC1/NC2/NC3: all three FAIL AS EXPECTED (K3, K2, K4) (`logs/negctl_can_1207.log`).
   - test_protocols RTL **21/21** (`logs/test_protocols_rtl_1207.log`) and gate-level (synth netlist) **21/21**
     (`logs/test_protocols_gl_1207.log`), all six CAN tests included.
-- ⏳ Running under nohup: full can_tx mutation re-run on the 56-word firmware (JOBS=6, CAN TX tests; about 2 h;
-  `logs/fw_mutants_can_tx_1207.log`, table `docs/fw_mutants_can_tx_1207.md`). The README/walk-through score is still the
-  59-word run (159/186) until it finishes. Expect fewer mutants (3 fewer lines) and the 3 padding + 6 padding-timing survivors to
-  disappear; not yet measured.
-- ⏭ Next: record the 1207 mutation score in README, WALKTHROUGH_CAN section 5 and PROTOCOLS; then a cheap check of the
+- ✅ Full can_tx mutation run on the 56-word firmware finished 22:45 CST 2026-12-07: **156/177 killed** (`logs/fw_mutants_can_tx_1207.log`, `docs/fw_mutants_can_tx_1207.md`; recorded 2026-12-08).
+- ⏭ Next: triage the 3 new tail survivors (lines 79-80: `push [1]`, `halt` deleted/`halt [1]`), then the
   8 start-up / 3 open-drain survivors. CRC-15 and the PS/2 per-bit-inhibit fix stay deferred.
+
+## Status 2026-12-08 (docs only; no RTL, firmware or test change)
+- ✅ 1207 full mutation run recorded: **156/177 killed** on the 56-word can_tx (was 159/186 on 59 words). 21 survivors (was 27): 8 start-up,
+  3 open-drain, 6 end-of-frame count (simulation-equivalent), 1 fails proof K4, 3 new tail survivors (lines 79-80) **not yet triaged**.
+  README, WALKTHROUGH_CAN section 5 and PROTOCOLS updated. Branch `feat/dec07-can-tx-drop-padding` PR'd and merged.
+- ⏭ Next: triage the 3 tail survivors; then start-up / open-drain; CRC-15 and PS/2 per-bit-inhibit stay deferred.
