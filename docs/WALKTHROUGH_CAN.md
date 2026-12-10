@@ -3,7 +3,7 @@
 ## In one minute
 
 * **The idea:** the chip has no CAN hardware and no CRC logic, yet a 56-word program turns it into a CAN 2.0A transmitter that can lose arbitration cleanly, and a 16-word program into a listen-only receiver. The host does the bit stuffing and the CRC.
-* **The evidence:** a two-node bus model written from ISO 11898-1 acknowledges only good frames; all six CAN tests pass on RTL and at gate level; unbounded proofs K1-K4 (transmitter) and R1-R4 (receiver) run the real firmware on the real core; mutation testing: the tests catch 156 of 177 transmitter changes on the 56-word firmware (6 more shown harmless on a legal bus by simulation, 1 more rejected by the proof, 14 argued harmless or not yet triaged, none proved) and 45 of 52 receiver changes.
+* **The evidence:** a two-node bus model written from ISO 11898-1 acknowledges only good frames; all six CAN tests pass on RTL and at gate level; unbounded proofs K1-K4 (transmitter) and R1-R4 (receiver) run the real firmware on the real core; mutation testing: the tests catch 156 of 177 transmitter changes on the 56-word firmware (6 more shown harmless on a legal bus by simulation, 1 more rejected by the proof, 14 argued harmless or shown harmless by simulation (11 start-up/open-drain, 3 tail), none proved) and 45 of 52 receiver changes.
 * **The lesson:** "harmless" is a claim to check, not a verdict. Mutants first judged harmless turned out to matter once the other node's clock was a little off (a wrong-clock test now catches all of them, section 6), and one more was caught only when every end-of-frame pattern was simulated (section 5). Each now has a test that catches it.
 * **The limit:** no acknowledging other nodes' frames and no error frames, because those need a CRC computed on the chip (section 7).
 
@@ -88,10 +88,10 @@ Mutation testing breaks the firmware on purpose, one instruction at a time, and 
 | no difference the host can see on a legal bus (6 change the end-of-frame count) | 6 | RTL simulation of every pattern of the 12 bits after the frame ([end count](can_tx_endcount_equiv_1205.md)). Simulation, not proof |
 | escapes the tests but fails the formal proof (acknowledge slot left undriven) | 1 | proof K4 rejects it ([negative control NC3](../logs/negctl_can_1201.log)) |
 | argued harmless, **not proved** (8 only touch start-up, 3 make an output open-drain, which gives the same bus level) | 11 | written arguments in [PROTOCOLS.md](PROTOCOLS.md) |
-| **not yet triaged**: delay after the final `push`, and the final `halt` deleted or delayed (lines 79-80) | 3 | survive the tests; no argument written yet. Next step |
+| the final `halt` deleted or delayed (2 equivalent: the deleted one is the HALT padding the host loads; the delayed one is identical in simulation), and a one-tick delay after the final `push` (bytes identical, HALT status one tick later) (lines 79-80) | 3 | RTL simulation of 40,960 end-of-frame cases each ([tail check](can_tx_tail_equiv_1209.md)). Simulation, not proof |
 | total | 177 | |
 
-Removing the 3 padding words removed 9 mutants (3 padding, 6 padding timing) that had survived: 27 survivors became 21, and the 3 untriaged ones are new tail instructions. The killed count fell from 159 of 186 to 156 of 177 because there are fewer instructions to break, not because a test got weaker. No test was changed.
+Removing the 3 padding words removed 9 mutants (3 padding, 6 padding timing) that had survived: 27 survivors became 21, and the 3 new ones are tail instructions, now triaged ([tail check](can_tx_tail_equiv_1209.md)). The killed count fell from 159 of 186 to 156 of 177 because there are fewer instructions to break, not because a test got weaker. No test was changed.
 
 What mutation testing found that was real:
 

@@ -1,0 +1,479 @@
+{
+ "set": "tail",
+ "variants": [
+  "golden",
+  "L79 push -> push [1]",
+  "L80 halt deleted (word 56 is HALT padding)",
+  "L80 halt -> halt [1]",
+  "control: L72 set y 7 -> 6"
+ ],
+ "lost_bit_in_byte": {
+  "((2032, [1, 2]), (53, [15, 15, 240]))": 3,
+  "((2032, [1, 2]), (1840, [15, 240]))": 6,
+  "((2032, [1, 2]), (1666, [255, 15, 247]))": 5,
+  "((2032, [1, 2]), (1822, [0, 255, 255, 116, 0, 15, 23, 15]))": 6,
+  "((2032, [1, 2]), (1462, [255, 254, 255, 240, 240, 98]))": 4,
+  "((2032, [1, 2]), (1822, []))": 6,
+  "((2032, [1, 2]), (1867, [15]))": 6,
+  "((2032, [1, 2]), (997, [0, 240, 255, 255, 240, 240, 240]))": 3
+ },
+ "scenarios": 40960,
+ "golden_sanity_ok": {
+  "win": 8192,
+  "lost": 32768
+ },
+ "chip_frames": [
+  [
+   291,
+   [
+    90
+   ]
+  ],
+  [
+   1701,
+   []
+  ]
+ ],
+ "lose_chip": [
+  2032,
+  [
+   1,
+   2
+  ]
+ ],
+ "winners": [
+  [
+   53,
+   [
+    15,
+    15,
+    240
+   ]
+  ],
+  [
+   1840,
+   [
+    15,
+    240
+   ]
+  ],
+  [
+   1666,
+   [
+    255,
+    15,
+    247
+   ]
+  ],
+  [
+   1822,
+   [
+    0,
+    255,
+    255,
+    116,
+    0,
+    15,
+    23,
+    15
+   ]
+  ],
+  [
+   1462,
+   [
+    255,
+    254,
+    255,
+    240,
+    240,
+    98
+   ]
+  ],
+  [
+   1822,
+   []
+  ],
+  [
+   1867,
+   [
+    15
+   ]
+  ],
+  [
+   997,
+   [
+    0,
+    240,
+    255,
+    255,
+    240,
+    240,
+    240
+   ]
+  ]
+ ],
+ "tally": {
+  "L79 push -> push [1] | lost | form_err": {
+   "n": 32640,
+   "same": 32640,
+   "timing_diff": 32640
+  },
+  "L79 push -> push [1] | lost | legal": {
+   "n": 32,
+   "same": 32,
+   "timing_diff": 32
+  },
+  "L79 push -> push [1] | lost | overload": {
+   "n": 96,
+   "same": 96,
+   "timing_diff": 96
+  },
+  "L79 push -> push [1] | win | form_err": {
+   "n": 8160,
+   "same": 8160,
+   "timing_diff": 8160
+  },
+  "L79 push -> push [1] | win | legal": {
+   "n": 8,
+   "same": 8,
+   "timing_diff": 8
+  },
+  "L79 push -> push [1] | win | overload": {
+   "n": 24,
+   "same": 24,
+   "timing_diff": 24
+  },
+  "L80 halt deleted (word 56 is HALT padding) | lost | form_err": {
+   "n": 32640,
+   "same": 32640,
+   "timing_same": 32640
+  },
+  "L80 halt deleted (word 56 is HALT padding) | lost | legal": {
+   "n": 32,
+   "same": 32,
+   "timing_same": 32
+  },
+  "L80 halt deleted (word 56 is HALT padding) | lost | overload": {
+   "n": 96,
+   "same": 96,
+   "timing_same": 96
+  },
+  "L80 halt deleted (word 56 is HALT padding) | win | form_err": {
+   "n": 8160,
+   "same": 8160,
+   "timing_same": 8160
+  },
+  "L80 halt deleted (word 56 is HALT padding) | win | legal": {
+   "n": 8,
+   "same": 8,
+   "timing_same": 8
+  },
+  "L80 halt deleted (word 56 is HALT padding) | win | overload": {
+   "n": 24,
+   "same": 24,
+   "timing_same": 24
+  },
+  "L80 halt -> halt [1] | lost | form_err": {
+   "n": 32640,
+   "same": 32640,
+   "timing_same": 32640
+  },
+  "L80 halt -> halt [1] | lost | legal": {
+   "n": 32,
+   "same": 32,
+   "timing_same": 32
+  },
+  "L80 halt -> halt [1] | lost | overload": {
+   "n": 96,
+   "same": 96,
+   "timing_same": 96
+  },
+  "L80 halt -> halt [1] | win | form_err": {
+   "n": 8160,
+   "same": 8160,
+   "timing_same": 8160
+  },
+  "L80 halt -> halt [1] | win | legal": {
+   "n": 8,
+   "same": 8,
+   "timing_same": 8
+  },
+  "L80 halt -> halt [1] | win | overload": {
+   "n": 24,
+   "same": 24,
+   "timing_same": 24
+  },
+  "control: L72 set y 7 -> 6 | lost | form_err": {
+   "n": 32640,
+   "diff": 32640,
+   "diff, first dominant after ACK slot: ACK delim": 16384,
+   "diff, first dominant after ACK slot: EOF1": 8192,
+   "diff, first dominant after ACK slot: EOF2": 4096,
+   "diff, first dominant after ACK slot: EOF3": 2048,
+   "diff, first dominant after ACK slot: EOF4": 1024,
+   "diff, first dominant after ACK slot: EOF5": 512,
+   "diff, first dominant after ACK slot: EOF6": 256,
+   "diff, first dominant after ACK slot: EOF7": 128
+  },
+  "control: L72 set y 7 -> 6 | lost | legal": {
+   "n": 32,
+   "diff": 32,
+   "diff, first dominant after ACK slot: IM3": 16,
+   "diff, first dominant after ACK slot: none": 16
+  },
+  "control: L72 set y 7 -> 6 | lost | overload": {
+   "n": 96,
+   "diff": 96,
+   "diff, first dominant after ACK slot: IM1": 64,
+   "diff, first dominant after ACK slot: IM2": 32
+  },
+  "control: L72 set y 7 -> 6 | win | form_err": {
+   "n": 8160,
+   "diff": 8112,
+   "diff, first dominant after ACK slot: ACK delim": 4096,
+   "diff, first dominant after ACK slot: EOF1": 2048,
+   "diff, first dominant after ACK slot: EOF2": 1024,
+   "diff, first dominant after ACK slot: EOF3": 512,
+   "diff, first dominant after ACK slot: EOF4": 256,
+   "diff, first dominant after ACK slot: EOF5": 128,
+   "diff, first dominant after ACK slot: EOF6": 32,
+   "diff, first dominant after ACK slot: EOF7": 16,
+   "same": 48,
+   "timing_same": 48
+  },
+  "control: L72 set y 7 -> 6 | win | legal": {
+   "n": 8,
+   "diff": 4,
+   "diff, first dominant after ACK slot: IM3": 2,
+   "same": 4,
+   "timing_same": 4,
+   "diff, first dominant after ACK slot: none": 2
+  },
+  "control: L72 set y 7 -> 6 | win | overload": {
+   "n": 24,
+   "diff": 12,
+   "diff, first dominant after ACK slot: IM1": 8,
+   "same": 12,
+   "timing_same": 12,
+   "diff, first dominant after ACK slot: IM2": 4
+  }
+ },
+ "examples": {
+  "control: L72 set y 7 -> 6 | lost | form_err": {
+   "pat": "000000000000",
+   "golden": [
+    "82",
+    "d4",
+    "1c",
+    "3c",
+    "3e",
+    "e0",
+    "ca",
+    "27",
+    "00",
+    "0f",
+    "ff"
+   ],
+   "mutant": [
+    "82",
+    "d4",
+    "1c",
+    "3c",
+    "3e",
+    "e0",
+    "ca",
+    "27",
+    "00",
+    "0f",
+    "7f"
+   ],
+   "frame": [
+    2032,
+    [
+     1,
+     2
+    ]
+   ],
+   "winner": [
+    53,
+    [
+     15,
+     15,
+     240
+    ]
+   ]
+  },
+  "control: L72 set y 7 -> 6 | lost | legal": {
+   "pat": "011111111110",
+   "golden": [
+    "82",
+    "d4",
+    "1c",
+    "3c",
+    "3e",
+    "e0",
+    "ca",
+    "27",
+    "7f",
+    "ff"
+   ],
+   "mutant": [
+    "82",
+    "d4",
+    "1c",
+    "3c",
+    "3e",
+    "e0",
+    "ca",
+    "27",
+    "7f"
+   ],
+   "frame": [
+    2032,
+    [
+     1,
+     2
+    ]
+   ],
+   "winner": [
+    53,
+    [
+     15,
+     15,
+     240
+    ]
+   ]
+  },
+  "control: L72 set y 7 -> 6 | lost | overload": {
+   "pat": "011111111000",
+   "golden": [
+    "82",
+    "d4",
+    "1c",
+    "3c",
+    "3e",
+    "e0",
+    "ca",
+    "27",
+    "7f",
+    "ff"
+   ],
+   "mutant": [
+    "82",
+    "d4",
+    "1c",
+    "3c",
+    "3e",
+    "e0",
+    "ca",
+    "27",
+    "7f"
+   ],
+   "frame": [
+    2032,
+    [
+     1,
+     2
+    ]
+   ],
+   "winner": [
+    53,
+    [
+     15,
+     15,
+     240
+    ]
+   ]
+  },
+  "control: L72 set y 7 -> 6 | win | form_err": {
+   "pat": "000000000000",
+   "golden": [
+    "e2",
+    "46",
+    "0a",
+    "b4",
+    "19",
+    "33",
+    "00",
+    "0f",
+    "ff"
+   ],
+   "mutant": [
+    "e2",
+    "46",
+    "0a",
+    "b4",
+    "19",
+    "33",
+    "00",
+    "0f",
+    "7f"
+   ],
+   "frame": [
+    291,
+    [
+     90
+    ]
+   ],
+   "winner": null
+  },
+  "control: L72 set y 7 -> 6 | win | legal": {
+   "pat": "011111111110",
+   "golden": [
+    "e2",
+    "46",
+    "0a",
+    "b4",
+    "19",
+    "33",
+    "7f",
+    "ff"
+   ],
+   "mutant": [
+    "e2",
+    "46",
+    "0a",
+    "b4",
+    "19",
+    "33",
+    "7f"
+   ],
+   "frame": [
+    291,
+    [
+     90
+    ]
+   ],
+   "winner": null
+  },
+  "control: L72 set y 7 -> 6 | win | overload": {
+   "pat": "011111111000",
+   "golden": [
+    "e2",
+    "46",
+    "0a",
+    "b4",
+    "19",
+    "33",
+    "7f",
+    "ff"
+   ],
+   "mutant": [
+    "e2",
+    "46",
+    "0a",
+    "b4",
+    "19",
+    "33",
+    "7f"
+   ],
+   "frame": [
+    291,
+    [
+     90
+    ]
+   ],
+   "winner": null
+  }
+ }
+}

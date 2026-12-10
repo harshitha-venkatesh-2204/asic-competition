@@ -31,8 +31,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from peasm import assemble
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SET = os.environ.get('SET', 'eof')
-assert SET in ('eof', 'endcount'), SET
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'build_eofeq' if SET == 'eof' else 'build_eofeq_endcount'))
+assert SET in ('eof', 'endcount', 'tail'), SET
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, {'eof': 'build_eofeq', 'endcount': 'build_eofeq_endcount', 'tail': 'build_eofeq_tail'}[SET]))
 BIN = '/home/box/oss-cad-suite/bin/'
 os.makedirs(OUT, exist_ok=True)
 src = open(os.path.join(R, 'firmware', 'can_tx.pe')).read().splitlines()
@@ -45,25 +45,37 @@ def edit(lineno, old, new):
     return ml
 
 
-VARIANTS = [
-    ('golden', src),
-    ('L78 jmp x-- pad -> nop (= deleted)', edit(78, 'jmp x-- pad', 'nop')),
-    ('L81 in RXD msb -> nop (= deleted)', edit(81, 'in RXD msb', 'nop')),
-    ('L71 set y 7 -> 8', edit(71, 'set y 7', 'set y 8')),
-    ('control: L71 set y 7 -> 6 (pre-fix)', edit(71, 'set y 7', 'set y 6')),
-]
-if SET == 'endcount':
-    VARIANTS = [('golden', src)] + [(f'L{ln} set y 6 -> {v}', edit(ln, 'set y 6', f'set y {v}'))
-                                    for ln in (36, 55, 63) for v in (5, 7)]
-    VARIANTS.append(('control: L71 set y 7 -> 6 (pre-fix)', edit(71, 'set y 7', 'set y 6')))
+if SET == 'tail':
+    # 2026-12-09: the 3 survivors of the 56-word firmware at the end of the program (lines 79-80)
+    VARIANTS = [('golden', src),
+                ('L79 push -> push [1]', edit(79, 'push  ', 'push [1]')),
+                ('L80 halt deleted (word 56 is HALT padding)', edit(80, 'halt  ', '')),
+                ('L80 halt -> halt [1]', edit(80, 'halt  ', 'halt [1]')),
+                ('control: L72 set y 7 -> 6', edit(72, 'set y 7', 'set y 6'))]
+else:
+    VARIANTS = [
+        ('golden', src),
+        ('L78 jmp x-- pad -> nop (= deleted)', edit(78, 'jmp x-- pad', 'nop')),
+        ('L81 in RXD msb -> nop (= deleted)', edit(81, 'in RXD msb', 'nop')),
+        ('L71 set y 7 -> 8', edit(71, 'set y 7', 'set y 8')),
+        ('control: L71 set y 7 -> 6 (pre-fix)', edit(71, 'set y 7', 'set y 6')),
+    ]
+    if SET == 'endcount':
+        VARIANTS = [('golden', src)] + [(f'L{ln} set y 6 -> {v}', edit(ln, 'set y 6', f'set y {v}'))
+                                        for ln in (36, 55, 63) for v in (5, 7)]
+        VARIANTS.append(('control: L71 set y 7 -> 6 (pre-fix)', edit(71, 'set y 7', 'set y 6')))
+
 NC = len(VARIANTS)
 # the mutation tool writes "deleted" as "<label>: nop" for a labelled line: check it is the same program
 progs = []
 for name, ml in VARIANTS:
     w = assemble('\n'.join(ml))
     progs.append(w + [0xE000] * (64 - len(w)))
-assert assemble('\n'.join(edit(78, 'jmp x-- pad', 'nop'))) == assemble('\n'.join(
+if SET != 'tail':
+  assert assemble('\n'.join(edit(78, 'jmp x-- pad', 'nop'))) == assemble('\n'.join(
     [l if i != 77 else 'eof: nop' for i, l in enumerate(src)]))
+else:   # deleting the last real word must equal the HALT padding the host loads
+    assert progs[2] == progs[0], 'halt deleted should assemble to the same 64 words'
 
 
 # ---- CAN helpers (same as test/test_protocols.py)
