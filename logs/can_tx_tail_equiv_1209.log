@@ -1,0 +1,150 @@
+Wed Dec  9 21:24:31 CST 2026
+{
+ "L79 push -> push [1] | lost | form_err": {
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L79 push -> push [1] | lost | legal": {
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L79 push -> push [1] | lost | overload": {
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L79 push -> push [1] | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L79 push -> push [1] | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L79 push -> push [1] | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L80 halt deleted (word 56 is HALT padding) | lost | form_err": {
+  "n": 32640,
+  "same": 32640,
+  "timing_same": 32640
+ },
+ "L80 halt deleted (word 56 is HALT padding) | lost | legal": {
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L80 halt deleted (word 56 is HALT padding) | lost | overload": {
+  "n": 96,
+  "same": 96,
+  "timing_same": 96
+ },
+ "L80 halt deleted (word 56 is HALT padding) | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L80 halt deleted (word 56 is HALT padding) | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L80 halt deleted (word 56 is HALT padding) | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L80 halt -> halt [1] | lost | form_err": {
+  "n": 32640,
+  "same": 32640,
+  "timing_same": 32640
+ },
+ "L80 halt -> halt [1] | lost | legal": {
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L80 halt -> halt [1] | lost | overload": {
+  "n": 96,
+  "same": 96,
+  "timing_same": 96
+ },
+ "L80 halt -> halt [1] | win | form_err": {
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L80 halt -> halt [1] | win | legal": {
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L80 halt -> halt [1] | win | overload": {
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "control: L72 set y 7 -> 6 | lost | form_err": {
+  "n": 32640,
+  "diff": 32640,
+  "diff, first dominant after ACK slot: ACK delim": 16384,
+  "diff, first dominant after ACK slot: EOF1": 8192,
+  "diff, first dominant after ACK slot: EOF2": 4096,
+  "diff, first dominant after ACK slot: EOF3": 2048,
+  "diff, first dominant after ACK slot: EOF4": 1024,
+  "diff, first dominant after ACK slot: EOF5": 512,
+  "diff, first dominant after ACK slot: EOF6": 256,
+  "diff, first dominant after ACK slot: EOF7": 128
+ },
+ "control: L72 set y 7 -> 6 | lost | legal": {
+  "n": 32,
+  "diff": 32,
+  "diff, first dominant after ACK slot: IM3": 16,
+  "diff, first dominant after ACK slot: none": 16
+ },
+ "control: L72 set y 7 -> 6 | lost | overload": {
+  "n": 96,
+  "diff": 96,
+  "diff, first dominant after ACK slot: IM1": 64,
+  "diff, first dominant after ACK slot: IM2": 32
+ },
+ "control: L72 set y 7 -> 6 | win | form_err": {
+  "n": 8160,
+  "diff": 8112,
+  "diff, first dominant after ACK slot: ACK delim": 4096,
+  "diff, first dominant after ACK slot: EOF1": 2048,
+  "diff, first dominant after ACK slot: EOF2": 1024,
+  "diff, first dominant after ACK slot: EOF3": 512,
+  "diff, first dominant after ACK slot: EOF4": 256,
+  "diff, first dominant after ACK slot: EOF5": 128,
+  "diff, first dominant after ACK slot: EOF6": 32,
+  "diff, first dominant after ACK slot: EOF7": 16,
+  "same": 48,
+  "timing_same": 48
+ },
+ "control: L72 set y 7 -> 6 | win | legal": {
+  "n": 8,
+  "diff": 4,
+  "diff, first dominant after ACK slot: IM3": 2,
+  "same": 4,
+  "timing_same": 4,
+  "diff, first dominant after ACK slot: none": 2
+ },
+ "control: L72 set y 7 -> 6 | win | overload": {
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "same": 12,
+  "timing_same": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ }
+}
+scenarios 40960
+Wed Dec  9 21:28:06 CST 2026
+DONE

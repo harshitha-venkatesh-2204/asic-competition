@@ -562,3 +562,14 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
   3 open-drain, 6 end-of-frame count (simulation-equivalent), 1 fails proof K4, 3 new tail survivors (lines 79-80) **not yet triaged**.
   README, WALKTHROUGH_CAN section 5 and PROTOCOLS updated. Branch `feat/dec07-can-tx-drop-padding` PR'd and merged.
 - ⏭ Next: triage the 3 tail survivors; then start-up / open-drain; CRC-15 and PS/2 per-bit-inhibit stay deferred.
+
+## Status 2026-12-09 (docs + tool; no RTL, firmware or test change)
+- ✅ The 3 untriaged tail survivors of the 56-word can_tx (lines 79-80) triaged by simulation: `tools/can_tx_eof_equiv.py` gained `SET=tail`
+  (golden + 3 mutants + control `set y 7` -> 6; 10 frames x 4096 end patterns = 40,960 runs each, 21:28-21:41 CST, `logs/can_tx_tail_equiv_1209.log/.json`).
+  `halt` deleted: identical in all runs, and it is the same 64 words as the golden (host pads unused words with HALT). `halt [1]`: identical incl. timing.
+  `push [1]`: same bytes/flag/pins in all runs, HALT status one tick later. Control differs, so the check can see a change. Simulation, not proof.
+  Score unchanged: **156/177** (no test change). New `docs/can_tx_tail_equiv_1209.md`; WALKTHROUGH_CAN section 5, README CAN row and PROTOCOLS updated;
+  stale README "mutation re-run in progress" fixed.
+- Note: SET=eof / SET=endcount of the tool still refer to the old 59-word line numbers (documented in the new doc).
+- ⏳ Nothing running.
+- ⏭ Next: start-up (8) / open-drain (3) survivors cheap check, or the TX slow-edge sample-point test; README polish. CRC-15 and PS/2 fix stay deferred.
