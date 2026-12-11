@@ -573,3 +573,14 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - Note: SET=eof / SET=endcount of the tool still refer to the old 59-word line numbers (documented in the new doc).
 - ⏳ Nothing running.
 - ⏭ Next: start-up (8) / open-drain (3) survivors cheap check, or the TX slow-edge sample-point test; README polish. CRC-15 and PS/2 fix stay deferred.
+
+## Status 2026-12-10 (docs + tool; no RTL, firmware or test change)
+- ✅ The 8 start-up and 3 open-drain survivors of the 56-word can_tx triaged by simulation: `tools/can_tx_eof_equiv.py` gained `SET=startup`, and now also hashes the resolved TXD
+  bus level and the driver (OE) level from SOF to HALT (10 frames x 4096 end patterns = 40,960 runs per mutant, 21:37-21:57 CST, `logs/can_tx_startup_equiv_1210.log/.json`).
+  Bus level identical in every run for all 11. The 6 delay mutants (lines 24-29 `[1]`) only start the frame one tick later (HALT +1 tick). `set oe` deleted / -> 0 and open-drain line 30:
+  identical in everything incl. timing. Open-drain lines 41 and 66 release the driver instead of driving recessive: bus level identical only with a TXD pull-up, which the repo
+  does not document for the real transceiver (assumption to confirm). Control `set y 7` -> 6 differs in 40,896 runs. Simulation, not proof.
+- Score unchanged: **156/177** (no test change). New `docs/can_tx_startup_equiv_1210.md`; README CAN row, WALKTHROUGH_CAN section 5 and PROTOCOLS updated.
+- Honest note: a first run compared a fixed-length hash and showed the 1-tick shift as a difference; fixed to stop at HALT and re-run (documented in the doc).
+- ⏳ Nothing running.
+- ⏭ Next: TX slow-edge / far-end clock mismatch test for sample-point mutants; document the TXD pull-up assumption in the pinout; README polish. CRC-15 and PS/2 fix stay deferred.

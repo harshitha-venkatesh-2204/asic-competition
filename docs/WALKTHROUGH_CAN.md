@@ -3,7 +3,7 @@
 ## In one minute
 
 * **The idea:** the chip has no CAN hardware and no CRC logic, yet a 56-word program turns it into a CAN 2.0A transmitter that can lose arbitration cleanly, and a 16-word program into a listen-only receiver. The host does the bit stuffing and the CRC.
-* **The evidence:** a two-node bus model written from ISO 11898-1 acknowledges only good frames; all six CAN tests pass on RTL and at gate level; unbounded proofs K1-K4 (transmitter) and R1-R4 (receiver) run the real firmware on the real core; mutation testing: the tests catch 156 of 177 transmitter changes on the 56-word firmware (6 more shown harmless on a legal bus by simulation, 1 more rejected by the proof, 14 argued harmless or shown harmless by simulation (11 start-up/open-drain, 3 tail), none proved) and 45 of 52 receiver changes.
+* **The evidence:** a two-node bus model written from ISO 11898-1 acknowledges only good frames; all six CAN tests pass on RTL and at gate level; unbounded proofs K1-K4 (transmitter) and R1-R4 (receiver) run the real firmware on the real core; mutation testing: the tests catch 156 of 177 transmitter changes on the 56-word firmware (6 more shown harmless on a legal bus by simulation, 1 more rejected by the proof, 14 shown harmless by simulation (11 start-up/open-drain, 3 tail), none proved) and 45 of 52 receiver changes.
 * **The lesson:** "harmless" is a claim to check, not a verdict. Mutants first judged harmless turned out to matter once the other node's clock was a little off (a wrong-clock test now catches all of them, section 6), and one more was caught only when every end-of-frame pattern was simulated (section 5). Each now has a test that catches it.
 * **The limit:** no acknowledging other nodes' frames and no error frames, because those need a CRC computed on the chip (section 7).
 
@@ -87,7 +87,7 @@ Mutation testing breaks the firmware on purpose, one instruction at a time, and 
 | caught by the tests | **156** | the full run above |
 | no difference the host can see on a legal bus (6 change the end-of-frame count) | 6 | RTL simulation of every pattern of the 12 bits after the frame ([end count](can_tx_endcount_equiv_1205.md)). Simulation, not proof |
 | escapes the tests but fails the formal proof (acknowledge slot left undriven) | 1 | proof K4 rejects it ([negative control NC3](../logs/negctl_can_1201.log)) |
-| argued harmless, **not proved** (8 only touch start-up, 3 make an output open-drain, which gives the same bus level) | 11 | written arguments in [PROTOCOLS.md](PROTOCOLS.md) |
+| no difference on the bus in simulation (8 only touch start-up: 6 start one tick later, 2 are identical; 3 make an output open-drain: 1 identical, 2 release the driver instead of driving recessive, same level with the TXD pull-up), **not proved** | 11 | RTL simulation of 40,960 cases each, resolved bus level and driver level compared ([start-up check](can_tx_startup_equiv_1210.md)); older written arguments in [PROTOCOLS.md](PROTOCOLS.md) |
 | the final `halt` deleted or delayed (2 equivalent: the deleted one is the HALT padding the host loads; the delayed one is identical in simulation), and a one-tick delay after the final `push` (bytes identical, HALT status one tick later) (lines 79-80) | 3 | RTL simulation of 40,960 end-of-frame cases each ([tail check](can_tx_tail_equiv_1209.md)). Simulation, not proof |
 | total | 177 | |
 
