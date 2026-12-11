@@ -1,0 +1,642 @@
+{
+ "L24 set pin TXD 1 dly+1 | lost | form_err": {
+  "halt_delta +1": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L24 set pin TXD 1 dly+1 | lost | legal": {
+  "halt_delta +1": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L24 set pin TXD 1 dly+1 | lost | overload": {
+  "halt_delta +1": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L24 set pin TXD 1 dly+1 | win | form_err": {
+  "halt_delta +1": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L24 set pin TXD 1 dly+1 | win | legal": {
+  "halt_delta +1": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L24 set pin TXD 1 dly+1 | win | overload": {
+  "halt_delta +1": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L25 set oe TXD 1 dly+1 | lost | form_err": {
+  "halt_delta +1": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L25 set oe TXD 1 dly+1 | lost | legal": {
+  "halt_delta +1": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L25 set oe TXD 1 dly+1 | lost | overload": {
+  "halt_delta +1": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L25 set oe TXD 1 dly+1 | win | form_err": {
+  "halt_delta +1": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L25 set oe TXD 1 dly+1 | win | legal": {
+  "halt_delta +1": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L25 set oe TXD 1 dly+1 | win | overload": {
+  "halt_delta +1": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L25 set oe TXD 1 deleted | lost | form_err": {
+  "halt_delta +0": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_same": 32640
+ },
+ "L25 set oe TXD 1 deleted | lost | legal": {
+  "halt_delta +0": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L25 set oe TXD 1 deleted | lost | overload": {
+  "halt_delta +0": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_same": 96
+ },
+ "L25 set oe TXD 1 deleted | win | form_err": {
+  "halt_delta +0": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L25 set oe TXD 1 deleted | win | legal": {
+  "halt_delta +0": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L25 set oe TXD 1 deleted | win | overload": {
+  "halt_delta +0": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L25 set oe TXD 1 -> 0 | lost | form_err": {
+  "halt_delta +0": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_same": 32640
+ },
+ "L25 set oe TXD 1 -> 0 | lost | legal": {
+  "halt_delta +0": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L25 set oe TXD 1 -> 0 | lost | overload": {
+  "halt_delta +0": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_same": 96
+ },
+ "L25 set oe TXD 1 -> 0 | win | form_err": {
+  "halt_delta +0": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L25 set oe TXD 1 -> 0 | win | legal": {
+  "halt_delta +0": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L25 set oe TXD 1 -> 0 | win | overload": {
+  "halt_delta +0": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L26 pull dly+1 | lost | form_err": {
+  "halt_delta +1": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L26 pull dly+1 | lost | legal": {
+  "halt_delta +1": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L26 pull dly+1 | lost | overload": {
+  "halt_delta +1": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L26 pull dly+1 | win | form_err": {
+  "halt_delta +1": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L26 pull dly+1 | win | legal": {
+  "halt_delta +1": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L26 pull dly+1 | win | overload": {
+  "halt_delta +1": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L27 movy dly+1 | lost | form_err": {
+  "halt_delta +1": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L27 movy dly+1 | lost | legal": {
+  "halt_delta +1": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L27 movy dly+1 | lost | overload": {
+  "halt_delta +1": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L27 movy dly+1 | win | form_err": {
+  "halt_delta +1": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L27 movy dly+1 | win | legal": {
+  "halt_delta +1": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L27 movy dly+1 | win | overload": {
+  "halt_delta +1": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L28 pull dly+1 | lost | form_err": {
+  "halt_delta +1": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L28 pull dly+1 | lost | legal": {
+  "halt_delta +1": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L28 pull dly+1 | lost | overload": {
+  "halt_delta +1": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L28 pull dly+1 | win | form_err": {
+  "halt_delta +1": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L28 pull dly+1 | win | legal": {
+  "halt_delta +1": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L28 pull dly+1 | win | overload": {
+  "halt_delta +1": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L29 set x 6 dly+1 | lost | form_err": {
+  "halt_delta +1": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_diff": 32640
+ },
+ "L29 set x 6 dly+1 | lost | legal": {
+  "halt_delta +1": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_diff": 32
+ },
+ "L29 set x 6 dly+1 | lost | overload": {
+  "halt_delta +1": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_diff": 96
+ },
+ "L29 set x 6 dly+1 | win | form_err": {
+  "halt_delta +1": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_diff": 8160
+ },
+ "L29 set x 6 dly+1 | win | legal": {
+  "halt_delta +1": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_diff": 8
+ },
+ "L29 set x 6 dly+1 | win | overload": {
+  "halt_delta +1": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_diff": 24
+ },
+ "L30 out TXD msb -> od | lost | form_err": {
+  "halt_delta +0": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_same": 32640
+ },
+ "L30 out TXD msb -> od | lost | legal": {
+  "halt_delta +0": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L30 out TXD msb -> od | lost | overload": {
+  "halt_delta +0": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_same": 96
+ },
+ "L30 out TXD msb -> od | win | form_err": {
+  "halt_delta +0": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_same": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L30 out TXD msb -> od | win | legal": {
+  "halt_delta +0": 8,
+  "bus_trace_same": 8,
+  "oe_trace_same": 8,
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L30 out TXD msb -> od | win | overload": {
+  "halt_delta +0": 24,
+  "bus_trace_same": 24,
+  "oe_trace_same": 24,
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "L41 out TXD msb -> od | lost | form_err": {
+  "halt_delta +0": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_diff": 32640,
+  "n": 32640,
+  "diff": 32640,
+  "diff, first dominant after ACK slot: ACK delim": 16384,
+  "diff, first dominant after ACK slot: EOF1": 8192,
+  "diff, first dominant after ACK slot: EOF2": 4096,
+  "diff, first dominant after ACK slot: EOF3": 2048,
+  "diff, first dominant after ACK slot: EOF4": 1024,
+  "diff, first dominant after ACK slot: EOF5": 512,
+  "diff, first dominant after ACK slot: EOF6": 256,
+  "diff, first dominant after ACK slot: EOF7": 128
+ },
+ "L41 out TXD msb -> od | lost | legal": {
+  "halt_delta +0": 32,
+  "bus_trace_same": 32,
+  "oe_trace_diff": 32,
+  "n": 32,
+  "diff": 32,
+  "diff, first dominant after ACK slot: IM3": 16,
+  "diff, first dominant after ACK slot: none": 16
+ },
+ "L41 out TXD msb -> od | lost | overload": {
+  "halt_delta +0": 96,
+  "bus_trace_same": 96,
+  "oe_trace_diff": 96,
+  "n": 96,
+  "diff": 96,
+  "diff, first dominant after ACK slot: IM1": 64,
+  "diff, first dominant after ACK slot: IM2": 32
+ },
+ "L41 out TXD msb -> od | win | form_err": {
+  "halt_delta +0": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_diff": 8160,
+  "n": 8160,
+  "diff": 8160,
+  "diff, first dominant after ACK slot: ACK delim": 4096,
+  "diff, first dominant after ACK slot: EOF1": 2048,
+  "diff, first dominant after ACK slot: EOF2": 1024,
+  "diff, first dominant after ACK slot: EOF3": 512,
+  "diff, first dominant after ACK slot: EOF4": 256,
+  "diff, first dominant after ACK slot: EOF5": 128,
+  "diff, first dominant after ACK slot: EOF6": 64,
+  "diff, first dominant after ACK slot: EOF7": 32
+ },
+ "L41 out TXD msb -> od | win | legal": {
+  "halt_delta +0": 8,
+  "bus_trace_same": 8,
+  "oe_trace_diff": 8,
+  "n": 8,
+  "diff": 8,
+  "diff, first dominant after ACK slot: IM3": 4,
+  "diff, first dominant after ACK slot: none": 4
+ },
+ "L41 out TXD msb -> od | win | overload": {
+  "halt_delta +0": 24,
+  "bus_trace_same": 24,
+  "oe_trace_diff": 24,
+  "n": 24,
+  "diff": 24,
+  "diff, first dominant after ACK slot: IM1": 16,
+  "diff, first dominant after ACK slot: IM2": 8
+ },
+ "L66 out TXD msb -> od | lost | form_err": {
+  "halt_delta +0": 32640,
+  "bus_trace_same": 32640,
+  "oe_trace_same": 32640,
+  "n": 32640,
+  "same": 32640,
+  "timing_same": 32640
+ },
+ "L66 out TXD msb -> od | lost | legal": {
+  "halt_delta +0": 32,
+  "bus_trace_same": 32,
+  "oe_trace_same": 32,
+  "n": 32,
+  "same": 32,
+  "timing_same": 32
+ },
+ "L66 out TXD msb -> od | lost | overload": {
+  "halt_delta +0": 96,
+  "bus_trace_same": 96,
+  "oe_trace_same": 96,
+  "n": 96,
+  "same": 96,
+  "timing_same": 96
+ },
+ "L66 out TXD msb -> od | win | form_err": {
+  "halt_delta +0": 8160,
+  "bus_trace_same": 8160,
+  "oe_trace_diff": 8160,
+  "n": 8160,
+  "same": 8160,
+  "timing_same": 8160
+ },
+ "L66 out TXD msb -> od | win | legal": {
+  "halt_delta +0": 8,
+  "bus_trace_same": 8,
+  "oe_trace_diff": 8,
+  "n": 8,
+  "same": 8,
+  "timing_same": 8
+ },
+ "L66 out TXD msb -> od | win | overload": {
+  "halt_delta +0": 24,
+  "bus_trace_same": 24,
+  "oe_trace_diff": 24,
+  "n": 24,
+  "same": 24,
+  "timing_same": 24
+ },
+ "control: L72 set y 7 -> 6 | lost | form_err": {
+  "halt_delta -16": 31808,
+  "bus_trace_diff": 32640,
+  "oe_trace_diff": 32640,
+  "n": 32640,
+  "diff": 32640,
+  "diff, first dominant after ACK slot: ACK delim": 16384,
+  "halt_delta -176": 64,
+  "diff, first dominant after ACK slot: EOF1": 8192,
+  "diff, first dominant after ACK slot: EOF2": 4096,
+  "diff, first dominant after ACK slot: EOF3": 2048,
+  "diff, first dominant after ACK slot: EOF4": 1024,
+  "diff, first dominant after ACK slot: EOF5": 512,
+  "diff, first dominant after ACK slot: EOF6": 256,
+  "halt_delta -192": 64,
+  "diff, first dominant after ACK slot: EOF7": 128,
+  "halt_delta -256": 192,
+  "halt_delta -224": 128,
+  "halt_delta -240": 128,
+  "halt_delta -160": 64,
+  "halt_delta -208": 64,
+  "halt_delta -144": 128
+ },
+ "control: L72 set y 7 -> 6 | lost | legal": {
+  "halt_delta -16": 32,
+  "bus_trace_diff": 32,
+  "oe_trace_diff": 32,
+  "n": 32,
+  "diff": 32,
+  "diff, first dominant after ACK slot: IM3": 16,
+  "diff, first dominant after ACK slot: none": 16
+ },
+ "control: L72 set y 7 -> 6 | lost | overload": {
+  "halt_delta -16": 96,
+  "bus_trace_diff": 96,
+  "oe_trace_diff": 96,
+  "n": 96,
+  "diff": 96,
+  "diff, first dominant after ACK slot: IM1": 64,
+  "diff, first dominant after ACK slot: IM2": 32
+ },
+ "control: L72 set y 7 -> 6 | win | form_err": {
+  "halt_delta -16": 8048,
+  "bus_trace_diff": 8112,
+  "oe_trace_diff": 8112,
+  "n": 8160,
+  "diff": 8112,
+  "diff, first dominant after ACK slot: ACK delim": 4096,
+  "halt_delta -176": 12,
+  "diff, first dominant after ACK slot: EOF1": 2048,
+  "diff, first dominant after ACK slot: EOF2": 1024,
+  "diff, first dominant after ACK slot: EOF3": 512,
+  "diff, first dominant after ACK slot: EOF4": 256,
+  "diff, first dominant after ACK slot: EOF5": 128,
+  "diff, first dominant after ACK slot: EOF6": 32,
+  "halt_delta -192": 8,
+  "diff, first dominant after ACK slot: EOF7": 16,
+  "halt_delta +0": 48,
+  "bus_trace_same": 48,
+  "oe_trace_same": 48,
+  "same": 48,
+  "timing_same": 48,
+  "halt_delta -160": 14,
+  "halt_delta -144": 30
+ },
+ "control: L72 set y 7 -> 6 | win | legal": {
+  "halt_delta -16": 4,
+  "bus_trace_diff": 4,
+  "oe_trace_diff": 4,
+  "n": 8,
+  "diff": 4,
+  "diff, first dominant after ACK slot: IM3": 2,
+  "halt_delta +0": 4,
+  "bus_trace_same": 4,
+  "oe_trace_same": 4,
+  "same": 4,
+  "timing_same": 4,
+  "diff, first dominant after ACK slot: none": 2
+ },
+ "control: L72 set y 7 -> 6 | win | overload": {
+  "halt_delta -16": 12,
+  "bus_trace_diff": 12,
+  "oe_trace_diff": 12,
+  "n": 24,
+  "diff": 12,
+  "diff, first dominant after ACK slot: IM1": 8,
+  "halt_delta +0": 12,
+  "bus_trace_same": 12,
+  "oe_trace_same": 12,
+  "same": 12,
+  "timing_same": 12,
+  "diff, first dominant after ACK slot: IM2": 4
+ }
+}
+scenarios 40960

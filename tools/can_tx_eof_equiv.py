@@ -31,8 +31,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from peasm import assemble
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SET = os.environ.get('SET', 'eof')
-assert SET in ('eof', 'endcount', 'tail'), SET
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, {'eof': 'build_eofeq', 'endcount': 'build_eofeq_endcount', 'tail': 'build_eofeq_tail'}[SET]))
+assert SET in ('eof', 'endcount', 'tail', 'startup'), SET
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, {'eof': 'build_eofeq', 'endcount': 'build_eofeq_endcount', 'tail': 'build_eofeq_tail', 'startup': 'build_eofeq_startup'}[SET]))
 BIN = '/home/box/oss-cad-suite/bin/'
 os.makedirs(OUT, exist_ok=True)
 src = open(os.path.join(R, 'firmware', 'can_tx.pe')).read().splitlines()
@@ -45,7 +45,17 @@ def edit(lineno, old, new):
     return ml
 
 
-if SET == 'tail':
+if SET == 'startup':
+    # 2026-12-10: the 8 start-up and 3 open-drain survivors of the 56-word firmware (docs/fw_mutants_can_tx_1207.md)
+    VARIANTS = [('golden', src)]
+    for ln, old in ((24, 'set pin TXD 1'), (25, 'set oe TXD 1'), (26, 'pull'), (27, 'movy'), (28, 'pull'), (29, 'set x 6')):
+        VARIANTS.append((f'L{ln} {old} dly+1', edit(ln, old, old + ' [1]')))
+    VARIANTS.insert(3, ('L25 set oe TXD 1 deleted', edit(25, 'set oe TXD 1', '')))
+    VARIANTS.insert(4, ('L25 set oe TXD 1 -> 0', edit(25, 'set oe TXD 1', 'set oe TXD 0')))
+    for ln in (30, 41, 66):
+        VARIANTS.append((f'L{ln} out TXD msb -> od', edit(ln, 'out TXD msb', 'out TXD msb od')))
+    VARIANTS.append(('control: L72 set y 7 -> 6', edit(72, 'set y 7', 'set y 6')))
+elif SET == 'tail':
     # 2026-12-09: the 3 survivors of the 56-word firmware at the end of the program (lines 79-80)
     VARIANTS = [('golden', src),
                 ('L79 push -> push [1]', edit(79, 'push  ', 'push [1]')),
@@ -71,10 +81,10 @@ progs = []
 for name, ml in VARIANTS:
     w = assemble('\n'.join(ml))
     progs.append(w + [0xE000] * (64 - len(w)))
-if SET != 'tail':
+if SET not in ('tail', 'startup'):
   assert assemble('\n'.join(edit(78, 'jmp x-- pad', 'nop'))) == assemble('\n'.join(
     [l if i != 77 else 'eof: nop' for i, l in enumerate(src)]))
-else:   # deleting the last real word must equal the HALT padding the host loads
+elif SET == 'tail':   # deleting the last real word must equal the HALT padding the host loads
     assert progs[2] == progs[0], 'halt deleted should assemble to the same 64 words'
 
 
@@ -216,6 +226,7 @@ module tb;
   reg [%(NC)d-1:0] rre; reg [7:0] twd [0:%(NC)d-1]; reg [%(NC)d-1:0] twe;
   integer tptr [0:%(NC)d-1]; integer hc [0:%(NC)d-1];
   reg [%(NC)d-1:0] wsel;
+  reg [31:0] th [0:%(NC)d-1]; reg [31:0] oh [0:%(NC)d-1]; reg [%(NC)d-1:0] st;
   genvar g;
   generate for (g = 0; g < %(NC)d; g = g + 1) begin : C
     wire [7:0] po, poe;
@@ -244,7 +255,7 @@ module tb;
     for (s = 0; s < %(NS)d; s = s + 1) begin
       base = s * %(REC)d;
       @(negedge clk); srst = 1; run = 1; other = 1; @(negedge clk); srst = 0;
-      for (k = 0; k < %(NC)d; k = k + 1) begin tptr[k] = 0; hc[k] = -1; end
+      for (k = 0; k < %(NC)d; k = k + 1) begin tptr[k] = 0; hc[k] = -1; th[k] = 0; oh[k] = 0; st[k] = 0; end
       tsof = -1; cyc = 0; done = 0;
       while (!done) begin
         @(negedge clk);
@@ -253,6 +264,10 @@ module tb;
           twe[k] = 0; rre[k] = 0;
           if (!txf[k] && tptr[k] < mem[base]) begin twe[k] = 1; twd[k] = mem[base + 1 + tptr[k]]; tptr[k] = tptr[k] + 1; end
           if (!rxe[k]) begin rre[k] = 1; $display("B %%0d %%0d %%0d %%02x", s, k, cyc, rd[k]); end
+        end
+        for (k = 0; k < %(NC)d; k = k + 1) begin
+          if (!st[k] && txd[k] == 0) st[k] = 1;
+          if (st[k] && !hlt[k]) begin th[k] = (th[k] * 31 + txd[k] + 1) ^ (th[k] >> 7); oh[k] = (oh[k] * 31 + oe[k] + 1) ^ (oh[k] >> 7); end
         end
         if (tsof < 0 && txd[0] == 0) tsof = cyc;
         if (tsof >= 0) begin
@@ -266,6 +281,7 @@ module tb;
       end
       @(negedge clk); twe = 0; rre = 0;
       $display("E %%0d %%b %%b %%b%(HCF)s", s, flg, txd, oe%(HCA)s);
+      for (k = 0; k < %(NC)d; k = k + 1) $display("H %%0d %%0d %%0d %%0d", s, k, th[k], oh[k]);
     end
     $finish;
   end
@@ -287,7 +303,7 @@ def run_shard(j, part):
                     os.path.join(R, 'src/pe_core.v')], cwd=d, check=True)
     out = subprocess.run([BIN + 'vvp', '-n', 'sim'], cwd=d, check=True, capture_output=True, text=True).stdout
     open(os.path.join(d, 'sim.log'), 'w').write(out)
-    res = [dict(bytes=[[] for _ in range(NC)], times=[[] for _ in range(NC)]) for _ in part]
+    res = [dict(bytes=[[] for _ in range(NC)], times=[[] for _ in range(NC)], th=[0]*NC, oh=[0]*NC) for _ in part]
     for line in out.splitlines():
         t = line.split()
         if not t:
@@ -299,6 +315,8 @@ def run_shard(j, part):
             s_ = int(t[1])
             res[s_]['end'] = t[2:5]
             res[s_]['halt'] = [int(v) for v in t[5:5 + NC]]
+        elif t[0] == 'H':
+            res[int(t[1])]['th'][int(t[2])] = int(t[3]); res[int(t[1])]['oh'][int(t[2])] = int(t[4])
         elif t[0] == 'T':
             res[int(t[1])]['timeout'] = True
     return res
@@ -339,6 +357,10 @@ if __name__ == '__main__':
             m, g0 = NC - 1 - k, NC - 1
             same = (r['bytes'][k] == r['bytes'][0] and flg[m] == flg[g0] and txd[m] == txd[g0]
                     and oe[m] == oe[g0])
+            tal[(k, kind, cl)]['halt_delta %+d' % (r['halt'][k] - r['halt'][0])] += 1
+            tr_same = r['th'][k] == r['th'][0]; oe_same = r['oh'][k] == r['oh'][0]
+            tal[(k, kind, cl)]['bus_trace_same' if tr_same else 'bus_trace_diff'] += 1
+            tal[(k, kind, cl)]['oe_trace_same' if oe_same else 'oe_trace_diff'] += 1
             tsame = r['times'][k] == r['times'][0] and r['halt'][k] == r['halt'][0]
             key = (k, kind, cl)
             tal[key]['n'] += 1
