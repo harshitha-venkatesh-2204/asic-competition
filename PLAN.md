@@ -584,3 +584,10 @@ Community additions: passive USB sniff + autobaud/JTAG pin-finder (Dec 1-6); P4-
 - Honest note: a first run compared a fixed-length hash and showed the 1-tick shift as a difference; fixed to stop at HALT and re-run (documented in the doc).
 - ⏳ Nothing running.
 - ⏭ Next: TX slow-edge / far-end clock mismatch test for sample-point mutants; document the TXD pull-up assumption in the pinout; README polish. CRC-15 and PS/2 fix stay deferred.
+
+## Status 2026-12-11 (docs only; no RTL, firmware, test or tool change)
+- Checked the plan item "TX slow-edge test for sample-point mutants": nothing is left to target. All 19 sample-point mutants of can_tx.pe were killed on 2026-11-29 by `test_can_tx_clock_mismatch` (slow recessive edges and clock ratio cases are in it). The 21 survivors (156/177) are the EOF-count Y mutants (6), start-up/open-drain (11), the ACK-slot `set pin TXD 1` delete (line 61, fails the proof) and the end of the program (lines 79, 80: 3). None moves a sample point. So no new test was written, and the mutant run was not repeated (nothing changed; score stays **156/177**).
+- Did the smaller item instead: documented the TXD pull-up assumption. The firmware drives TXD push-pull from `set oe TXD 1` to HALT, so the frame needs no pull-up; a 10 kOhm pull-up to 3.3 V is assumed for undriven times (power-up, reset, monitor mode), and the open-drain survivors (lines 41, 66) are harmless only with it. Edited docs/info.md (external hardware), docs/PROTOCOLS.md (CAN pins), README Known limits, WALKTHROUGH_CAN section 7.
+- Tests: RTL protocol suite re-run, see logs/test_protocols_rtl_1211.log. Gate-level not re-run (no RTL/test change; last GL result unchanged).
+- Not confirmed: whether the chosen transceiver has an internal TXD pull-up (datasheet not checked). Needs a board.
+- Next: CRC-15 and PS/2 fix stay deferred; FPGA/board is the only way to close the pull-up assumption.
