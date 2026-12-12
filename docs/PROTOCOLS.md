@@ -206,7 +206,7 @@ is low, ≥ 100 ns setup and hold around each rising edge, TCK phases ≥ 100 ns
 
 | | |
 |---|---|
-| pins | P0 = TXD (push-pull, to a CAN transceiver; 1 = recessive), P1 = RXD (from the transceiver: the bus as seen by everyone) |
+| pins | P0 = TXD (push-pull, to a CAN transceiver; 1 = recessive), P1 = RXD (from the transceiver: the bus as seen by everyone). **TXD pull-up assumption:** the firmware drives TXD push-pull from its first instruction (`set oe TXD 1`) to the end of the frame and never releases it, so the frame itself needs no pull-up. A 10 kΩ pull-up to 3.3 V on TXD is still assumed on the board, to hold the bus recessive while the pin is undriven (power-up, reset, monitor mode). Two mutants that make an `out` open-drain (lines 41, 66) give the same bus level only with that pull-up; this is not checked on hardware |
 | clock | `clkdiv = 23` at 48 MHz, so 1 tick = 0.5 µs; one bit = 16 ticks = 8 µs = **125 kbit/s**. TXD changes at tick 0 of a bit; RXD is sampled at tick 12 (**75 %**) |
 | host use (TX) | push N-1, then N bytes: the frame from SOF to the CRC delimiter, bit-stuffed, with the CRC-15 already in it (the host computes both; the ISA has no XOR), padded **in front** with recessive 1s to a whole number of bytes, MSB first. Pop one readback byte per byte sent (the bus at every sample point), then one more byte whose bit 7 is the **ACK slot** (0 = some node ACKed). FLAG set = **arbitration lost**. The engine halts after each frame; the host soft-resets it (`ctrl` rst) before the next one |
 | host use (RX) | pop continuously: raw bus bits from SOF, MSB first, one byte per 8 bits, until 7 recessive bits in a row (end of frame), last byte padded with 1s. The host destuffs, parses and checks the CRC-15 |

@@ -121,6 +121,8 @@ The transmitter had 19 survivors of the same kind. It reads every bit back at 75
 * Retransmission is up to the host. Since 2026-12-01 the chip reads through end-of-frame bit 7 after an acknowledged frame, so the host sees a late error flag. An unacknowledged frame still ends at bit 5; the host resends that one anyway.
 * Hard sync on the start of frame only, so the clock has to match the sender to a fraction of a percent.
 * Extended 29-bit IDs weren't tested. The transmitter doesn't care, since the host builds the bits.
+* TXD pull-up: the transmitter drives TXD push-pull for the whole frame, so the frame doesn't need one. A 10 kΩ pull-up to 3.3 V on TXD is assumed for when the pin is undriven (power-up, reset, monitor mode). Two harmless-by-simulation mutants (open-drain `out` on lines 41 and 66) are only harmless if it exists. Not checked on a board.
+* The sample-point mutants (±1 tick) are already killed by the clock-mismatch test (2026-11-29). The remaining survivors don't move the sample point, so no new timing test was added on 2026-12-11.
 * No hardware test.
 * Sign-off and test runs are local, not CI. The GitHub Actions runs are blocked by the account's spending limit, so the same tools were run by hand ([`docs/LOCAL_HARDENING.md`](LOCAL_HARDENING.md)).
 * The transmitter's clock-mismatch cases use short frames and an acknowledging node that hard-syncs on the start of frame, like the chip. The 1.2%-slow and 72%-late cases are at the edge of the window, not typical conditions.

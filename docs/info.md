@@ -70,7 +70,7 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 - A host microcontroller (the TT demo board RP2040).
 - For I2C, 4.7k pull-ups on uio[6] and uio[7].
 - For 1-Wire, a 4.7k pull-up on uio[7]. For PS/2 and 5 V WS2812 strips, a level shifter.
-- For CAN, a 3.3 V CAN transceiver (TXD on uio[0], RXD on uio[1]).
+- For CAN, a 3.3 V CAN transceiver (TXD on uio[0], RXD on uio[1]) and **a 10 kΩ pull-up to 3.3 V on TXD** (assumption, not checked on a board). The firmware drives TXD push-pull and does not need it. It keeps the bus recessive while the pin is not driven: before the engine starts, in reset and in monitor mode, when the chip's output enable is off. Some transceivers have an internal TXD pull-up; check the datasheet of the part you buy.
 - For USB: a USB connector, 22 ohm series resistors on D+/D-, 1.5k resistor from uio[2] to D+ (FS) or D- (LS).
 
 ## Monitor and fuzz modes
