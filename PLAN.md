@@ -1,3 +1,23 @@
+# Dec 13 competitive push (ranked gap list)
+
+Harshitha, 2026-12-13: "do everything to make us as competitive as possible." Scored as a strict judge would, against the contest FAQ (flexibility first, then protocols shown, unique architecture, design and verification, write-up weighted heavily, "favor designs that make the most of the area") and her three traits (complete working design, docs a judge can follow, one clear idea told well).
+
+| rank | gap | why it costs points | fix | status |
+|---|---|---|---|---|
+| 1 | Area: 20.5 % of the 8x4 tiles used | FAQ: "we'll favor designs that make the most of the area"; every winner takes a full 8x4 slot | RTL only (second engine for concurrency, bigger program memory, CRC unit). Changes the "frozen Nov 2" story | **her decision**, prototype not started (see below) |
+| 2 | One engine, no concurrent protocols | FAQ: "running protocols concurrently ... is a plus" | same RTL change as rank 1 | her decision |
+| 3 | 10 Mbit Ethernet stretch goal untouched | named stretch goal | `firmware/eth_link.pe`: 10BASE-T link pulses + auto-negotiation bursts; `docs/ETHERNET.md` says why a frame can't fit | done 2026-12-13 (RTL sim 2/2, negative control); proof + mutation still to do |
+| 4 | Demo board clock is 60 MHz, the design says 48 MHz | FAQ: board measured at 60 MHz. USB needs exactly 48 MHz; firmware dividers are all quoted for 48 MHz | document clock options and a 60 MHz divider table; ideally run the protocol suite at 60 MHz | open |
+| 5 | Judge's first 60 seconds | README top is good (one sentence, one picture) but the protocol table's CAN cell is a paragraph, and Ethernet isn't mentioned | trim the table, add the Ethernet row, link one command | partly done 2026-12-13 |
+| 6 | No one-command reproduce | judges said they like being able to run tests themselves | `tools/reproduce.sh` | done 2026-12-13 |
+| 7 | top_module still tt_um_hvenkatesh_protoemu | TT naming wants the GitHub user | renamed to `tt_um_harshitha_venkatesh_2204_protoemu` on branch push/dec13-rename; re-harden in /workspace/hardening/proj_rename, then precheck and post-PnR GL | harden running 2026-12-13; **do not merge until precheck and GL pass** |
+| 8 | Low-speed USB is hardware, not firmware | FAQ: the more line coding the chip does itself the better: hardware does all of it, which is fine; firmware LS USB receive (NRZI + unstuffing) doesn't fit 8 opcodes | explain in the write-up | open (doc) |
+| 9 | Writing that reads as machine-made | long parenthetical cells, repeated dates and counts | plain pass over README and submission pack | open |
+| 10 | PS/2 per-bit inhibit | narrow edge case, proved and documented; 59 of 64 words used | leave as a documented limit | deferred, low value |
+| 11 | No GitHub Action GDS run | rules ask for a passing GDS from the TT flow; FAQ allows the custom GDS action with a local flow | her call at submission (public repo, Actions) | her decision |
+
+Rules for the nightly run during this push: work on feature branches, merge only after local tests pass, never touch the push/dec13-rename branch until its sign-off numbers are in `docs/LOCAL_HARDENING.md`.
+
 # Milestones to 18 Jan 2027 (rough, weekly)
 | Week of | Milestone |
 |---|---|

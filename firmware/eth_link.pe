@@ -1,0 +1,46 @@
+# 10BASE-T link pulses (IEEE 802.3 clause 14 NLP) and auto-negotiation bursts (clause 28 FLP).
+# Written on 2026-12-13, five weeks after the hardware froze. Nothing in the core knows about Ethernet.
+# TD+ on P0, TD- on P1 (held low). Tick = 104.2 ns at clkdiv 4 (48 MHz), so one tick is one pulse.
+# TX FIFO empty  -> one link pulse, then about 16 ms of quiet (802.3: 16 +- 8 ms).
+# TX FIFO holds 2 bytes (16-bit link code word, low byte first) -> one FLP burst: 17 clock
+#   pulses 125 us apart, with a data pulse 62.5 us after a clock pulse for every 1 bit, bit D0 first.
+# Sending a full 10BASE-T frame is not possible on this chip: see docs/ETHERNET.md.
+.pin TDP 0
+.pin TDN 1
+        set pin TDP 0
+        set pin TDN 0
+        set oe TDP 1
+        set oe TDN 1          # TD- stays low: idle is 0 V across the pair
+top:    jmp !txe flp          # a link code word waiting? send a burst
+        set pin TDP 1         # NLP: one 104 ns pulse
+        set pin TDP 0
+gap:    set y 74              # 75 x (2048 + 2) ticks = 16.0 ms
+g1:     set x 127
+g2:     jmp x-- g2 [15]       # 128 x 16 ticks
+        jmp y-- g1
+        jmp top
+flp:    pull                  # low byte: D0..D7
+        set x 7
+b1:     set pin TDP 1         # clock pulse
+        set pin TDP 0
+        set y 36
+d1:     jmp y-- d1 [15]       # 37 x 16 = 592 ticks
+        out TDP               # data pulse if this bit is 1
+        set pin TDP 0
+        set y 36
+d2:     jmp y-- d2 [15]
+        jmp x-- b1
+        pull                  # high byte: D8..D15
+        set x 7
+b2:     set pin TDP 1
+        set pin TDP 0
+        set y 36
+d3:     jmp y-- d3 [15]
+        out TDP
+        set pin TDP 0
+        set y 36
+d4:     jmp y-- d4 [15]
+        jmp x-- b2
+        set pin TDP 1         # 17th clock pulse closes the burst
+        set pin TDP 0
+        jmp gap
