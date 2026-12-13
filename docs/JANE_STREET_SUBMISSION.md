@@ -6,6 +6,8 @@ Status: **not submitted, repository private.** Jane Street has not published the
 
 A protocol is a program, not a block of logic. ProtoEmu is a PIO-style bit-bang core with eight opcodes and a 64-word program memory. The hardware was frozen on 2 November 2026; WS2812, 1-Wire, PS/2, SWD, JTAG and CAN 2.0A were all added afterwards as firmware, each with a far-end model, an unbounded formal proof and a firmware mutation test. That is the judging question, "can the chip be reprogrammed to support protocols it wasn't designed for?", answered six times on frozen silicon.
 
+On 13 December a second, identical engine was added so two protocols can run at once ([`DUAL_ENGINE.md`](DUAL_ENGINE.md)). That is a hardware change; the frozen-since-2-November claim now applies to engine 0, which every earlier test still runs on.
+
 The worked example a judge should read first: [`WALKTHROUGH_CAN.md`](WALKTHROUGH_CAN.md).
 
 ## Rules checklist

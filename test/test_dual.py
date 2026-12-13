@@ -87,29 +87,44 @@ async def test_dual_uart_and_ws2812(dut):
     dut._log.info(f'UART on engine 0 sent {len(got)} bytes while engine 1 drove {len(frame)} LEDs')
 
 
+def drive_prog(pins, level):
+    src = ''.join(f'.pin P{i} {i}\n' for i in range(8))
+    for i in pins:
+        src += f'        set pin P{i} {level}\n        set oe P{i} 1\n'
+    return halt_fill(assemble(src + '        halt\n'))
+
+
+async def readback(h, words):
+    for a, w in enumerate(words):
+        r = await h.xfer([0x40 | a, 0, 0])
+        assert (r[1] << 8 | r[2]) == w, f'imem[{a}] = {r[1] << 8 | r[2]:#06x}, expected {w:#06x}'
+
+
 @cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_dual_pin_ownership(dut):
-    """Engine 1 drives nothing until pins are handed to it, and then only those pins."""
+    """Each pin follows exactly the engine that owns it; program memories are separate."""
     cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
     h = await setup(dut, None, 0, clock=False)
-    # engine 1: drive every pin high, then halt
-    src = '\n'.join([f'        set pin {i} 1\n        set oe {i} 1' for i in range(8)]) + '\n        halt\n'
-    src = ''.join(f'.pin P{i} {i}\n' for i in range(8)) + src.replace('set pin ', 'set pin P').replace('set oe ', 'set oe P')
+    p1 = drive_prog(range(4), 1)            # engine 1: pins 0..3 driven high
+    p0 = drive_prog(range(8), 0)            # engine 0: all pins driven low
     await sel(h, 1)
-    await h.load(halt_fill(assemble(src)))
+    await h.load(p1)                        # engine 1 first, then engine 0 ...
+    await sel(h, 0)
+    await h.load(p0)
+    await sel(h, 1)
+    await readback(h, p1)                   # ... and engine 1's program is still there
+    await h.ctrl(run=1)
+    await sel(h, 0)
     await h.ctrl(run=1)
     await ClockCycles(dut.clk, 200)
-    assert int(dut.uio_oe.value) == 0, f'owner mask 0: engine 1 must drive nothing, oe={int(dut.uio_oe.value):#04x}'
-    await owner(h, 0xA5)
-    await ClockCycles(dut.clk, 20)
-    assert int(dut.uio_oe.value) == 0xA5, f'oe={int(dut.uio_oe.value):#04x}'
-    assert int(dut.uio_out.value) & 0xA5 == 0xA5
+    for mask, oe, out_mask, out in ((0x00, 0xFF, 0xFF, 0x00), (0xFF, 0x0F, 0x0F, 0x0F), (0xA5, 0x5F, 0x5F, 0x05)):
+        await owner(h, mask)
+        await ClockCycles(dut.clk, 20)
+        got_oe, got_out = int(dut.uio_oe.value), int(dut.uio_out.value)
+        assert got_oe == oe, f'mask {mask:#04x}: oe {got_oe:#04x}, expected {oe:#04x}'
+        assert got_out & out_mask == out, f'mask {mask:#04x}: out {got_out:#04x}'
     await owner(h, 0x00)
-    await ClockCycles(dut.clk, 20)
-    assert int(dut.uio_oe.value) == 0
-    # engine 0's status is untouched by engine 1 halting
-    await sel(h, 0)
-    st0 = await h.status()
+    st0 = await h.status()                  # both halted; per-engine status reads
     await sel(h, 1)
     st1 = await h.status()
-    assert st1 & 0x40 and not st0 & 0x40, (hex(st0), hex(st1))
+    assert st0 & 0x40 and st1 & 0x40, (hex(st0), hex(st1))

@@ -1,0 +1,51 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797195593
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_dual.test_dual_pin_ownership (1/1)
+                                                            Each pin follows exactly the engine that owns it; program memories are separate.
+1122890.10ns WARNING  ..ask.Test test_dual_pin_ownership imem[0] = 0x8000, expected 0x8008
+                                                        assert ((128 << 8) | 0) == 32776
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/dual_neg/test/test_dual.py", line 115, in test_dual_pin_ownership
+                                                            await readback(h, p1)                   # ... and engine 1's program is still there
+                                                            ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/dual_neg/test/test_dual.py", line 100, in readback
+                                                            assert (r[1] << 8 | r[2]) == w, f'imem[{a}] = {r[1] << 8 | r[2]:#06x}, expected {w:#06x}'
+                                                        AssertionError: imem[0] = 0x8000, expected 0x8008
+                                                        assert ((128 << 8) | 0) == 32776
+1122890.10ns WARNING  cocotb.regression                  test_dual.test_dual_pin_ownership failed
+1122890.10ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_dual.test_dual_pin_ownership   FAIL     1122890.10           4.00     280849.85  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                 1122890.10           4.01     280063.61  **
+                                                        *******************************************************************************************
+VCD info: dumping is suppressed.

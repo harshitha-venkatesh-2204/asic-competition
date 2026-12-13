@@ -1,0 +1,123 @@
+SBY 15:00:24 [wdt_kind] Removing directory '/workspace/asic-dual/formal/wdt_kind'.
+SBY 15:00:24 [wdt_kind] Copy '/workspace/asic-dual/formal/wdt_stubs.sv' to '/workspace/asic-dual/formal/wdt_kind/src/wdt_stubs.sv'.
+SBY 15:00:24 [wdt_kind] Copy '/workspace/asic-dual/formal/../src/project.v' to '/workspace/asic-dual/formal/wdt_kind/src/project.v'.
+SBY 15:00:24 [wdt_kind] engine_0: smtbmc yices
+SBY 15:00:24 [wdt_bmc] Removing directory '/workspace/asic-dual/formal/wdt_bmc'.
+SBY 15:00:24 [wdt_bmc] Copy '/workspace/asic-dual/formal/wdt_stubs.sv' to '/workspace/asic-dual/formal/wdt_bmc/src/wdt_stubs.sv'.
+SBY 15:00:24 [wdt_bmc] Copy '/workspace/asic-dual/formal/../src/project.v' to '/workspace/asic-dual/formal/wdt_bmc/src/project.v'.
+SBY 15:00:24 [wdt_bmc] engine_0: smtbmc yices
+SBY 15:00:24 [wdt_kind] base: starting process "cd wdt_kind/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:00:24 [wdt_bmc] base: starting process "cd wdt_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:00:24 [wdt_kind] base: finished (returncode=0)
+SBY 15:00:24 [wdt_kind] prep: starting process "cd wdt_kind/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:00:24 [wdt_kind] prep: finished (returncode=0)
+SBY 15:00:24 [wdt_kind] smt2: starting process "cd wdt_kind/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:00:24 [wdt_kind] smt2: finished (returncode=0)
+SBY 15:00:24 [wdt_kind] engine_0.basecase: starting process "cd wdt_kind; yosys-smtbmc -s yices --presat --unroll --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 15:00:25 [wdt_bmc] base: finished (returncode=0)
+SBY 15:00:25 [wdt_kind] engine_0.induction: starting process "cd wdt_kind; yosys-smtbmc -s yices --presat --unroll -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 15:00:25 [wdt_bmc] prep: starting process "cd wdt_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 15:00:25 [wdt_bmc] prep: finished (returncode=0)
+SBY 15:00:25 [wdt_bmc] smt2: starting process "cd wdt_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 15:00:25 [wdt_kind] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 15:00:25 [wdt_bmc] smt2: finished (returncode=0)
+SBY 15:00:25 [wdt_bmc] engine_0: starting process "cd wdt_bmc; yosys-smtbmc -s yices --presat --unroll --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 15:00:25 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 15:00:25 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 15:00:25 [wdt_kind] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Solver: yices
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 15:00:25 [wdt_kind] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 15:00:25 [wdt_kind] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 15:00:25 [wdt_kind] engine_0.induction: ##   0:00:00  Status: passed
+SBY 15:00:25 [wdt_kind] engine_0.basecase: finished (returncode=0)
+SBY 15:00:25 [wdt_kind] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 15:00:25 [wdt_kind] engine_0.induction: finished (returncode=0)
+SBY 15:00:25 [wdt_kind] engine_0.induction: Status returned by engine for induction: pass
+SBY 15:00:25 [wdt_kind] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:00:25 [wdt_kind] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:00:25 [wdt_kind] summary: engine_0 (smtbmc yices) returned pass for basecase
+SBY 15:00:25 [wdt_kind] summary: engine_0 (smtbmc yices) returned pass for induction
+SBY 15:00:25 [wdt_kind] summary: engine_0 did not produce any traces
+SBY 15:00:25 [wdt_kind] summary: successful proof by k-induction.
+SBY 15:00:25 [wdt_kind] DONE (PASS, rc=0)
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 15:00:25 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 24..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 24..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 25..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 25..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 26..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 26..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assumptions in step 27..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:00  Checking assertions in step 27..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:01  Checking assumptions in step 28..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:01  Checking assertions in step 28..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:01  Checking assumptions in step 29..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:01  Checking assertions in step 29..
+SBY 15:00:26 [wdt_bmc] engine_0: ##   0:00:01  Status: passed
+SBY 15:00:26 [wdt_bmc] engine_0: finished (returncode=0)
+SBY 15:00:26 [wdt_bmc] engine_0: Status returned by engine: pass
+SBY 15:00:26 [wdt_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 15:00:26 [wdt_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 15:00:26 [wdt_bmc] summary: engine_0 (smtbmc yices) returned pass
+SBY 15:00:26 [wdt_bmc] summary: engine_0 did not produce any traces
+SBY 15:00:26 [wdt_bmc] DONE (PASS, rc=0)
+
+real	0m1.687s
+user	0m1.268s
+sys	0m0.171s

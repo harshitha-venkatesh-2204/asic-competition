@@ -41,6 +41,8 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 | `0x06` | (dummy) | USB `{configured, address[6:0]}` |
 | `0x07` | (dummy) | USB last bRequest |
 | `0x08` | (dummy) | USB good-packet counter (mod 256) |
+| `0x0F` | e | engine select: e[0]=1 points `0x80\|a`, `0x40\|a`, `0x01`, `0x02` (bits 0-2), `0x03`, `0x04`, `0x05` at engine 1 (reset 0 = engine 0) |
+| `0x10` | m | pin owner mask: bit i=1 gives uio[i] to engine 1 (reset 0). Both engines read every pin |
 | `0x09` | w | watchdog: if the core sits on the same stalled `wait` for (w+1)×256 clocks, it is soft-reset and status bit0 (WDT) is set. The bit stays set until cleared with control bit2 (`0x02 0x04`). w=0 disables (default) |
 
 ### USB device (ui[3]=1)

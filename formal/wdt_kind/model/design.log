@@ -16,18 +16,18 @@ Successfully finished Verilog frontend.
 
 2. Executing Verilog-2005 frontend: project.v
 Parsing formal SystemVerilog input from `project.v' to AST representation.
-Storing AST representation for module `$abstract\tt_um_hvenkatesh_protoemu'.
+Storing AST representation for module `$abstract\tt_um_harshitha_venkatesh_2204_protoemu'.
 Successfully finished Verilog frontend.
 
 3. Executing PREP pass.
 
 3.1. Executing HIERARCHY pass (managing design hierarchy).
 
-3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\tt_um_hvenkatesh_protoemu'.
-Generating RTLIL representation for module `\tt_um_hvenkatesh_protoemu'.
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Generating RTLIL representation for module `\tt_um_harshitha_venkatesh_2204_protoemu'.
 
 3.2.1. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 
 3.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\usb_dev'.
 Generating RTLIL representation for module `\usb_dev'.
@@ -36,21 +36,23 @@ Parameter \AW = 6
 3.2.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pe_core'.
 Parameter \AW = 6
 Generating RTLIL representation for module `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
+Parameter \AW = 6
+Found cached RTLIL representation for module `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
 
 3.2.4. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 Used module:     \usb_dev
 Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
 
 3.2.5. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 Used module:     \usb_dev
 Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
-Removing unused module `$abstract\tt_um_hvenkatesh_protoemu'.
+Removing unused module `$abstract\tt_um_harshitha_venkatesh_2204_protoemu'.
 Removing unused module `$abstract\usb_dev'.
 Removing unused module `$abstract\pe_core'.
 Removed 3 unused modules.
-Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
+Module tt_um_harshitha_venkatesh_2204_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
 
 3.3. Executing PROC pass (convert processes to netlists).
 
@@ -58,83 +60,93 @@ Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properti
 Cleaned up 0 empty switches.
 
 3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 1 switch rules as full_case in process $project.v:162$proc$79 in module tt_um_hvenkatesh_protoemu.
-Marked 3 switch rules as full_case in process $project.v:131$proc$53 in module tt_um_hvenkatesh_protoemu.
-Marked 2 switch rules as full_case in process $project.v:122$proc$47 in module tt_um_hvenkatesh_protoemu.
-Marked 17 switch rules as full_case in process $project.v:63$proc$11 in module tt_um_hvenkatesh_protoemu.
-Marked 1 switch rules as full_case in process $project.v:39$proc$4 in module tt_um_hvenkatesh_protoemu.
+Marked 1 switch rules as full_case in process $project.v:195$proc$104 in module tt_um_harshitha_venkatesh_2204_protoemu.
+Marked 3 switch rules as full_case in process $project.v:164$proc$78 in module tt_um_harshitha_venkatesh_2204_protoemu.
+Marked 2 switch rules as full_case in process $project.v:155$proc$72 in module tt_um_harshitha_venkatesh_2204_protoemu.
+Marked 2 switch rules as full_case in process $project.v:138$proc$54 in module tt_um_harshitha_venkatesh_2204_protoemu.
+Marked 19 switch rules as full_case in process $project.v:74$proc$13 in module tt_um_harshitha_venkatesh_2204_protoemu.
+Marked 1 switch rules as full_case in process $project.v:43$proc$4 in module tt_um_harshitha_venkatesh_2204_protoemu.
 Removed a total of 0 dead cases.
 
 3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
-Removed 19 redundant assignments.
+Removed 21 redundant assignments.
 Promoted 5 assignments to connections.
 
 3.3.4. Executing PROC_INIT pass (extract init attributes).
-Found init rule in `\tt_um_hvenkatesh_protoemu.$project.v:158$proc$125'.
+Found init rule in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:191$proc$150'.
   Set init value: \f_init = 1'1
 
 3.3.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
-Found async reset \rst_n in `\tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
-Found async reset \rst_n in `\tt_um_hvenkatesh_protoemu.$project.v:122$proc$47'.
-Found async reset \rst_n in `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-Found async reset \rst_n in `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
+Found async reset \rst_n in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
+Found async reset \rst_n in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
+Found async reset \rst_n in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:155$proc$72'.
+Found async reset \rst_n in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:138$proc$54'.
+Found async reset \rst_n in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+Found async reset \rst_n in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
 
 3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
-<suppressed ~38 debug messages>
+<suppressed ~44 debug messages>
 
 3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:158$proc$125'.
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:178$proc$112'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:191$proc$150'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:211$proc$137'.
      1/1: \W4_sticky_only_by_fire_EN
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:171$proc$96'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:204$proc$121'.
      1/5: \H_cnt_ge_lim_EN
      2/5: \H_cnt_le_any_EN
      3/5: \W3_disabled_never_fires_EN
      4/5: \W2_no_missed_fire_EN
      5/5: \W1_no_early_fire_EN
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:170$proc$94'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:203$proc$119'.
      1/1: \M1_monitor_never_drives_EN
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
      1/4: $0\f_lim[16:0]
      2/4: $0\f_any[16:0]
      3/4: $0\f_pwdt[0:0]
      4/4: $0\f_plim[7:0]
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:159$proc$70'.
-     1/1: $project.v:159$assume$71_EN
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:158$proc$69'.
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:192$proc$95'.
+     1/1: $project.v:192$assume$96_EN
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:191$proc$94'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
      1/3: $0\wdt_cnt[15:0]
      2/3: $0\wdt_pc[5:0]
      3/3: $0\wdt_r[0:0]
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:122$proc$47'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:155$proc$72'.
      1/1: $0\flag_r[0:0]
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-     1/23: $0\flag_clr[0:0]
-     2/23: $0\rx_re[0:0]
-     3/23: $0\tx_we[0:0]
-     4/23: $0\imem_we[0:0]
-     5/23: $0\soft_rst[0:0]
-     6/23: $0\rb_pend[0:0]
-     7/23: $0\miso[0:0]
-     8/23: $0\seed[15:0]
-     9/23: $0\mon[0:0]
-    10/23: $0\wdt_lim[7:0]
-    11/23: $0\tx_wd[7:0]
-    12/23: $0\imem_wd[15:0]
-    13/23: $0\lo_hold[7:0]
-    14/23: $0\imem_ra[5:0]
-    15/23: $0\imem_wa[5:0]
-    16/23: $0\run[0:0]
-    17/23: $0\clkdiv[15:0]
-    18/23: $0\hi[7:0]
-    19/23: $0\bytec[1:0]
-    20/23: $0\cmd[7:0]
-    21/23: $0\sh_out[7:0]
-    22/23: $0\sh_in[7:0]
-    23/23: $0\bitc[2:0]
-Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:138$proc$54'.
+     1/1: $0\flag1_r[0:0]
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+     1/29: $0\flag_clr1[0:0]
+     2/29: $0\soft_rst1[0:0]
+     3/29: $0\flag_clr[0:0]
+     4/29: $0\rx_re[0:0]
+     5/29: $0\tx_we[0:0]
+     6/29: $0\imem_we[0:0]
+     7/29: $0\soft_rst[0:0]
+     8/29: $0\rb_pend[0:0]
+     9/29: $0\miso[0:0]
+    10/29: $0\run1[0:0]
+    11/29: $0\clkdiv1[15:0]
+    12/29: $0\own[7:0]
+    13/29: $0\esel[0:0]
+    14/29: $0\seed[15:0]
+    15/29: $0\mon[0:0]
+    16/29: $0\wdt_lim[7:0]
+    17/29: $0\tx_wd[7:0]
+    18/29: $0\imem_wd[15:0]
+    19/29: $0\lo_hold[7:0]
+    20/29: $0\imem_ra[5:0]
+    21/29: $0\imem_wa[5:0]
+    22/29: $0\run[0:0]
+    23/29: $0\clkdiv[15:0]
+    24/29: $0\hi[7:0]
+    25/29: $0\bytec[1:0]
+    26/29: $0\cmd[7:0]
+    27/29: $0\sh_out[7:0]
+    28/29: $0\sh_in[7:0]
+    29/29: $0\bitc[2:0]
+Creating decoders for process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
      1/7: $0\p1[7:0]
      2/7: $0\p0[7:0]
      3/7: $0\s_mosi[2:0]
@@ -146,146 +158,162 @@ Creating decoders for process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
 3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\tt_um_hvenkatesh_protoemu.$past$project.v:178$1$0' using process `\tt_um_hvenkatesh_protoemu.$project.v:178$proc$112'.
-  created $dff cell `$procdff$671' with positive edge clock.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.$past$project.v:178$2$0' using process `\tt_um_hvenkatesh_protoemu.$project.v:178$proc$112'.
-  created $dff cell `$procdff$672' with positive edge clock.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.$past$project.v:179$3$0' using process `\tt_um_hvenkatesh_protoemu.$project.v:178$proc$112'.
-  created $dff cell `$procdff$673' with positive edge clock.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\f_any' using process `\tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
-  created $adff cell `$procdff$678' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\f_lim' using process `\tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
-  created $adff cell `$procdff$683' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\f_plim' using process `\tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
-  created $adff cell `$procdff$688' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\f_pwdt' using process `\tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
-  created $adff cell `$procdff$693' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\f_init' using process `\tt_um_hvenkatesh_protoemu.$project.v:158$proc$69'.
-  created $dff cell `$procdff$694' with positive edge clock.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\wdt_r' using process `\tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
-  created $adff cell `$procdff$699' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\wdt_cnt' using process `\tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
-  created $adff cell `$procdff$704' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\wdt_pc' using process `\tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
-  created $adff cell `$procdff$709' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\flag_r' using process `\tt_um_hvenkatesh_protoemu.$project.v:122$proc$47'.
-  created $adff cell `$procdff$714' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\bitc' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$719' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\sh_in' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$724' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\sh_out' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$729' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\cmd' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$734' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\bytec' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$739' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\hi' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$744' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\clkdiv' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$749' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\run' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$754' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\flag_clr' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$759' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\soft_rst' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$764' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\imem_we' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$769' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\imem_wa' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$774' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\imem_ra' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$779' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\lo_hold' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$784' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\imem_wd' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$789' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\tx_we' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$794' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\tx_wd' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$799' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\rx_re' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$804' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\wdt_lim' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$809' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\mon' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$814' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\seed' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$819' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\miso' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$824' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\rb_pend' using process `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-  created $adff cell `$procdff$829' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\s_sck' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$834' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\s_cs' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$839' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\s_mosi' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$844' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\p0' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$849' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\p1' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$854' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\s_usb' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$859' with positive edge clock and positive level reset.
-Creating register for signal `\tt_um_hvenkatesh_protoemu.\s_ls' using process `\tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-  created $adff cell `$procdff$864' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.$past$project.v:211$1$0' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:211$proc$137'.
+  created $dff cell `$procdff$891' with positive edge clock.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.$past$project.v:211$2$0' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:211$proc$137'.
+  created $dff cell `$procdff$892' with positive edge clock.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.$past$project.v:212$3$0' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:211$proc$137'.
+  created $dff cell `$procdff$893' with positive edge clock.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\f_any' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
+  created $adff cell `$procdff$898' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\f_lim' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
+  created $adff cell `$procdff$903' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\f_plim' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
+  created $adff cell `$procdff$908' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\f_pwdt' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
+  created $adff cell `$procdff$913' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\f_init' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:191$proc$94'.
+  created $dff cell `$procdff$914' with positive edge clock.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\wdt_r' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
+  created $adff cell `$procdff$919' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\wdt_cnt' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
+  created $adff cell `$procdff$924' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\wdt_pc' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
+  created $adff cell `$procdff$929' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\flag_r' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:155$proc$72'.
+  created $adff cell `$procdff$934' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\flag1_r' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:138$proc$54'.
+  created $adff cell `$procdff$939' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\bitc' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$944' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\sh_in' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$949' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\sh_out' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$954' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\cmd' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$959' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\bytec' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$964' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\hi' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$969' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\clkdiv' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$974' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\run' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$979' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\flag_clr' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$984' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\soft_rst' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$989' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\imem_we' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$994' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\imem_wa' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$999' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\imem_ra' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1004' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\lo_hold' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1009' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\imem_wd' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1014' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\tx_we' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1019' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\tx_wd' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1024' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\rx_re' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1029' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\wdt_lim' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1034' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\mon' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1039' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\seed' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1044' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\esel' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1049' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\own' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1054' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\clkdiv1' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1059' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\run1' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1064' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\soft_rst1' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1069' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\flag_clr1' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1074' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\miso' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1079' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\rb_pend' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+  created $adff cell `$procdff$1084' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\s_sck' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1089' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\s_cs' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1094' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\s_mosi' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1099' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\p0' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1104' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\p1' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1109' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\s_usb' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1114' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_harshitha_venkatesh_2204_protoemu.\s_ls' using process `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+  created $adff cell `$procdff$1119' with positive edge clock and positive level reset.
 
 3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:158$proc$125'.
-Found and cleaned up 1 empty switch in `\tt_um_hvenkatesh_protoemu.$project.v:178$proc$112'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:178$proc$112'.
-Found and cleaned up 1 empty switch in `\tt_um_hvenkatesh_protoemu.$project.v:171$proc$96'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:171$proc$96'.
-Found and cleaned up 1 empty switch in `\tt_um_hvenkatesh_protoemu.$project.v:170$proc$94'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:170$proc$94'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:162$proc$79'.
-Found and cleaned up 1 empty switch in `\tt_um_hvenkatesh_protoemu.$project.v:159$proc$70'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:159$proc$70'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:158$proc$69'.
-Found and cleaned up 3 empty switches in `\tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:131$proc$53'.
-Found and cleaned up 2 empty switches in `\tt_um_hvenkatesh_protoemu.$project.v:122$proc$47'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:122$proc$47'.
-Found and cleaned up 29 empty switches in `\tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:63$proc$11'.
-Removing empty process `tt_um_hvenkatesh_protoemu.$project.v:39$proc$4'.
-Cleaned up 38 empty switches.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:191$proc$150'.
+Found and cleaned up 1 empty switch in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:211$proc$137'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:211$proc$137'.
+Found and cleaned up 1 empty switch in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:204$proc$121'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:204$proc$121'.
+Found and cleaned up 1 empty switch in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:203$proc$119'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:203$proc$119'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:195$proc$104'.
+Found and cleaned up 1 empty switch in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:192$proc$95'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:192$proc$95'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:191$proc$94'.
+Found and cleaned up 3 empty switches in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:164$proc$78'.
+Found and cleaned up 2 empty switches in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:155$proc$72'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:155$proc$72'.
+Found and cleaned up 2 empty switches in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:138$proc$54'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:138$proc$54'.
+Found and cleaned up 33 empty switches in `\tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:74$proc$13'.
+Removing empty process `tt_um_harshitha_venkatesh_2204_protoemu.$project.v:43$proc$4'.
+Cleaned up 44 empty switches.
 
 3.3.12. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
-<suppressed ~86 debug messages>
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
+<suppressed ~100 debug messages>
 
 3.4. Executing FUTURE pass.
 
 3.5. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
 
 3.6. Executing CHECK pass (checking for obvious problems).
 Checking module $paramod\pe_core\AW=s32'00000000000000000000000000000110...
 Checking module usb_dev...
-Checking module tt_um_hvenkatesh_protoemu...
+Checking module tt_um_harshitha_venkatesh_2204_protoemu...
 Found and reported 0 problems.
 
 3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \usb_dev..
-Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
-Removed 45 unused cells and 343 unused wires.
-<suppressed ~49 debug messages>
+Finding unused cells or wires in module \tt_um_harshitha_venkatesh_2204_protoemu..
+Removed 53 unused cells and 423 unused wires.
+<suppressed ~57 debug messages>
 
 3.8. Executing OPT pass (performing simple optimizations).
 
 3.8.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
 
 3.8.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
@@ -294,15 +322,15 @@ Finding duplicate cells in `$paramod\pe_core\AW=s32'0000000000000000000000000000
 Finding identical cells in module `\usb_dev'.
 Computing hashes of 5 cells of `\usb_dev'.
 Finding duplicate cells in `\usb_dev'.
-Finding identical cells in module `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 358 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 338 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 337 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
-<suppressed ~63 debug messages>
-Removed a total of 21 cells.
+Finding identical cells in module `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 455 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 426 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 425 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
 
 3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
@@ -311,17 +339,17 @@ Running muxtree optimizer on module $paramod\pe_core\AW=s32'00000000000000000000
 Running muxtree optimizer on module \usb_dev..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module \tt_um_hvenkatesh_protoemu..
+Running muxtree optimizer on module \tt_um_harshitha_venkatesh_2204_protoemu..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~265 debug messages>
+<suppressed ~354 debug messages>
 
 3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
   Optimizing cells in module \usb_dev.
-  Optimizing cells in module \tt_um_hvenkatesh_protoemu.
+  Optimizing cells in module \tt_um_harshitha_venkatesh_2204_protoemu.
 Performed a total of 0 changes.
 
 3.8.5. Executing OPT_MERGE pass (detect identical cells).
@@ -331,25 +359,25 @@ Finding duplicate cells in `$paramod\pe_core\AW=s32'0000000000000000000000000000
 Finding identical cells in module `\usb_dev'.
 Computing hashes of 5 cells of `\usb_dev'.
 Finding duplicate cells in `\usb_dev'.
-Finding identical cells in module `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 337 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 331 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
+Finding identical cells in module `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 425 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 419 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
 <suppressed ~18 debug messages>
 Removed a total of 6 cells.
 
 3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \usb_dev..
-Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
-Removed 0 unused cells and 23 unused wires.
+Finding unused cells or wires in module \tt_um_harshitha_venkatesh_2204_protoemu..
+Removed 0 unused cells and 32 unused wires.
 <suppressed ~1 debug messages>
 
 3.8.7. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
 
 3.8.8. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -360,19 +388,19 @@ Running muxtree optimizer on module $paramod\pe_core\AW=s32'00000000000000000000
 Running muxtree optimizer on module \usb_dev..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module \tt_um_hvenkatesh_protoemu..
+Running muxtree optimizer on module \tt_um_harshitha_venkatesh_2204_protoemu..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~259 debug messages>
+<suppressed ~348 debug messages>
 
 3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
   Optimizing cells in module \usb_dev.
-  Optimizing cells in module \tt_um_hvenkatesh_protoemu.
-    New ctrl vector for $pmux cell $procmux$571: $auto$opt_reduce.cc:137:opt_pmux$866
-  Optimizing cells in module \tt_um_hvenkatesh_protoemu.
+  Optimizing cells in module \tt_um_harshitha_venkatesh_2204_protoemu.
+    New ctrl vector for $pmux cell $procmux$791: $auto$opt_reduce.cc:137:opt_pmux$1121
+  Optimizing cells in module \tt_um_harshitha_venkatesh_2204_protoemu.
 Performed a total of 1 changes.
 
 3.8.11. Executing OPT_MERGE pass (detect identical cells).
@@ -382,20 +410,20 @@ Finding duplicate cells in `$paramod\pe_core\AW=s32'0000000000000000000000000000
 Finding identical cells in module `\usb_dev'.
 Computing hashes of 5 cells of `\usb_dev'.
 Finding duplicate cells in `\usb_dev'.
-Finding identical cells in module `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 332 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
+Finding identical cells in module `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 420 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
 Removed a total of 0 cells.
 
 3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \usb_dev..
-Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
+Finding unused cells or wires in module \tt_um_harshitha_venkatesh_2204_protoemu..
 
 3.8.13. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
 
 3.8.14. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -406,17 +434,17 @@ Running muxtree optimizer on module $paramod\pe_core\AW=s32'00000000000000000000
 Running muxtree optimizer on module \usb_dev..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module \tt_um_hvenkatesh_protoemu..
+Running muxtree optimizer on module \tt_um_harshitha_venkatesh_2204_protoemu..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~258 debug messages>
+<suppressed ~347 debug messages>
 
 3.8.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
   Optimizing cells in module \usb_dev.
-  Optimizing cells in module \tt_um_hvenkatesh_protoemu.
+  Optimizing cells in module \tt_um_harshitha_venkatesh_2204_protoemu.
 Performed a total of 0 changes.
 
 3.8.17. Executing OPT_MERGE pass (detect identical cells).
@@ -426,62 +454,64 @@ Finding duplicate cells in `$paramod\pe_core\AW=s32'0000000000000000000000000000
 Finding identical cells in module `\usb_dev'.
 Computing hashes of 5 cells of `\usb_dev'.
 Finding duplicate cells in `\usb_dev'.
-Finding identical cells in module `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 332 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
+Finding identical cells in module `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 420 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
 Removed a total of 0 cells.
 
 3.8.18. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \usb_dev..
-Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
+Finding unused cells or wires in module \tt_um_harshitha_venkatesh_2204_protoemu..
 
 3.8.19. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
 
 3.8.20. Finished fast OPT passes. (There is nothing left to do.)
 
 3.9. Executing WREDUCE pass (reducing word size of cells).
-Removed top 5 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:81$eq$19 ($eq).
-Removed top 5 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:82$eq$20 ($eq).
-Removed top 5 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:83$eq$21 ($eq).
-Removed top 5 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:84$eq$22 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:85$eq$23 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:86$eq$24 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:87$eq$25 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:88$eq$26 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:89$eq$27 ($eq).
-Removed top 1 bits (of 2) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:90$eq$28 ($eq).
-Removed top 1 bits (of 2) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:91$eq$29 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:91$eq$30 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:91$eq$32 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:91$eq$34 ($eq).
-Removed top 1 bits (of 2) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:101$eq$44 ($eq).
-Removed top 15 bits (of 16) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:136$add$62 ($add).
-Removed top 5 bits (of 8) from mux cell tt_um_hvenkatesh_protoemu.$project.v:146$ternary$64 ($mux).
-Removed top 5 bits (of 8) from mux cell tt_um_hvenkatesh_protoemu.$project.v:148$ternary$65 ($mux).
-Removed top 16 bits (of 17) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:166$add$83 ($add).
-Removed top 16 bits (of 17) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:167$add$91 ($add).
-Removed top 1 bits (of 17) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:172$ge$100 ($ge).
-Removed top 1 bits (of 17) from port B of cell tt_um_hvenkatesh_protoemu.$project.v:173$le$102 ($le).
-Removed top 1 bits (of 17) from port A of cell tt_um_hvenkatesh_protoemu.$project.v:175$le$110 ($le).
-Removed top 1 bits (of 17) from port A of cell tt_um_hvenkatesh_protoemu.$project.v:176$ge$111 ($ge).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$procmux$361_CMP0 ($eq).
-Removed top 6 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$procmux$381_CMP0 ($eq).
-Removed top 6 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$procmux$524_CMP0 ($eq).
-Removed top 4 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$procmux$572_CMP0 ($eq).
-Removed top 7 bits (of 8) from port B of cell tt_um_hvenkatesh_protoemu.$procmux$576_CMP0 ($eq).
-Removed top 1 bits (of 3) from FF cell tt_um_hvenkatesh_protoemu.$procdff$839 ($adff).
-Removed top 1 bits (of 3) from FF cell tt_um_hvenkatesh_protoemu.$procdff$844 ($adff).
-Removed top 1 bits (of 3) from wire tt_um_hvenkatesh_protoemu.s_mosi.
-Removed top 1 bits (of 3) from wire tt_um_hvenkatesh_protoemu.s_cs.
+Removed top 5 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:93$eq$21 ($eq).
+Removed top 5 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:94$eq$22 ($eq).
+Removed top 5 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:95$eq$24 ($eq).
+Removed top 5 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:96$eq$25 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:97$eq$26 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:98$eq$27 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:99$eq$28 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:100$eq$29 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:101$eq$30 ($eq).
+Removed top 1 bits (of 2) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:102$eq$31 ($eq).
+Removed top 1 bits (of 2) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:103$eq$32 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:103$eq$33 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:103$eq$35 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:103$eq$37 ($eq).
+Removed top 1 bits (of 2) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:118$eq$49 ($eq).
+Removed top 15 bits (of 16) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:169$add$87 ($add).
+Removed top 5 bits (of 8) from mux cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:179$ternary$89 ($mux).
+Removed top 5 bits (of 8) from mux cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:181$ternary$90 ($mux).
+Removed top 16 bits (of 17) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:199$add$108 ($add).
+Removed top 16 bits (of 17) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:200$add$116 ($add).
+Removed top 1 bits (of 17) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:205$ge$125 ($ge).
+Removed top 1 bits (of 17) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:206$le$127 ($le).
+Removed top 1 bits (of 17) from port A of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:208$le$135 ($le).
+Removed top 1 bits (of 17) from port A of cell tt_um_harshitha_venkatesh_2204_protoemu.$project.v:209$ge$136 ($ge).
+Removed top 3 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$473_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$495_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$569_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$591_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$739_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$792_CMP0 ($eq).
+Removed top 7 bits (of 8) from port B of cell tt_um_harshitha_venkatesh_2204_protoemu.$procmux$796_CMP0 ($eq).
+Removed top 1 bits (of 3) from FF cell tt_um_harshitha_venkatesh_2204_protoemu.$procdff$1094 ($adff).
+Removed top 1 bits (of 3) from FF cell tt_um_harshitha_venkatesh_2204_protoemu.$procdff$1099 ($adff).
+Removed top 1 bits (of 3) from wire tt_um_harshitha_venkatesh_2204_protoemu.s_mosi.
+Removed top 1 bits (of 3) from wire tt_um_harshitha_venkatesh_2204_protoemu.s_cs.
 
 3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \usb_dev..
-Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
+Finding unused cells or wires in module \tt_um_harshitha_venkatesh_2204_protoemu..
 Removed 0 unused cells and 2 unused wires.
 <suppressed ~1 debug messages>
 
@@ -492,7 +522,7 @@ Removed 0 unused cells and 2 unused wires.
 3.12.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
 Optimizing module usb_dev.
-Optimizing module tt_um_hvenkatesh_protoemu.
+Optimizing module tt_um_harshitha_venkatesh_2204_protoemu.
 
 3.12.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `$paramod\pe_core\AW=s32'00000000000000000000000000000110'.
@@ -501,15 +531,15 @@ Finding duplicate cells in `$paramod\pe_core\AW=s32'0000000000000000000000000000
 Finding identical cells in module `\usb_dev'.
 Computing hashes of 5 cells of `\usb_dev'.
 Finding duplicate cells in `\usb_dev'.
-Finding identical cells in module `\tt_um_hvenkatesh_protoemu'.
-Computing hashes of 332 cells of `\tt_um_hvenkatesh_protoemu'.
-Finding duplicate cells in `\tt_um_hvenkatesh_protoemu'.
+Finding identical cells in module `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Computing hashes of 420 cells of `\tt_um_harshitha_venkatesh_2204_protoemu'.
+Finding duplicate cells in `\tt_um_harshitha_venkatesh_2204_protoemu'.
 Removed a total of 0 cells.
 
 3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module $paramod\pe_core\AW=s32'00000000000000000000000000000110..
 Finding unused cells or wires in module \usb_dev..
-Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
+Finding unused cells or wires in module \tt_um_harshitha_venkatesh_2204_protoemu..
 
 3.12.4. Finished fast OPT passes.
 
@@ -530,34 +560,36 @@ Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
         7 cells
         7   $anyseq
 
-=== tt_um_hvenkatesh_protoemu ===
+=== tt_um_harshitha_venkatesh_2204_protoemu ===
 
         +----------Local Count, excluding submodules.
         | 
-      362 wires
-     1769 wire bits
-       89 public wires
-      432 public wire bits
+      468 wires
+     2291 wire bits
+      119 public wires
+      615 public wire bits
         8 ports
        43 port bits
-      330 cells
+      417 cells
         5   $add
-       38   $adff
-        2   $and
+       45   $adff
+        6   $and
         8   $check
         4   $dff
-       26   $eq
+       28   $eq
         3   $ge
         2   $le
-        8   $logic_and
-       15   $logic_not
-       16   $logic_or
-      198   $mux
+       14   $logic_and
+       16   $logic_not
+       17   $logic_or
+      261   $mux
         3   $ne
+        1   $not
+        2   $or
         1   $reduce_bool
         1   $reduce_or
-        2 submodules
-        1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        3 submodules
+        2   $paramod\pe_core\AW=s32'00000000000000000000000000000110
         1   usb_dev
 
 === usb_dev ===
@@ -577,68 +609,70 @@ Finding unused cells or wires in module \tt_um_hvenkatesh_protoemu..
 
         +----------Count including submodules.
         | 
-      342 tt_um_hvenkatesh_protoemu
+      436 tt_um_harshitha_venkatesh_2204_protoemu
         7 $paramod\pe_core\AW=s32'00000000000000000000000000000110
         5 usb_dev
 
         +----------Count including submodules.
         | 
-      421 wires
-     2127 wire bits
-      148 public wires
-      790 public wire bits
-       55 ports
-      267 port bits
+      567 wires
+     2945 wire bits
+      218 public wires
+     1269 public wire bits
+       88 ports
+      457 port bits
         - memories
         - memory bits
         - processes
-      342 cells
+      436 cells
         5   $add
-       38   $adff
-        2   $and
-       12   $anyseq
+       45   $adff
+        6   $and
+       19   $anyseq
         8   $check
         4   $dff
-       26   $eq
+       28   $eq
         3   $ge
         2   $le
-        8   $logic_and
-       15   $logic_not
-       16   $logic_or
-      198   $mux
+       14   $logic_and
+       16   $logic_not
+       17   $logic_or
+      261   $mux
         3   $ne
+        1   $not
+        2   $or
         1   $reduce_bool
         1   $reduce_or
-        2 submodules
-        1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        3 submodules
+        2   $paramod\pe_core\AW=s32'00000000000000000000000000000110
         1   usb_dev
 
 3.15. Executing CHECK pass (checking for obvious problems).
 Checking module $paramod\pe_core\AW=s32'00000000000000000000000000000110...
-Checking module tt_um_hvenkatesh_protoemu...
+Checking module tt_um_harshitha_venkatesh_2204_protoemu...
 Checking module usb_dev...
 Found and reported 0 problems.
 
 4. Executing HIERARCHY pass (managing design hierarchy).
-Attribute `top' found on module `tt_um_hvenkatesh_protoemu'. Setting top module to tt_um_hvenkatesh_protoemu.
+Attribute `top' found on module `tt_um_harshitha_venkatesh_2204_protoemu'. Setting top module to tt_um_harshitha_venkatesh_2204_protoemu.
 
 4.1. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
 Used module:     \usb_dev
 
 4.2. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
 Used module:     \usb_dev
 Removed 0 unused modules.
-Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
+Module tt_um_harshitha_venkatesh_2204_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
 
 5. Executing jny backend.
 
 6. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 0b41a2f5bb, time: 0.07s, user: 0.06s, system: 0.01s, MEM: 22.21 MB peak
+End of script. Logfile hash: 3845d9650c, time: 0.07s, user: 0.06s, system: 0.01s, MEM: 23.05 MB peak
 Yosys 0.70+277 (git sha1 77dddbd66, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 21% 6x opt_clean (0 sec), 16% 2x hierarchy (0 sec), ...
+Time spent: 22% 6x opt_clean (0 sec), 16% 2x hierarchy (0 sec), ...

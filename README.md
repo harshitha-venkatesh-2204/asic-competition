@@ -1,6 +1,6 @@
 # ProtoEmu
 
-ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The hardware design was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG and CAN (Controller Area Network, the bus in cars). Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it.
+ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The engine's hardware was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG and CAN (Controller Area Network, the bus in cars). Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it. On 13 December the chip got a second, identical engine, so two protocols can run at once on different pins. That was a hardware change, made to use area the layout left empty ([`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)).
 
 It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
@@ -27,7 +27,7 @@ It's my entry to the [Jane Street protocol-emulator ASIC competition](https://bl
 
 ## The chip
 
-The core is a bit-banging processor in the style of the RP2040's PIO (programmable I/O). It has eight opcodes, a 64-word program memory, eight pins and a 4-deep FIFO in each direction. Every instruction carries a 0 to 15 tick delay, and a 16-bit divider sets how long a tick is. That's all the timing there is, and it's enough to land a UART bit, a 1.25 µs WS2812 pulse or an 8 µs CAN bit exactly on its time slot.
+The chip has two copies of the same engine (the second added on 13 December, see [`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)), and a host-set mask gives each pin to one of them. Each engine is a bit-banging processor in the style of the RP2040's PIO (programmable I/O). It has eight opcodes, a 64-word program memory, eight pins and a 4-deep FIFO in each direction. Every instruction carries a 0 to 15 tick delay, and a 16-bit divider sets how long a tick is. That's all the timing there is, and it's enough to land a UART bit, a 1.25 µs WS2812 pulse or an 8 µs CAN bit exactly on its time slot.
 
 Two other blocks share the die. One is a hardware USB 1.1 device (low or full speed, endpoint 0 only). The other is a monitor mode, where the same core watches a live bus and records the first rule it breaks. The USB block is the most AI-written part of the chip; [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) says how it was checked.
 

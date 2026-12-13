@@ -1,0 +1,46 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797195377
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_ws2812_chain (1/21)
+                                                            Two frames to an 8-LED chain, separated by a 300 us latch gap; strict datasheet timing.
+1564195.89ns INFO     cocotb.tb                          WS2812 high pulses [375, 750] ns, bit lows [500, 875] ns
+1564195.89ns INFO     cocotb.regression                  test_protocols.test_ws2812_chain passed
+1564195.89ns INFO     cocotb.regression                  running test_protocols.test_ws2812_idle_low_and_partial_refill (2/21)
+                                                            Idle DIN stays low (no spurious pulse); a single-LED frame latches only after a >= 50 us low gap.
+2276052.00ns INFO     cocotb.regression                  test_protocols.test_ws2812_idle_low_and_partial_refill passed
+2276052.00ns INFO     cocotb.regression                  running test_protocols.test_onewire_read_rom_and_scratchpad (3/21)
+                                                            READ ROM (CRC-8 checked), SKIP ROM + WRITE/READ SCRATCHPAD, MATCH ROM hit and miss.
+35480322.84ns INFO     cocotb.tb                          1-Wire master lows (kind, us): [('reset', 482), ('w0', 60), ('w1', 6)], slot periods {70}, reset recovery {491}
+35480322.84ns INFO     cocotb.regression                  test_protocols.test_onewire_read_rom_and_scratchpad passed
+35480322.84ns INFO     cocotb.regression                  running test_protocols.test_onewire_sample_points (4/21)
+                                                            Pins the master's two sample instants with a slave that answers at the edge of them:
+44558821.67ns INFO     cocotb.regression                  test_protocols.test_onewire_sample_points passed
+44558821.67ns INFO     cocotb.regression                  running test_protocols.test_onewire_no_device (5/21)
+                                                            No slave on the bus: presence status 0x80, read bytes come back as 0xFF (line pulled up).
+47250116.13ns INFO     cocotb.regression                  test_protocols.test_onewire_no_device passed
+47250116.13ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_scancodes (6/21)
+                                                            Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes.
+62280138.74ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+62280138.74ns INFO     cocotb.regression                  test_protocols.test_ps2_device_scancodes passed
+62280138.74ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_device_to_host (7/21)
+                                                            The same device -> host scancode workload (odd and even parity, timing) on the bidirectional
+77901513.61ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+77901513.61ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_device_to_host passed
+77901513.61ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_host_inhibit (8/21)
+                                                            While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
+80948027.76ns INFO     cocotb.regression                  test_protocols.test_ps2_device_host_inhibit passed
+80948027.76ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_host_inhibit (9/21)
+                                                            Host inhibit on the bidirectional firmware (CLK low, DATA released: no request-to-send).
+83994541.91ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_host_inhibit passed
+83994541.91ns INFO     cocotb.regression                  running test_protocols.test_ps2_host_to_device_commands (10/21)
+                                                            Keyboard commands from the host (reset 0xFF, set LEDs 0xED 0x07, scan-code set 0xF0 0x02,
+99789005.66ns INFO     cocotb.tb                          PS/2 host->device: 13 commands ACKed; CLK high {40} us, low {40} us
+99789005.66ns INFO     cocotb.regression                  test_protocols.test_ps2_host_to_device_commands passed
+99789005.66ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_command_then_reply (11/21)
+                                                            A keyboard conversation: the host sends 0xFF (reset); the MCU answers 0xFA (ACK) and 0xAA
+108046228.21ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_command_then_reply passed
+108046228.21ns INFO     cocotb.regression                  running test_protocols.test_swd_connect_and_memory (12/21)
+                                                            Line reset + JTAG-to-SWD, DPIDR, power-up, AP IDR, then write 4 words of target RAM through

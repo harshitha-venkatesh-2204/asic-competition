@@ -1,0 +1,98 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797195377
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_monitor.test_mon_uart_valid_and_sniff (1/14)
+862260.00ns INFO     cocotb.regression                  test_monitor.test_mon_uart_valid_and_sniff passed
+862260.00ns INFO     cocotb.regression                  running test_monitor.test_mon_uart_framing_glitch_readout (2/14)
+1174460.00ns INFO     cocotb.regression                  test_monitor.test_mon_uart_framing_glitch_readout passed
+1174460.00ns INFO     cocotb.regression                  running test_monitor.test_mon_uart_baud_tolerance (3/14)
+                                                            Sweep the sender's bit time; valid-rate band must be violation free, out-of-band
+1449300.00ns INFO     cocotb.tb                          bit=56 (-12.5%) valid=1 code=2
+1531780.00ns INFO     cocotb.tb                          bit=57 (-10.9%) valid=1 code=2
+1615060.00ns INFO     cocotb.tb                          bit=58 (-9.4%) valid=1 code=2
+1699140.00ns INFO     cocotb.tb                          bit=59 (-7.8%) valid=1 code=2
+1784020.00ns INFO     cocotb.tb                          bit=60 (-6.2%) valid=1 code=2
+1869700.00ns INFO     cocotb.tb                          bit=61 (-4.7%) valid=1 code=2
+1961940.00ns INFO     cocotb.tb                          bit=62 (-3.1%) valid=1 code=3
+2054980.00ns INFO     cocotb.tb                          bit=63 (-1.6%) valid=0 code=3
+2148820.00ns INFO     cocotb.tb                          bit=64 (+0.0%) valid=0 code=3
+2243460.00ns INFO     cocotb.tb                          bit=65 (+1.6%) valid=0 code=3
+2338900.00ns INFO     cocotb.tb                          bit=66 (+3.1%) valid=1 code=3
+2435140.00ns INFO     cocotb.tb                          bit=67 (+4.7%) valid=1 code=3
+2532180.00ns INFO     cocotb.tb                          bit=68 (+6.2%) valid=1 code=2
+2630020.00ns INFO     cocotb.tb                          bit=69 (+7.8%) valid=1 code=2
+2728660.00ns INFO     cocotb.tb                          bit=70 (+9.4%) valid=1 code=2
+2828100.00ns INFO     cocotb.tb                          bit=71 (+10.9%) valid=1 code=2
+2928340.00ns INFO     cocotb.tb                          bit=72 (+12.5%) valid=1 code=2
+2928340.00ns INFO     cocotb.tb                          violation-free band: -1.6% .. +1.6%
+2928340.00ns INFO     cocotb.regression                  test_monitor.test_mon_uart_baud_tolerance passed
+2928340.00ns INFO     cocotb.regression                  running test_monitor.test_mon_uart_late_stop_fall (4/14)
+                                                            Stop bit high at the early window (t74) but low at mid-stop (t76): framing (2).
+3152860.00ns INFO     cocotb.regression                  test_monitor.test_mon_uart_late_stop_fall passed
+3152860.00ns INFO     cocotb.regression                  running test_monitor.test_mon_within_and_no_drive (5/14)
+                                                            WITHIN stalls up to Y ticks; a driving program in MONITOR mode never drives a pin.
+3299000.00ns INFO     cocotb.regression                  test_monitor.test_mon_within_and_no_drive passed
+3299000.00ns INFO     cocotb.regression                  running test_monitor.test_mon_i2c_valid_and_faults (6/14)
+4150080.00ns INFO     cocotb.regression                  test_monitor.test_mon_i2c_valid_and_faults passed
+4150080.00ns INFO     cocotb.regression                  running test_monitor.test_mon_spi_modes_valid_and_faults (7/14)
+6216800.01ns INFO     cocotb.regression                  test_monitor.test_mon_spi_modes_valid_and_faults passed
+6216800.01ns INFO     cocotb.regression                  running test_monitor.test_fuzz_p0_unchanged_and_seed_repro (8/14)
+6996640.01ns INFO     cocotb.regression                  test_monitor.test_fuzz_p0_unchanged_and_seed_repro passed
+6996640.01ns INFO     cocotb.regression                  running test_monitor.test_fuzz_rate_statistics (9/14)
+                                                            P/16 per OUT bit: check observed rate within 4 sigma for P = 1, 4, 8.
+7466000.01ns INFO     cocotb.tb                          P=1: 30/512 flips, expected 32.0 +- 5.5
+7939520.01ns INFO     cocotb.tb                          P=4: 125/512 flips, expected 128.0 +- 9.8
+8413040.01ns INFO     cocotb.tb                          P=8: 259/512 flips, expected 256.0 +- 11.3
+8417200.01ns INFO     cocotb.regression                  test_monitor.test_fuzz_rate_statistics passed
+8417200.01ns INFO     cocotb.regression                  running test_monitor.test_fuzz_closed_loop_monitor_catches_all (10/14)
+                                                            Closed loop: fuzzed TX waveform is replayed into the same chip in MONITOR mode
+10819560.01ns INFO     cocotb.tb                          closed loop: 71 injected bit faults in 27 frames, 27 frames caught
+10819560.01ns INFO     cocotb.regression                  test_monitor.test_fuzz_closed_loop_monitor_catches_all passed
+10819560.01ns INFO     cocotb.regression                  running test_monitor.test_fuzz_kinds_closed_loop_violation_codes (11/14)
+                                                            Closed loop on the monitor's own violation codes. For each fault kind, the fuzzed TX line
+11300720.01ns WARNING  py.warnings                        /workspace/asic-dual/test/test_monitor.py:518: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          task.kill()
+14032320.01ns INFO     cocotb.tb                          FLIPX start/stop: frames=24 faulted=19 wire-changed=21 flagged-by-violation-code=17 flagged-by-code-or-sniff=21 codes=[2, 3]
+17120280.01ns INFO     cocotb.tb                          GLITCH: frames=24 faulted=24 wire-changed=24 flagged-by-violation-code=0 flagged-by-code-or-sniff=0 codes=[]
+20196720.01ns INFO     cocotb.tb                          DROP: frames=24 faulted=24 wire-changed=20 flagged-by-violation-code=0 flagged-by-code-or-sniff=20 codes=[]
+23348040.01ns INFO     cocotb.tb                          FLIPX all: frames=24 faulted=23 wire-changed=24 flagged-by-violation-code=18 flagged-by-code-or-sniff=24 codes=[2, 3]
+23348040.01ns INFO     cocotb.tb                          FLIPX all: 0 frame(s) aliased to a legal frame with the same byte
+23348040.01ns INFO     cocotb.regression                  test_monitor.test_fuzz_kinds_closed_loop_violation_codes passed
+23348040.01ns INFO     cocotb.regression                  running test_monitor.test_counters_wrap_saturate_and_high_codes (12/14)
+                                                            Corner cases of the violation/fuzz counters: codes up to 63, count saturating at 255,
+27442560.01ns INFO     cocotb.regression                  test_monitor.test_counters_wrap_saturate_and_high_codes passed
+27442560.01ns INFO     cocotb.regression                  running test_monitor.test_fuzz_glitch_and_drop_open_drain (13/14)
+                                                            Open-drain OUT of a '1' (= release): GLITCH pulls the line low for one tick, then
+27490840.01ns WARNING  py.warnings                        /workspace/asic-dual/test/test_monitor.py:739: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          t.kill()
+27547480.01ns INFO     cocotb.regression                  test_monitor.test_fuzz_glitch_and_drop_open_drain passed
+27547480.01ns INFO     cocotb.regression                  running test_monitor.test_fuzz_i2c_dropped_ack_closed_loop (14/14)
+                                                            Closed loop for DROP on an open-drain ACK. A fuzzed I2C target (the core) ACKs every
+28365920.01ns WARNING  py.warnings                        /workspace/asic-dual/test/test_monitor.py:810: DeprecationWarning: `task.kill()` is deprecated in favor of `task.cancel()`
+                                                          task.kill()
+29956200.01ns INFO     cocotb.tb                          I2C DROP: bytes=24 dropped-ACKs=9 flagged-code-5=9 false-alarms=0
+29956200.01ns INFO     cocotb.regression                  test_monitor.test_fuzz_i2c_dropped_ack_closed_loop passed
+29956200.01ns INFO     cocotb.regression                  ******************************************************************************************************************
+                                                        ** TEST                                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************************
+                                                        ** test_monitor.test_mon_uart_valid_and_sniff                 PASS      862260.00           3.24     266076.76  **
+                                                        ** test_monitor.test_mon_uart_framing_glitch_readout          PASS      312200.00           1.03     302545.43  **
+                                                        ** test_monitor.test_mon_uart_baud_tolerance                  PASS     1753880.00           9.26     189505.40  **
+                                                        ** test_monitor.test_mon_uart_late_stop_fall                  PASS      224520.00           1.01     222667.07  **
+                                                        ** test_monitor.test_mon_within_and_no_drive                  PASS      146140.00           0.81     180217.50  **
+                                                        ** test_monitor.test_mon_i2c_valid_and_faults                 PASS      851080.00           3.15     269913.98  **
+                                                        ** test_monitor.test_mon_spi_modes_valid_and_faults           PASS     2066720.00          11.93     173248.66  **
+                                                        ** test_monitor.test_fuzz_p0_unchanged_and_seed_repro         PASS      779840.00           4.11     189583.17  **
+                                                        ** test_monitor.test_fuzz_rate_statistics                     PASS     1420560.00           5.84     243415.08  **
+                                                        ** test_monitor.test_fuzz_closed_loop_monitor_catches_all     PASS     2402360.00          11.09     216636.40  **
+                                                        ** test_monitor.test_fuzz_kinds_closed_loop_violation_codes   PASS    12528480.00         117.82     106332.52  **
+                                                        ** test_monitor.test_counters_wrap_saturate_and_high_codes    PASS     4094520.00          13.91     294344.25  **
+                                                        ** test_monitor.test_fuzz_glitch_and_drop_open_drain          PASS      104920.00           0.34     307508.42  **
+                                                        ** test_monitor.test_fuzz_i2c_dropped_ack_closed_loop         PASS     2408720.00           8.91     270416.40  **
+                                                        ******************************************************************************************************************
+                                                        ** TESTS=14 PASS=14 FAIL=0 SKIP=0                                     29956200.01         192.48     155634.62  **
+                                                        ******************************************************************************************************************
+VCD info: dumping is suppressed.
