@@ -21,6 +21,8 @@ Measured in RTL simulation ([log](../logs/test_eth_rtl_1213.log), 2026-12-13), a
 | FLP burst length | 2 ms nominal | 1,985.3 µs |
 | code words 0x0021 and 0xA5C3 | decode to the same 16 bits | both match |
 
+The same two tests also pass at gate level on the synthesized netlist (Yosys, IHP sg13g2 cells), 2/2 ([log](../logs/test_eth_gl_1213.log), 2026-12-13). Not yet run on the placed-and-routed netlist.
+
 A negative control (each 62.5 µs wait stretched to about 77 µs) has to fail the burst test: [log](../logs/test_eth_negctl_1213.log).
 
 How long it took: the AI assistant wrote the program and the 802.3 pulse model in one sitting on 2026-12-13, under an hour from reading the timing tables to a passing run. The firmware passed on its first simulation run; the time went into the test model.
@@ -30,7 +32,7 @@ How long it took: the AI assistant wrote the program and the 802.3 pulse model i
 * No switch has seen these pulses; there is no chip or FPGA yet. A switch that hears link pulses but no bursts should bring the link up at 10BASE-T half duplex ("parallel detection", clause 28). That is the expected behaviour, not a measured one.
 * The pins are 3.3 V logic. A real cable needs a resistor network and an Ethernet magnetics module (a Pmod), and 802.3 specifies a pulse shape, not just a width. That network isn't designed here.
 * The chip can't hear the link partner (no receive comparator), so it can't finish auto-negotiation by itself: acknowledging the partner's word needs the partner's word. A host could set the Acknowledge bit blind after a few bursts; that hasn't been tried.
-* No formal proof or mutation run for this firmware yet. The timing is checked by simulation only.
+* No formal proof for this firmware yet. A mutation run was started on 2026-12-13; its score goes in `docs/fw_mutants_eth_link.md` when it finishes.
 
 ## Why a full 10BASE-T frame doesn't fit
 

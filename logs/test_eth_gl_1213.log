@@ -1,0 +1,30 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797193071
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_eth_link_pulses (1/2)
+                                                            FIFO empty: normal link pulses, ~100 ns wide, 16 +- 8 ms apart; TD- stays low.
+559205.39ns WARNING  py.warnings                        /workspace/asic-eth/test/test_protocols.py:1929: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(self.dut.uio_out)
+50562201.27ns INFO     cocotb.tb                          NLP intervals [16.017, 16.017, 16.017] ms
+50562201.27ns INFO     cocotb.regression                  test_protocols.test_eth_link_pulses passed
+50562201.27ns INFO     cocotb.regression                  running test_protocols.test_eth_flp_bursts (2/2)
+                                                            Two link code words sent as FLP bursts decode to the same 16 bits; then NLPs resume.
+71170423.22ns INFO     cocotb.tb                          FLP word 0x0021 ok, burst 1985.3 us
+91216418.83ns INFO     cocotb.tb                          FLP word 0xa5c3 ok, burst 1985.3 us
+111216412.98ns INFO     cocotb.regression                  test_protocols.test_eth_flp_bursts passed
+111216412.98ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_protocols.test_eth_link_pulses   PASS    50562201.27        1109.74      45562.09  **
+                                                        ** test_protocols.test_eth_flp_bursts    PASS    60654211.71        1509.87      40171.93  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                 111216412.98        2619.63      42454.99  **
+                                                        *********************************************************************************************
+VCD info: dumping is suppressed.
+
+real	43m41.139s
+user	17m51.717s
+sys	0m0.884s
