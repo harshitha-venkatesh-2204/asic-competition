@@ -16,6 +16,18 @@ Harshitha, 2026-12-13: "do everything to make us as competitive as possible." Sc
 | 10 | PS/2 per-bit inhibit | narrow edge case, proved and documented; 59 of 64 words used | leave as a documented limit | deferred, low value |
 | 11 | No GitHub Action GDS run | rules ask for a passing GDS from the TT flow; FAQ allows the custom GDS action with a local flow | her call at submission (public repo, Actions) | her decision |
 
+### RTL options for the unused area (her decision; nothing prototyped yet, numbers are estimates)
+
+From `synth/stat.txt` (Yosys, IHP sg13g2, whole design flattened): 10,895 cells, 163,559 µm² of cell area, 51 % of it flip-flops (1,710 flops). The 64 x 16 program memory alone is 1,024 of those flops, about 50,000 µm² by the flop cell area. The 8x4 core area is 1,208,170 µm² and the routed design uses 20.5 % of it (with hold buffers and clock tree).
+
+| option | rough added cell area | what a judge gets | cost |
+|---|---|---|---|
+| second engine with its own 64-word program | about 70,000 to 80,000 µm² (one core + memory + FIFOs, scaled from the totals above) | two protocols at once (FAQ: "a plus"), e.g. CAN + UART bridge | breaks "silicon frozen since Nov 2"; new host commands; full re-verify and re-harden (about 1 h harden + 45 min precheck + GL on this box) |
+| 128 or 256-word program memory (flops, or an IHP SRAM macro) | about 50,000 µm² per extra 64 words in flops; SRAM smaller but needs the macro flow | room for PS/2 per-bit inhibit and bigger programs | same story cost; SRAM adds power-stripe and precheck risk (FAQ section on macros) |
+| CRC-15 unit for CAN | small (a 15-bit LFSR plus control) | CAN node that can ACK and send error frames | ISA change; story cost |
+
+Utilization would still be well under 50 % with any one of these. My recommendation: if she wants to spend the story, a second engine buys the most (concurrency is named in the FAQ, and "make the most of the area"); otherwise keep the frozen-silicon story, which is the entry's one clear idea.
+
 Rules for the nightly run during this push: work on feature branches, merge only after local tests pass, never touch the push/dec13-rename branch until its sign-off numbers are in `docs/LOCAL_HARDENING.md`.
 
 # Milestones to 18 Jan 2027 (rough, weekly)
