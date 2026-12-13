@@ -78,6 +78,24 @@ The 6x4 precheck log (`/workspace/hardening/precheck_6x4.log`) still records the
 The skipped engine test is `test_fuzz_kinds_vs_golden_model`, skipped by design (`@cocotb.test(..., skip=GL)` in `test/test.py`) because it reads internal core state that is not on the post-PnR netlist. Same skip as the synth-netlist gate-level suites. No failures.
 
 
+## Renamed top module, 8x4 (2026-12-13)
+
+Same RTL as d412, with the top module renamed to `tt_um_harshitha_venkatesh_2204_protoemu` (Tiny Tapeout naming: `tt_um_` + GitHub user + project). Hardened from a worktree of branch `push/dec13-rename` in `/workspace/hardening/proj_rename`; flow log `/workspace/hardening/harden_8x4_rename.log` (start 14:00 CST, `EXIT 0` 15:39 CST). Numbers from `runs/wokwi/final/metrics.json`, copied to [`logs/rename_8x4_metrics.json`](../logs/rename_8x4_metrics.json).
+
+| metric | renamed, 8x4 |
+|---|---|
+| utilization (std cells) | 20.5 % (0.204658) of 1,208,170 µm² |
+| std cells | 13,273 |
+| routing DRC / Magic DRC | 0 / 0 |
+| LVS errors, device and net differences | 0, 0, 0 |
+| antenna violating nets / pins | 0 / 0 |
+| setup WNS, worst corner | +6.41 ns, 0 violations |
+| hold WNS, worst corner | +0.260 ns, 0 violations |
+| max slew / max cap violations | 0 / 0 |
+| max fanout warnings | 129 |
+
+Every number matches the earlier 8x4 run, as expected for a rename.
+
 ## Reproduce
 One-time setup and per-run commands are in the header of [`tools/harden_local.sh`](../tools/harden_local.sh). In short:
 ```
