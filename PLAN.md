@@ -35,6 +35,13 @@ Utilization would still be well under 50 % with any one of these. My recommendat
 - eth_link.pe gate-level run on the synthesized netlist: /workspace/asic-eth/logs/test_eth_gl_1213.log.
 - Still to do for Ethernet: a formal proof (like fw_ws2812.sby) and a 60 MHz simulation.
 
+### Second engine (Harshitha approved 2026-12-13: "Do whichever will make us win")
+- Branch rtl/dec13-dual-engine, draft [PR #62](https://github.com/harshitha-venkatesh-2204/asic-competition/pull/62). It contains the rename (PR #57) too. Design and evidence: docs/DUAL_ENGINE.md on that branch.
+- RTL simulation on the dual-engine RTL: engine 23/23, protocols 21/21, USB 9/9, monitor 14/14, demo 1/1, new test_dual 2/2; 2 negative controls fail as they should; wdt.sby kind + bmc pass. Synth cell area 307,320 um2 vs 176,825 (one engine).
+- Running: /workspace/hardening/chain_dual_1213.sh = harden of /workspace/hardening/proj_dual (harden_8x4_dual.log), then precheck (precheck_dual.log), then post-PnR GL of all suites from /workspace/gl_dual (gl_8x4_dual.log) and test_dual at GL (gl_8x4_dual_test_dual.out).
+- Merge order: #57 first (when proj_rename harden + precheck + GL pass), then #62 only if every dual check passes: EXIT 0, DRC 0, LVS clean, antenna 0, setup and hold slack positive, precheck passed, every GL suite passing. Then record the dual metrics in docs/LOCAL_HARDENING.md and README, and replace test/gate_level_netlist.v with the dual pnl netlist. If anything fails, leave #62 as a draft with the failing log; the one-engine layout stays the fallback.
+- Both prechecks use /workspace/hardening/tt_main, and its reports folder is shared; trust each precheck_*.log, not tt_main/precheck/reports, if the two overlap.
+
 Rules for the nightly run during this push: work on feature branches, merge only after local tests pass, never touch the push/dec13-rename branch until its sign-off numbers are in `docs/LOCAL_HARDENING.md`.
 
 # Milestones to 18 Jan 2027 (rough, weekly)
