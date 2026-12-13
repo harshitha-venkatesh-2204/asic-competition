@@ -28,6 +28,13 @@ From `synth/stat.txt` (Yosys, IHP sg13g2, whole design flattened): 10,895 cells,
 
 Utilization would still be well under 50 % with any one of these. My recommendation: if she wants to spend the story, a second engine buys the most (concurrency is named in the FAQ, and "make the most of the area"); otherwise keep the frozen-silicon story, which is the entry's one clear idea.
 
+### Running at the end of the Dec 13 session (pick these up)
+- Re-harden of the renamed top module: /workspace/hardening/proj_rename, log /workspace/hardening/harden_8x4_rename.log, then precheck (precheck_rename.log) chained after it, then post-PnR GL (/workspace/hardening/gl_8x4_rename.log, run from /workspace/gl_rename) by gl_after_rename_1213.sh. /nix had been lost in a box replacement and was reinstalled on 2026-12-13 (same LibreLane store path as before). When all three pass, record the numbers in docs/LOCAL_HARDENING.md and the README sign-off table on PR #57, copy the new pnl netlist into test/gate_level_netlist.v, and merge.
+- On the renamed RTL (PR #57 branch): engine 23/23, protocol suite 23/23 (21 old + 2 Ethernet), logs/test_engine_rtl_1213.log and logs/test_protocols_rtl_1213.log.
+- eth_link.pe mutation run: /workspace/asic-eth, log logs/fw_mutants_eth_link_1213.log, report docs/fw_mutants_eth_link.md (JOBS=3, test_eth only). Record the score and triage survivors.
+- eth_link.pe gate-level run on the synthesized netlist: /workspace/asic-eth/logs/test_eth_gl_1213.log.
+- Still to do for Ethernet: a formal proof (like fw_ws2812.sby) and a 60 MHz simulation.
+
 Rules for the nightly run during this push: work on feature branches, merge only after local tests pass, never touch the push/dec13-rename branch until its sign-off numbers are in `docs/LOCAL_HARDENING.md`.
 
 # Milestones to 18 Jan 2027 (rough, weekly)
