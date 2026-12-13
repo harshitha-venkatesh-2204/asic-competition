@@ -1,0 +1,18 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797195377
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_demo.test_tt_demo_end_to_end (1/1)
+3028930.26ns INFO     cocotb.tb                          demo: uart_tx loaded, 9 words, clkdiv 51
+3028930.26ns INFO     cocotb.tb                          demo: USB configured=1 address=42 last bRequest=9 good packets=18
+3028930.26ns INFO     cocotb.regression                  test_demo.test_tt_demo_end_to_end passed
+3028930.26ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_demo.test_tt_demo_end_to_end   PASS     3028930.26          12.90     234728.18  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 3028930.26          12.91     234657.80  **
+                                                        *******************************************************************************************
+VCD info: dumping is suppressed.

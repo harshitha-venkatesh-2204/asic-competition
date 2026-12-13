@@ -23,6 +23,10 @@
 //   0x06    (read)    USB {configured, address[6:0]}
 //   0x07    (read)    USB last bRequest
 //   0x08    (read)    USB good-packet counter
+//   0x0F    e         engine select (Dec 2026): e[0]=1 points commands 0x80|a, 0x40|a, 0x01, 0x02 (bits 0..2),
+//                     0x03, 0x04 and 0x05 at engine 1 instead of engine 0. Reset value 0 = the original chip.
+//   0x10    m         pin owner mask: bit i = 1 gives uio[i] (out and oe) to engine 1. Reset 0 = all engine 0.
+//                     Both engines always see every pin as an input. USB and MONITOR mode still override.
 //   0x09    w         watchdog: if the core is stalled on one WAIT instruction (a pin never reaches
 //                     its level, e.g. a stuck I2C bus) for (w+1)*256 clocks it is soft-reset (restarts at pc 0, pins released) and status
 //                     bit0 (WDT) is set until cleared with control bit2. w=0 disables (default).
@@ -55,6 +59,13 @@ module tt_um_harshitha_venkatesh_2204_protoemu (
   reg tx_we; reg [7:0] tx_wd; reg rx_re;
   wire [7:0] rx_rd; wire tx_full, tx_empty, rx_empty, rx_full, flag, halted; wire [5:0] pc; wire [15:0] imem_rd;
   reg [7:0] wdt_lim; reg wdt_r; reg mon; reg [15:0] seed;
+  // engine 1 (added 2026-12-13): its own program memory, FIFOs, divider and control; no watchdog
+  reg esel; reg [7:0] own; reg [15:0] clkdiv1; reg run1, soft_rst1, flag_clr1;
+  wire [7:0] rx_rd0, rx_rd1; wire [15:0] imem_rd0, imem_rd1; reg flag1_r;
+  wire tx_full1, tx_empty1, rx_empty1, rx_full1, halted1;
+  wire [7:0] status1 = {flag1_r, halted1, run1, tx_full1, tx_empty1, rx_full1, rx_empty1, 1'b0};
+  assign rx_rd = esel ? rx_rd1 : rx_rd0;
+  assign imem_rd = esel ? imem_rd1 : imem_rd0;
   wire v_valid; wire [5:0] v_code, v_pc; wire [15:0] v_ts, fz_cnt; wire [7:0] v_cnt; wire wdt_fire;
   wire [7:0] status = {flag, halted, run, tx_full, tx_empty, rx_full, rx_empty, wdt_r};
   wire [7:0] byte_in = {sh_in[6:0], s_mosi[1]};
@@ -65,10 +76,11 @@ module tt_um_harshitha_venkatesh_2204_protoemu (
       bitc <= 0; sh_in <= 0; sh_out <= 0; cmd <= 0; bytec <= 0; hi <= 0; clkdiv <= 0;
       run <= 0; flag_clr <= 0; soft_rst <= 0; imem_we <= 0; imem_wa <= 0; imem_wd <= 0; imem_ra <= 0; lo_hold <= 0;
       tx_we <= 0; tx_wd <= 0; rx_re <= 0; miso <= 0; rb_pend <= 0; wdt_lim <= 0; mon <= 0; seed <= 16'hACE1;
+      esel <= 0; own <= 0; clkdiv1 <= 0; run1 <= 0; soft_rst1 <= 0; flag_clr1 <= 0;
     end else begin
       rb_pend <= 0;
       if (rb_pend) begin sh_out <= imem_rd[15:8]; lo_hold <= imem_rd[7:0]; end
-      soft_rst <= 0; imem_we <= 0; tx_we <= 0; rx_re <= 0; flag_clr <= 0;
+      soft_rst <= 0; imem_we <= 0; tx_we <= 0; rx_re <= 0; flag_clr <= 0; soft_rst1 <= 0; flag_clr1 <= 0;
       if (!cs_act) begin bitc <= 0; bytec <= 0; sh_out <= 0; miso <= 0; end
       else begin
         if (sck_fall) begin miso <= sh_out[7]; sh_out <= {sh_out[6:0], 1'b0}; end
@@ -79,7 +91,7 @@ module tt_um_harshitha_venkatesh_2204_protoemu (
             if (bytec == 0) begin
               cmd <= byte_in;
               if (byte_in == 8'h04) begin sh_out <= rx_rd; rx_re <= 1; end
-              else if (byte_in == 8'h05) sh_out <= status;
+              else if (byte_in == 8'h05) sh_out <= esel ? status1 : status;
               else if (byte_in == 8'h06) sh_out <= {usb_cfg, usb_addr};
               else if (byte_in == 8'h07) sh_out <= usb_req;
               else if (byte_in == 8'h08) sh_out <= usb_pkts;
@@ -94,10 +106,15 @@ module tt_um_harshitha_venkatesh_2204_protoemu (
               if (bytec == 1) hi <= byte_in;
               else if (bytec == 2) begin imem_we <= 1; imem_wa <= cmd[5:0]; imem_wd <= {hi, byte_in}; end
             end else case (cmd)
-              8'h01: if (bytec == 1) hi <= byte_in; else if (bytec == 2) clkdiv <= {hi, byte_in};
-              8'h02: if (bytec == 1) begin run <= byte_in[0]; soft_rst <= byte_in[1]; flag_clr <= byte_in[2]; mon <= byte_in[3]; end
+              8'h01: if (bytec == 1) hi <= byte_in; else if (bytec == 2) begin if (esel) clkdiv1 <= {hi, byte_in}; else clkdiv <= {hi, byte_in}; end
+              8'h02: if (bytec == 1) begin
+                if (esel) begin run1 <= byte_in[0]; soft_rst1 <= byte_in[1]; flag_clr1 <= byte_in[2]; end
+                else begin run <= byte_in[0]; soft_rst <= byte_in[1]; flag_clr <= byte_in[2]; mon <= byte_in[3]; end
+              end
               8'h03: begin tx_we <= 1; tx_wd <= byte_in; end
               8'h09: if (bytec == 1) wdt_lim <= byte_in;
+              8'h0F: if (bytec == 1) esel <= byte_in[0];
+              8'h10: if (bytec == 1) own <= byte_in;
               8'h0E: if (bytec == 1) hi <= byte_in; else if (bytec == 2) seed <= {hi, byte_in};
               default: ;
             endcase
@@ -106,14 +123,30 @@ module tt_um_harshitha_venkatesh_2204_protoemu (
       end
     end
 
-  wire [7:0] pout, poe; wire core_flag; wire wstall;
+  wire [7:0] pout0, poe0, pout1, poe1; wire core_flag; wire wstall;
+  wire core1_flag; wire [5:0] pc1; wire v1_valid; wire [5:0] v1_code, v1_pc; wire [15:0] v1_ts, fz1_cnt; wire [7:0] v1_cnt; wire wstall1;
+  pe_core #(.AW(6)) core1 (
+    .clk(clk), .rst_n(rst_n), .run(run1), .soft_rst(soft_rst1), .clkdiv(clkdiv1),
+    .imem_we(imem_we && esel), .imem_waddr(imem_wa), .imem_wdata(imem_wd),
+    .imem_raddr(imem_ra), .imem_rdata(imem_rd1),
+    .tx_we(tx_we && esel), .tx_wdata(tx_wd), .tx_full(tx_full1), .tx_empty(tx_empty1),
+    .rx_re(rx_re && esel), .rx_rdata(rx_rd1), .rx_empty(rx_empty1), .rx_full(rx_full1),
+    .pins_in(p1), .pins_out(pout1), .pins_oe(poe1), .flag(core1_flag), .halted(halted1), .pc(pc1),
+    .viol_clr(flag_clr1), .seed(seed), .viol_valid(v1_valid), .viol_code(v1_code), .viol_pc(v1_pc),
+    .viol_ts(v1_ts), .viol_cnt(v1_cnt), .fz_cnt(fz1_cnt),
+    .wait_stall(wstall1));
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) flag1_r <= 0; else if (flag_clr1 || soft_rst1) flag1_r <= 0; else if (core1_flag) flag1_r <= 1;
+  // pin ownership: each uio pin is driven by exactly one engine
+  wire [7:0] pout = (pout0 & ~own) | (pout1 & own);
+  wire [7:0] poe  = (poe0 & ~own) | (poe1 & own);
   pe_core #(.AW(6)) core (
     .clk(clk), .rst_n(rst_n), .run(run), .soft_rst(soft_rst || wdt_fire), .clkdiv(clkdiv),
-    .imem_we(imem_we), .imem_waddr(imem_wa), .imem_wdata(imem_wd),
-    .imem_raddr(imem_ra), .imem_rdata(imem_rd),
-    .tx_we(tx_we), .tx_wdata(tx_wd), .tx_full(tx_full), .tx_empty(tx_empty),
-    .rx_re(rx_re), .rx_rdata(rx_rd), .rx_empty(rx_empty), .rx_full(rx_full),
-    .pins_in(p1), .pins_out(pout), .pins_oe(poe), .flag(core_flag), .halted(halted), .pc(pc),
+    .imem_we(imem_we && !esel), .imem_waddr(imem_wa), .imem_wdata(imem_wd),
+    .imem_raddr(imem_ra), .imem_rdata(imem_rd0),
+    .tx_we(tx_we && !esel), .tx_wdata(tx_wd), .tx_full(tx_full), .tx_empty(tx_empty),
+    .rx_re(rx_re && !esel), .rx_rdata(rx_rd0), .rx_empty(rx_empty), .rx_full(rx_full),
+    .pins_in(p1), .pins_out(pout0), .pins_oe(poe0), .flag(core_flag), .halted(halted), .pc(pc),
     .viol_clr(flag_clr), .seed(seed), .viol_valid(v_valid), .viol_code(v_code), .viol_pc(v_pc),
     .viol_ts(v_ts), .viol_cnt(v_cnt), .fz_cnt(fz_cnt),
     .wait_stall(wstall));
@@ -148,7 +181,7 @@ module tt_um_harshitha_venkatesh_2204_protoemu (
   assign uio_oe  = mon ? 8'h00 : (usb_en ? {poe[7:3], 1'b1, uoe, uoe} : poe);
   assign uo_out  = {pc[2:0], halted, flag, tx_full, !rx_empty, miso};
   /* verilator coverage_off */
-  wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:5], pc[5:3], rx_full, 1'b0};
+  wire _unused = &{ena, s_cs[2], s_mosi[2], sh_in[7], ui_in[7:5], pc[5:3], rx_full, pc1, v1_valid, v1_code, v1_pc, v1_ts, fz1_cnt, v1_cnt, wstall1, 1'b0};
   /* verilator coverage_on */
 `ifdef FORMAL
   // ---- watchdog properties W1-W4 (formal/wdt.sby: core and USB abstracted to free outputs, so pc and

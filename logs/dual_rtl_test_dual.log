@@ -1,0 +1,26 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797195466
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_dual.test_dual_uart_and_ws2812 (1/2)
+                                                            UART TX on engine 0 (P0, 115200 baud) and a WS2812 chain on engine 1 (P4) at the same time.
+  3187.60ns WARNING  py.warnings                        /workspace/asic-dual/test/test_dual.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/asic-dual/test/../firmware/uart_tx.pe' mode='r' encoding='UTF-8'>
+                                                          src = open(os.path.join(FW, name)).read()
+565205.59ns WARNING  py.warnings                        /workspace/asic-dual/test/test_dual.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/asic-dual/test/../firmware/ws2812.pe' mode='r' encoding='UTF-8'>
+                                                          src = open(os.path.join(FW, name)).read()
+2438328.02ns INFO     cocotb.tb                          UART on engine 0 sent 8 bytes while engine 1 drove 8 LEDs
+2438328.02ns INFO     cocotb.regression                  test_dual.test_dual_uart_and_ws2812 passed
+2438328.02ns INFO     cocotb.regression                  running test_dual.test_dual_pin_ownership (2/2)
+                                                            Engine 1 drives nothing until pins are handed to it, and then only those pins.
+3022221.71ns INFO     cocotb.regression                  test_dual.test_dual_pin_ownership passed
+3022221.71ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_dual.test_dual_uart_and_ws2812   PASS     2438328.02           6.37     382843.51  **
+                                                        ** test_dual.test_dual_pin_ownership     PASS      583893.68           1.34     434234.69  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                   3022221.71           7.72     391548.14  **
+                                                        *********************************************************************************************
+VCD info: dumping is suppressed.
