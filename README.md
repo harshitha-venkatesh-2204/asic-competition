@@ -1,6 +1,6 @@
 # ProtoEmu
 
-ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The hardware design was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG and CAN (Controller Area Network, the bus in cars). Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it.
+ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The hardware design was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG, CAN (Controller Area Network, the bus in cars) and, on 13 December, the link pulses and auto-negotiation bursts of 10 Mbit Ethernet. Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it.
 
 It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
@@ -84,6 +84,7 @@ The first two rows and USB are the original design. Everything below them was ad
 | [PS/2 both directions](docs/PROTOCOLS.md#ps2-device-both-directions-firmwareps2_device_bidirpe-59-words) | 59 | PS/2 host that sends commands and checks ACK | [`fw_ps2_device_bidir.sby`](formal/fw_ps2_device_bidir.sby), [inhibit windows](docs/ps2_inhibit_formal.md) | [173/197](docs/fw_mutants_ps2_bidir.md) |
 | [ARM SWD probe](docs/PROTOCOLS.md#arm-swd-probe-firmwareswdpe-54-words) | 54 | ADIv5 debug port with memory access, WAIT and FAULT | [`fw_swd.sby`](formal/fw_swd.sby) | [129/173](docs/fw_mutants_swd.md) |
 | [JTAG probe](docs/PROTOCOLS.md#jtag-probe-firmwarejtagpe-12-words) | 12 | IEEE 1149.1 TAP, all 16 states | [`fw_jtag.sby`](formal/fw_jtag.sby) | [32/38](docs/fw_mutants_jtag.md) |
+| [10BASE-T link pulses and auto-negotiation bursts](docs/ETHERNET.md) (stretch goal, partly: no frames, [why](docs/ETHERNET.md#why-a-full-10base-t-frame-doesnt-fit)) | 37 | 802.3 pulse-timing model: 16 ms link pulses, 17-pulse bursts decoded back to the code word | not yet (simulation only, [negative control](logs/test_eth_negctl_1213.log)) | not yet |
 | [CAN 2.0A](docs/WALKTHROUGH_CAN.md): transmitter with arbitration, listen-only receiver | 56 and 16 | two-node wired-AND bus, ACKs only good CRCs | [`fw_can_tx.sby`](formal/fw_can_tx.sby), [`fw_can_rx.sby`](formal/fw_can_rx.sby) | **[156/177](docs/fw_mutants_can_tx_1207.md)** killed (full run of all 177 on the 56-word firmware, 2026-12-07; the 3 dead padding words are gone, so 9 old survivors are gone with them); 6 more shown equivalent on a legal bus (end-of-frame count, [simulation](docs/can_tx_endcount_equiv_1205.md), not proved); 1 fails the proof; 11 start-up/open-drain survivors checked by [simulation](docs/can_tx_startup_equiv_1210.md) (bus level identical in all 40,960 runs each; 6 start one tick later, 2 differ only in releasing the driver; not proved); 3 tail-instruction survivors (2 equivalent, 1 one-tick latency) shown harmless by [simulation](docs/can_tx_tail_equiv_1209.md) ([summary](docs/WALKTHROUGH_CAN.md#5-mutation-testing)); receiver [45/52](docs/fw_mutants_can_rx.md) |
 | USB 1.1 device (fixed hardware) | `src/usb_*.v` | host model plus chapter 9 requests | [`usb_dev.sby`](formal/usb_dev.sby), loopback for 0 to 2 byte packets | [488/509](docs/usb_mutants_auto.md) RTL mutants |
 
@@ -144,7 +145,7 @@ So I don't claim the AI finds things the rules miss. The fair reading is that AI
 
 ## Reproduce
 
-You need cocotb 2, Icarus Verilog 12 or later, and SymbiYosys (the OSS CAD Suite has all three).
+You need cocotb 2, Icarus Verilog 12 or later, and SymbiYosys (the OSS CAD Suite has all three). One command runs the main checks: `tools/reproduce.sh` (`QUICK=1 tools/reproduce.sh` for the protocol suite only). Or one at a time:
 
 ```
 cd test && python run_cocotb.py                       # engine tests

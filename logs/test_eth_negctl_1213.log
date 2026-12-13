@@ -1,0 +1,53 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797192324
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_eth_flp_bursts (1/1)
+                                                            Two link code words sent as FLP bursts decode to the same 16 bits; then NLPs resume.
+559205.39ns WARNING  py.warnings                        /workspace/asic-push/test/test_protocols.py:1929: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(self.dut.uio_out)
+20608201.11ns WARNING  ..tb.task.Test test_eth_flp_bursts clock pulse spacing 78648.35000000149 ns
+                                                        assert 111000 <= 78648.35000000149
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/asic-push/test/test_protocols.py", line 1998, in test_eth_flp_bursts
+                                                            got, clocks, used = eth_decode_burst(burst)
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/workspace/asic-push/test/test_protocols.py", line 1956, in eth_decode_burst
+                                                            assert 111_000 <= d <= 139_000, f'clock pulse spacing {d} ns'
+                                                        AssertionError: clock pulse spacing 78648.35000000149 ns
+                                                        assert 111000 <= 78648.35000000149
+20608201.11ns WARNING  cocotb.regression                  test_protocols.test_eth_flp_bursts failed
+20608201.11ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_protocols.test_eth_flp_bursts   FAIL    20608201.11          44.15     466742.28  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                 20608201.11          44.18     466420.18  **
+                                                        ********************************************************************************************
+VCD info: dumping is suppressed.
