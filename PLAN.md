@@ -1,3 +1,42 @@
+# Dec 13 competitive push (ranked gap list)
+
+Harshitha, 2026-12-13: "do everything to make us as competitive as possible." Scored as a strict judge would, against the contest FAQ (flexibility first, then protocols shown, unique architecture, design and verification, write-up weighted heavily, "favor designs that make the most of the area") and her three traits (complete working design, docs a judge can follow, one clear idea told well).
+
+| rank | gap | why it costs points | fix | status |
+|---|---|---|---|---|
+| 1 | Area: 20.5 % of the 8x4 tiles used | FAQ: "we'll favor designs that make the most of the area"; every winner takes a full 8x4 slot | RTL only (second engine for concurrency, bigger program memory, CRC unit). Changes the "frozen Nov 2" story | **her decision**, prototype not started (see below) |
+| 2 | One engine, no concurrent protocols | FAQ: "running protocols concurrently ... is a plus" | same RTL change as rank 1 | her decision |
+| 3 | 10 Mbit Ethernet stretch goal untouched | named stretch goal | `firmware/eth_link.pe`: 10BASE-T link pulses + auto-negotiation bursts; `docs/ETHERNET.md` says why a frame can't fit | done 2026-12-13 (RTL sim 2/2, negative control); proof + mutation still to do |
+| 4 | Demo board clock is 60 MHz, the design says 48 MHz | FAQ: board measured at 60 MHz. USB needs exactly 48 MHz; firmware dividers are all quoted for 48 MHz | document clock options and a 60 MHz divider table; ideally run the protocol suite at 60 MHz | doc done 2026-12-13 (docs/CLOCK.md); 60 MHz simulation still open |
+| 5 | Judge's first 60 seconds | README top is good (one sentence, one picture) but the protocol table's CAN cell is a paragraph, and Ethernet isn't mentioned | trim the table, add the Ethernet row, link one command | partly done 2026-12-13 |
+| 6 | No one-command reproduce | judges said they like being able to run tests themselves | `tools/reproduce.sh` | done 2026-12-13 |
+| 7 | top_module still tt_um_hvenkatesh_protoemu | TT naming wants the GitHub user | renamed to `tt_um_harshitha_venkatesh_2204_protoemu` on branch push/dec13-rename; re-harden in /workspace/hardening/proj_rename, then precheck and post-PnR GL | harden running 2026-12-13; **do not merge until precheck and GL pass** |
+| 8 | Low-speed USB is hardware, not firmware | FAQ: the more line coding the chip does itself the better: hardware does all of it, which is fine; firmware LS USB receive (NRZI + unstuffing) doesn't fit 8 opcodes | explain in the write-up | open (doc) |
+| 9 | Writing that reads as machine-made | long parenthetical cells, repeated dates and counts | plain pass over README and submission pack | open |
+| 10 | PS/2 per-bit inhibit | narrow edge case, proved and documented; 59 of 64 words used | leave as a documented limit | deferred, low value |
+| 11 | No GitHub Action GDS run | rules ask for a passing GDS from the TT flow; FAQ allows the custom GDS action with a local flow | her call at submission (public repo, Actions) | her decision |
+
+### RTL options for the unused area (her decision; nothing prototyped yet, numbers are estimates)
+
+From `synth/stat.txt` (Yosys, IHP sg13g2, whole design flattened): 10,895 cells, 163,559 µm² of cell area, 51 % of it flip-flops (1,710 flops). The 64 x 16 program memory alone is 1,024 of those flops, about 50,000 µm² by the flop cell area. The 8x4 core area is 1,208,170 µm² and the routed design uses 20.5 % of it (with hold buffers and clock tree).
+
+| option | rough added cell area | what a judge gets | cost |
+|---|---|---|---|
+| second engine with its own 64-word program | about 70,000 to 80,000 µm² (one core + memory + FIFOs, scaled from the totals above) | two protocols at once (FAQ: "a plus"), e.g. CAN + UART bridge | breaks "silicon frozen since Nov 2"; new host commands; full re-verify and re-harden (about 1 h harden + 45 min precheck + GL on this box) |
+| 128 or 256-word program memory (flops, or an IHP SRAM macro) | about 50,000 µm² per extra 64 words in flops; SRAM smaller but needs the macro flow | room for PS/2 per-bit inhibit and bigger programs | same story cost; SRAM adds power-stripe and precheck risk (FAQ section on macros) |
+| CRC-15 unit for CAN | small (a 15-bit LFSR plus control) | CAN node that can ACK and send error frames | ISA change; story cost |
+
+Utilization would still be well under 50 % with any one of these. My recommendation: if she wants to spend the story, a second engine buys the most (concurrency is named in the FAQ, and "make the most of the area"); otherwise keep the frozen-silicon story, which is the entry's one clear idea.
+
+### Running at the end of the Dec 13 session (pick these up)
+- Re-harden of the renamed top module: /workspace/hardening/proj_rename, log /workspace/hardening/harden_8x4_rename.log, then precheck (precheck_rename.log) chained after it, then post-PnR GL (/workspace/hardening/gl_8x4_rename.log, run from /workspace/gl_rename) by gl_after_rename_1213.sh. /nix had been lost in a box replacement and was reinstalled on 2026-12-13 (same LibreLane store path as before). When all three pass, record the numbers in docs/LOCAL_HARDENING.md and the README sign-off table on PR #57, copy the new pnl netlist into test/gate_level_netlist.v, and merge.
+- On the renamed RTL (PR #57 branch): engine 23/23, protocol suite 23/23 (21 old + 2 Ethernet), logs/test_engine_rtl_1213.log and logs/test_protocols_rtl_1213.log.
+- eth_link.pe mutation run: /workspace/asic-eth, log logs/fw_mutants_eth_link_1213.log, report docs/fw_mutants_eth_link.md (JOBS=3, test_eth only). Record the score and triage survivors.
+- eth_link.pe gate-level run on the synthesized netlist: /workspace/asic-eth/logs/test_eth_gl_1213.log.
+- Still to do for Ethernet: a formal proof (like fw_ws2812.sby) and a 60 MHz simulation.
+
+Rules for the nightly run during this push: work on feature branches, merge only after local tests pass, never touch the push/dec13-rename branch until its sign-off numbers are in `docs/LOCAL_HARDENING.md`.
+
 # Milestones to 18 Jan 2027 (rough, weekly)
 | Week of | Milestone |
 |---|---|

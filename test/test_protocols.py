@@ -1907,3 +1907,100 @@ async def test_can_tx_end_of_frame(dut):
     assert node.chip_edges == {0}, sorted(node.chip_edges)
     assert not node.errors, node.errors[:5]
     dut._log.info(f'CAN TX lost to 0x730, frame end on a byte boundary (bit {e}): {len(rb) // 8} bytes, none extra')
+
+
+# ---------------------------------------------------------------- 10BASE-T link pulses
+# IEEE 802.3 clause 14 (link test pulse, NLP): one pulse about 100 ns wide every 16 +- 8 ms.
+# Clause 28 (auto-negotiation FLP burst): 17 clock pulses 125 +- 14 us apart; a data pulse
+# 62.5 +- 7 us after a clock pulse means 1, no pulse means 0; D0 first; bursts 16 +- 8 ms apart.
+# The model times every TD+ pulse from the waveform; TD- must never leave 0.
+ETH_W_MIN, ETH_W_MAX = 80, 150          # pulse width window used by this model, ns
+
+
+class EthPulses:
+    def __init__(self, dut):
+        self.dut, self.pulses, self.errors = dut, [], []
+
+    async def run(self):
+        from cocotb.triggers import Edge
+        from cocotb.utils import get_sim_time
+        prev, t_rise = 0, None
+        while True:
+            await Edge(self.dut.uio_out)
+            v = int(self.dut.uio_out.value)
+            if (v >> 1) & 1 and (int(self.dut.uio_oe.value) >> 1) & 1:
+                self.errors.append('TD- driven high')
+            b = v & 1
+            t = get_sim_time('ns')
+            if b and not prev:
+                t_rise = t
+            elif prev and not b:
+                w = t - t_rise
+                if not ETH_W_MIN <= w <= ETH_W_MAX:
+                    self.errors.append(f'pulse width {w} ns')
+                self.pulses.append(t_rise)
+            prev = b
+
+
+def eth_decode_burst(ts):
+    """Split pulse times (ns) into clock and data pulses; return (word, gaps) or raise."""
+    clocks, word, i = [ts[0]], 0, 1
+    while len(clocks) < 17:
+        nxt = ts[i]
+        d = nxt - clocks[-1]
+        if 55_500 <= d <= 69_500:                 # data pulse: a 1
+            word |= 1 << (len(clocks) - 1)
+            i += 1
+            nxt = ts[i]
+            d = nxt - clocks[-1]
+        assert 111_000 <= d <= 139_000, f'clock pulse spacing {d} ns'
+        clocks.append(nxt)
+        i += 1
+    return word, clocks, i
+
+
+async def eth_setup(dut):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+    h = await setup(dut, None, 0, clock=False)
+    from test import fw
+    await h.load(halt_fill(fw(os.environ.get('ETH_FW', 'eth_link.pe'))))
+    await h.clkdiv(4)                # 48 MHz / 5: 104.2 ns tick
+    m = EthPulses(dut)
+    cocotb.start_soon(m.run())
+    await h.ctrl(run=1)
+    return h, m
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_eth_link_pulses(dut):
+    """FIFO empty: normal link pulses, ~100 ns wide, 16 +- 8 ms apart; TD- stays low."""
+    h, m = await eth_setup(dut)
+    await ClockCycles(dut.clk, int(50_000_000 / CLK_NS))    # 50 ms
+    assert not m.errors, m.errors[:5]
+    assert len(m.pulses) >= 3, m.pulses
+    gaps = [b - a for a, b in zip(m.pulses, m.pulses[1:])]
+    assert all(8_000_000 <= g <= 24_000_000 for g in gaps), gaps
+    dut._log.info(f'NLP intervals {[round(g / 1e6, 3) for g in gaps]} ms')
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_eth_flp_bursts(dut):
+    """Two link code words sent as FLP bursts decode to the same 16 bits; then NLPs resume."""
+    h, m = await eth_setup(dut)
+    words = [0x0021, 0xA5C3]          # 0x0021: selector 802.3, 10BASE-T half duplex
+    starts = []
+    for wd in words:
+        await ClockCycles(dut.clk, 2000)
+        n0 = len(m.pulses)
+        await h.push([wd & 0xFF, wd >> 8])
+        await ClockCycles(dut.clk, int(20_000_000 / CLK_NS))   # burst is ~2 ms, then a 16 ms gap
+        burst = m.pulses[n0:]
+        got, clocks, used = eth_decode_burst(burst)
+        assert got == wd, f'decoded {got:#06x}, sent {wd:#06x}'
+        starts.append(clocks[0])
+        dut._log.info(f'FLP word {wd:#06x} ok, burst {round((clocks[-1] - clocks[0]) / 1e3, 1)} us')
+    await ClockCycles(dut.clk, int(20_000_000 / CLK_NS))
+    assert not m.errors, m.errors[:5]
+    tail = [t for t in m.pulses if t > starts[-1] + 3_000_000]
+    assert len(tail) >= 1, 'link pulses resume after the last burst'
+

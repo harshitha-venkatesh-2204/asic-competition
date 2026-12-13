@@ -4,7 +4,7 @@ Status: **not submitted, repository private.** Jane Street has not published the
 
 ## The one idea
 
-A protocol is a program, not a block of logic. ProtoEmu is a PIO-style bit-bang core with eight opcodes and a 64-word program memory. The hardware was frozen on 2 November 2026; WS2812, 1-Wire, PS/2, SWD, JTAG and CAN 2.0A were all added afterwards as firmware, each with a far-end model, an unbounded formal proof and a firmware mutation test. That is the judging question, "can the chip be reprogrammed to support protocols it wasn't designed for?", answered six times on frozen silicon.
+A protocol is a program, not a block of logic. ProtoEmu is a PIO-style bit-bang core with eight opcodes and a 64-word program memory. The hardware was frozen on 2 November 2026; WS2812, 1-Wire, PS/2, SWD, JTAG and CAN 2.0A were all added afterwards as firmware, each with a far-end model, an unbounded formal proof and a firmware mutation test. That is the judging question, "can the chip be reprogrammed to support protocols it wasn't designed for?", answered six times on frozen silicon. On 13 December a seventh followed, partly: the link pulses and auto-negotiation bursts of 10 Mbit Ethernet ([`ETHERNET.md`](ETHERNET.md); simulation only so far, and no frames, for reasons given there).
 
 On 13 December a second, identical engine was added so two protocols can run at once ([`DUAL_ENGINE.md`](DUAL_ENGINE.md)). That is a hardware change; the frozen-since-2-November claim now applies to engine 0, which every earlier test still runs on.
 
@@ -36,6 +36,8 @@ You need cocotb 2, Icarus Verilog 12 or later and SymbiYosys (the OSS CAD Suite 
 | USB device | `TESTMOD=test_usb python run_cocotb.py` | 9/9 pass |
 | monitor mode | `TESTMOD=test_monitor python run_cocotb.py` | 14/14 pass |
 | a firmware proof | `cd formal && sby -f fw_can_tx.sby prove` | PASS |
+| Ethernet link pulses and bursts | `COCOTB_TEST_FILTER=test_eth TESTMOD=test_protocols python run_cocotb.py` | 2/2 pass |
+| everything above, one command | `tools/reproduce.sh` (repo root) | ALL PASS |
 | assemble a protocol | `python3 tools/peasm.py firmware/swd.pe` (repo root) | 54 words |
 
 ## AI usage statement (draft for the form)
@@ -53,9 +55,11 @@ An AI assistant (Grok Bot) wrote most of the RTL, including the whole USB block,
 
 ## Before submitting (each needs Harshitha's OK)
 
-1. Decide on the GitHub account; rename `top_module` in `info.yaml` to `tt_um_<github-user>_protoemu` and fill in `discord`.
+1. Merge the `top_module` rename to `tt_um_harshitha_venkatesh_2204_protoemu` ([PR #57](https://github.com/harshitha-venkatesh-2204/asic-competition/pull/57)) once its re-harden, precheck and gate-level runs pass, and fill in `discord` in `info.yaml` (only Harshitha knows the handle).
+1a. Decide whether to use the unused area (RTL options with estimates in `PLAN.md`, "Dec 13 competitive push"). Any RTL change means a new harden, precheck and full re-verify.
 2. Decide whether to read the USB RTL (`src/usb_dev.v`, `src/usb_phy.v`) herself before submitting, and update the AI statement if she does.
 3. Make the repository public (the rules require a public link) from the Tiny Tapeout IHP template, so the GDS Action runs; check GDS, precheck and gl_test are green. This needs the Actions spending limit sorted out, or the custom-GDS route the FAQ allows for local hardening.
 4. Optional: record a short demo (for example the CAN arbitration waveform, or the demo-board script in simulation). Not required.
+4a. Say on the form that the design is timed for 48 MHz, that the demo board defaults to 60 MHz, and that USB needs exactly 48 MHz ([`CLOCK.md`](CLOCK.md)).
 5. Fill in the final Jane Street submission form when it is published.
 6. No payment is needed. Jane Street pays for the winners' tapeout.

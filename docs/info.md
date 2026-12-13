@@ -53,6 +53,8 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 
 ## How to test
 
+The dividers below are for a 48 MHz clock. The demo board's default is 60 MHz: see `docs/CLOCK.md` for the 60 MHz dividers and for USB, which needs exactly 48 MHz.
+
 1. Drive ui[2:0] from a microcontroller (for example the RP2040 on the TT demo board) as an SPI master.
 2. Load a program from `firmware/`, set `clkdiv`, then write `0x02 0x01` to start it. Program memory has no reset, so also write HALT (`0xE000`) to every unused word (a mutation run on 2026-11-20 showed why: a program that runs off its end would execute whatever the memory powered up with).
 3. Choose the firmware:
