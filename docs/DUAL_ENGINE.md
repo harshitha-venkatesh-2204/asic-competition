@@ -28,7 +28,8 @@ RTL simulation (cocotb on Icarus), on the dual-engine RTL, branch `rtl/dec13-dua
 | suite | result | log |
 |---|---|---|
 | engine | 23/23 | [`logs/dual_rtl_test.log`](../logs/dual_rtl_test.log) |
-| protocols (all 9 firmware protocols + Ethernet) | see log | [`logs/dual_rtl_test_protocols.log`](../logs/dual_rtl_test_protocols.log) |
+| protocols (all 9 firmware protocols) | 21/21 | [`logs/dual_rtl_test_protocols.log`](../logs/dual_rtl_test_protocols.log) |
+| Ethernet link pulses (merged from master) | 2/2 | [`logs/dual_rtl_test_eth.log`](../logs/dual_rtl_test_eth.log) |
 | USB | 9/9 | [`logs/dual_rtl_test_usb.log`](../logs/dual_rtl_test_usb.log) |
 | monitor | 14/14 | [`logs/dual_rtl_test_monitor.log`](../logs/dual_rtl_test_monitor.log) |
 | demo script | 1/1 | [`logs/dual_rtl_test_demo.log`](../logs/dual_rtl_test_demo.log) |
