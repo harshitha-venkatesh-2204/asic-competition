@@ -26,7 +26,15 @@
 
   "//": "ProtoEmu 2026-11-02: extra max-cap repair margin; the first signoff had 1 fast-corner max-cap violation (fanout418/X, 0.308 vs 0.300 pF).",
   "DESIGN_REPAIR_MAX_CAP_PCT": 30,
-  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30,
+
+  "//": "ProtoEmu 2026-12-13 (two engines): the first dual-engine run left 18 max-slew and 3-4 max-cap violations on three long nets",
+  "//": "loaded with antenna diodes (55-openroad-stapostpnr). Break long wires, repair with more margin, and repair again after global routing.",
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 500,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "RUN_POST_GRT_DESIGN_REPAIR": 1,
 
   "//": "RUN_LINTER, LINTER_INCLUDE_PDK_MODELS - Disabling the linter is not recommended!",
   "RUN_LINTER": 1,
