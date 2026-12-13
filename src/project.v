@@ -29,7 +29,7 @@
 // The eight uio pins are the protocol pins driven/sampled by firmware.
 // USB mode (ui_in[3]=1): uio[0]=D+, uio[1]=D-, uio[2]=1.5k pull-up drive are taken over by the
 // hardware USB 1.1 device (usb_dev.v); ui_in[4]=1 selects low speed. Full speed needs clk=48 MHz.
-module tt_um_hvenkatesh_protoemu (
+module tt_um_harshitha_venkatesh_2204_protoemu (
     input  wire [7:0] ui_in, output wire [7:0] uo_out,
     input  wire [7:0] uio_in, output wire [7:0] uio_out, output wire [7:0] uio_oe,
     input  wire ena, input wire clk, input wire rst_n

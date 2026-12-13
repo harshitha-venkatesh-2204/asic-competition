@@ -7,7 +7,7 @@
 HARD=${HARD:-/workspace/hardening}
 R=$(realpath "$1"); W=$(realpath "$2"); LBL=$3
 source $HOME/oss-cad-suite/environment 2>/dev/null
-cp $W/runs/wokwi/final/pnl/tt_um_hvenkatesh_protoemu.pnl.v $R/test/gate_level_netlist.v
+cp $W/runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v $R/test/gate_level_netlist.v
 cd $R/test
 L=$HARD/gl_$LBL.log; : > $L
 for m in test test_usb test_monitor test_demo test_protocols; do

@@ -7,7 +7,7 @@ project:
   language:     "Verilog"
   clock_hz:     48000000   # 48 MHz: required for USB full speed (4 clocks/bit)
   tiles: "8x4"
-  top_module:  "tt_um_hvenkatesh_protoemu"   # TODO: rename to tt_um_<github-username>_protoemu
+  top_module:  "tt_um_harshitha_venkatesh_2204_protoemu"   # tt_um_ + GitHub user harshitha-venkatesh-2204 (hyphens -> underscores) + project
   source_files:
     - "project.v"
     - "pe_core.v"
