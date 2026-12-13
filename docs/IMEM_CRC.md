@@ -43,3 +43,10 @@ Existing suites on this RTL: see `logs/imem_rtl_*.log`.
 * The CAN firmware does not use the CRC unit yet, so the node still can't acknowledge other nodes' frames or send error frames. The known-limit line about CAN stays until a receiver that checks and ACKs frames is written and tested. The hardware piece it needs is now in place.
 * The PS/2 per-bit inhibit fix is not written yet; it now has room (128 words).
 * Layout, precheck and gate-level results for this version are pending; see `PLAN.md`.
+
+## Update, 2026-12-13 evening
+
+* The assembler now refuses a jmp whose label is on another 64-word page unless a far to that page comes right before it (tools/peasm.py). All 27 firmware files still assemble.
+* test_imem_128_far_jump had a bug: the label it jumped back to was never defined, and it counted pin edges only after the run command returned, when the program had already finished. Fixed. It passes in simulation: logs/imem_far_jump.log.
+* Negative control: with far ignored in the RTL (jtarget always stays on the current page), the same test fails, as it should: logs/imem_negctl_far.log.
+* The RTL itself has not changed since the commit that is being hardened. Only the test and the assembler changed.

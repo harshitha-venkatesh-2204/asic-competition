@@ -63,7 +63,7 @@ def assemble(src, depth=64, labels_out=None):
             raise AsmError(f'line {n}: {v} not in {lo}..{hi}')
         return v
 
-    words = []
+    words, farp = [], None
     for n, line in lines:
         d = 0
         m = re.search(r'\[(\d+)\]\s*$', line)
@@ -78,6 +78,10 @@ def assemble(src, depth=64, labels_out=None):
             tgt = a[-1]
             if tgt not in labels:
                 raise AsmError(f'line {n}: unknown label {tgt}')
+            want = farp if farp is not None else len(words) >> 6
+            if labels[tgt] >> 6 != want:      # Dec 2026: jmp only reaches its own 64-word page unless 'far' set it
+                raise AsmError(f'line {n}: jmp to {tgt} (word {labels[tgt]}) leaves page {want}; put far {labels[tgt] >> 6} first')
+            farp = None
             op, arg = 0, (CONDS[cond] << 6) | (labels[tgt] & 63)
         elif o == 'wait':
             op, arg = 1, (num(a[0], n, 0, 1) << 8) | pin(a[1], n)
@@ -124,7 +128,8 @@ def assemble(src, depth=64, labels_out=None):
                 arg = (3 << 6) | (1 << 4) | (('destuff' in ws) << 2) | (('on' in ws) << 1) | ('clr' in ws)
             op = 5
         elif o == 'far':                      # Dec 2026: the next jmp goes to page P (words 64P..64P+63)
-            op, arg = 5, (3 << 6) | (3 << 4) | num(a[0], n, 0, 1)
+            farp = num(a[0], n, 0, 1)
+            op, arg = 5, (3 << 6) | (3 << 4) | farp
         elif o == 'nop':
             op, arg = 6, 0
         elif o == 'halt':

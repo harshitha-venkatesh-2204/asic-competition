@@ -150,23 +150,27 @@ async def test_imem_128_far_jump(dut):
     """Code in words 64..127 runs: page 0 does far 1 + jmp into page 1, which loops there and returns."""
     await start(dut)
     h = await setup(dut, None, 0, clock=False)
-    src = ".pin P 0\n        set oe P 1\n        far 1\n        jmp hi\n"
-    src += "        halt\n" * (64 - 4)                       # pad page 0 to 64 words
+    src = ".pin P 0\n        set oe P 1\n        far 1\n        jmp hi\nback:   flag 1\n        halt\n"
+    src += "        halt\n" * (64 - 5)                       # pad page 0 to 64 words
     src += "hi:     set x 2\nlp:     set pin P 1\n        set pin P 0\n        jmp x-- lp\n"
     src += "        far 0\n        jmp back\n"
-    words = assemble(src, depth=128)
-    # 'back' label: put it in page 0 by patching word 4
-    words = fill(words)
-    back = assemble(".pin P 0\n" + "        nop\n" * 4 + "back:   flag 1\n        halt\n")[4:6]
-    words[4], words[5] = back
+    words = fill(assemble(src, depth=128))
+    assert len(words) == 128 and words[3] == assemble(".pin P 0\nflag 1\n")[0]
     await load128(h, words)
+    await h.clkdiv(0)
+    cnt = {'edges': 0, 'prev': bus(dut) & 1, 'on': True}   # P0 idles high (pull-up) before set oe
+
+    async def watch():                         # the program finishes before the ctrl transfer returns
+        while cnt['on']:
+            await ClockCycles(dut.clk, 1)
+            v = bus(dut) & 1
+            cnt['edges'] += v and not cnt['prev']
+            cnt['prev'] = v
+    cocotb.start_soon(watch())
     await h.ctrl(run=1)
-    edges, prev = 0, 0
-    for _ in range(400):
-        await ClockCycles(dut.clk, 1)
-        v = bus(dut) & 1
-        edges += v and not prev
-        prev = v
+    await ClockCycles(dut.clk, 400)
+    cnt['on'] = False
+    edges = cnt['edges']
     st = await h.status()
-    assert edges == 3, f'page-1 loop should pulse P0 three times, saw {edges}'
+    assert edges == 3, f'page-1 loop should pulse P0 three times, saw {edges}, status {st:#04x}'
     assert st & ST_HALT and st & ST_FLAG, f'should come back to page 0 and set FLAG, status {st:#04x}'
