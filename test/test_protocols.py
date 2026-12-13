@@ -1934,6 +1934,9 @@ class EthPulses:
             t = get_sim_time('ns')
             if b and not prev:
                 t_rise = t
+                oe = int(self.dut.uio_oe.value)
+                if (oe & 3) != 3:
+                    self.errors.append(f'pulse with TD+/TD- not both driven (oe={oe & 3:#x})')
             elif prev and not b:
                 w = t - t_rise
                 if not ETH_W_MIN <= w <= ETH_W_MAX:
