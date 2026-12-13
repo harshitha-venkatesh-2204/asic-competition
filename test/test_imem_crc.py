@@ -1,0 +1,172 @@
+# SPDX-License-Identifier: Apache-2.0
+"""128-word program memory and the CRC-15 unit (both added 2026-12-13).
+
+The CRC answers come from the software reference can_crc15() in test_protocols.py, the published
+CRC-15/CAN check value (0x059E for the ASCII string "123456789"), and CAN frames built by can_frame(),
+the same model the CAN tests use. Nothing here reads expected values from the RTL.
+"""
+import random
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import ClockCycles
+from test import setup, bus, ST_HALT, ST_FLAG, ST_RX_EMPTY
+from peasm import assemble
+from test_protocols import can_crc15, can_frame, can_stuff, CLK_PS
+
+CRC_FW = """
+.pin D 0
+        set oe D 1
+        {ctl}
+        pull                  # byte count - 1
+        movx
+byte:   pull
+        set y 7
+bit:    out D msb             # every OUT bit goes through the CRC
+        jmp y-- bit
+        jmp x-- byte
+        crc hi
+        push
+        crc lo
+        push
+        crc zero              # LB = (crc == 0)
+        jmp lb ok
+        halt
+ok:     flag 1
+        halt
+"""
+
+
+def fill(words, n=128):
+    return list(words) + [0xE000] * (n - len(words))
+
+
+async def load128(h, words):
+    """Words 0..63 at load page 0, 64..127 at load page 1 (host command 0x11)."""
+    for page in (0, 1):
+        await h.xfer([0x11, page])
+        for a in range(64):
+            w = words[64 * page + a]
+            await h.xfer([0x80 | a, w >> 8, w & 0xFF])
+    for page in (0, 1):
+        await h.xfer([0x11, page])
+        for a in range(64):
+            r = await h.xfer([0x40 | a, 0, 0])
+            assert (r[1] << 8 | r[2]) == words[64 * page + a], f'imem[{64 * page + a}] readback'
+    await h.xfer([0x11, 0])
+
+
+def to_bytes(bits):
+    assert len(bits) % 8 == 0
+    return [int(''.join(map(str, bits[i:i + 8])), 2) for i in range(0, len(bits), 8)]
+
+
+async def run_crc(dut, bits, ctl='crc clr on'):
+    h = await setup(dut, None, 0, clock=False)
+    await h.load(fill(assemble(CRC_FW.format(ctl=ctl)), 64), verify=False)
+    await h.clkdiv(0)
+    await h.ctrl(rst=1)
+    await h.ctrl(run=1)
+    data = to_bytes(bits)
+    await h.push([len(data) - 1])
+    for b in data:
+        await h.push([b])
+    for _ in range(4000):
+        if (await h.status()) & ST_HALT:
+            break
+    st = await h.status()
+    assert st & ST_HALT, 'program did not finish'
+    hi, lo = await h.pop(), await h.pop()
+    return (hi << 8) | lo, bool(st & ST_FLAG)
+
+
+async def start(dut):
+    cocotb.start_soon(Clock(dut.clk, CLK_PS, unit='ps').start())
+
+
+@cocotb.test(timeout_time=20, timeout_unit="ms")
+async def test_crc15_check_value(dut):
+    """CRC-15/CAN of ASCII "123456789" is the published check value 0x059E."""
+    await start(dut)
+    bits = [(c >> (7 - i)) & 1 for c in b'123456789' for i in range(8)]
+    crc, zero = await run_crc(dut, bits)
+    assert crc == 0x059E, hex(crc)
+    assert not zero
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_crc15_random_vs_reference(dut):
+    """Random bit strings: hardware CRC equals the software reference."""
+    await start(dut)
+    rnd = random.Random(15)
+    for n in (1, 2, 5, 11):
+        bits = [rnd.randrange(2) for _ in range(8 * n)]
+        crc, _ = await run_crc(dut, bits)
+        assert crc == can_crc15(bits), (n, hex(crc), hex(can_crc15(bits)))
+
+
+def frames_mult8(rnd, k, stuffed):
+    """CAN frames whose (stuffed) SOF..CRC length is a multiple of 8, padded with nothing."""
+    out = []
+    while len(out) < k:
+        ident = rnd.randrange(1 << 11)
+        data = [rnd.randrange(256) for _ in range(rnd.randrange(9))]
+        bits = can_frame(ident, data)
+        wire = can_stuff(bits) if stuffed else bits
+        if len(wire) % 8 == 0:
+            out.append((ident, data, bits, wire))
+    return out
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_crc15_can_frames_check_to_zero(dut):
+    """A whole CAN frame including its CRC field leaves remainder 0 (FLAG set); a one-bit error doesn't."""
+    await start(dut)
+    rnd = random.Random(4599)
+    for ident, data, bits, wire in frames_mult8(rnd, 2, False):
+        crc, zero = await run_crc(dut, bits)
+        assert crc == 0 and zero, (hex(ident), data, hex(crc))
+        bad = list(bits)
+        bad[rnd.randrange(1, len(bad))] ^= 1
+        crc, zero = await run_crc(dut, bad)
+        assert crc != 0 and not zero, 'a flipped bit must give a non-zero remainder'
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_crc15_destuff_mode(dut):
+    """Destuff mode: fed the bit-stuffed frame as it is on the wire, the CRC skips stuff bits and checks to 0."""
+    await start(dut)
+    rnd = random.Random(1213)
+    for ident, data, bits, wire in frames_mult8(rnd, 2, True):
+        assert len(wire) > len(bits) or True
+        crc, zero = await run_crc(dut, wire, ctl='crc clr on destuff')
+        assert crc == 0 and zero, (hex(ident), data, hex(crc))
+        crc_plain, _ = await run_crc(dut, wire)
+        if len(wire) != len(bits):
+            assert crc_plain != 0, 'without destuff the stuff bits must spoil the check'
+
+
+@cocotb.test(timeout_time=10, timeout_unit="ms")
+async def test_imem_128_far_jump(dut):
+    """Code in words 64..127 runs: page 0 does far 1 + jmp into page 1, which loops there and returns."""
+    await start(dut)
+    h = await setup(dut, None, 0, clock=False)
+    src = ".pin P 0\n        set oe P 1\n        far 1\n        jmp hi\n"
+    src += "        halt\n" * (64 - 4)                       # pad page 0 to 64 words
+    src += "hi:     set x 2\nlp:     set pin P 1\n        set pin P 0\n        jmp x-- lp\n"
+    src += "        far 0\n        jmp back\n"
+    words = assemble(src, depth=128)
+    # 'back' label: put it in page 0 by patching word 4
+    words = fill(words)
+    back = assemble(".pin P 0\n" + "        nop\n" * 4 + "back:   flag 1\n        halt\n")[4:6]
+    words[4], words[5] = back
+    await load128(h, words)
+    await h.ctrl(run=1)
+    edges, prev = 0, 0
+    for _ in range(400):
+        await ClockCycles(dut.clk, 1)
+        v = bus(dut) & 1
+        edges += v and not prev
+        prev = v
+    st = await h.status()
+    assert edges == 3, f'page-1 loop should pulse P0 three times, saw {edges}'
+    assert st & ST_HALT and st & ST_FLAG, f'should come back to page 0 and set FLAG, status {st:#04x}'

@@ -78,7 +78,7 @@ def assemble(src, depth=64, labels_out=None):
             tgt = a[-1]
             if tgt not in labels:
                 raise AsmError(f'line {n}: unknown label {tgt}')
-            op, arg = 0, (CONDS[cond] << 6) | labels[tgt]
+            op, arg = 0, (CONDS[cond] << 6) | (labels[tgt] & 63)
         elif o == 'wait':
             op, arg = 1, (num(a[0], n, 0, 1) << 8) | pin(a[1], n)
         elif o == 'in':
@@ -114,6 +114,17 @@ def assemble(src, depth=64, labels_out=None):
                     raise SystemExit(f'line {n}: fuzz kind must be one of {list(kinds)}')
                 k = kinds[a[1].lower()]
             op, arg = 6, (3 << 7) | (1 << 6) | (k << 4) | num(a[0], n, 0, 15)
+        elif o == 'crc':                      # Dec 2026: crc [clr] [on] [destuff] | crc hi | crc lo | crc zero
+            ws = [w.lower() for w in a]
+            if ws in (['hi'], ['lo'], ['zero']):
+                arg = (3 << 6) | (2 << 4) | {'hi': 0, 'lo': 1, 'zero': 2}[ws[0]]
+            else:
+                if not set(ws) <= {'clr', 'on', 'off', 'destuff'} or not ws:
+                    raise AsmError(f'line {n}: crc [clr] [on|off] [destuff] | crc hi|lo|zero')
+                arg = (3 << 6) | (1 << 4) | (('destuff' in ws) << 2) | (('on' in ws) << 1) | ('clr' in ws)
+            op = 5
+        elif o == 'far':                      # Dec 2026: the next jmp goes to page P (words 64P..64P+63)
+            op, arg = 5, (3 << 6) | (3 << 4) | num(a[0], n, 0, 1)
         elif o == 'nop':
             op, arg = 6, 0
         elif o == 'halt':
