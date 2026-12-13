@@ -1,0 +1,141 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797192404
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_protocols.test_ws2812_chain (1/23)
+                                                            Two frames to an 8-LED chain, separated by a 300 us latch gap; strict datasheet timing.
+1564195.89ns INFO     cocotb.tb                          WS2812 high pulses [375, 750] ns, bit lows [500, 875] ns
+1564195.89ns INFO     cocotb.regression                  test_protocols.test_ws2812_chain passed
+1564195.89ns INFO     cocotb.regression                  running test_protocols.test_ws2812_idle_low_and_partial_refill (2/23)
+                                                            Idle DIN stays low (no spurious pulse); a single-LED frame latches only after a >= 50 us low gap.
+2276052.00ns INFO     cocotb.regression                  test_protocols.test_ws2812_idle_low_and_partial_refill passed
+2276052.00ns INFO     cocotb.regression                  running test_protocols.test_onewire_read_rom_and_scratchpad (3/23)
+                                                            READ ROM (CRC-8 checked), SKIP ROM + WRITE/READ SCRATCHPAD, MATCH ROM hit and miss.
+35480322.84ns INFO     cocotb.tb                          1-Wire master lows (kind, us): [('reset', 482), ('w0', 60), ('w1', 6)], slot periods {70}, reset recovery {491}
+35480322.84ns INFO     cocotb.regression                  test_protocols.test_onewire_read_rom_and_scratchpad passed
+35480322.84ns INFO     cocotb.regression                  running test_protocols.test_onewire_sample_points (4/23)
+                                                            Pins the master's two sample instants with a slave that answers at the edge of them:
+44558821.67ns INFO     cocotb.regression                  test_protocols.test_onewire_sample_points passed
+44558821.67ns INFO     cocotb.regression                  running test_protocols.test_onewire_no_device (5/23)
+                                                            No slave on the bus: presence status 0x80, read bytes come back as 0xFF (line pulled up).
+47250116.13ns INFO     cocotb.regression                  test_protocols.test_onewire_no_device passed
+47250116.13ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_scancodes (6/23)
+                                                            Keyboard scancodes (make 'A', break 'A', extended right-arrow) plus 0x00/0xFF and random bytes.
+62280138.74ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+62280138.74ns INFO     cocotb.regression                  test_protocols.test_ps2_device_scancodes passed
+62280138.74ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_device_to_host (7/23)
+                                                            The same device -> host scancode workload (odd and even parity, timing) on the bidirectional
+77901513.61ns INFO     cocotb.tb                          PS/2 CLK high {40} us, low {40} us
+77901513.61ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_device_to_host passed
+77901513.61ns INFO     cocotb.regression                  running test_protocols.test_ps2_device_host_inhibit (8/23)
+                                                            While the host holds CLK low (inhibit) the device must not start a frame or touch DATA;
+80948027.76ns INFO     cocotb.regression                  test_protocols.test_ps2_device_host_inhibit passed
+80948027.76ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_host_inhibit (9/23)
+                                                            Host inhibit on the bidirectional firmware (CLK low, DATA released: no request-to-send).
+83994541.91ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_host_inhibit passed
+83994541.91ns INFO     cocotb.regression                  running test_protocols.test_ps2_host_to_device_commands (10/23)
+                                                            Keyboard commands from the host (reset 0xFF, set LEDs 0xED 0x07, scan-code set 0xF0 0x02,
+99789005.66ns INFO     cocotb.tb                          PS/2 host->device: 13 commands ACKed; CLK high {40} us, low {40} us
+99789005.66ns INFO     cocotb.regression                  test_protocols.test_ps2_host_to_device_commands passed
+99789005.66ns INFO     cocotb.regression                  running test_protocols.test_ps2_bidir_command_then_reply (11/23)
+                                                            A keyboard conversation: the host sends 0xFF (reset); the MCU answers 0xFA (ACK) and 0xAA
+108046228.21ns INFO     cocotb.regression                  test_protocols.test_ps2_bidir_command_then_reply passed
+108046228.21ns INFO     cocotb.regression                  running test_protocols.test_swd_connect_and_memory (12/23)
+                                                            Line reset + JTAG-to-SWD, DPIDR, power-up, AP IDR, then write 4 words of target RAM through
+109940997.18ns INFO     cocotb.tb                          SWD SWCLK periods [625, 750, 875, 1000, 1625, 1875] ns, lows [250] ns, highs [375, 500, 625, 750, 1375, 1625, 5375, 12000, 12125, 12250, 12375, 20376, 20501, 46251] ns, 1141 rising edges
+109940997.18ns INFO     cocotb.regression                  test_protocols.test_swd_connect_and_memory passed
+109940997.18ns INFO     cocotb.regression                  running test_protocols.test_swd_wait_fault_protocol_error (13/23)
+                                                            WAIT (retry), FAULT after a write with bad data parity (WDATAERR, cleared by ABORT), sticky
+111856766.81ns INFO     cocotb.regression                  test_protocols.test_swd_wait_fault_protocol_error passed
+111856766.81ns INFO     cocotb.regression                  running test_protocols.test_jtag_idcode_bypass_user (14/23)
+                                                            TAP reset; IDCODE read through DR (selected by Test-Logic-Reset); IR capture 0b0001; BYPASS
+113091014.64ns INFO     cocotb.tb                          JTAG TCK periods [875] ns, highs [250] ns, lows [625, 3125, 8000, 9125, 15125, 21126, 26001, 34251] ns, 224 rising edges
+113091014.64ns INFO     cocotb.regression                  test_protocols.test_jtag_idcode_bypass_user passed
+113091014.64ns INFO     cocotb.regression                  running test_protocols.test_jtag_tap_walk (15/23)
+                                                            Every TAP state is reached, including Pause-DR/IR and Exit2 paths, and the state after
+113761244.42ns INFO     cocotb.regression                  test_protocols.test_jtag_tap_walk passed
+113761244.42ns INFO     cocotb.regression                  running test_protocols.test_can_tx_ack_and_crc (16/23)
+                                                            can_tx.pe: frames go out bit-exact at 125 kbit/s, the node decodes them (ID, DLC, data,
+115096162.14ns INFO     cocotb.tb                          CAN TX id 0x123 dlc 4: 69 bits, ACKed, crc_ok True
+116252032.46ns INFO     cocotb.tb                          CAN TX id 0x000 dlc 8: 115 bits, ACKed, crc_ok True
+116771882.43ns INFO     cocotb.tb                          CAN TX id 0x7f0 dlc 0: 39 bits, ACKed, crc_ok True
+117291732.40ns INFO     cocotb.tb                          CAN TX id 0x198 dlc 0: 40 bits, ACKed, crc_ok True
+117922752.59ns INFO     cocotb.tb                          CAN TX id 0x456 dlc 2: 53 bits, NOT ACKed, crc_ok False
+117922752.59ns INFO     cocotb.regression                  test_protocols.test_can_tx_ack_and_crc passed
+117922752.59ns INFO     cocotb.regression                  running test_protocols.test_can_tx_arbitration (17/23)
+                                                            Two nodes start together. Lower ID wins (dominant 0 overwrites recessive 1): the chip loses
+119163167.28ns INFO     cocotb.tb                          CAN arbitration: chip 0x123 lost at ID bit 10 (bus bit 11), received the winner 0x122 from the readback stream
+121095729.12ns INFO     cocotb.regression                  test_protocols.test_can_tx_arbitration passed
+121095729.12ns INFO     cocotb.regression                  running test_protocols.test_can_rx_listen_only (18/23)
+                                                            can_rx.pe: the node sends frames back to back (3-bit intermission); the engine never
+124382209.29ns INFO     cocotb.tb                          CAN RX listen-only: 4 frames, 38 bytes, all CRC-15 OK
+124382209.29ns INFO     cocotb.regression                  test_protocols.test_can_rx_listen_only passed
+124382209.29ns INFO     cocotb.regression                  running test_protocols.test_can_rx_clock_mismatch (19/23)
+                                                            can_rx.pe samples at 75 % of the bit (tick 12 of 16 after the SOF edge). Here the far node's clock
+126468317.71ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0000, rising edges +0 clk: 3/3 frames CRC-OK (3 seen)
+127985032.91ns INFO     cocotb.tb                          CAN RX mismatch: node bit x0.9960, rising edges +0 clk: 3/3 frames CRC-OK (3 seen)
+129523248.80ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0170, rising edges +0 clk: 3/3 frames CRC-OK (3 seen)
+131047130.89ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0000, rising edges +96 clk: 3/3 frames CRC-OK (3 seen)
+132571012.99ns INFO     cocotb.tb                          CAN RX mismatch: node bit x1.0030, rising edges +48 clk: 3/3 frames CRC-OK (3 seen)
+132571012.99ns INFO     cocotb.regression                  test_protocols.test_can_rx_clock_mismatch passed
+132571012.99ns INFO     cocotb.regression                  running test_protocols.test_can_tx_clock_mismatch (20/23)
+                                                            can_tx.pe against a node whose clock is off or whose recessive edges are slow. The chip must still get its
+133905930.70ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x1.0000, rising edges +0 clk, chip 0x123: PASS
+134582119.01ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x0.9960, rising edges +0 clk, chip 0x123: PASS
+135258307.31ns INFO     cocotb.tb                          CAN TX mismatch ack: node bit x1.0000, rising edges +276 clk, chip 0x123: PASS
+135971496.80ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0000, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+136684686.29ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+137397875.78ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x123 vs node 0x122: PASS
+138118232.16ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x0.9960, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+138838588.54ns INFO     cocotb.tb                          CAN TX mismatch lose: node bit x1.0120, rising edges +0 clk, chip 0x2a5 vs node 0x2a4: PASS
+138870589.57ns INFO     cocotb.regression                  test_protocols.test_can_tx_clock_mismatch passed
+138870589.57ns INFO     cocotb.regression                  running test_protocols.test_can_tx_end_of_frame (21/23)
+                                                            1) A receiver flags an error at EOF bit 6 (local form error at EOF bit 5): the readback must show it, so the
+140237174.97ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 6: readback after the stream [0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+140989532.37ns INFO     cocotb.tb                          CAN TX error flag at EOF bit 7: readback after the stream [0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (flag seen, host retransmits)
+141545216.82ns INFO     cocotb.tb                          CAN TX lost at ID bit 3 (stream bit 4) to 0x0F8, 5 recessive bits follow: winner received intact
+142185737.32ns INFO     cocotb.tb                          CAN TX lost to 0x730, frame end on a byte boundary (bit 63): 8 bytes, none extra
+142185737.32ns INFO     cocotb.regression                  test_protocols.test_can_tx_end_of_frame passed
+142185737.32ns INFO     cocotb.regression                  running test_protocols.test_eth_link_pulses (22/23)
+                                                            FIFO empty: normal link pulses, ~100 ns wide, 16 +- 8 ms apart; TD- stays low.
+142744963.55ns WARNING  py.warnings                        /workspace/asic-push/test/test_protocols.py:1929: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(self.dut.uio_out)
+192747959.43ns INFO     cocotb.tb                          NLP intervals [16.017, 16.017, 16.017] ms
+192747959.43ns INFO     cocotb.regression                  test_protocols.test_eth_link_pulses passed
+192747959.43ns INFO     cocotb.regression                  running test_protocols.test_eth_flp_bursts (23/23)
+                                                            Two link code words sent as FLP bursts decode to the same 16 bits; then NLPs resume.
+213356181.37ns INFO     cocotb.tb                          FLP word 0x0021 ok, burst 1985.3 us
+233402176.99ns INFO     cocotb.tb                          FLP word 0xa5c3 ok, burst 1985.3 us
+253402171.13ns INFO     cocotb.regression                  test_protocols.test_eth_flp_bursts passed
+253402171.13ns INFO     cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** test_protocols.test_ws2812_chain                         PASS     1564195.89           6.04     258819.94  **
+                                                        ** test_protocols.test_ws2812_idle_low_and_partial_refill   PASS      711856.11           1.94     366609.62  **
+                                                        ** test_protocols.test_onewire_read_rom_and_scratchpad      PASS    33204270.84          87.37     380058.03  **
+                                                        ** test_protocols.test_onewire_sample_points                PASS     9078498.84          22.01     412539.06  **
+                                                        ** test_protocols.test_onewire_no_device                    PASS     2691294.45           5.01     537653.08  **
+                                                        ** test_protocols.test_ps2_device_scancodes                 PASS    15030022.61          33.50     448612.78  **
+                                                        ** test_protocols.test_ps2_bidir_device_to_host             PASS    15621374.87          35.58     439004.46  **
+                                                        ** test_protocols.test_ps2_device_host_inhibit              PASS     3046514.15           6.69     455259.95  **
+                                                        ** test_protocols.test_ps2_bidir_host_inhibit               PASS     3046514.15           6.88     443068.50  **
+                                                        ** test_protocols.test_ps2_host_to_device_commands          PASS    15794463.74          32.92     479728.34  **
+                                                        ** test_protocols.test_ps2_bidir_command_then_reply         PASS     8257222.56          18.02     458148.79  **
+                                                        ** test_protocols.test_swd_connect_and_memory               PASS     1894768.96           5.69     333174.56  **
+                                                        ** test_protocols.test_swd_wait_fault_protocol_error        PASS     1915769.64           5.48     349686.82  **
+                                                        ** test_protocols.test_jtag_idcode_bypass_user              PASS     1234247.83           2.99     412595.57  **
+                                                        ** test_protocols.test_jtag_tap_walk                        PASS      670229.78           1.46     460555.35  **
+                                                        ** test_protocols.test_can_tx_ack_and_crc                   PASS     4161508.16           9.79     424948.28  **
+                                                        ** test_protocols.test_can_tx_arbitration                   PASS     3172976.53           7.41     428272.72  **
+                                                        ** test_protocols.test_can_rx_listen_only                   PASS     3286480.16           7.71     426444.49  **
+                                                        ** test_protocols.test_can_rx_clock_mismatch                PASS     8188803.70          19.39     422261.35  **
+                                                        ** test_protocols.test_can_tx_clock_mismatch                PASS     6299576.58          15.34     410589.26  **
+                                                        ** test_protocols.test_can_tx_end_of_frame                  PASS     3315147.75           7.77     426535.34  **
+                                                        ** test_protocols.test_eth_link_pulses                      PASS    50562222.11          90.48     558794.55  **
+                                                        ** test_protocols.test_eth_flp_bursts                       PASS    60654211.71         108.35     559810.82  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=23 PASS=23 FAIL=0 SKIP=0                                  253402171.13         537.86     471130.69  **
+                                                        ****************************************************************************************************************
+VCD info: dumping is suppressed.
