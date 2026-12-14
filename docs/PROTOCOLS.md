@@ -102,7 +102,7 @@ so a host holding CLK low (inhibit) holds the frame back.
 | formal `fw_ps2.sby` (k-induction, unbounded, any byte, any FIFO timing, any soft reset; host does not inhibit): P1 start 0, odd parity, stop 1; P2 every CLK phase in a frame is exactly 4 ticks; P3 DATA changes only mid-CLK-high; P4 open drain only, P6/P7 only, never halts | **PASS** (prove; cover reaches a complete frame and both parity values) |
 | formal negative control: parity path mutated (`set oe DATA 0` → `1` in the even-parity branch), invariant regenerated as the plain reachable set | **FAILS as expected** on the P1 odd-parity assertion |
 | firmware mutation (`docs/fw_mutants_ps2_device.md`) | **106/117 killed** in the recorded run (earlier docs said 104/117 by mistake), **107/117** after the HALT-fill test-bench fix. The 10 other survivors are triaged as equivalent, argued and not proven: start-up writes, extra idle time, and the start bit set 10 µs earlier or later, still ≥ 5 µs before CLK falls. The run was taken just before the host model also checked the CLK low after the stop bit |
-| not covered | host → device commands: done in `ps2_device_bidir.pe` (next section). Real devices also check for inhibit before every bit; this firmware checks only before each frame |
+| not covered | host → device commands: done in `ps2_device_bidir.pe` (next section). Real devices also check for inhibit before every bit; this firmware checks only before each frame. With the PR #67 128-word memory, `ps2_device_pb.pe` adds the per-bit check for device -> host frames (simulation, docs/IMEM_CRC.md) |
 
 ## PS/2 device, both directions (`firmware/ps2_device_bidir.pe`, 59 words)
 

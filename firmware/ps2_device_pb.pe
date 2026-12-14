@@ -15,8 +15,9 @@
 # Priority: a host request-to-send is checked before every frame the device sends.
 # Per-bit inhibit: before each of clocks 2..11 of a device -> host frame, right after releasing CLK, the device
 # reads CLK back. If the host is holding it low, the device releases DATA and CLK at once, sets FLAG (the byte was
-# not delivered; the host queues it again) and goes back to top, which handles a request-to-send. FLAG is cleared
-# after the next frame completes. Clock 1 is covered by the wait before the start bit, as before.
+# not delivered; the host clears the sticky status FLAG with control bit 2 and queues the byte again) and goes back
+# to top, which handles a request-to-send. The core flag is only pulsed, so once the host clears the status FLAG it
+# stays clear until the next abort. Clock 1 is covered by the wait before the start bit, as before.
 .pin CLK 6
 .pin DATA 7
         set pin CLK 0
@@ -72,11 +73,11 @@ stop:   set oe CLK 0
 st2:    set oe DATA 0         # stop bit 1
         set oe CLK 1 [3]      # last falling edge; 4 ticks low
         set oe CLK 0          # release CLK: bus idle (both lines high)
-        flag 0                # frame delivered
         jmp top
 abort:  set oe DATA 0         # host inhibit in the middle of a frame: let go of both lines
         set oe CLK 0
-        flag 1                # the byte was not delivered
+        flag 1                # the byte was not delivered: a one-tick pulse latches the status FLAG
+        flag 0
         jmp top
         halt                  # pad page 0 to 64 words
         halt                  # pad page 0 to 64 words

@@ -8,7 +8,7 @@ from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
 from test import setup, bus, set_ext, ST_FLAG
 from peasm import assemble
-from test_protocols import Ps2Host, PS2_CLK, PS2_DATA, CLK_NS, CLK_PS
+from test_protocols import Ps2Host, Ps2HostSender, ps2_pop2, PS2_CLK, PS2_DATA, CLK_NS, CLK_PS
 from test_imem_crc import load128, fill
 
 FW = os.environ.get('PS2PB_FW', os.path.join(os.path.dirname(__file__), '..', 'firmware', 'ps2_device_pb.pe'))
@@ -63,8 +63,8 @@ async def falls(dut, n, limit_us=5000):
 @cocotb.test(timeout_time=40, timeout_unit="ms")
 async def test_ps2_pb_inhibit_mid_frame(dut):
     """The host pulls CLK low after the device has clocked out 4 bits. Within one CLK phase the device must let
-    go of DATA and CLK, stop clocking, and set FLAG. After the release the host queues the byte again and it
-    arrives intact."""
+    go of DATA and CLK, stop clocking, and set FLAG. After the release the host clears FLAG and queues the byte
+    again; it arrives intact and FLAG stays clear."""
     h = await pb_setup(dut)
     await h.push([0x5A])
     await falls(dut, 4)                        # start bit + 3 data bits sampled
@@ -81,11 +81,39 @@ async def test_ps2_pb_inhibit_mid_frame(dut):
     cocotb.start_soon(host.run())
     set_ext(dut, PS2_CLK, 1)                   # release
     await ClockCycles(dut.clk, us(100))
-    await h.push([0x5A])                       # the host re-queues the byte (FLAG told it to)
+    await h.ctrl(run=1, clr=1)                 # the host clears the (sticky) status FLAG ...
+    await h.push([0x5A])                       # ... and queues the byte again
     for _ in range(50):
         if host.bytes:
             break
         await ClockCycles(dut.clk, us(200))
     assert host.bytes == [0x5A] and not host.errors, (host.bytes, host.errors[:3])
-    await ClockCycles(dut.clk, us(100))
-    assert not (await h.status()) & ST_FLAG, 'FLAG should clear after a frame is delivered'
+    sts = []
+    for _ in range(10):
+        await ClockCycles(dut.clk, us(100))
+        sts.append(await h.status())
+    dut._log.info(f'status after delivery, every 100 us: {[hex(x) for x in sts]}; pins oe {int(dut.uio_oe.value):#04x}')
+    assert not any(x & ST_FLAG for x in sts), f'FLAG set again although the retry was delivered: {[hex(x) for x in sts]}'
+
+
+@cocotb.test(timeout_time=80, timeout_unit="ms")
+async def test_ps2_pb_command_then_reply(dut):
+    """The host -> device path, now in words 64 and up: the host sends 0xFF, 0xED, 0x02 (each ACKed, data and
+    parity/stop status reach the MCU) and the MCU answers 0xFA (and 0xAA) as device -> host frames."""
+    h = await pb_setup(dut)
+    for cmd, reply in ((0xFF, [0xFA, 0xAA]), (0xED, [0xFA]), (0x02, [0xFA])):
+        sender = Ps2HostSender(dut)
+        assert await sender.send(cmd) and not sender.errors, sender.errors[:3]
+        d, st = await ps2_pop2(h)
+        assert d == cmd and st >> 6 == (1 << 1) | (1 - (bin(cmd).count('1') & 1)), (hex(d), bin(st))
+        rx = Ps2Host(dut)
+        task = cocotb.start_soon(rx.run())
+        await h.push(reply)
+        for _ in range(100):
+            if len(rx.bytes) == len(reply):
+                break
+            await ClockCycles(dut.clk, us(100))
+        await ClockCycles(dut.clk, us(200))
+        task.cancel()
+        assert rx.bytes == reply and not rx.errors, (rx.bytes, rx.errors[:3])
+    assert not (await h.status()) & ST_FLAG

@@ -44,7 +44,7 @@ Existing suites on this RTL: see `logs/imem_rtl_*.log`.
 
 * The firmware destuffs on its own. Stuff bits are sampled with `tst`, so they reach neither the ISR nor the CRC. A stuff bit with the wrong level is a stuff error.
 * It counts destuffed bits. After the 19 header bits it turns DLC into a bit count (8 * DLC + 15 to go) with three `in` instructions and `movx`. When the CRC field ends, `crc zero` decides.
-* Good CRC: dominant ACK slot, status byte 0x00 to the host. Bad CRC: no ACK, status 0x01, and a 6-bit error flag starting right after the ACK delimiter. Stuff error: a 6-bit error flag from the next bit on (not yet covered by a test).
+* Good CRC: dominant ACK slot, status byte 0x00 to the host. Bad CRC: no ACK, status 0x01, and a 6-bit error flag starting right after the ACK delimiter. Stuff error: a 6-bit error flag from the next bit on.
 * Every path from one sample to the next is 32 ticks. The pass ends are the tight ones (the header end uses all 32).
 * Limits: base frames only (IDE 0); DLC 0..8; remote frames only with DLC 0; hard sync on SOF only (same as can_rx.pe); no error counters or fault confinement; no overload frames. It does not push the frame contents. Run can_rx.pe on engine 1 for those (not tested together yet).
 
@@ -54,11 +54,24 @@ Tests (simulation, `test/test_can_node.py`, the CAN bus model from test_protocol
 * `test_can_node_random_frames`: 5 random frames (seed 1213, DLC 0..8). Log: logs/can_node_random_frames.log
 * `test_can_node_bad_crc_no_ack`: 3 frames with one CRC bit flipped. Not ACKed, status 0x01, 6 dominant bits right after the ACK delimiter, and the next good frame is ACKed. Log: logs/can_node_bad_crc_no_ack.log
 * Negative control: the firmware changed to ACK without looking at the CRC (`jmp lb ACK` to `jmp ACK`) must fail the bad-CRC test. Log: logs/can_node_negctl_always_ack.log
-* Mutation run: started 2026-12-13 evening (tools/fw_mutants.py, which now assembles for 128 words; 64-word firmware assembles the same as before). Log logs/fw_mutants_can_node_1213.log; report docs/fw_mutants_can_node.md when it finishes.
+* `test_can_node_stuff_error_flag` (added 2026-12-14): a frame with its first stuff bit replaced (six dominant bits in a row). The chip drives TXD dominant once, starting 6.0 bits after SOF (the bit after the violation) for 6 bits, pushes no status byte, and ACKs a good frame afterwards. Log: logs/can_node_stuff_error_flag.log. Negative control: firmware that ignores a bad stuff bit after five dominant bits (`jmp lb Dst_ok` to `jmp Dst_ok`) fails it ("chip TXD dominant intervals: []"), log logs/can_node_negctl_ignore_stuff.log. Only the after-five-dominant case is tested; the after-five-recessive path is the mirror image and has no test of its own.
+* Mutation run (simulation, tools/fw_mutants.py against the good-frame and bad-CRC tests, finished 2026-12-13 20:51 CST): **166 of 312 mutants killed, 146 survived**; 58 more were rejected by the assembler and are not counted. Of the survivors, 100 add one tick of delay, 20 remove one, and 26 are other kinds. With 32 ticks per bit and the sample at tick 24, many one-tick changes stay inside the bit, so the tests cannot see them; that is an argument, not a proof, and the survivors have not been triaged one by one. The stuff-error test was written after this run. Report: [fw_mutants_can_node.md](fw_mutants_can_node.md), log logs/fw_mutants_can_node_1213.log.
+
+## PS/2 with a per-bit inhibit check (firmware/ps2_device_pb.pe, 2026-12-14)
+
+78 words, so it needs this memory: the host-to-device part sits in words 64 and up. It is ps2_device_bidir.pe with one change in the device-to-host direction. Right after releasing CLK for clocks 2 to 11 the device reads CLK back. If the host is holding it low, the device lets go of DATA and CLK straight away, pulses the core flag (the status FLAG latches until the host clears it with control bit 2), and goes back to waiting for the bus. The byte is lost, so the host queues it again. The CLK phases are still exactly 40 us high and 40 us low.
+
+Tests (simulation, `test/test_ps2_perbit.py`, the PS/2 host models from test_protocols.py):
+
+* `test_ps2_pb_scancodes`: six bytes with no inhibit. Framing, parity, DATA timing correct; every CLK phase 40 us. Log: logs/ps2_pb_scancodes.log
+* `test_ps2_pb_inhibit_mid_frame`: the host pulls CLK low after four clocks. 100 us later and for the next 200 us the device drives neither line; FLAG is set. The host releases, clears FLAG and queues the byte again; it arrives intact and FLAG stays clear. Log: logs/ps2_pb_inhibit_mid_frame.log
+* `test_ps2_pb_command_then_reply`: host-to-device commands 0xFF, 0xED, 0x02 (data and parity/stop status reach the MCU) with device replies 0xFA/0xAA, so the moved host-to-device code still works. Log: logs/ps2_pb_command_then_reply.log
+* Negative control: the old ps2_device_bidir.pe in the mid-frame inhibit test fails ("device still drives CLK during inhibit"). Log: logs/ps2_pb_negctl_old_fw.log
+
+Not covered: only one inhibit point (after the fourth clock) is simulated; there is no formal proof for this firmware (the windows in ps2_inhibit_formal.md are for ps2_device_bidir.pe); an inhibit during a host-to-device transfer still isn't handled; no mutation run yet.
 
 ## What is not done
 
-* The PS/2 per-bit inhibit fix is not written yet; it now has room (128 words).
 * Layout, precheck and gate-level results for this version are pending; see `PLAN.md`.
 
 ## Update, 2026-12-13 evening

@@ -1,0 +1,50 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797254213
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_ps2_perbit.test_ps2_pb_inhibit_mid_frame (1/1)
+                                                            The host pulls CLK low after the device has clocked out 4 bits. Within one CLK phase the device must let
+   187.51ns WARNING  py.warnings                        /workspace/asic-imem/test/test_ps2_perbit.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/asic-imem/firmware/ps2_device_bidir.pe' mode='r' encoding='UTF-8'>
+                                                          await load128(h, fill(assemble(open(FW).read(), depth=128)))
+1591655.10ns WARNING  ..st test_ps2_pb_inhibit_mid_frame device still drives CLK during inhibit
+                                                        assert not ((64 >> 6) & 1)
+                                                        Traceback (most recent call last):
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/regression.py", line 376, in func
+                                                            await with_timeout(f(*args, **kwargs), *timeout)
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 405, in with_timeout
+                                                            res = await First(timeout_timer, trigger)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 194, in _wait
+                                                            return completed[0].result()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_extended_awaitables.py", line 64, in _wait_callback
+                                                            return await trigger
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 543, in __await__
+                                                            return self.result()
+                                                                   ^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/task.py", line 504, in result
+                                                            return cast("Outcome[ResultType]", self._outcome).get()
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/_outcomes.py", line 55, in get
+                                                            raise self.error
+                                                          File "/workspace/asic-imem/test/test_ps2_perbit.py", line 77, in test_ps2_pb_inhibit_mid_frame
+                                                            assert not (oe >> PS2_CLK) & 1, 'device still drives CLK during inhibit'
+                                                        AssertionError: device still drives CLK during inhibit
+                                                        assert not ((64 >> 6) & 1)
+1591655.10ns WARNING  cocotb.regression                  test_ps2_perbit.test_ps2_pb_inhibit_mid_frame failed
+1591655.10ns INFO     cocotb.regression                  *******************************************************************************************************
+                                                        ** TEST                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************************
+                                                        ** test_ps2_perbit.test_ps2_pb_inhibit_mid_frame   FAIL     1591655.10           4.05     392771.99  **
+                                                        *******************************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                             1591655.10           4.06     391567.90  **
+                                                        *******************************************************************************************************
+VCD info: dumping is suppressed.

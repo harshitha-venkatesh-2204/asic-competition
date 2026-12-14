@@ -49,7 +49,7 @@ An AI assistant (Grok Bot) wrote most of the RTL, including the whole USB block,
 * Nothing has run on silicon or an FPGA. Everything is simulation, formal proof and the layout flow.
 * USB at full speed through Tiny Tapeout's pads is electrically unproven; low speed is the safer claim.
 * CAN ACK and error frames: added on 2026-12-13 with the CRC-15 unit of PR #67 (`firmware/can_node.pe`, simulation only, `test_can_node`: 10 good frames ACKed, 3 bad-CRC frames not ACKed and answered with an error flag). Limits: base frames, DLC 0..8, remote frames only with DLC 0, no error counters. The transmitter is unchanged: The host does stuffing and the CRC. Since 2026-12-01 the transmitter reads through end-of-frame bit 7 (one-instruction firmware fix), so the host sees a late error flag and retransmits; the chip does not retransmit by itself.
-* PS/2 in both directions checks for host inhibit before each frame, not each bit (exact windows in [`ps2_inhibit_formal.md`](ps2_inhibit_formal.md)).
+* PS/2 in both directions (64-word firmware) checks for host inhibit before each frame, not each bit (exact windows in [`ps2_inhibit_formal.md`](ps2_inhibit_formal.md)). With PR #67, `ps2_device_pb.pe` checks before every device-to-host bit and aborts the frame (simulation only; host-to-device transfers still are not abortable).
 * Mutation survivors marked harmless are arguments; only the ones marked "proved" are proofs.
 * Sign-off and test runs are local, not CI.
 
