@@ -1,0 +1,104 @@
+# PS/2 device, both directions, with a per-bit host-inhibit check (2026-12-14; 78 words, so it needs the
+# 128-word imem of PR #67: the host -> device part sits in words 64 and up). Same as ps2_device_bidir.pe otherwise. CLK = P6, DATA = P7, open drain.
+# Tick = 10 us (clkdiv 479 at 48 MHz). Every CLK phase the device generates is 4 ticks = 40 us.
+#
+# Device -> host: as ps2_device.pe (start 0, 8 data LSB first, odd parity, stop 1; DATA changes
+# mid-high; the host samples on the falling edge).
+# Host -> device (a command such as 0xFF reset, 0xED set LEDs): the host inhibits (CLK low
+# >= 100 us), pulls DATA low (request-to-send) and releases CLK. The device sees CLK high with
+# DATA low, generates 11 clocks and samples DATA 20 us after each rising edge (the host changes
+# DATA while CLK is low): 8 data bits, parity, stop. After the stop bit it drives DATA low (ACK)
+# for the 11th clock, then releases both lines.
+# The RX FIFO gets 2 bytes per command: the data byte, then a status byte with
+# bit 6 = parity bit and bit 7 = stop bit as sampled. The ISA has no XOR, so the host MCU checks
+# odd parity and the stop bit itself (and answers 0xFE "resend" on an error, as a keyboard does).
+# Priority: a host request-to-send is checked before every frame the device sends.
+# Per-bit inhibit: before each of clocks 2..11 of a device -> host frame, right after releasing CLK, the device
+# reads CLK back. If the host is holding it low, the device releases DATA and CLK at once, sets FLAG (the byte was
+# not delivered; the host queues it again) and goes back to top, which handles a request-to-send. FLAG is cleared
+# after the next frame completes. Clock 1 is covered by the wait before the start bit, as before.
+.pin CLK 6
+.pin DATA 7
+        set pin CLK 0
+        set pin DATA 0
+top:    wait 1 CLK            # host inhibit: wait until CLK is released
+        in DATA               # DATA low while CLK is released = host request-to-send
+        jmp lb chktx
+        far 1
+        jmp rx
+chktx:  jmp !txe send         # a byte to send?
+        jmp top
+send:   pull
+        wait 1 CLK            # host inhibit: wait until CLK is released
+        set oe DATA 1 [1]     # start bit 0, set while CLK is high
+        set oe CLK 1 [2]      # CLK falls: host samples start bit; 4 ticks low
+        set x 7
+bitE:   set oe CLK 0          # CLK rises (released); 4 ticks high
+        tst CLK               # per-bit inhibit check: is the host holding CLK low?
+        jmp lb okE
+        jmp abort
+okE:    out DATA od           # data bit (release = 1), 30 us after the rise, 10 us before the fall
+        set oe CLK 1          # CLK falls: host samples; 4 ticks low
+        in DATA               # read back -> LB
+        jmp lb oE             # a 1: ones so far become odd
+eE:     jmp x-- bitE
+parE:   set oe CLK 0          # even number of ones: parity bit 1
+        tst CLK
+        jmp lb pE2
+        jmp abort
+pE2:    set oe DATA 0
+        set oe CLK 1 [2]
+        jmp stop
+bitO:   set oe CLK 0
+        tst CLK
+        jmp lb okO
+        jmp abort
+okO:    out DATA od
+        set oe CLK 1
+        in DATA
+        jmp lb eE             # a 1: back to even
+oE:     jmp x-- bitO
+parO:   set oe CLK 0          # odd number of ones: parity bit 0
+        tst CLK
+        jmp lb pO2
+        jmp abort
+pO2:    set oe DATA 1
+        set oe CLK 1 [2]
+        jmp stop
+stop:   set oe CLK 0
+        tst CLK
+        jmp lb st2
+        jmp abort
+st2:    set oe DATA 0         # stop bit 1
+        set oe CLK 1 [3]      # last falling edge; 4 ticks low
+        set oe CLK 0          # release CLK: bus idle (both lines high)
+        flag 0                # frame delivered
+        jmp top
+abort:  set oe DATA 0         # host inhibit in the middle of a frame: let go of both lines
+        set oe CLK 0
+        flag 1                # the byte was not delivered
+        jmp top
+        halt                  # pad page 0 to 64 words
+        halt                  # pad page 0 to 64 words
+        halt                  # pad page 0 to 64 words
+        halt                  # pad page 0 to 64 words
+        halt                  # pad page 0 to 64 words
+rx:     set x 7               # host -> device
+        set oe CLK 1 [3]      # 1st falling edge (start bit = the host's DATA low); 4 ticks low
+rbit:   set oe CLK 0 [1]      # CLK rises
+        in DATA [1]           # sample 20 us after the rise; 4 ticks high
+        set oe CLK 1 [2]      # CLK falls (2nd..9th): the host sets the next bit; low = 3 + jmp = 4
+        jmp x-- rbit
+        set oe CLK 0          # rise after the 9th fall: parity
+        push                  # data byte -> RX FIFO
+        in DATA [1]           # parity, 20 us after the rise
+        set oe CLK 1 [3]      # 10th falling edge
+        set oe CLK 0 [1]      # rise after the 10th fall: stop bit
+        in DATA               # stop, 20 us after the rise
+        set oe DATA 1         # ACK: drive DATA low while CLK is high (30 us after the rise)
+        set oe CLK 1 [3]      # 11th falling edge: the host sees the ACK
+        set oe CLK 0 [1]      # CLK released
+        set oe DATA 0         # DATA released 20 us after the rise
+        push                  # status byte: bit 7 stop, bit 6 parity
+        far 0
+        jmp top

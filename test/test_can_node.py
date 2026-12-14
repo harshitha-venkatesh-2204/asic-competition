@@ -9,7 +9,7 @@ import random
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
-from test import setup, ST_RX_EMPTY
+from test import setup, bus, ST_RX_EMPTY
 from peasm import assemble
 from test_protocols import CanNode, can_frame, can_stuff, CAN_BIT, CLK_PS
 from test_imem_crc import load128, fill
@@ -92,5 +92,49 @@ async def test_can_node_bad_crc_no_ack(dut):
         e = f['end'] + 3
         assert raw[f['end'] + 1] == 1 and raw[f['end'] + 2] == 1
         assert raw[e:e + 6] == [0] * 6, f'error flag: {raw[e:e + 8]}'
+    f, got = await send(h, node, 0x321, [1, 2, 3])
+    check_good(f, got, 0x321, [1, 2, 3])
+
+
+@cocotb.test(timeout_time=60, timeout_unit="ms")
+async def test_can_node_stuff_error_flag(dut):
+    """A frame with a missing stuff bit (six dominant bits in a row) gets a 6-bit error flag from the chip,
+    starting at the next bit, no status byte, and the node takes a good frame afterwards."""
+    h, node = await node_setup(dut)
+    raw = can_stuff(can_frame(0x000, []))
+    assert raw[:6] == [0, 0, 0, 0, 0, 1]          # SOF + 4 ID zeros, then the stuff bit
+    raw[5] = 0                                     # stuff violation at raw bit 5
+    lows, state = [], {'sof': None, 'prev': 1, 'start': None}
+
+    async def watch():
+        cyc = 0
+        while True:
+            await ClockCycles(dut.clk, 1)
+            cyc += 1
+            b = bus(dut)
+            if state['sof'] is None and not (b >> 1) & 1:
+                state['sof'] = cyc
+            t = b & 1
+            if t != state['prev']:
+                if t == 0:
+                    state['start'] = cyc
+                else:
+                    lows.append((state['start'], cyc))
+                state['prev'] = t
+    cocotb.start_soon(watch())
+    node.send(0x000, [], start='now')
+    node.tx = raw + [1, 1, 1] + [1] * 7
+    for _ in range(60):
+        await ClockCycles(dut.clk, CAN_BIT)
+        if node.errors:
+            node.tx = None                         # do not let the model retransmit
+            break
+    await ClockCycles(dut.clk, 20 * CAN_BIT)
+    assert len(lows) == 1, f'chip TXD dominant intervals: {lows}'
+    s, e = lows[0][0] - state['sof'], lows[0][1] - lows[0][0]
+    assert abs(s - 6 * CAN_BIT) < CAN_BIT // 4, f'error flag starts {s / CAN_BIT:.2f} bits after SOF, expected 6'
+    assert abs(e - 6 * CAN_BIT) < CAN_BIT // 4, f'error flag lasts {e / CAN_BIT:.2f} bits, expected 6'
+    assert (await h.status()) & ST_RX_EMPTY, 'no status byte expected for a stuff error'
+    node.errors.clear()
     f, got = await send(h, node, 0x321, [1, 2, 3])
     check_good(f, got, 0x321, [1, 2, 3])
