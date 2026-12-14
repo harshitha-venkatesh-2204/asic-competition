@@ -1,0 +1,19 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797206665
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_can_node.test_can_node_acks_good_frames (1/1)
+                                                            Five frames (heavy stuffing both ways, 0 and 8 data bytes): ACK slot dominant, status 0x00.
+   187.51ns WARNING  py.warnings                        /workspace/asic-imem/test/test_can_node.py:23: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/asic-imem/test/../firmware/can_node.pe' mode='r' encoding='UTF-8'>
+                                                          await load128(h, fill(assemble(open(FW).read(), depth=128)))
+4969013.17ns INFO     cocotb.regression                  test_can_node.test_can_node_acks_good_frames passed
+4969013.17ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                        ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************
+                                                        ** test_can_node.test_can_node_acks_good_frames   PASS     4969013.17          20.35     244226.72  **
+                                                        ******************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                            4969013.17          20.35     244182.90  **
+                                                        ******************************************************************************************************
+VCD info: dumping is suppressed.

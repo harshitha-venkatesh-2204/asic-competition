@@ -1,0 +1,19 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797206666
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_can_node.test_can_node_bad_crc_no_ack (1/1)
+                                                            Negative control: the same frames with one CRC bit flipped are not ACKed; status 0x01 and a
+   187.51ns WARNING  py.warnings                        /workspace/asic-imem/test/test_can_node.py:23: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/asic-imem/test/../firmware/can_node.pe' mode='r' encoding='UTF-8'>
+                                                          await load128(h, fill(assemble(open(FW).read(), depth=128)))
+3599969.36ns INFO     cocotb.regression                  test_can_node.test_can_node_bad_crc_no_ack passed
+3599969.36ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_can_node.test_can_node_bad_crc_no_ack   PASS     3599969.36          15.66     229952.33  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          3599969.36          15.66     229897.11  **
+                                                        ****************************************************************************************************
+VCD info: dumping is suppressed.

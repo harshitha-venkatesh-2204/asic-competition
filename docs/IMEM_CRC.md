@@ -38,9 +38,26 @@ All of these use encodings of the old MISC `nop` slot that no program used, so e
 
 Existing suites on this RTL: see `logs/imem_rtl_*.log`.
 
+## CAN node that checks and ACKs (firmware/can_node.pe)
+
+124 of the 128 words. TXD on P0, RXD on P1, clkdiv 11 at 48 MHz (32 ticks per bit at 125 kbit/s, sample at 75 %).
+
+* The firmware destuffs on its own. Stuff bits are sampled with `tst`, so they reach neither the ISR nor the CRC. A stuff bit with the wrong level is a stuff error.
+* It counts destuffed bits. After the 19 header bits it turns DLC into a bit count (8 * DLC + 15 to go) with three `in` instructions and `movx`. When the CRC field ends, `crc zero` decides.
+* Good CRC: dominant ACK slot, status byte 0x00 to the host. Bad CRC: no ACK, status 0x01, and a 6-bit error flag starting right after the ACK delimiter. Stuff error: a 6-bit error flag from the next bit on (not yet covered by a test).
+* Every path from one sample to the next is 32 ticks. The pass ends are the tight ones (the header end uses all 32).
+* Limits: base frames only (IDE 0); DLC 0..8; remote frames only with DLC 0; hard sync on SOF only (same as can_rx.pe); no error counters or fault confinement; no overload frames. It does not push the frame contents. Run can_rx.pe on engine 1 for those (not tested together yet).
+
+Tests (simulation, `test/test_can_node.py`, the CAN bus model from test_protocols.py, with the model node's own ACK turned off so only the chip can ACK):
+
+* `test_can_node_acks_good_frames`: 5 frames, including 0x000 with 8 zero bytes and 0x7FF with 0xFF (heavy stuffing both ways) and an empty frame. All ACKed, status 0x00, nothing dominant after the ACK slot. Log: logs/can_node_acks_good_frames.log
+* `test_can_node_random_frames`: 5 random frames (seed 1213, DLC 0..8). Log: logs/can_node_random_frames.log
+* `test_can_node_bad_crc_no_ack`: 3 frames with one CRC bit flipped. Not ACKed, status 0x01, 6 dominant bits right after the ACK delimiter, and the next good frame is ACKed. Log: logs/can_node_bad_crc_no_ack.log
+* Negative control: the firmware changed to ACK without looking at the CRC (`jmp lb ACK` to `jmp ACK`) must fail the bad-CRC test. Log: logs/can_node_negctl_always_ack.log
+* Mutation run: started 2026-12-13 evening (tools/fw_mutants.py, which now assembles for 128 words; 64-word firmware assembles the same as before). Log logs/fw_mutants_can_node_1213.log; report docs/fw_mutants_can_node.md when it finishes.
+
 ## What is not done
 
-* The CAN firmware does not use the CRC unit yet, so the node still can't acknowledge other nodes' frames or send error frames. The known-limit line about CAN stays until a receiver that checks and ACKs frames is written and tested. The hardware piece it needs is now in place.
 * The PS/2 per-bit inhibit fix is not written yet; it now has room (128 words).
 * Layout, precheck and gate-level results for this version are pending; see `PLAN.md`.
 
