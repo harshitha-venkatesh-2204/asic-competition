@@ -1,0 +1,78 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797195377
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_usb.test_usb_fs_enumeration (1/9)
+                                                            Full-speed: reset, GET_DESCRIPTOR(device) over 3 packets with toggles, SET_ADDRESS,
+216740.00ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+216740.00ns INFO     cocotb.regression                  test_usb.test_usb_fs_enumeration passed
+216740.00ns INFO     cocotb.regression                  running test_usb.test_usb_ls_enumeration (2/9)
+                                                            Same sequence at low speed (inverted J/K, 32 clocks per bit).
+1823980.00ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+1823980.00ns INFO     cocotb.regression                  test_usb.test_usb_ls_enumeration passed
+1823980.00ns INFO     cocotb.regression                  running test_usb.test_usb_error_handling (3/9)
+                                                            Lost ACK -> identical retransmission; bad CRC5/CRC16 and bit errors -> silence;
+2026600.00ns INFO     cocotb.regression                  test_usb.test_usb_error_handling passed
+2026600.00ns INFO     cocotb.regression                  running test_usb.test_usb_random_out_packets (4/9)
+                                                            200 random OUT data packets (incl. all-ones payloads that force maximal bit stuffing):
+4112360.00ns INFO     cocotb.tb                          random OUT packets: 134 ACKed, 66 corrupted & ignored
+4112360.00ns INFO     cocotb.regression                  test_usb.test_usb_random_out_packets passed
+4112360.00ns INFO     cocotb.regression                  running test_usb.test_usb_chapter9_requests (5/9)
+                                                            USB 2.0 chapter-9 corner cases added after the human-style review (docs/AI_USB.md):
+4461640.00ns INFO     cocotb.regression                  test_usb.test_usb_chapter9_requests passed
+4461640.00ns INFO     cocotb.regression                  running test_usb.test_usb_bus_robustness (6/9)
+                                                            Line-level robustness: SYNC+EOP with no PID, SOF tokens and unsolicited ACKs are ignored
+5058940.00ns INFO     cocotb.regression                  test_usb.test_usb_bus_robustness passed
+5058940.00ns INFO     cocotb.regression                  running test_usb.test_usb_line_impairments (7/9)
+                                                            Full enumeration with D+/D- skew (1-clock SE0/SE1 glitch on every J<->K edge, random order)
+5275800.01ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+5275800.01ns INFO     cocotb.tb                          FS drift +0.25%: enumerated through 1025 skewed edges
+5492460.01ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+5492460.01ns INFO     cocotb.tb                          FS drift -0.25%: enumerated through 1025 skewed edges
+7113440.01ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+7113440.01ns INFO     cocotb.tb                          LS drift +1.50%: enumerated through 1025 skewed edges
+8706940.01ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+8706940.01ns INFO     cocotb.tb                          LS drift -1.50%: enumerated through 1025 skewed edges
+8926220.01ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+8926220.01ns INFO     cocotb.tb                          FS drift +2.00%: enumerated through 1025 skewed edges
+9140460.01ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+9140460.01ns INFO     cocotb.tb                          FS drift -2.00%: enumerated through 1025 skewed edges
+10766080.01ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+10766080.01ns INFO     cocotb.tb                          LS drift +2.00%: enumerated through 1025 skewed edges
+12354940.01ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+12354940.01ns INFO     cocotb.tb                          LS drift -2.00%: enumerated through 1025 skewed edges
+12354940.01ns INFO     cocotb.regression                  test_usb.test_usb_line_impairments passed
+12354940.01ns INFO     cocotb.regression                  running test_usb.test_usb_mutation_gaps (8/9)
+                                                            Checks added for survivors of the automated USB mutation campaign (tools/mutate_usb_auto.py,
+12887020.01ns INFO     cocotb.tb                          FS: reply inter-packet delay 3.50..3.50 bit times over 49 replies
+17025300.01ns INFO     cocotb.tb                          LS: reply inter-packet delay 3.06..3.06 bit times over 49 replies
+17025300.01ns INFO     cocotb.regression                  test_usb.test_usb_mutation_gaps passed
+17025300.01ns INFO     cocotb.regression                  running test_usb.test_usb_resync_margins (9/9)
+                                                            Receiver timing recovery without D+/D- skew, and the SYNC acceptance rule (2026-11-01, written
+17244580.01ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+17244580.01ns INFO     cocotb.tb                          FS drift +2.00%, no skew: enumerated
+17458820.01ns INFO     cocotb.tb                          enumerated (FS), device counted 37 good packets; reply inter-packet delay 3.50..3.50 bit times
+17458820.01ns INFO     cocotb.tb                          FS drift -2.00%, no skew: enumerated
+19084440.01ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+19084440.01ns INFO     cocotb.tb                          LS drift +2.00%, no skew: enumerated
+20673300.01ns INFO     cocotb.tb                          enumerated (LS), device counted 37 good packets; reply inter-packet delay 3.06..3.06 bit times
+20673300.01ns INFO     cocotb.tb                          LS drift -2.00%, no skew: enumerated
+20952020.01ns INFO     cocotb.regression                  test_usb.test_usb_resync_margins passed
+20952020.01ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_usb.test_usb_fs_enumeration       PASS      216740.00           0.84     257668.84  **
+                                                        ** test_usb.test_usb_ls_enumeration       PASS     1607240.00           7.69     209075.80  **
+                                                        ** test_usb.test_usb_error_handling       PASS      202620.00           1.59     127636.27  **
+                                                        ** test_usb.test_usb_random_out_packets   PASS     2085760.00           9.87     211354.41  **
+                                                        ** test_usb.test_usb_chapter9_requests    PASS      349280.00           1.30     268504.93  **
+                                                        ** test_usb.test_usb_bus_robustness       PASS      597300.00           2.58     231807.21  **
+                                                        ** test_usb.test_usb_line_impairments     PASS     7296000.00          32.18     226736.54  **
+                                                        ** test_usb.test_usb_mutation_gaps        PASS     4670360.00          17.71     263659.68  **
+                                                        ** test_usb.test_usb_resync_margins       PASS     3926720.00          14.63     268392.83  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=9 PASS=9 FAIL=0 SKIP=0                   20952020.01          88.40     237002.83  **
+                                                        **********************************************************************************************
+VCD info: dumping is suppressed.

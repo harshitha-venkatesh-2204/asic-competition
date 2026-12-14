@@ -1,0 +1,8 @@
+PNL(8x4_dual2) test:                                                         ** TESTS=23 PASS=22 FAIL=0 SKIP=1                       13514320.02         749.53      18030.38  **
+PNL(8x4_dual2) test_usb:                                                         ** TESTS=9 PASS=9 FAIL=0 SKIP=0                   20952020.01        3772.25       5554.25  **
+PNL(8x4_dual2) test_monitor:                                                         ** TESTS=14 PASS=14 FAIL=0 SKIP=0                                     29938920.01        3694.90       8102.78  **
+PNL(8x4_dual2) test_demo:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 3028930.26         183.79      16480.80  **
+PNL(8x4_dual2) test_protocols:                                                         ** TESTS=23 PASS=23 FAIL=0 SKIP=0                                  253402171.13       23292.55      10879.11  **
+DONE
+GL DUAL DONE Mon Dec 14 04:36:35 CST 2026
+PNL(8x4_dual2) test_dual:                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                   3869665.49         191.92      20162.88  **

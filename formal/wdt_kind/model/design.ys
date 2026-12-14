@@ -1,7 +1,7 @@
 # running in wdt_kind/src/
 read -formal wdt_stubs.sv
 read -formal project.v
-prep -top tt_um_hvenkatesh_protoemu
+prep -top tt_um_harshitha_venkatesh_2204_protoemu
 
 hierarchy -smtcheck
 rename -witness

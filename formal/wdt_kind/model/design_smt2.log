@@ -12,19 +12,19 @@
 Input filename: design_prep.il
 
 2. Executing HIERARCHY pass (managing design hierarchy).
-Attribute `top' found on module `tt_um_hvenkatesh_protoemu'. Setting top module to tt_um_hvenkatesh_protoemu.
+Attribute `top' found on module `tt_um_harshitha_venkatesh_2204_protoemu'. Setting top module to tt_um_harshitha_venkatesh_2204_protoemu.
 
 2.1. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
 Used module:     \usb_dev
 
 2.2. Analyzing design hierarchy..
-Top module:  \tt_um_hvenkatesh_protoemu
+Top module:  \tt_um_harshitha_venkatesh_2204_protoemu
 Used module:     $paramod\pe_core\AW=s32'00000000000000000000000000000110
 Used module:     \usb_dev
 Removed 0 unused modules.
-Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
+Module tt_um_harshitha_venkatesh_2204_protoemu directly or indirectly contains formal properties -> setting "keep" attribute.
 
 3. Executing FORMALFF pass.
 
@@ -45,36 +45,37 @@ Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properti
         7 cells
         7   $anyseq
 
-=== tt_um_hvenkatesh_protoemu ===
+=== tt_um_harshitha_venkatesh_2204_protoemu ===
 
         +----------Local Count, excluding submodules.
         | 
-      441 wires
-     2220 wire bits
-      130 public wires
-      659 public wire bits
+      561 wires
+     2800 wire bits
+      167 public wires
+      871 public wire bits
         8 ports
        43 port bits
-      410 cells
+      511 cells
         5   $add
-        2   $and
-       41   $anyinit
+        6   $and
+       48   $anyinit
         7   $assert
         2   $assume
-       26   $eq
+       28   $eq
         3   $ff
         3   $ge
         2   $le
-        8   $logic_and
-       15   $logic_not
-       16   $logic_or
-      274   $mux
+       14   $logic_and
+       16   $logic_not
+       17   $logic_or
+      351   $mux
         3   $ne
-        1   $not
+        2   $not
+        2   $or
         1   $reduce_bool
         1   $reduce_or
-        2 submodules
-        1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        3 submodules
+        2   $paramod\pe_core\AW=s32'00000000000000000000000000000110
         1   usb_dev
 
 === usb_dev ===
@@ -94,42 +95,43 @@ Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properti
 
         +----------Count including submodules.
         | 
-      422 tt_um_hvenkatesh_protoemu
+      530 tt_um_harshitha_venkatesh_2204_protoemu
         7 $paramod\pe_core\AW=s32'00000000000000000000000000000110
         5 usb_dev
 
         +----------Count including submodules.
         | 
-      500 wires
-     2578 wire bits
-      189 public wires
-     1017 public wire bits
-       55 ports
-      267 port bits
+      660 wires
+     3454 wire bits
+      266 public wires
+     1525 public wire bits
+       88 ports
+      457 port bits
         - memories
         - memory bits
         - processes
-      422 cells
+      530 cells
         5   $add
-        2   $and
-       41   $anyinit
-       12   $anyseq
+        6   $and
+       48   $anyinit
+       19   $anyseq
         7   $assert
         2   $assume
-       26   $eq
+       28   $eq
         3   $ff
         3   $ge
         2   $le
-        8   $logic_and
-       15   $logic_not
-       16   $logic_or
-      274   $mux
+       14   $logic_and
+       16   $logic_not
+       17   $logic_or
+      351   $mux
         3   $ne
-        1   $not
+        2   $not
+        2   $or
         1   $reduce_bool
         1   $reduce_or
-        2 submodules
-        1   $paramod\pe_core\AW=s32'00000000000000000000000000000110
+        3 submodules
+        2   $paramod\pe_core\AW=s32'00000000000000000000000000000110
         1   usb_dev
 
 6. Executing SMT2 backend.
@@ -139,8 +141,8 @@ Module tt_um_hvenkatesh_protoemu directly or indirectly contains formal properti
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module usb_dev.
 Creating SMT-LIBv2 representation of module $paramod\pe_core\AW=s32'00000000000000000000000000000110.
-Creating SMT-LIBv2 representation of module tt_um_hvenkatesh_protoemu.
+Creating SMT-LIBv2 representation of module tt_um_harshitha_venkatesh_2204_protoemu.
 
-End of script. Logfile hash: 6155b984ee, time: 0.02s, user: 0.01s, system: 0.01s, MEM: 18.66 MB peak
+End of script. Logfile hash: a0c54436bb, time: 0.01s, user: 0.01s, system: 0.01s, MEM: 19.10 MB peak
 Yosys 0.70+277 (git sha1 77dddbd66, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 71% 2x write_smt2 (0 sec), 19% 2x read_rtlil (0 sec), ...
+Time spent: 74% 2x write_smt2 (0 sec), 18% 2x read_rtlil (0 sec), ...
