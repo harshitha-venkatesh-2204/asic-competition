@@ -113,9 +113,9 @@ The design is the same RTL that passed on 6x4. Only the tile count in `info.yaml
 | hold slack, worst corner | +0.260 ns |
 | utilization | 20.5% of 1,208,170 µm² |
 | Tiny Tapeout precheck (KLayout DRC and 9 other checks) | all 10 pass |
-| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 11/11 |
+| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 21/21 |
 
-The placed-and-routed netlist was simulated with the 11 protocol tests that existed at the time. The later PS/2 and CAN tests ran on the earlier synthesized netlist only. The hardware didn't change in between, and firmware is loaded at run time, so I expect the same result, but I haven't run it.
+The sign-off above is for the renamed top module `tt_um_harshitha_venkatesh_2204_protoemu` (same RTL as before). The placed-and-routed netlist ran the 21 protocol tests that existed when the layout was made. The two Ethernet tests were added later and ran on the synthesized netlist only (2/2); the hardware did not change, and firmware loads at run time.
 
 This sign-off was run locally, with the same LibreLane version as the Tiny Tapeout GitHub action, because the action wasn't available. Tables and commands: [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md) and [`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md). A rebuild of the 6x4 version matches the last green CI run on every number I compared.
 
