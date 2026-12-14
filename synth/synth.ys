@@ -2,7 +2,7 @@
 # and gate-level simulation. Not a substitute for the Tiny Tapeout OpenROAD flow (no
 # placement, CTS, routing, parasitics). Run: tools/synth.sh
 read_verilog -DSYNTHESIS src/project.v src/pe_core.v src/pe_fifo.v src/usb_phy.v src/usb_dev.v
-synth -top tt_um_hvenkatesh_protoemu -flatten
+synth -top tt_um_harshitha_venkatesh_2204_protoemu -flatten
 dfflibmap -liberty /home/box/pdk/sg13g2_typ.lib
 abc -liberty /home/box/pdk/sg13g2_typ.lib -D 20000 -script synth/abc.script
 opt_clean -purge
