@@ -96,6 +96,10 @@ Same RTL as d412, with the top module renamed to `tt_um_harshitha_venkatesh_2204
 
 Every number matches the earlier 8x4 run, as expected for a rename.
 
+**Precheck (2026-12-13):** official TT precheck on the renamed GDS, `/workspace/hardening/precheck_rename.log`: "Precheck passed".
+
+**Post-PnR gate-level simulation (finished 2026-12-13 18:52 CST):** `/workspace/hardening/gl_8x4_rename.log` (ends "GL DONE"), netlist `runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v`, now committed as `test/gate_level_netlist.v`: engine 22 pass + 1 skipped by design (23 tests), USB 9/9, monitor 14/14, demo 1/1, protocols 21/21. No failures. Local run, not CI.
+
 ## Reproduce
 One-time setup and per-run commands are in the header of [`tools/harden_local.sh`](../tools/harden_local.sh). In short:
 ```
