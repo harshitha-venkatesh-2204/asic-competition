@@ -55,8 +55,8 @@ An AI assistant (Grok Bot) wrote most of the RTL, including the whole USB block,
 
 ## Before submitting (each needs Harshitha's OK)
 
-1. Merge the `top_module` rename to `tt_um_harshitha_venkatesh_2204_protoemu` ([PR #57](https://github.com/harshitha-venkatesh-2204/asic-competition/pull/57)) once its re-harden, precheck and gate-level runs pass, and fill in `discord` in `info.yaml` (only Harshitha knows the handle).
-1a. Decide whether to use the unused area (RTL options with estimates in `PLAN.md`, "Dec 13 competitive push"). Any RTL change means a new harden, precheck and full re-verify.
+1. Done 13 December: the `top_module` rename to `tt_um_harshitha_venkatesh_2204_protoemu` ([PR #57](https://github.com/harshitha-venkatesh-2204/asic-competition/pull/57)). Still open: fill in `discord` in `info.yaml` (only Harshitha knows the handle).
+1a. Done 13 December (Harshitha: "Do whichever will make us win"): a second engine, signed off locally on 14 December (35.7 % utilization, DRC/LVS/antenna/slew/cap 0, setup +8.36 ns, hold +0.250 ns, precheck passed, all gate-level suites pass; [`DUAL_ENGINE.md`](DUAL_ENGINE.md)). The 128-word memory and CRC-15 change (PR #67) is still being signed off.
 2. Decide whether to read the USB RTL (`src/usb_dev.v`, `src/usb_phy.v`) herself before submitting, and update the AI statement if she does.
 3. Make the repository public (the rules require a public link) from the Tiny Tapeout IHP template, so the GDS Action runs; check GDS, precheck and gl_test are green. This needs the Actions spending limit sorted out, or the custom-GDS route the FAQ allows for local hardening.
 4. Optional: record a short demo (for example the CAN arbitration waveform, or the demo-board script in simulation). Not required.

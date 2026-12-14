@@ -100,6 +100,28 @@ Every number matches the earlier 8x4 run, as expected for a rename.
 
 **Post-PnR gate-level simulation (finished 2026-12-13 18:52 CST):** `/workspace/hardening/gl_8x4_rename.log` (ends "GL DONE"), netlist `runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v`, now committed as `test/gate_level_netlist.v`: engine 22 pass + 1 skipped by design (23 tests), USB 9/9, monitor 14/14, demo 1/1, protocols 21/21. No failures. Local run, not CI.
 
+## Two engines, 8x4 (2026-12-13/14)
+
+The dual-engine RTL of branch `rtl/dec13-dual-engine` (commit 2325d80), hardened in `/workspace/hardening/proj_dual2`; flow log `/workspace/hardening/harden_8x4_dual2.log` (start 15:32 CST, `EXIT 0` 17:45 CST on 13 December). The first attempt (`proj_dual`) left 18 max-slew and 4 max-cap violations on long nets; this run adds wire-length buffering (500 µm), 30 % slew and cap repair margins and a repair pass after global routing (`src/config.json`). Numbers from `runs/wokwi/final/metrics.json`, copied to [`logs/dual2_8x4_metrics.json`](../logs/dual2_8x4_metrics.json).
+
+| metric | two engines, 8x4 |
+|---|---|
+| utilization (std cells) | 35.7 % (0.356874) of 1,208,170 µm² |
+| std cells / std-cell area | 22,926 / 431,165 µm² |
+| routing DRC / Magic DRC | 0 / 0 |
+| LVS errors, device and net differences | 0, 0, 0 |
+| antenna violating nets / pins | 0 / 0 |
+| setup WNS, worst corner | +8.36 ns, 0 violations |
+| hold WNS, worst corner | +0.250 ns, 0 violations |
+| max slew / max cap violations | 0 / 0 |
+| max fanout warnings | 208 |
+
+**Precheck:** official TT precheck, `/workspace/hardening/precheck_dual2.log`: "Precheck passed", `EXIT 0`.
+
+**Post-PnR gate-level simulation (finished 2026-12-14 04:36 CST):** `/workspace/hardening/gl_8x4_dual2.log` (ends "GL DUAL DONE"), netlist `runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v`, now committed as `test/gate_level_netlist.v`: engine 22 pass + 1 skipped by design (23 tests), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, two engines 2/2 (`gl_8x4_dual2_test_dual.out`). No failures. Local run, not CI.
+
+This is now the design of record. The one-engine layout above stays documented as the earlier sign-off.
+
 ## Reproduce
 One-time setup and per-run commands are in the header of [`tools/harden_local.sh`](../tools/harden_local.sh). In short:
 ```

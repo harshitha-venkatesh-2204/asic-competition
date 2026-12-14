@@ -102,20 +102,21 @@ Every proof has at least one negative control: a one-instruction firmware bug th
 
 ## 8x4 sign-off
 
-The design is the same RTL that passed on 6x4. Only the tile count in `info.yaml` changed to 8x4, and the logic fills about a fifth of the bigger area.
+This is the two-engine design (added 13 December 2026, [`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)) on 8x4 tiles. It fills about a third of the area.
 
 | check | result |
 |---|---|
 | LibreLane flow (IHP sg13cmos5l) | finished, exit 0 |
 | design-rule violations (Magic DRC, routing DRC), antenna violations | 0, 0, 0 |
 | LVS (layout matches the netlist) | clean |
-| setup slack, worst corner, 20.8 ns clock | +6.41 ns |
-| hold slack, worst corner | +0.260 ns |
-| utilization | 20.5% of 1,208,170 µm² |
+| max slew / max capacitance violations | 0 / 0 |
+| setup slack, worst corner, 20.8 ns clock | +8.36 ns |
+| hold slack, worst corner | +0.250 ns |
+| utilization | 35.7% of 1,208,170 µm² (22,926 cells) |
 | Tiny Tapeout precheck (KLayout DRC and 9 other checks) | all 10 pass |
-| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 21/21 |
+| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23 (Ethernet included), two engines 2/2 |
 
-The sign-off above is for the renamed top module `tt_um_harshitha_venkatesh_2204_protoemu` (same RTL as before). The placed-and-routed netlist ran the 21 protocol tests that existed when the layout was made. The two Ethernet tests were added later and ran on the synthesized netlist only (2/2); the hardware did not change, and firmware loads at run time.
+The sign-off above is for the two-engine design with top module `tt_um_harshitha_venkatesh_2204_protoemu`, hardened 13 December, precheck the same evening, gate-level runs finished 14 December 04:36 CST. The one-engine layout signed off before it (20.5 % utilization, setup +6.41 ns, hold +0.260 ns) is in [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md).
 
 This sign-off was run locally, with the same LibreLane version as the Tiny Tapeout GitHub action, because the action wasn't available. Tables and commands: [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md) and [`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md). A rebuild of the 6x4 version matches the last green CI run on every number I compared.
 

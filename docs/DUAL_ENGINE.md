@@ -49,7 +49,7 @@ Area after synthesis (LibreLane's Yosys step, same flow as the layout): 14,815 c
 
 The watchdog and monitor-mode proofs (`formal/wdt.sby`, k-induction and BMC) pass on the dual-engine top level ([log](../logs/dual_formal_wdt.log)).
 
-Layout, precheck and gate-level results for the dual-engine design are in `LOCAL_HARDENING.md` once the local runs finish. Until they pass, the one-engine layout signed off on 29 November stays the design of record.
+Layout (13 December, `/workspace/hardening/proj_dual2`): 35.7 % utilization, 22,926 cells, Magic and routing DRC 0, LVS clean, antenna 0, max slew and max cap 0, setup +8.36 ns and hold +0.250 ns in the worst corners ([metrics](../logs/dual2_8x4_metrics.json)). The first layout attempt had 18 slew and 4 cap violations on long nets, fixed with the repair settings in `src/config.json`. Tiny Tapeout precheck passed. Gate-level simulation of the placed-and-routed netlist (finished 14 December 04:36 CST): engine 22/23 with 1 skipped by design, USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, two engines 2/2. Details in [`LOCAL_HARDENING.md`](LOCAL_HARDENING.md). This is the design of record.
 
 ## Who did what
 
