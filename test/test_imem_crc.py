@@ -105,12 +105,17 @@ async def test_crc15_random_vs_reference(dut):
 
 
 def frames_mult8(rnd, k, stuffed):
-    """CAN frames whose (stuffed) SOF..CRC length is a multiple of 8, padded with nothing."""
+    """CAN frames whose SOF..CRC length is a multiple of 8: unstuffed frames get leading zero bits, stuffed ones are filtered."""
     out = []
     while len(out) < k:
         ident = rnd.randrange(1 << 11)
         data = [rnd.randrange(256) for _ in range(rnd.randrange(9))]
         bits = can_frame(ident, data)
+        if not stuffed:
+            # SOF..CRC is 34 + 8*DLC bits, so it is never a multiple of 8 (always 2 mod 8): without padding this
+            # loop never ends and the simulator hangs at zero sim time (seen 2026-12-14). CRC-15/CAN starts at 0,
+            # so leading zero bits leave the remainder unchanged: pad at the front.
+            bits = [0] * ((-len(bits)) % 8) + bits
         wire = can_stuff(bits) if stuffed else bits
         if len(wire) % 8 == 0:
             out.append((ident, data, bits, wire))

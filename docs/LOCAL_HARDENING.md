@@ -122,6 +122,30 @@ The dual-engine RTL of branch `rtl/dec13-dual-engine` (commit 2325d80), hardened
 
 This is now the design of record. The one-engine layout above stays documented as the earlier sign-off.
 
+## 128-word program memory + CRC-15, 8x4 (2026-12-14; branch rtl/dec13-imem-crc, PR #67)
+
+RTL commit e061372 (unchanged since), hardened twice.
+
+| run | config | result |
+|---|---|---|
+| proj_imem (2026-12-13/14) | slew repair margin 30 % | EXIT 0 but **fails the slew gate**: 2 max-slew violations on one net, slow corner 1.08 V 125 °C (2.58 vs 2.51 ns). Not used for sign-off. Its GL runs for the record only. |
+| **proj_imem2** (2026-12-14 07:02-14:03 CST, log /workspace/hardening/harden_8x4_imem2.log) | DESIGN_REPAIR_MAX_SLEW_PCT and GRT_DESIGN_REPAIR_MAX_SLEW_PCT 50 (committed in src/config.json) | EXIT 0, clean (logs/imem2_8x4_metrics.json) |
+
+proj_imem2 numbers, from final/metrics.json: Magic DRC 0, routing DRC 0, LVS 0 errors, antenna 0 nets / 0 pins, max slew 0, max cap 0,
+setup WNS +4.85 ns (0 violations), hold WNS +0.247 ns (0 violations), power-grid violations 0, utilization **67.8 %**, 45,108 std cells.
+(Two engines without the bigger memory: 35.7 %, setup +8.36 ns.)
+
+**Precheck:** official TT precheck on the proj_imem2 GDS, /workspace/hardening/precheck_imem2.log (finished 16:00 CST): "Precheck passed", 0 errors.
+
+**Post-PnR gate-level simulation: not done yet.** Queued in /workspace/hardening/chain_imem2_1214.sh after the record-only proj_imem GL
+(one GL at a time on this box). Output: /workspace/hardening/gl_8x4_imem2.log (ends "GL IMEM2 DONE"). PR #67 is not merged until every suite passes.
+
+Test fix found on the way (2026-12-14 evening): test_crc15_can_frames_check_to_zero never finished. Its frame picker looped forever looking
+for an unstuffed CAN frame whose length is a multiple of 8, but SOF..CRC is always 34 + 8 x DLC bits (2 mod 8). The loop never awaits, so the
+cocotb sim-time timeout never fired and the RTL runs sat at zero sim time for about 17 hours. Fixed by padding unstuffed frames with leading
+zero bits (CRC-15/CAN starts at 0, so the remainder is unchanged). RTL test_imem_crc now 5/5 in 12 s (logs/imem_rtl_test_imem_crc_1214.log).
+Without the fix the queued GL run of test_imem_crc would have hung the same way.
+
 ## Reproduce
 One-time setup and per-run commands are in the header of [`tools/harden_local.sh`](../tools/harden_local.sh). In short:
 ```

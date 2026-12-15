@@ -27,7 +27,7 @@ All of these use encodings of the old MISC `nop` slot that no program used, so e
 
 ## What is checked (RTL simulation)
 
-`test/test_imem_crc.py`, results in [`logs/imem_rtl_test_imem_crc.log`](../logs/imem_rtl_test_imem_crc.log):
+`test/test_imem_crc.py`, results in [`logs/imem_rtl_test_imem_crc_1214.log`](../logs/imem_rtl_test_imem_crc_1214.log) (5/5 pass, 2026-12-14):
 
 * CRC of ASCII "123456789" equals the published CRC-15/CAN check value, 0x059E.
 * Random bit strings match the software reference `can_crc15()`.
@@ -72,7 +72,7 @@ Not covered: only one inhibit point (after the fourth clock) is simulated; there
 
 ## What is not done
 
-* Layout, precheck and gate-level results for this version are pending; see `PLAN.md`.
+* Layout: clean on the second try (proj_imem2: DRC, LVS, antenna, slew and cap all 0; setup +4.85 ns, hold +0.247 ns; 67.8 % utilization) and the TT precheck passed. Post-PnR gate-level simulation is still pending. Details in [`LOCAL_HARDENING.md`](LOCAL_HARDENING.md).
 
 ## Update, 2026-12-13 evening
 
