@@ -118,17 +118,17 @@ The dual-engine RTL of branch `rtl/dec13-dual-engine` (commit 2325d80), hardened
 
 **Precheck:** official TT precheck, `/workspace/hardening/precheck_dual2.log`: "Precheck passed", `EXIT 0`.
 
-**Post-PnR gate-level simulation (finished 2026-12-14 04:36 CST):** `/workspace/hardening/gl_8x4_dual2.log` (ends "GL DUAL DONE"), netlist `runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v`, now committed as `test/gate_level_netlist.v`: engine 22 pass + 1 skipped by design (23 tests), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, two engines 2/2 (`gl_8x4_dual2_test_dual.out`). No failures. Local run, not CI.
+**Post-PnR gate-level simulation (finished 2026-12-14 04:36 CST):** `/workspace/hardening/gl_8x4_dual2.log` (ends "GL DUAL DONE"), netlist `runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v`, committed as `test/gate_level_netlist.v` at the time ([summary](../logs/gl_8x4_dual2_summary.log)): engine 22 pass + 1 skipped by design (23 tests), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, two engines 2/2 (`gl_8x4_dual2_test_dual.out`). No failures. Local run, not CI.
 
-This is now the design of record. The one-engine layout above stays documented as the earlier sign-off.
+This was the design of record from 14 to 17 December. Since 17 December the design of record is the 128-word memory + CRC-15 layout below, and `test/gate_level_netlist.v` is its placed-and-routed netlist. The one-engine layout above stays documented as the earlier sign-off.
 
-## 128-word program memory + CRC-15, 8x4 (2026-12-14; branch rtl/dec13-imem-crc, PR #67)
+## 128-word program memory + CRC-15, 8x4 (2026-12-14 to 17; PR #67)
 
 RTL commit e061372 (unchanged since), hardened twice.
 
 | run | config | result |
 |---|---|---|
-| proj_imem (2026-12-13/14) | slew repair margin 30 % | EXIT 0 but **fails the slew gate**: 2 max-slew violations on one net, slow corner 1.08 V 125 °C (2.58 vs 2.51 ns). Not used for sign-off. Its GL runs for the record only. |
+| proj_imem (2026-12-13/14) | slew repair margin 30 % | EXIT 0 but **fails the slew gate**: 2 max-slew violations on one net, slow corner 1.08 V 125 °C (2.58 vs 2.51 ns). Not used for sign-off. Its GL ran for the record only (USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, dual 2/2; its test_imem_crc hung on the old test bug, see below, and was stopped 15 December). |
 | **proj_imem2** (2026-12-14 07:02-14:03 CST, log /workspace/hardening/harden_8x4_imem2.log) | DESIGN_REPAIR_MAX_SLEW_PCT and GRT_DESIGN_REPAIR_MAX_SLEW_PCT 50 (committed in src/config.json) | EXIT 0, clean (logs/imem2_8x4_metrics.json) |
 
 proj_imem2 numbers, from final/metrics.json: Magic DRC 0, routing DRC 0, LVS 0 errors, antenna 0 nets / 0 pins, max slew 0, max cap 0,
@@ -137,8 +137,28 @@ setup WNS +4.85 ns (0 violations), hold WNS +0.247 ns (0 violations), power-grid
 
 **Precheck:** official TT precheck on the proj_imem2 GDS, /workspace/hardening/precheck_imem2.log (finished 16:00 CST): "Precheck passed", 0 errors.
 
-**Post-PnR gate-level simulation: not done yet.** Queued in /workspace/hardening/chain_imem2_1214.sh after the record-only proj_imem GL
-(one GL at a time on this box). Output: /workspace/hardening/gl_8x4_imem2.log (ends "GL IMEM2 DONE"). PR #67 is not merged until every suite passes.
+**Post-PnR gate-level simulation (finished 2026-12-16 22:48 CST): all 7 suites pass.** Run from /workspace/gl_imem2 by
+/workspace/hardening/chain_imem2_1214.sh, which started it at 21:24 CST on 15 December after the record-only proj_imem GL ended.
+Netlist: `proj_imem2/runs/wokwi/final/pnl/tt_um_harshitha_venkatesh_2204_protoemu.pnl.v`. The copy in /workspace/gl_imem2/test/gate_level_netlist.v
+that the runs loaded has the same SHA-256 (`a45f8827...ee1c2`), and it is now committed as `test/gate_level_netlist.v`.
+Summary lines: [`logs/gl_8x4_imem2_summary.log`](../logs/gl_8x4_imem2_summary.log).
+
+| suite | post-PnR GL, proj_imem2 | log |
+|---|---|---|
+| engine (`test`) | 22 pass + 1 skipped by design (23 tests), 0 fail | /workspace/hardening/gl_8x4_imem2.log, gl_8x4_imem2_test.out |
+| USB (`test_usb`) | 9/9 | gl_8x4_imem2_test_usb.out |
+| monitor (`test_monitor`) | 14/14 | gl_8x4_imem2_test_monitor.out |
+| demo (`test_demo`) | 1/1 | gl_8x4_imem2_test_demo.out |
+| protocols (`test_protocols`) | 23/23 | gl_8x4_imem2_test_protocols.out |
+| two engines (`test_dual`) | 2/2 | gl_8x4_imem2_test_dual.out |
+| 128-word memory + CRC-15 (`test_imem_crc`) | 5/5 | gl_8x4_imem2_test_imem_crc.out |
+
+Not run at gate level: `test_can_node` (4 tests) and `test_ps2_perbit` (3 tests). Both pass on the RTL (logs/can_node_*.log, logs/ps2_pb_*.log).
+At RTL they take about 15.6 ms and 19.9 ms of simulated time. At the gate-level speed seen in these runs (about 3,000 to 8,000 ns/s) that is
+about 1.5 to 3.5 hours for the two suites together, so they are left as a next step. Every firmware, the CAN node and PS/2 per-bit programs included, is loaded
+at run time; the hardware they run on (128-word memory, CRC-15 unit) is covered at gate level by `test_imem_crc` 5/5.
+
+**This is the design of record** (PR #67 merged 17 December 2026).
 
 Test fix found on the way (2026-12-14 evening): test_crc15_can_frames_check_to_zero never finished. Its frame picker looped forever looking
 for an unstuffed CAN frame whose length is a multiple of 8, but SOF..CRC is always 34 + 8 x DLC bits (2 mod 8). The loop never awaits, so the

@@ -4,7 +4,7 @@ This file is used to generate the Tiny Tapeout project datasheet.
 
 ## How it works
 
-ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. A protocol is a program, not a block of logic: load a different program over SPI and the same silicon speaks a different protocol. It runs a 64-word program of 16-bit instructions. Those programs implement UART, SPI, I2C, WS2812, 1-Wire, PS/2 (device side, both directions), an ARM SWD debug probe, a JTAG probe and a CAN 2.0A transmitter and listen-only receiver on the 8 `uio` pins. Everything after UART, SPI and I2C was written after the hardware was frozen. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
+ProtoEmu is a small programmable bit-bang engine, similar in spirit to the RP2040 PIO. A protocol is a program, not a block of logic: load a different program over SPI and the same silicon speaks a different protocol. It has two engines, and each runs a program of up to 128 16-bit instructions (two 64-word pages). Those programs implement UART, SPI, I2C, WS2812, 1-Wire, PS/2 (device side, both directions), an ARM SWD debug probe, a JTAG probe and a CAN 2.0A transmitter and listen-only receiver on the 8 `uio` pins. Everything after UART, SPI and I2C was written after the hardware was frozen. A separate hardware USB 1.1 device (low or full speed) can take over uio[0..2].
 
 - **Timing:** each instruction takes one *tick*, plus an optional 0–15 tick delay. One tick is `clkdiv+1` system clocks.
 - **Registers:**
@@ -43,6 +43,7 @@ The assembler `tools/peasm.py` translates `firmware/*.pe` into these instruction
 | `0x08` | (dummy) | USB good-packet counter (mod 256) |
 | `0x0F` | e | engine select: e[0]=1 points `0x80\|a`, `0x40\|a`, `0x01`, `0x02` (bits 0-2), `0x03`, `0x04`, `0x05` at engine 1 (reset 0 = engine 0) |
 | `0x10` | m | pin owner mask: bit i=1 gives uio[i] to engine 1 (reset 0). Both engines read every pin |
+| `0x11` | p | load page: p[0] is address bit 6 for `0x80\|a` and `0x40\|a`, so they reach words 64..127 of the selected engine (reset 0 = words 0..63; a host that never sends `0x11` sees the old 64-word map) |
 | `0x09` | w | watchdog: if the core sits on the same stalled `wait` for (w+1)×256 clocks, it is soft-reset and status bit0 (WDT) is set. The bit stays set until cleared with control bit2 (`0x02 0x04`). w=0 disables (default) |
 
 ### USB device (ui[3]=1)

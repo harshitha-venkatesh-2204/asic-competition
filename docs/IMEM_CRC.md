@@ -1,6 +1,6 @@
-# Bigger program memory and a CRC-15 unit (13 December 2026, in progress)
+# Bigger program memory and a CRC-15 unit (13 December 2026, merged 17 December, PR #67)
 
-Timeline, so nobody has to guess: engine 0's hardware was frozen on 2 November. The second engine was added on 13 December. On the evening of 13 December Harshitha asked for more of the spare area to be used ("Yes", 5:33 PM), and the AI assistant (Grok Bot) added the two blocks below. This branch is not merged and has not passed layout sign-off yet.
+Timeline, so nobody has to guess: engine 0's hardware was frozen on 2 November. The second engine was added on 13 December. On the evening of 13 December Harshitha asked for more of the spare area to be used ("Yes", 5:33 PM), and the AI assistant (Grok Bot) added the two blocks below. The change is [PR #67](https://github.com/harshitha-venkatesh-2204/asic-competition/pull/67). It passed layout sign-off, Tiny Tapeout precheck and all seven post-PnR gate-level suites (finished 16 December 22:48 CST), and was merged on 17 December. This layout is now the design of record.
 
 ## 128 words per engine
 
@@ -25,9 +25,9 @@ A 15-bit CRC register with the CAN polynomial (x^15 + x^14 + x^10 + x^8 + x^7 + 
 
 All of these use encodings of the old MISC `nop` slot that no program used, so existing binaries decode the same.
 
-## What is checked (RTL simulation)
+## What is checked
 
-`test/test_imem_crc.py`, results in [`logs/imem_rtl_test_imem_crc_1214.log`](../logs/imem_rtl_test_imem_crc_1214.log) (5/5 pass, 2026-12-14):
+`test/test_imem_crc.py`, 5/5 pass on the RTL ([`logs/imem_rtl_test_imem_crc_1214.log`](../logs/imem_rtl_test_imem_crc_1214.log), 2026-12-14) and 5/5 pass on the placed-and-routed netlist of proj_imem2 ([`logs/gl_8x4_imem2_summary.log`](../logs/gl_8x4_imem2_summary.log), finished 2026-12-16):
 
 * CRC of ASCII "123456789" equals the published CRC-15/CAN check value, 0x059E.
 * Random bit strings match the software reference `can_crc15()`.
@@ -36,7 +36,7 @@ All of these use encodings of the old MISC `nop` slot that no program used, so e
 * Destuff mode: the bit-stuffed frame as it is on the wire checks to 0; without destuff it doesn't.
 * A program in words 64..127, reached with `far 1`, runs a loop there and comes back with `far 0`.
 
-Existing suites on this RTL: see `logs/imem_rtl_*.log`.
+The other suites also pass on the placed-and-routed netlist: engine 22/23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, two engines 2/2 ([`LOCAL_HARDENING.md`](LOCAL_HARDENING.md)).
 
 ## CAN node that checks and ACKs (firmware/can_node.pe)
 
@@ -48,7 +48,7 @@ Existing suites on this RTL: see `logs/imem_rtl_*.log`.
 * Every path from one sample to the next is 32 ticks. The pass ends are the tight ones (the header end uses all 32).
 * Limits: base frames only (IDE 0); DLC 0..8; remote frames only with DLC 0; hard sync on SOF only (same as can_rx.pe); no error counters or fault confinement; no overload frames. It does not push the frame contents. Run can_rx.pe on engine 1 for those (not tested together yet).
 
-Tests (simulation, `test/test_can_node.py`, the CAN bus model from test_protocols.py, with the model node's own ACK turned off so only the chip can ACK):
+Tests (RTL simulation so far; not yet run at gate level, `test/test_can_node.py`, the CAN bus model from test_protocols.py, with the model node's own ACK turned off so only the chip can ACK):
 
 * `test_can_node_acks_good_frames`: 5 frames, including 0x000 with 8 zero bytes and 0x7FF with 0xFF (heavy stuffing both ways) and an empty frame. All ACKed, status 0x00, nothing dominant after the ACK slot. Log: logs/can_node_acks_good_frames.log
 * `test_can_node_random_frames`: 5 random frames (seed 1213, DLC 0..8). Log: logs/can_node_random_frames.log
@@ -61,7 +61,7 @@ Tests (simulation, `test/test_can_node.py`, the CAN bus model from test_protocol
 
 78 words, so it needs this memory: the host-to-device part sits in words 64 and up. It is ps2_device_bidir.pe with one change in the device-to-host direction. Right after releasing CLK for clocks 2 to 11 the device reads CLK back. If the host is holding it low, the device lets go of DATA and CLK straight away, pulses the core flag (the status FLAG latches until the host clears it with control bit 2), and goes back to waiting for the bus. The byte is lost, so the host queues it again. The CLK phases are still exactly 40 us high and 40 us low.
 
-Tests (simulation, `test/test_ps2_perbit.py`, the PS/2 host models from test_protocols.py):
+Tests (RTL simulation so far; not yet run at gate level, `test/test_ps2_perbit.py`, the PS/2 host models from test_protocols.py):
 
 * `test_ps2_pb_scancodes`: six bytes with no inhibit. Framing, parity, DATA timing correct; every CLK phase 40 us. Log: logs/ps2_pb_scancodes.log
 * `test_ps2_pb_inhibit_mid_frame`: the host pulls CLK low after four clocks. 100 us later and for the next 200 us the device drives neither line; FLAG is set. The host releases, clears FLAG and queues the byte again; it arrives intact and FLAG stays clear. Log: logs/ps2_pb_inhibit_mid_frame.log
@@ -70,9 +70,11 @@ Tests (simulation, `test/test_ps2_perbit.py`, the PS/2 host models from test_pro
 
 Not covered: only one inhibit point (after the fourth clock) is simulated; there is no formal proof for this firmware (the windows in ps2_inhibit_formal.md are for ps2_device_bidir.pe); an inhibit during a host-to-device transfer still isn't handled; no mutation run yet.
 
-## What is not done
+## Sign-off
 
-* Layout: clean on the second try (proj_imem2: DRC, LVS, antenna, slew and cap all 0; setup +4.85 ns, hold +0.247 ns; 67.8 % utilization) and the TT precheck passed. Post-PnR gate-level simulation is still pending. Details in [`LOCAL_HARDENING.md`](LOCAL_HARDENING.md).
+* Layout: clean on the second try (proj_imem2: DRC, LVS, antenna, slew and cap all 0; setup +4.85 ns, hold +0.247 ns; 67.8 % utilization, 45,108 cells) and the TT precheck passed.
+* Post-PnR gate-level simulation finished 16 December 22:48 CST, all seven suites pass: engine 22/23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23, two engines 2/2, memory + CRC-15 5/5 ([summary](../logs/gl_8x4_imem2_summary.log)).
+* Still open: `test_can_node` and `test_ps2_perbit` at gate level (RTL only so far), a mutation run for `ps2_device_pb.pe`, and running `can_node.pe` and `can_rx.pe` together on the two engines. Details in [`LOCAL_HARDENING.md`](LOCAL_HARDENING.md).
 
 ## Update, 2026-12-13 evening
 

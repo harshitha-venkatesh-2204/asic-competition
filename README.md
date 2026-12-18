@@ -1,6 +1,6 @@
 # ProtoEmu
 
-ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The engine's hardware was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG, CAN (Controller Area Network, the bus in cars) and, on 13 December, the link pulses and auto-negotiation bursts of 10 Mbit Ethernet. Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it. On 13 December the chip got a second, identical engine, so two protocols can run at once on different pins. That was a hardware change, made to use area the layout left empty ([`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)).
+ProtoEmu is a small programmable I/O core that picks up a new protocol when you load new firmware into it, with no change to the silicon. The engine's hardware was frozen on 2 November 2026. Since then it has taken on WS2812 LED strips, 1-Wire sensors, PS/2 keyboards, ARM's Serial Wire Debug (SWD) port, JTAG, CAN (Controller Area Network, the bus in cars) and, on 13 December, the link pulses and auto-negotiation bursts of 10 Mbit Ethernet. Each is a new program for the same hardware, and none of them is something the core was built for. Every one has a formal proof and a firmware mutation test behind it. On 13 December the chip got a second, identical engine, so two protocols can run at once on different pins. That was a hardware change, made to use area the layout left empty ([`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)). The same evening each engine's program memory grew from 64 to 128 words and a CRC-15 unit was added, which lets firmware run a full CAN node that checks and ACKs frames ([`docs/IMEM_CRC.md`](docs/IMEM_CRC.md)).
 
 It's my entry to the [Jane Street protocol-emulator ASIC competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) (deadline 18 January 2027): a Tiny Tapeout chip, IHP 130 nm, 8x4 tiles, 48 MHz, Apache-2.0.
 
@@ -21,13 +21,13 @@ It's my entry to the [Jane Street protocol-emulator ASIC competition](https://bl
 | architecture and instruction set | [`docs/info.md`](docs/info.md) (the Tiny Tapeout datasheet page), [the chip](#the-chip) below |
 | assembler or toolchain with example programs | [`tools/peasm.py`](tools/peasm.py), one program per protocol in [`firmware/`](firmware) |
 | write-up of the verification approach | [how it's verified](#how-its-verified), [`docs/VERIFICATION.md`](docs/VERIFICATION.md), [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) |
-| gate-level simulation (strongly recommended) | [protocol suite at gate level](logs/test_protocols_gl_1201.log), 21/21 (2026-12-01) |
+| gate-level simulation (strongly recommended) | [placed-and-routed netlist at gate level](logs/gl_8x4_imem2_summary.log): protocols 23/23 and every other suite pass (2026-12-16) |
 | how AI tools were used | [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) |
 | video or demo (optional) | none yet: no chip or FPGA has run this |
 
 ## The chip
 
-The chip has two copies of the same engine (the second added on 13 December, see [`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)), and a host-set mask gives each pin to one of them. Each engine is a bit-banging processor in the style of the RP2040's PIO (programmable I/O). It has eight opcodes, a 64-word program memory, eight pins and a 4-deep FIFO in each direction. Every instruction carries a 0 to 15 tick delay, and a 16-bit divider sets how long a tick is. That's all the timing there is, and it's enough to land a UART bit, a 1.25 µs WS2812 pulse or an 8 µs CAN bit exactly on its time slot.
+The chip has two copies of the same engine (the second added on 13 December, see [`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)), and a host-set mask gives each pin to one of them. Each engine is a bit-banging processor in the style of the RP2040's PIO (programmable I/O). It has eight opcodes, a 128-word program memory (two 64-word pages, since 13 December; 64 words before), eight pins and a 4-deep FIFO in each direction. Every instruction carries a 0 to 15 tick delay, and a 16-bit divider sets how long a tick is. That's all the timing there is, and it's enough to land a UART bit, a 1.25 µs WS2812 pulse or an 8 µs CAN bit exactly on its time slot.
 
 Two other blocks share the die. One is a hardware USB 1.1 device (low or full speed, endpoint 0 only). The other is a monitor mode, where the same core watches a live bus and records the first rule it breaks. The USB block is the most AI-written part of the chip; [how this was built](#how-this-was-built-what-the-ai-did-and-what-i-did) says how it was checked.
 
@@ -35,7 +35,7 @@ Two other blocks share the die. One is a hardware USB 1.1 device (low or full sp
 flowchart LR
   host["Host MCU (RP2040)\nSPI master"] -- "ui[0..2]" --> spi["Host SPI slave\n+ command decoder"]
   spi -- "uo[0] MISO" --> host
-  spi --> imem["Program memory\n64 x 16 bit"]
+  spi --> imem["Program memory\n128 x 16 bit"]
   spi <--> fifo["TX / RX FIFOs\n4 deep each"]
   imem --> core["Engine core\nX, Y, OSR, ISR, LB, FLAG\nclock divider"]
   fifo <--> core
@@ -85,6 +85,7 @@ The first two rows and USB are the original design. Everything below them was ad
 | [ARM SWD probe](docs/PROTOCOLS.md#arm-swd-probe-firmwareswdpe-54-words) | 54 | ADIv5 debug port with memory access, WAIT and FAULT | [`fw_swd.sby`](formal/fw_swd.sby) | [129/173](docs/fw_mutants_swd.md) |
 | [JTAG probe](docs/PROTOCOLS.md#jtag-probe-firmwarejtagpe-12-words) | 12 | IEEE 1149.1 TAP, all 16 states | [`fw_jtag.sby`](formal/fw_jtag.sby) | [32/38](docs/fw_mutants_jtag.md) |
 | [10BASE-T link pulses and auto-negotiation bursts](docs/ETHERNET.md) (stretch goal, partly: no frames, [why](docs/ETHERNET.md#why-a-full-10base-t-frame-doesnt-fit)) | 37 | 802.3 pulse-timing model: 16 ms link pulses, 17-pulse bursts decoded back to the code word | not yet (simulation only, [negative control](logs/test_eth_negctl_1213.log)) | not yet |
+| [CAN node that checks CRC-15, ACKs and flags errors](docs/IMEM_CRC.md#can-node-that-checks-and-acks-firmwarecan_nodepe) (needs the CRC-15 unit and 128-word memory) | 124 | CAN bus model: 10 good frames ACKed, 3 bad-CRC frames not ACKed and answered with an error flag, stuff error flagged (RTL simulation) | not yet | [166/312](docs/fw_mutants_can_node.md) |
 | [CAN 2.0A](docs/WALKTHROUGH_CAN.md): transmitter with arbitration, listen-only receiver | 56 and 16 | two-node wired-AND bus, ACKs only good CRCs | [`fw_can_tx.sby`](formal/fw_can_tx.sby), [`fw_can_rx.sby`](formal/fw_can_rx.sby) | **[156/177](docs/fw_mutants_can_tx_1207.md)** killed; each of the 21 survivors has a reason, checked by simulation or the proof ([summary](docs/WALKTHROUGH_CAN.md#5-mutation-testing)); receiver [45/52](docs/fw_mutants_can_rx.md) |
 | USB 1.1 device (fixed hardware) | `src/usb_*.v` | host model plus chapter 9 requests | [`usb_dev.sby`](formal/usb_dev.sby), loopback for 0 to 2 byte packets | [488/509](docs/usb_mutants_auto.md) RTL mutants |
 
@@ -94,7 +95,7 @@ Every proof has at least one negative control: a one-instruction firmware bug th
 
 ## How it's verified
 
-**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 21. The protocol suite passes 21/21 on RTL ([log](logs/test_protocols_rtl_1201.log), 2026-12-01, after the CAN end-of-frame fix) and 21/21 on that gate-level netlist ([log](logs/test_protocols_gl_1201.log), 2026-12-01). One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
+**Simulation.** The tests are cocotb 2 on Icarus Verilog, run on the RTL and again on the gate-level netlist that Yosys maps to IHP sg13g2 cells. The engine suite has 23 tests, USB 9, the monitor 14, the demo script 1, and the protocol suite 23 (21 on 1 December, plus two Ethernet tests). The protocol suite passed 21/21 on RTL ([log](logs/test_protocols_rtl_1201.log), 2026-12-01, after the CAN end-of-frame fix) and 21/21 on that gate-level netlist ([log](logs/test_protocols_gl_1201.log), 2026-12-01). On the current placed-and-routed netlist it passes 23/23 at gate level ([summary](logs/gl_8x4_imem2_summary.log)). One engine test is skipped at gate level on purpose, because it reads internal state that the netlist doesn't expose. Line and toggle coverage of the RTL is 100% ([`docs/coverage/summary.md`](docs/coverage/summary.md)).
 
 **Formal.** SymbiYosys proofs run each firmware on the real `pe_core.v`, with any host data, any FIFO timing and any far-end behaviour. They use k-induction, so the result holds for all time. A plain bounded check covers only a fixed number of cycles. The core, the FIFOs, the USB state machine and the watchdog have their own proofs. For protocols where a claim could pass vacuously, a cover run shows the interesting state is actually reachable.
 
@@ -102,7 +103,7 @@ Every proof has at least one negative control: a one-instruction firmware bug th
 
 ## 8x4 sign-off
 
-This is the two-engine design (added 13 December 2026, [`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md)) on 8x4 tiles. It fills about a third of the area.
+This is the design with two engines, 128 words of program memory per engine and a CRC-15 unit (added 13 December 2026, [`docs/DUAL_ENGINE.md`](docs/DUAL_ENGINE.md), [`docs/IMEM_CRC.md`](docs/IMEM_CRC.md)) on 8x4 tiles. It fills about two thirds of the area.
 
 | check | result |
 |---|---|
@@ -110,13 +111,13 @@ This is the two-engine design (added 13 December 2026, [`docs/DUAL_ENGINE.md`](d
 | design-rule violations (Magic DRC, routing DRC), antenna violations | 0, 0, 0 |
 | LVS (layout matches the netlist) | clean |
 | max slew / max capacitance violations | 0 / 0 |
-| setup slack, worst corner, 20.8 ns clock | +8.36 ns |
-| hold slack, worst corner | +0.250 ns |
-| utilization | 35.7% of 1,208,170 µm² (22,926 cells) |
+| setup slack, worst corner, 20.8 ns clock | +4.85 ns |
+| hold slack, worst corner | +0.247 ns |
+| utilization | 67.8% of 1,208,170 µm² (45,108 cells) |
 | Tiny Tapeout precheck (KLayout DRC and 9 other checks) | all 10 pass |
-| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23 (Ethernet included), two engines 2/2 |
+| gate-level simulation of the placed-and-routed netlist | engine 22 of 23 (1 skipped by design), USB 9/9, monitor 14/14, demo 1/1, protocols 23/23 (Ethernet included), two engines 2/2, 128-word memory and CRC-15 5/5 |
 
-The sign-off above is for the two-engine design with top module `tt_um_harshitha_venkatesh_2204_protoemu`, hardened 13 December, precheck the same evening, gate-level runs finished 14 December 04:36 CST. The one-engine layout signed off before it (20.5 % utilization, setup +6.41 ns, hold +0.260 ns) is in [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md).
+The sign-off above is for this design with top module `tt_um_harshitha_venkatesh_2204_protoemu`, hardened 14 December (clean on the second try), precheck the same day, gate-level runs finished 16 December 22:48 CST ([summary](logs/gl_8x4_imem2_summary.log)). The CAN node and PS/2 per-bit tests pass on the RTL and have not been run at gate level yet. The two-engine layout signed off before it (35.7 % utilization, setup +8.36 ns, hold +0.250 ns) and the one-engine layout before that (20.5 %) are in [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md).
 
 This sign-off was run locally, with the same LibreLane version as the Tiny Tapeout GitHub action, because the action wasn't available. Tables and commands: [`docs/LOCAL_HARDENING.md`](docs/LOCAL_HARDENING.md) and [`docs/GDS_SIGNOFF.md`](docs/GDS_SIGNOFF.md). A rebuild of the 6x4 version matches the last green CI run on every number I compared.
 
@@ -126,8 +127,8 @@ This sign-off was run locally, with the same LibreLane version as the Tiny Tapeo
 * The design is timed for 48 MHz; the demo board defaults to 60 MHz. Firmware protocols only need a different divider ([`docs/CLOCK.md`](docs/CLOCK.md), computed, not simulated at 60 MHz). USB needs exactly 48 MHz.
 * No chip or FPGA has run any of this. Everything is simulation, formal proof and the layout flow.
 * USB at full speed through Tiny Tapeout's pads is electrically unproven. Low speed is the safer claim. The loopback proof covers packets of 0 to 2 bytes.
-* CAN: with the PR #67 hardware (CRC-15 unit, 128-word memory), `can_node.pe` checks the CRC of other nodes' frames, ACKs good ones, and sends an error flag on a CRC or stuff error (simulation, `test_can_node`; see [docs/IMEM_CRC.md](docs/IMEM_CRC.md)). Limits: base frames only, DLC 0..8, remote frames only with DLC 0, hard sync on SOF only, no error counters or fault confinement, and the frame contents come from `can_rx.pe` on the second engine rather than from the node itself. No hardware test. The transmitter still needs the host to stuff the bits and add the CRC, and it reads the bus back through end-of-frame bit 7 so the host sees a late error and can retransmit; the chip doesn't retransmit by itself. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
-* PS/2 in both directions (`ps2_device_bidir.pe`, 64-word core) checks whether the host is inhibiting the clock before each frame, not before each bit. With the 128-word memory of PR #67, `ps2_device_pb.pe` also checks before each bit of a device-to-host frame and aborts (simulation, [`docs/IMEM_CRC.md`](docs/IMEM_CRC.md)). For the 64-word firmware: A host that starts inhibiting 1 to 3 ticks (10 to 30 µs) before a device-to-host frame, or 1 to 5 ticks before a host-to-device frame, is missed and that byte is lost. Older inhibits are proved to be honoured. The exact windows are in [`docs/ps2_inhibit_formal.md`](docs/ps2_inhibit_formal.md).
+* CAN: with the CRC-15 unit and 128-word memory (merged 17 December, PR #67), `can_node.pe` checks the CRC of other nodes' frames, ACKs good ones, and sends an error flag on a CRC or stuff error (simulation, `test_can_node`; see [docs/IMEM_CRC.md](docs/IMEM_CRC.md)). Limits: base frames only, DLC 0..8, remote frames only with DLC 0, hard sync on SOF only, no error counters or fault confinement, and the frame contents come from `can_rx.pe` on the second engine rather than from the node itself. No hardware test. The transmitter still needs the host to stuff the bits and add the CRC, and it reads the bus back through end-of-frame bit 7 so the host sees a late error and can retransmit; the chip doesn't retransmit by itself. Details in the [walk-through](docs/WALKTHROUGH_CAN.md).
+* PS/2 in both directions (`ps2_device_bidir.pe`, 64-word core) checks whether the host is inhibiting the clock before each frame, not before each bit. With the 128-word memory (PR #67), `ps2_device_pb.pe` also checks before each bit of a device-to-host frame and aborts (simulation, [`docs/IMEM_CRC.md`](docs/IMEM_CRC.md)). For the 64-word firmware: A host that starts inhibiting 1 to 3 ticks (10 to 30 µs) before a device-to-host frame, or 1 to 5 ticks before a host-to-device frame, is missed and that byte is lost. Older inhibits are proved to be honoured. The exact windows are in [`docs/ps2_inhibit_formal.md`](docs/ps2_inhibit_formal.md).
 * SWD retries on WAIT and aborts on FAULT in host software, as CMSIS-DAP does.
 * The mutation survivors listed as harmless are arguments. Only the ones marked "proved" are proofs.
 

@@ -102,7 +102,7 @@ so a host holding CLK low (inhibit) holds the frame back.
 | formal `fw_ps2.sby` (k-induction, unbounded, any byte, any FIFO timing, any soft reset; host does not inhibit): P1 start 0, odd parity, stop 1; P2 every CLK phase in a frame is exactly 4 ticks; P3 DATA changes only mid-CLK-high; P4 open drain only, P6/P7 only, never halts | **PASS** (prove; cover reaches a complete frame and both parity values) |
 | formal negative control: parity path mutated (`set oe DATA 0` → `1` in the even-parity branch), invariant regenerated as the plain reachable set | **FAILS as expected** on the P1 odd-parity assertion |
 | firmware mutation (`docs/fw_mutants_ps2_device.md`) | **106/117 killed** in the recorded run (earlier docs said 104/117 by mistake), **107/117** after the HALT-fill test-bench fix. The 10 other survivors are triaged as equivalent, argued and not proven: start-up writes, extra idle time, and the start bit set 10 µs earlier or later, still ≥ 5 µs before CLK falls. The run was taken just before the host model also checked the CLK low after the stop bit |
-| not covered | host → device commands: done in `ps2_device_bidir.pe` (next section). Real devices also check for inhibit before every bit; this firmware checks only before each frame. With the PR #67 128-word memory, `ps2_device_pb.pe` adds the per-bit check for device -> host frames (simulation, docs/IMEM_CRC.md) |
+| not covered | host → device commands: done in `ps2_device_bidir.pe` (next section). Real devices also check for inhibit before every bit; this firmware checks only before each frame. With the 128-word memory (PR #67, merged 17 December), `ps2_device_pb.pe` adds the per-bit check for device -> host frames (RTL simulation, docs/IMEM_CRC.md) |
 
 ## PS/2 device, both directions (`firmware/ps2_device_bidir.pe`, 59 words)
 
@@ -293,7 +293,7 @@ memory.
 | PS/2 host → device commands, PS/2 host role | yes | **done** both directions (`ps2_device_bidir.pe`, above). PS/2 *host* role not done |
 | SWD | **done** (above) | the host computes the parities and decides the data phase after the ACK (no compare instruction) |
 | JTAG | **done** (above), at half rate | the host packs TMS/TDI pairs, 4 TCK cycles per byte |
-| CAN | **done** (above): transmitter with arbitration-loss and ACK detection + listen-only receiver; full node with ACK: yes with the PR #67 CRC unit (`can_node.pe`), no on the 64-word core | bit timing and arbitration readback work, and arbitration loss is detectable **without** an ISA change (`tst` + PC paths). The host precomputes stuffing and CRC-15. A receiver that ACKs needs real-time CRC-15, which the ISA can't compute. See *CAN scoping* below for the smallest ISA change |
+| CAN | **done** (above): transmitter with arbitration-loss and ACK detection + listen-only receiver; full node with ACK: yes with the CRC-15 unit and 128-word memory (`can_node.pe`, PR #67, merged 17 December), no on the 64-word core | bit timing and arbitration readback work, and arbitration loss is detectable **without** an ISA change (`tst` + PC paths). The host precomputes stuffing and CRC-15. A receiver that ACKs needs real-time CRC-15, which the ISA can't compute. See *CAN scoping* below for the smallest ISA change |
 
 ## CAN scoping (2026-11-23, paper analysis; implemented and tested 2026-11-25, see the CAN section above)
 
@@ -317,7 +317,7 @@ Assumed setup: an external transceiver (TXD output, RXD input, two `uio` pins), 
 | arbitration-loss detection | **yes, no ISA change** | per bit: `out TXD`, `tst TXD`, `jmp lb sent1`. On the sent-1 path: `tst RXD`, `jmp lb ok`. Falling through means a recessive 1 was sent and a dominant 0 was read, so arbitration is lost: release TXD and report it (FLAG or a marker byte) |
 | ACK slot check (as transmitter) | yes | at the ACK slot, `tst RXD`; dominant = some node ACKed |
 | receive, listen-only | yes | raw samples shifted into ISR and pushed. The host destuffs and checks CRC. Limit: the RX FIFO is 4 deep (32 bits = 256 µs at 125 kbit/s), so the host must pop continuously or `push` stalls the bit timing |
-| receive **with ACK** (a full CAN node) | **yes, with PR #67 hardware** (`can_node.pe`, `test_can_node`, simulation; see docs/IMEM_CRC.md). Before PR #67: no | the receiver must drive a dominant ACK in the bit right after the CRC delimiter only if the CRC was correct. That needs CRC-15 in real time on chip. With no XOR, and 2^15 CRC states (too many for PC-path duplication in 64 words), the engine can't compute it. Error frames (stuff/form errors) need consecutive-bit counting that is just as costly |
+| receive **with ACK** (a full CAN node) | **yes, with the CRC-15 unit and 128-word memory** (`can_node.pe`, `test_can_node`, RTL simulation; see docs/IMEM_CRC.md). Before that hardware (PR #67, merged 17 December): no | the receiver must drive a dominant ACK in the bit right after the CRC delimiter only if the CRC was correct. That needs CRC-15 in real time on chip. With no XOR, and 2^15 CRC states (too many for PC-path duplication in 64 words), the engine can't compute it. Error frames (stuff/form errors) need consecutive-bit counting that is just as costly |
 
 **Smallest ISA change for a full CAN node:** one 15-bit CRC register (the 8-bit ISR is too small) and three
 variants of the MISC NOP encoding (sub-op 3 has spare argument bits): `crcclr` (CRC <= 0), `crcstep` (shift in LB
