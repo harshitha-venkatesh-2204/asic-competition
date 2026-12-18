@@ -16,7 +16,7 @@ src_path, testmod, envvar = sys.argv[1:4]
 out_md = sys.argv[4] if len(sys.argv) > 4 else None
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 lines = open(src_path).read().splitlines()
-golden = assemble('\n'.join(lines))
+golden = assemble('\n'.join(lines), depth=128)  # 128-word imem (PR #67); 64-word firmware is unaffected
 PINS = {m.group(1): int(m.group(2)) for m in (re.match(r'^\.pin\s+(\w+)\s+(\d)', l.strip()) for l in lines) if m}
 ONLY = os.environ.get('ONLY_OPS', '').split(',') if os.environ.get('ONLY_OPS') else None
 # RERUN_SURVIVORS=<log of an earlier run>: only re-run the mutants that log reports as SURVIVED
@@ -78,7 +78,7 @@ for i, lab, ins in code_lines():
         if new is None and not lab:
             ml[i] = ''
         try:
-            w = assemble('\n'.join(ml))
+            w = assemble('\n'.join(ml), depth=128)
         except AsmError as e:
             results.append((i + 1, name, 'ASM-REJECT', str(e))); continue
         if w == golden:

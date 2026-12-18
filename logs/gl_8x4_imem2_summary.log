@@ -1,0 +1,9 @@
+PNL(8x4_imem2) test:                                                         ** TESTS=23 PASS=22 FAIL=0 SKIP=1                       13514320.02        4454.52       3033.85  **
+PNL(8x4_imem2) test_usb:                                                         ** TESTS=9 PASS=9 FAIL=0 SKIP=0                   20952020.01        2722.51       7695.86  **
+PNL(8x4_imem2) test_monitor:                                                         ** TESTS=14 PASS=14 FAIL=0 SKIP=0                                     29967720.01        9293.66       3224.53  **
+PNL(8x4_imem2) test_demo:                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 3028930.26         423.56       7151.20  **
+PNL(8x4_imem2) test_protocols:                                                         ** TESTS=23 PASS=23 FAIL=0 SKIP=0                                  253402171.13       72579.75       3491.36  **
+DONE
+GL IMEM2 DONE Wed Dec 16 22:48:29 CST 2026
+PNL(8x4_imem2) test_dual:                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                   3869665.49         478.26       8091.13  **
+PNL(8x4_imem2) test_imem_crc:                                                         ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                 5428736.22         739.76       7338.54  **

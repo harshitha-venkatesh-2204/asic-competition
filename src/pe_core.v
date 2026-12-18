@@ -75,6 +75,9 @@ module pe_core #(parameter AW = 6) (
     else pcnt <= pcnt + 1'b1;
 
   reg [3:0] dly; reg [7:0] x, y, osr, isr; reg lb;
+  // 2026-12-13: CRC-15 (CAN, x^15+x^14+x^10+x^8+x^7+x^4+x^3+1 = 0x4599) fed by every IN/OUT bit while
+  // enabled; optional CAN destuff mode skips the bit after five equal bits. FAR picks the page of the next JMP.
+  reg [14:0] crc; reg crc_en, crc_ds, crc_last; reg [2:0] crc_run; reg far_v, far_p;
 `ifdef MITER
   wire [15:0] ins = m_ins;
 `else
@@ -131,6 +134,20 @@ module pe_core #(parameter AW = 6) (
 `endif
   wire obit_n = arg[3] ? osr[7] : osr[0];
   wire out_ex = exec && op == 3'd3;
+  wire crc_feed = crc_en && exec && (op == 3'd2 || op == 3'd3);
+  wire crc_bit  = op == 3'd2 ? pinv : obit_n;
+  wire crc_stuff = crc_ds && crc_run == 3'd5;           // this bit is a CAN stuff bit: not in the CRC
+  wire crc_nxt = crc_bit ^ crc[14];
+  wire [14:0] crc_upd = {crc[13:0], 1'b0} ^ (crc_nxt ? 15'h4599 : 15'h0000);
+  wire misc3 = op == 3'd5 && arg[8:6] == 3'd3;
+  wire [AW-1:0] jtarget, pc_inc;
+  generate if (AW > 6) begin : g_page
+    assign jtarget = {far_v ? {(AW-6){far_p}} : pc[AW-1:6], arg[5:0]};
+    assign pc_inc = {pc[AW-1:6], pc[5:0] + 6'd1};   // wraps inside the 64-word page, as the 64-word core did
+  end else begin : g_nopage
+    assign jtarget = arg[AW-1:0];
+    assign pc_inc = pc + 1'b1;
+  end endgenerate
   wire set_ex = exec && op == 3'd4 && arg[8:7] == 2'd0;
   wire fz_ev = fz_p != 0 && (out_ex || (set_ex && fz_k[0]));       // fuzzable write executes
   wire fz_flip = fz_hit && (fz_k == 2'd0 || fz_k == 2'd1);
@@ -165,10 +182,12 @@ module pe_core #(parameter AW = 6) (
       pc <= 0; dly <= 0; x <= 0; y <= 0; osr <= 0; isr <= 0; lb <= 0;
       pins_out <= 0; pins_oe <= 0; flag <= 0; halted <= 0;
       gl_pend <= 0; gl_out <= 0; gl_oe <= 0; gl_pin <= 0;
+      crc <= 0; crc_en <= 0; crc_ds <= 0; crc_last <= 0; crc_run <= 0; far_v <= 0; far_p <= 0;
     end else if (soft_rst) begin
       pc <= 0; dly <= 0; x <= 0; y <= 0; osr <= 0; isr <= 0; lb <= 0;
       pins_out <= 0; pins_oe <= 0; flag <= 0; halted <= 0;
       gl_pend <= 0; gl_out <= 0; gl_oe <= 0; gl_pin <= 0;
+      crc <= 0; crc_en <= 0; crc_ds <= 0; crc_last <= 0; crc_run <= 0; far_v <= 0; far_p <= 0;
     end else if (tick) begin
       // GLITCH: one tick after a glitched write, restore the value the program asked for
       // (a write by the instruction executing this tick takes precedence: it comes later)
@@ -177,10 +196,28 @@ module pe_core #(parameter AW = 6) (
       else if (within_wait) y <= y - 1'b1;
       else if (!stall) begin
         dly <= idly;
-        pc  <= pc + 1'b1;
+        pc  <= pc_inc;
+        if (crc_feed) begin
+          if (crc_stuff) begin crc_run <= 3'd1; crc_last <= crc_bit; end
+          else begin
+            crc <= crc_upd;
+            crc_run <= (crc_bit == crc_last && crc_run != 3'd0) ? crc_run + 3'd1 : 3'd1;
+            crc_last <= crc_bit;
+          end
+        end
+        if (op == 3'd0) far_v <= 1'b0;
+        if (misc3) case (arg[5:4])
+          2'd1: begin
+            if (arg[0]) begin crc <= 0; crc_run <= 0; crc_last <= 0; end
+            crc_en <= arg[1]; crc_ds <= arg[2];
+          end
+          2'd2: if (arg[1]) lb <= (crc == 15'd0); else isr <= arg[0] ? crc[7:0] : {1'b0, crc[14:8]};
+          2'd3: begin far_v <= 1'b1; far_p <= arg[0]; end
+          default: ;
+        endcase
         case (op)
           3'd0: begin
-            if (take) pc <= arg[AW-1:0];
+            if (take) pc <= jtarget;
             if (arg[8:6] == 3'd2 && x != 0) x <= x - 1'b1;
             if (arg[8:6] == 3'd4 && y != 0) y <= y - 1'b1;
           end

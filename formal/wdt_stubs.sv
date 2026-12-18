@@ -17,7 +17,7 @@ module pe_core #(parameter AW = 6) (
   output wire [15:0] viol_ts, output wire [7:0] viol_cnt, output wire [15:0] fz_cnt,
   output wire        wait_stall
 );
-  (* anyseq *) reg [52:0] a_v;
+  (* anyseq *) reg [46+AW:0] a_v;
   assign {viol_valid, viol_code, viol_pc, viol_ts, viol_cnt, fz_cnt} = a_v;
   (* anyseq *) reg [15:0] a_rd; (* anyseq *) reg [7:0] a_rx, a_po, a_poe; (* anyseq *) reg [AW-1:0] a_pc;
   (* anyseq *) reg [6:0] a_b;
