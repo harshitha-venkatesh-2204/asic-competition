@@ -1,0 +1,28 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /home/box/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797654830
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /home/box/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_ps2_perbit.test_ps2_pb_scancodes (1/3)
+                                                            No inhibit: the same bytes go out with every CLK phase exactly 40 us, framing and parity correct.
+   187.51ns WARNING  py.warnings                        /workspace/asic-imem/test/test_ps2_perbit.py:21: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/asic-imem/test/../firmware/ps2_device_pb.pe' mode='r' encoding='UTF-8'>
+                                                          await load128(h, fill(assemble(open(FW).read(), depth=128)))
+7153083.06ns INFO     cocotb.regression                  test_ps2_perbit.test_ps2_pb_scancodes passed
+7153083.06ns INFO     cocotb.regression                  running test_ps2_perbit.test_ps2_pb_inhibit_mid_frame (2/3)
+                                                            The host pulls CLK low after the device has clocked out 4 bits. Within one CLK phase the device must let
+11083833.84ns INFO     cocotb.tb                          status after delivery, every 100 us: ['0x2a', '0x2a', '0x2a', '0x2a', '0x2a', '0x2a', '0x2a', '0x2a', '0x2a', '0x2a']; pins oe 0x00
+11083833.84ns INFO     cocotb.regression                  test_ps2_perbit.test_ps2_pb_inhibit_mid_frame passed
+11083833.84ns INFO     cocotb.regression                  running test_ps2_perbit.test_ps2_pb_command_then_reply (3/3)
+                                                            The host -> device path, now in words 64 and up: the host sends 0xFF, 0xED, 0x02 (each ACKed, data and
+19943742.35ns INFO     cocotb.regression                  test_ps2_perbit.test_ps2_pb_command_then_reply passed
+19943742.35ns INFO     cocotb.regression                  ********************************************************************************************************
+                                                        ** TEST                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************
+                                                        ** test_ps2_perbit.test_ps2_pb_scancodes            PASS     7153083.06        1820.58       3929.01  **
+                                                        ** test_ps2_perbit.test_ps2_pb_inhibit_mid_frame    PASS     3930750.78        1683.80       2334.45  **
+                                                        ** test_ps2_perbit.test_ps2_pb_command_then_reply   PASS     8859908.51        1309.53       6765.72  **
+                                                        ********************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                             19943742.35        4813.93       4142.93  **
+                                                        ********************************************************************************************************
+VCD info: dumping is suppressed.

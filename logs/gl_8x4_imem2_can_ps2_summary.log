@@ -1,0 +1,8 @@
+GL CAN_PS2 START Fri Dec 18 21:21:19 CST 2026
+=== START test_can_node Fri Dec 18 21:21:19 CST 2026 ===
+=== END test_can_node rc=0 Fri Dec 18 22:21:18 CST 2026 ===
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                           15625979.19        3498.59       4466.36  **
+=== START test_ps2_perbit Fri Dec 18 22:21:18 CST 2026 ===
+=== END test_ps2_perbit rc=0 Fri Dec 18 23:54:04 CST 2026 ===
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                             19943742.35        4813.93       4142.93  **
+GL CAN_PS2 DONE Fri Dec 18 23:54:04 CST 2026

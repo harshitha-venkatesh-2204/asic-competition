@@ -153,9 +153,9 @@ Summary lines: [`logs/gl_8x4_imem2_summary.log`](../logs/gl_8x4_imem2_summary.lo
 | two engines (`test_dual`) | 2/2 | gl_8x4_imem2_test_dual.out |
 | 128-word memory + CRC-15 (`test_imem_crc`) | 5/5 | gl_8x4_imem2_test_imem_crc.out |
 
-Not run at gate level: `test_can_node` (4 tests) and `test_ps2_perbit` (3 tests). Both pass on the RTL (logs/can_node_*.log, logs/ps2_pb_*.log).
+Run later at gate level on the same netlist (started 2026-12-18 21:21 CST, finished 23:54 CST): `test_can_node` 4/4 and `test_ps2_perbit` 3/3, 0 fail ([summary](../logs/gl_8x4_imem2_can_ps2_summary.log), [CAN node](../logs/gl_8x4_imem2_test_can_node_1218.log), [PS/2 per-bit](../logs/gl_8x4_imem2_test_ps2_perbit_1218.log)). Both also pass on the RTL (logs/can_node_*.log, logs/ps2_pb_*.log).
 At RTL they take about 15.6 ms and 19.9 ms of simulated time. At the gate-level speed seen in these runs (about 3,000 to 8,000 ns/s) that is
-about 1.5 to 3.5 hours for the two suites together, so they are left as a next step. Every firmware, the CAN node and PS/2 per-bit programs included, is loaded
+about 1.5 to 3.5 hours for the two suites together, so they were left for a later run (done 18 December, above). Every firmware, the CAN node and PS/2 per-bit programs included, is loaded
 at run time; the hardware they run on (128-word memory, CRC-15 unit) is covered at gate level by `test_imem_crc` 5/5.
 
 **This is the design of record** (PR #67 merged 17 December 2026).
